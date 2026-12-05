@@ -3174,15 +3174,15 @@
   "automatic_operational_source_priority_authorized": true,
   "automatic_source_priority_does_not_change_strategy_weights": true,
   "last_owned_lease_released": {
-    "owner": "CODEX:PUMP_ROOT_FULL_CANDIDATE_PREFLIGHT_20261205:1796466245314",
-    "acquired_ts": 1796466245314,
-    "expires_ts": 1796471345314,
-    "expected_main": "f11bbff18e21310c2ea99cd13fc2300cf7278faf",
+    "owner": "CODEX:PUMP_ROOT_NATIVE_COST_FORECAST_20261205:1796470097547",
+    "acquired_ts": 1796470097547,
+    "expires_ts": 1796475197547,
+    "expected_main": "037fcf55906bf0bbc66b8f861976867f379b8547",
     "released": true,
     "status": "RELEASED",
-    "scope": "ROOT85min local-only full-candidate budget forecast correction and future native read cost forecast. Exact current owner-authorized v2 work. Use saved immutable 3cf code and exact saved native receipts only. One new affected offline check, no replay of old suites. No D1/Cloudflare/provider/RPC/market/Telegram/deploy/settings/production/code-policy/profile/budget changes. Do not retry expired HL window, do not widen caps or change manual reserves, 9 pauses, 2 deferrals or historic unknowns. Save private evidence, NEXT, then release own scope FULL.",
-    "released_ts": 1796469639499,
-    "released_utc": "2026-12-05T11:20:39.499834+00:00"
+    "scope": "ROOT85min local-only native read-cost forecast correction from retained receipts. One affected offline check, no replay of accepted suites. No D1/Cloudflare/provider/RPC/market/Telegram/deploy/settings/production/code-policy/profile/budget changes. Preserve 120 overall cap, 110/6 historical sublimits and exact actual overage 112/7; do not use residual1R as admission. Save private evidence, NEXT, release own CAS FULL.",
+    "released_ts": 1796471051347,
+    "released_utc": "2026-12-05T11:44:11.347546+00:00"
   },
   "one_market_fallback_rule": "For an asset without HTX spot, retain qualified HTX futures only as limited information; never fabricate spot or cross-market agreement. For HTX spot with failed quote, omit spot metric. N11 remains futures-only.",
   "spot_futures_original_clock_max_pair_skew_ms": 630000,
@@ -3278,10 +3278,10 @@
     "whole_day_unverified": true
   },
   "owner_deferred_106_asset": true,
-  "next_action": "After B, hand off to ANA default-off B5 proposal and prepare a separate ROOT package C for local writer-hook integration only after fresh authority/CAS/FULL. No activation or native IO without a separate positive admission.",
+  "next_action": "ROOT package C: after new fresh authority and own bounded CAS/FULL, integrate only the default-off B5 writer-hook locally; review ANA proposal if delivered. No activation or native IO without separate positive admission.",
   "owned_lease": "CODEX:PUMP_ROOT_NATIVE_COST_FORECAST_20261205:1796470097547",
   "owned_lease_expires_ts": 1796475197547,
-  "lease_released": false,
+  "lease_released": true,
   "project_complete": false,
   "all_blocks_complete": false,
   "PR386_merged": true,
@@ -4562,7 +4562,7 @@
     "format_activated": false,
     "nominal_row_deficit_solved": false
   },
-  "own_lease_released_utc": "2026-12-05T11:20:39.499834+00:00",
+  "own_lease_released_utc": "2026-12-05T11:44:11.347546+00:00",
   "PR413_to415_current": {
     "PRs": [
       413,
@@ -12284,7 +12284,7 @@
     "status": "OFFLINE_PREPARATION_ONLY",
     "live_code_preserved": true
   },
-  "current_task": "ROOT_B_NATIVE_COST_FORECAST_LOCAL_ONLY_20261205",
+  "current_task": "ROOT_B_NATIVE_COST_FORECAST_LOCAL_ONLY_COMPLETE_20261205",
   "previous_own_expiry_preserved": {
     "owner": "CODEX:PUMP_EXISTING_SOURCE_MONTH_AND_CURRENT_CHAIN_20261103:1793704480353",
     "expired_ts": 1793709580353,
