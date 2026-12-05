@@ -1,12 +1,12 @@
 {
   "schema": "REPORT2_OFFLINE_SOURCE_WORKER_LEASE_V1",
-  "owner": "CODEX:SOURCES:HL_PRIVATE_CAPTURE_QUALIFIER_20261205:1796472581000",
+  "owner": "CODEX:SOURCES:HL_AUTO_BINDING_OVERLAP_20261205:1796474153000",
   "thread_id": "01a1de6d-a0bb-7b00-a3b5-55f45034a10b",
-  "acquired_ts": 1796472581000,
-  "expires_ts": 1796474381000,
+  "acquired_ts": 1796474153000,
+  "expires_ts": 1796475053000,
   "expected_main": "52fea1d9db354d6e0cc8a5914983dd7ee90eb73f",
-  "released": true,
-  "status": "RELEASED",
+  "released": false,
+  "status": "ACTIVE",
   "root_lease_owner": "CODEX:PUMP_HL_PRIVATE_SOURCE_PROBE_PREP_20261205:1796472305180",
   "root_expires_ts": 1796477405180,
   "all24_FULL": true,
@@ -38,10 +38,6 @@
     "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "f84f00b4c47349a531dce35efafda07136014587"
   },
   "minimum_FULL_release_margin_ms": 300000,
-  "internal_finish_deadline_ts": 1796474081000,
-  "scope": "SOURCE offline helper and one affected test group for private Hyperliquid capture qualification, plus concise source handoff. Reuse accepted normalizer, SOURCE_HL_INDEX and F731 format; no provider/RPC/market/SQL/Cloudflare/Telegram/deploy. No P0 or public card. One accepted archive replay and artificial missing-clock/null-threshold cases only; release own scope after exact FULL.",
-  "released_ts": 1796473531000,
-  "all_guard_files_FULL_read": true,
-  "register_FULL_via_same_immutable_blob": true,
-  "release_reason": "Offline private HL capture qualifier and its one affected local test group completed; exact FULL 24/24 at main 52fea1d9db354d6e0cc8a5914983dd7ee90eb73f. No provider/RPC/D1/market/TG/deploy IO."
+  "internal_finish_deadline_ts": 1796474693000,
+  "scope": "SOURCE read-only analysis and one compact handoff table under pump-report/handoffs/sources/HL_AUTO_BINDING_OVERLAP_20261205_V1/**. Use only saved actual AUTO/READY receipts for 2026-11-27 and 2026-12-05 plus exact accepted five-binding index. No new search, no provider/RPC/market/SQL/D1/Cloudflare/Telegram/deploy/tests or runtime changes. Preserve incomplete/deferred/unknown states and avoid probability claims. Release own scope after exact FULL."
 }
