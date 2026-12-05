@@ -333,13 +333,15 @@
   "acquired_ts": 1796474177775,
   "expires_ts": 1796479277775,
   "expected_main": "fc2cbcad0275e6b775d9328a48b4efb2864f4e34",
-  "released": false,
-  "status": "OWNED",
-  "scope": "ROOT 85-minute offline-only correction: check current owner, whole, provider-window and native-zero-IO admission again immediately before fetch; test gate expiry between durable marker and dispatch. No real IO, no runtime/policy changes, no retry, no MANUAL3 draw."
+  "released": true,
+  "status": "RELEASED",
+  "scope": "ROOT 85-minute offline-only correction: check current owner, whole, provider-window and native-zero-IO admission again immediately before fetch; test gate expiry between durable marker and dispatch. No real IO, no runtime/policy changes, no retry, no MANUAL3 draw.",
+  "released_ts": 1796474563286,
+  "released_utc": "2026-12-05T12:42:43.286088+00:00"
 },
   "spot_only_assets_included": false,
   "new_iteration_is_new_phase": false,
-  "updated_ts": 1796474177775,
+  "updated_ts": 1796474563286,
   "owner_scope_amendment": {
     "id": "OWNER_RAW24H_DEFERRAL_20261004",
     "path": "checkpoints/OWNER_RAW24H_DEFERRAL_20261004.md",
@@ -10931,15 +10933,15 @@
   "automatic_operational_source_priority_authorized": true,
   "automatic_source_priority_does_not_change_strategy_weights": true,
   "last_owned_lease_released": {
-    "owner": "CODEX:PUMP_HL_PRIVATE_SOURCE_PROBE_PREP_20261205:1796472305180",
-    "acquired_ts": 1796472305180,
-    "expires_ts": 1796477405180,
-    "expected_main": "129537471d5e8b4bc88b2f25f573947e17b7805c",
+    "owner": "CODEX:PUMP_HL_PRIVATE_SOURCE_PROBE_DISPATCH_GUARD_20261205:1796474177775",
+    "acquired_ts": 1796474177775,
+    "expires_ts": 1796479277775,
+    "expected_main": "fc2cbcad0275e6b775d9328a48b4efb2864f4e34",
     "released": true,
     "status": "RELEASED",
-    "scope": "ROOT 85-minute offline-only preparation: exact private source capture controller and one synthetic mock qualification group for one Hyperliquid clearinghouseState read. No provider/API/D1/Worker/Cloudflare/Telegram/deploy/settings/market/trading IO. Do not create AUTO/MANUAL/worker-purpose path, do not spend MANUAL3, no production changes; old window expired. Save proof and release own CAS FULL.",
-    "released_ts": 1796474012673,
-    "released_utc": "2026-12-05T12:33:32.673579+00:00"
+    "scope": "ROOT 85-minute offline-only correction: check current owner, whole, provider-window and native-zero-IO admission again immediately before fetch; test gate expiry between durable marker and dispatch. No real IO, no runtime/policy changes, no retry, no MANUAL3 draw.",
+    "released_ts": 1796474563286,
+    "released_utc": "2026-12-05T12:42:43.286088+00:00"
   },
   "one_market_fallback_rule": "For an asset without HTX spot, retain qualified HTX futures only as limited information; never fabricate spot or cross-market agreement. For HTX spot with failed quote, omit spot metric. N11 remains futures-only.",
   "spot_futures_original_clock_max_pair_skew_ms": 630000,
@@ -11035,10 +11037,10 @@
     "whole_day_unverified": true
   },
   "owner_deferred_106_asset": true,
-  "next_action": "Run one injected-fetch qualification group against the dispatch-time guard; release the narrow lease FULL. The real source request remains blocked until a new direct owner decision and current positive admissions.",
+  "next_action": "Coordinator reviews the private handoff. If no same-egress provider issuer exists, prepare the explicit separate §5 one-shot owner-risk branch with remaining UNKNOWN (never label it positive), preserving whole budget, native zero-SQL, cap 1 HTTP/2 REST weight, no retry and 429/unknown stop. No live call is authorized.",
   "owned_lease": "CODEX:PUMP_HL_PRIVATE_SOURCE_PROBE_DISPATCH_GUARD_20261205:1796474177775",
   "owned_lease_expires_ts": 1796479277775,
-  "lease_released": false,
+  "lease_released": true,
   "project_complete": false,
   "all_blocks_complete": false,
   "PR386_merged": true,
@@ -12319,7 +12321,7 @@
     "format_activated": false,
     "nominal_row_deficit_solved": false
   },
-  "own_lease_released_utc": "2026-12-05T12:33:32.673579+00:00",
+  "own_lease_released_utc": "2026-12-05T12:42:43.286088+00:00",
   "PR413_to415_current": {
     "PRs": [
       413,
@@ -20041,7 +20043,7 @@
     "status": "OFFLINE_PREPARATION_ONLY",
     "live_code_preserved": true
   },
-  "current_task": "ROOT_HL_PRIVATE_SOURCE_PROBE_DISPATCH_GUARD_LOCAL_20261205",
+  "current_task": "ROOT_HL_PRIVATE_SOURCE_PROBE_PREPARATION_COMPLETE_PENDING_OWNER_DECISION_20261205",
   "previous_own_expiry_preserved": {
     "owner": "CODEX:PUMP_EXISTING_SOURCE_MONTH_AND_CURRENT_CHAIN_20261103:1793704480353",
     "expired_ts": 1793709580353,
