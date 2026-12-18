@@ -245,9 +245,11 @@
   "acquired_ts": 1797621310909,
   "expires_ts": 1797626410909,
   "expected_main": "6347460f919f48cf7e28fa5fc1b1490f042f50e7",
-  "released": false,
-  "status": "OWNED",
-  "scope": "ROOT local only 85min new private staged code, offline fixtures and verification of existing saved originals, no live market, SQL, TG, CF, rollout, distributed keys, schedule, permission changes or trade."
+  "released": true,
+  "status": "RELEASED",
+  "scope": "ROOT local only 85min new private staged code, offline fixtures and verification of existing saved originals, no live market, SQL, TG, CF, rollout, distributed keys, schedule, permission changes or trade.",
+  "released_ts": 1797621653286,
+  "released_utc": "2026-12-18T19:20:53.286749+00:00"
 },
   "source_current_catalog": {
     "accepted_initial_membership_and_price_scope": 550,
@@ -354,7 +356,7 @@
   "delivery_enabled": true,
   "automatic_enabled": true,
   "overall_completion_pct": null,
-  "current_work": "Offline replay of retained actual liquidation thresholds vs leverage proxy and selection on pump cohort, source feasibility and local diagnostic only.",
+  "current_work": "Local pump-report/.private/root-observed-vs-proxy-20261218-v1/HANDOFF.json SHA256 52953c558332a86c36a31dbfbbab0e937cd8cb3781d0602dc2e1299cf1e0f951. Observed 532 historical cross-margin controls, 0 target symbol hits of seven. 3/3 tests and 652 synthetic paths for window lots only. No market/CF/TG/SQL. No activation.",
   "scope550_reconciliation": {
     "schema": "ROOT_ALL_THREE_CRYPTO_SCOPE_550_RECONCILIATION_V1",
     "status": "SAVED934_SCOPE_SELECTION_COMPLETE",
@@ -1269,7 +1271,7 @@
     "real_AUTO_SENT": false
   },
   "status": "ROOT_OBSERVED_VS_PROXY_20261218",
-  "recorded_utc": "2026-12-18T19:15:10.909046+00:00",
+  "recorded_utc": "2026-12-18T19:20:53.286749+00:00",
   "implementation_sha256": "60e4934b28c57c0fa5c44c3a1717d23d032de6ed678f6bd32b6037b7cc80ce33",
   "artifact_sha256": "8e1b4b4577d27e97224ed0b484786846da93b2e9bf3f58cb9c8607372aaa024a",
   "latest_native_totals": {
@@ -1344,7 +1346,7 @@
   "LOOKUP_UTC27_owner_extra_spent": 4,
   "last_recorded_utc": "2026-10-29T14:22:57.537Z",
   "native_sql_admission": "UTC27default10+owner11/12/13fullyspent,no14. exact13FINALIZED5SQL130R4W0unknown.",
-  "current_future_step": "Preserve active event once, old pauses, MANUAL3 and unknowns. No new grants.",
+  "current_future_step": "Preserve active event once, old pauses, MANUAL3 and unknowns. Check real selected contract history, eligible venue and data access separately before collection, independent position reference before class. Never publish conditional lots.",
   "business_auto_continues_independently_of_engineering_release": true,
   "maintenance_AUTO_resume_pending": false,
   "actual_postinstall_normal_business_run_observed": true,
