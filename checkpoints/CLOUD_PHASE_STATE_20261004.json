@@ -329,19 +329,17 @@
     }
   ],
   "lease": {
-  "owner": "CODEX:PUMP_ROOT_LIQUIDATION_INTEGRATION_20261218:1797615537358",
-  "acquired_ts": 1797615537358,
-  "expires_ts": 1797620637358,
-  "expected_main": "836b249c360922faed461ff956472996ee14e2a3",
-  "released": true,
-  "status": "RELEASED",
-  "scope": "ROOT 85 minutes isolated local Pump report liquidation integration and affected validation, acceptance of SOURCE/ANA evidence, handoff and release. No market, D1, CF, Telegram or trading; no active configuration or deployment. Existing authorizations remain expired.",
-  "released_ts": 1797616091790,
-  "released_utc": "2026-12-18T17:48:11.790113+00:00"
+  "owner": "CODEX:PUMP_ROOT_HL_EVENT_CONTROL_20261218:1797616150696",
+  "acquired_ts": 1797616150696,
+  "expires_ts": 1797621250696,
+  "expected_main": "b27c0418cdda68a0c9f222e5815d726e2b6f694c",
+  "released": false,
+  "status": "OWNED",
+  "scope": "ROOT 85 minutes only exact pump report worker 70ee, CF access/control/readback and admission, bounded D1 budget/quiescence only after verified positive scope, rollout 122-module delta plus single 7-day event and pointer only after gates, FULL, rollback and handoff. No forced AUTO, direct market, trading or Telegram calls. No price changes, no change to unrelated settings, MANUAL3 or unknown."
 },
   "spot_only_assets_included": false,
   "new_iteration_is_new_phase": false,
-  "updated_ts": 1797616091790,
+  "updated_ts": 1797616150696,
   "owner_scope_amendment": {
     "id": "OWNER_RAW24H_DEFERRAL_20261004",
     "path": "checkpoints/OWNER_RAW24H_DEFERRAL_20261004.md",
@@ -11037,10 +11035,10 @@
     "whole_day_unverified": true
   },
   "owner_deferred_106_asset": true,
-  "next_action": "Fresh bounded control scope for exact account, budget, current version, rollout of conditional single event only if admitted. Direct yes, deadline 2026-12-25T17:45:41Z. 1HTTP/2 weight for all five combined. No private requests or renewal.",
-  "owned_lease": "CODEX:PUMP_ROOT_LIQUIDATION_INTEGRATION_20261218:1797615537358",
-  "owned_lease_expires_ts": 1797620637358,
-  "lease_released": true,
+  "next_action": "New separate positive bounded control/SQL only before installation. Preserve base, send once, budgets, unknowns, 9 pauses and two deferrals.",
+  "owned_lease": "CODEX:PUMP_ROOT_HL_EVENT_CONTROL_20261218:1797616150696",
+  "owned_lease_expires_ts": 1797621250696,
+  "lease_released": false,
   "project_complete": false,
   "all_blocks_complete": false,
   "PR386_merged": true,
@@ -20043,7 +20041,7 @@
     "status": "OFFLINE_PREPARATION_ONLY",
     "live_code_preserved": true
   },
-  "current_task": "ROOT_LIQ_EVENT_ALIAS_FIX_LOCAL_RELEASE_20261218",
+  "current_task": "ROOT_HL_CONTROL_RELEASE_GATED_20261218",
   "previous_own_expiry_preserved": {
     "owner": "CODEX:PUMP_EXISTING_SOURCE_MONTH_AND_CURRENT_CHAIN_20261103:1793704480353",
     "expired_ts": 1793709580353,
