@@ -1,14 +1,13 @@
 {
   "schema": "REPORT2_OFFLINE_SOURCE_WORKER_LEASE_V1",
-  "owner": "CODEX:SOURCES:HL_AUTO_BINDING_OVERLAP_20261205:1796474153000",
-  "thread_id": "01a1de6d-a0bb-7b00-a3b5-55f45034a10b",
-  "acquired_ts": 1796474153000,
-  "expires_ts": 1796475053000,
-  "expected_main": "52fea1d9db354d6e0cc8a5914983dd7ee90eb73f",
+  "owner": "CODEX:SOURCES:HL_RETAINED_ACCOUNT_COVERAGE_20261218:1797614844800",
+  "acquired_ts": 1797614844800,
+  "expires_ts": 1797617544800,
+  "expected_main": "11aff550ecd82473c6e49b24983829f418c754f6",
   "released": false,
   "status": "ACTIVE",
-  "root_lease_owner": "CODEX:PUMP_HL_PRIVATE_SOURCE_PROBE_PREP_20261205:1796472305180",
-  "root_expires_ts": 1796477405180,
+  "root_lease_owner": "CODEX:PUMP_ROOT_HL_PRIVATE_RISK_20261218:1797614662592",
+  "root_expires_ts": 1797619762592,
   "all24_FULL": true,
   "all4_equal": true,
   "guard_git_blobs": {
@@ -16,13 +15,13 @@
     "MY_REPORT_2_STARTUP_CONTRACT.md": "d6c2d62f3830fec1eab290fab177d7077ff7f02f",
     "pump-report/AGENTS.md": "b40651e68f6e8e4827cf8664ed129a8222380dcc",
     "pump-report/CONTRACT_RU.md": "ee07ed10ae10032674fd6953c2da8d3a0b554619",
-    "checkpoints/CLOUD_PHASE_STATE_20261004.json": "67fd7a657e0518306414e21a6e9bfcac08bec0b5",
-    "checkpoints/CURRENT_PROJECT_STATUS.json": "2beebfebdbad3f3f3fa819547d9219bc776a9d2f",
-    "checkpoints/OWNER_REVIEW_RESUME_POINT_20261010.json": "420b50e363b47b07fa3060f0629f3fef91e8f9a3",
+    "checkpoints/CLOUD_PHASE_STATE_20261004.json": "dd9246a2c70d7ee2dd5779a0b388ab38aa349541",
+    "checkpoints/CURRENT_PROJECT_STATUS.json": "e61f3e66c7ea71fd3b5abd3cadbfa5219e7df232",
+    "checkpoints/OWNER_REVIEW_RESUME_POINT_20261010.json": "8338ce3ae16cf80f5e559992ef12a06477ceb599",
     "audit-fixes/source-optimization-20260930/execution-lock.json": "b7cfec4353c9cde30c1f836a5330d433203f9421",
     "REPORT2_CURRENT_GENERATION.json": "e935be4ed1f4caa177af3ebee0cf55e4fc71856c",
     "checkpoints/ACTIVE_WORKING_WINDOW_20261012.json": "d01559b212f302be54206010de6476336fb7ffe3",
-    "checkpoints/pump-report-20261025/COORDINATOR_PROGRESS.json": "a62d82169a8afc956fc70d843a20f0251f124575",
+    "checkpoints/pump-report-20261025/COORDINATOR_PROGRESS.json": "92ccb24519a188c54f203f9f91d1ab46cbf71aa8",
     "checkpoints/PUMP_REPORT_OWNER_RESUME_20261025.json": "5f3793840e45606e7905094dd3f33fddf311977b",
     "checkpoints/pump-report-20261025/PUMP_REPORT_UNIFIED_WORKING_SPEC_RU.md": "c3b2e866c59f901959dd4fd57a790c3a5f001923",
     "checkpoints/pump-report-20261025/OWNER_UNIFIED_LAUNCH_AND_SOURCES_AMENDMENTS.json": "7500f72e1610fbe5b5ecd2db764dc5b5850d95fb",
@@ -35,9 +34,9 @@
     "checkpoints/pump-report-20261025/ROOT_SEED_WINDOW_AUTO_ON_FULL.json": "e7028b86760e1f4c37f9e3e18a920f59bad1b6b1",
     "checkpoints/pump-report-20261025/ROOT_SEED_WINDOW_CONNECTED_CASE_V1_REPAIR.json": "9470a8575d5fd2b260c6802e1e184b8750ca3787",
     "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json": "5a4e71047f6e77ffde2297d0fd4b5576786b06c5",
-    "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "f84f00b4c47349a531dce35efafda07136014587"
+    "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "9e98ad05a2d2e44ea39b370a485af790e4baa3eb"
   },
   "minimum_FULL_release_margin_ms": 300000,
-  "internal_finish_deadline_ts": 1796474693000,
-  "scope": "SOURCE read-only analysis and one compact handoff table under pump-report/handoffs/sources/HL_AUTO_BINDING_OVERLAP_20261205_V1/**. Use only saved actual AUTO/READY receipts for 2026-11-27 and 2026-12-05 plus exact accepted five-binding index. No new search, no provider/RPC/market/SQL/D1/Cloudflare/Telegram/deploy/tests or runtime changes. Preserve incomplete/deferred/unknown states and avoid probability claims. Release own scope after exact FULL."
+  "internal_finish_deadline_ts": 1797617244800,
+  "scope": "SOURCE offline read-only retained original Hyperliquid account-state coverage. One local calculation from saved originals, five exact accepted bindings, compare other retained accounts only when genuinely identified. Write only handoffs/sources/HL_RETAINED_ACCOUNT_COVERAGE_20261218_V1/**; no live provider/RPC/market/CF/D1/Telegram/deploy or budget admission."
 }
