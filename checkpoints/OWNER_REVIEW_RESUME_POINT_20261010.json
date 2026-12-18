@@ -3174,15 +3174,15 @@
   "automatic_operational_source_priority_authorized": true,
   "automatic_source_priority_does_not_change_strategy_weights": true,
   "last_owned_lease_released": {
-    "owner": "CODEX:PUMP_ROOT_LIQUIDATION_INTEGRATION_20261218:1797615537358",
-    "acquired_ts": 1797615537358,
-    "expires_ts": 1797620637358,
-    "expected_main": "836b249c360922faed461ff956472996ee14e2a3",
+    "owner": "CODEX:PUMP_ROOT_HL_EVENT_CONTROL_20261218:1797616150696",
+    "acquired_ts": 1797616150696,
+    "expires_ts": 1797621250696,
+    "expected_main": "b27c0418cdda68a0c9f222e5815d726e2b6f694c",
     "released": true,
     "status": "RELEASED",
-    "scope": "ROOT 85 minutes isolated local Pump report liquidation integration and affected validation, acceptance of SOURCE/ANA evidence, handoff and release. No market, D1, CF, Telegram or trading; no active configuration or deployment. Existing authorizations remain expired.",
-    "released_ts": 1797616091790,
-    "released_utc": "2026-12-18T17:48:11.790113+00:00"
+    "scope": "ROOT 85 minutes only exact pump report worker 70ee, CF access/control/readback and admission, bounded D1 budget/quiescence only after verified positive scope, rollout 122-module delta plus single 7-day event and pointer only after gates, FULL, rollback and handoff. No forced AUTO, direct market, trading or Telegram calls. No price changes, no change to unrelated settings, MANUAL3 or unknown.",
+    "released_ts": 1797617881224,
+    "released_utc": "2026-12-18T18:18:01.224208+00:00"
   },
   "one_market_fallback_rule": "For an asset without HTX spot, retain qualified HTX futures only as limited information; never fabricate spot or cross-market agreement. For HTX spot with failed quote, omit spot metric. N11 remains futures-only.",
   "spot_futures_original_clock_max_pair_skew_ms": 630000,
@@ -3278,10 +3278,10 @@
     "whole_day_unverified": true
   },
   "owner_deferred_106_asset": true,
-  "next_action": "New separate positive bounded control/SQL only before installation. Preserve base, send once, budgets, unknowns, 9 pauses and two deferrals.",
+  "next_action": "First eligible AUTO READY only, five exact instruments and one account, maximum 1 HTTP / 2 weight across approval ending 2026-12-25T17:45:41Z. Runtime reserves required. Read back original, text hash and Telegram ACK on admitted evidence. No extension. Keep B5 separate and off.",
   "owned_lease": "CODEX:PUMP_ROOT_HL_EVENT_CONTROL_20261218:1797616150696",
   "owned_lease_expires_ts": 1797621250696,
-  "lease_released": false,
+  "lease_released": true,
   "project_complete": false,
   "all_blocks_complete": false,
   "PR386_merged": true,
@@ -4562,7 +4562,7 @@
     "format_activated": false,
     "nominal_row_deficit_solved": false
   },
-  "own_lease_released_utc": "2026-12-18T17:48:11.790113+00:00",
+  "own_lease_released_utc": "2026-12-18T18:18:01.224208+00:00",
   "PR413_to415_current": {
     "PRs": [
       413,
@@ -12284,7 +12284,7 @@
     "status": "OFFLINE_PREPARATION_ONLY",
     "live_code_preserved": true
   },
-  "current_task": "ROOT_HL_CONTROL_RELEASE_GATED_20261218",
+  "current_task": "ROOT_HL_AUTO_EVENT_ONCE_ACTIVE_FULL_20261218",
   "previous_own_expiry_preserved": {
     "owner": "CODEX:PUMP_EXISTING_SOURCE_MONTH_AND_CURRENT_CHAIN_20261103:1793704480353",
     "expired_ts": 1793709580353,
