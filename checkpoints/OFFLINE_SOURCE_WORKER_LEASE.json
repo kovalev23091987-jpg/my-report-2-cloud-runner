@@ -5,8 +5,8 @@
   "expires_ts": 1797622727766,
   "internal_finish_deadline_ts": 1797622427766,
   "expected_main": "8032b62d5cf3a88805463752ae27239518508bdc",
-  "released": false,
-  "status": "ACTIVE",
+  "released": true,
+  "status": "RELEASED",
   "root_lease_owner": "CODEX:PUMP_ROOT_BINGX_COVERAGE_20261218:1797618286952",
   "root_lease_status": "OWNED",
   "root_expires_ts": 1797623386952,
@@ -38,5 +38,12 @@
     "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json": "5a4e71047f6e77ffde2297d0fd4b5576786b06c5",
     "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "8e3b4a3609c3fe0459507b92d03565fc86e128bd"
   },
-  "scope": "SOURCE-only offline staged patch and one affected test for extracting diagnostic markPrice from existing BingX premiumIndex response, exact EVENT_122 baseline. Only sources/tests/sources/handoffs/sources; no runtime/profile/main or native IO."
+  "scope": "SOURCE-only offline staged patch and one affected test for extracting diagnostic markPrice from existing BingX premiumIndex response, exact EVENT_122 baseline. Only sources/tests/sources/handoffs/sources; no runtime/profile/main or native IO.",
+  "released_ts": 1797618894241,
+  "release_main_observed": "8032b62d5cf3a88805463752ae27239518508bdc",
+  "artifact_sha256": {
+    "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/report2-bingx-migration-20261024/pump-report/handoffs/sources/H_PREMIUM_MARK_20261218_V1/HANDOFF.json": "fb97a0f07f3b7339d0498b09708c90b2283c39136203d4327c7177232f7cbba6",
+    "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/report2-bingx-migration-20261024/pump-report/handoffs/sources/H_PREMIUM_MARK_20261218_V1/SOURCE_H_PREMIUM_MARK.diff": "0efac534029e3a44418ca906d2d4457122dec50e9b47631c473fc97ac8db9ac4"
+  },
+  "release_reason": "SOURCE H premium MARK diagnostic patch and one affected offline check complete; no native IO."
 }
