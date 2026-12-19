@@ -11762,15 +11762,15 @@
   "automatic_operational_source_priority_authorized": true,
   "automatic_source_priority_does_not_change_strategy_weights": true,
   "last_owned_lease_released": {
-    "owner": "CODEX:PUMP_ROOT_OBSERVED_VS_PROXY_20261218:1797621310909",
-    "acquired_ts": 1797621310909,
-    "expires_ts": 1797626410909,
-    "expected_main": "6347460f919f48cf7e28fa5fc1b1490f042f50e7",
+    "owner": "CODEX:PUMP_ROOT_HANA_20261219:1797680266984",
+    "acquired_ts": 1797680266984,
+    "expires_ts": 1797685366984,
+    "expected_main": "743927c3a6953102f5a8c62f6f16f408c4b403b7",
     "released": true,
     "status": "RELEASED",
-    "scope": "ROOT local only 85min new private staged code, offline fixtures and verification of existing saved originals, no live market, SQL, TG, CF, rollout, distributed keys, schedule, permission changes or trade.",
-    "released_ts": 1797621653286,
-    "released_utc": "2026-12-18T19:20:53.286749+00:00"
+    "scope": "ROOT 85min bounded admin control and separately admitted native D1 read-only HANA signal only, no market, TG, data writes, deploy, schedule or trading.",
+    "released_ts": 1797680503107,
+    "released_utc": "2026-12-19T11:41:43.107357+00:00"
   },
   "one_market_fallback_rule": "For an asset without HTX spot, retain qualified HTX futures only as limited information; never fabricate spot or cross-market agreement. For HTX spot with failed quote, omit spot metric. N11 remains futures-only.",
   "spot_futures_original_clock_max_pair_skew_ms": 630000,
@@ -11866,10 +11866,10 @@
     "whole_day_unverified": true
   },
   "owner_deferred_106_asset": true,
-  "next_action": "Preserve active event once, old pauses, MANUAL3 and unknowns. No new grants to market.",
+  "next_action": "Preserve prior active HL once and MANUAL3 and unknowns. No outcome inference for HANA after publication.",
   "owned_lease": "CODEX:PUMP_ROOT_HANA_20261219:1797680266984",
   "owned_lease_expires_ts": 1797685366984,
-  "lease_released": false,
+  "lease_released": true,
   "project_complete": false,
   "all_blocks_complete": false,
   "PR386_merged": true,
@@ -13150,7 +13150,7 @@
     "format_activated": false,
     "nominal_row_deficit_solved": false
   },
-  "own_lease_released_utc": "2026-12-18T19:20:53.286749+00:00",
+  "own_lease_released_utc": "2026-12-19T11:41:43.107357+00:00",
   "PR413_to415_current": {
     "PRs": [
       413,
