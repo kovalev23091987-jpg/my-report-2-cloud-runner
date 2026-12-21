@@ -2,8 +2,8 @@
   "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_V1",
   "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
   "owner": "CODEX:OFFLINE_ANALYTICS_UNIVERSAL_REVIEW:1797849134130",
-  "status": "OWNED",
-  "released": false,
+  "status": "RELEASED",
+  "released": true,
   "acquired_ts": 1797849134130,
   "expires_ts": 1797850334130,
   "working_deadline_ts": 1797849854130,
@@ -49,5 +49,9 @@
     "root_lease_owner": "CODEX:PUMP_ROOT_UNIVERSAL_20261221:1797845444093",
     "root_lease_expires_ts": 1797850544093,
     "main_owner_scope_compatible": true
-  }
+  },
+  "released_ts": 1797849601019,
+  "result": "PASS_AFTER_FIX",
+  "handoff_sha256": "f048c38f1a854ca3cb55300c10271fbe8144d2447b20d4fa102781935de5871b",
+  "reason": "Targeted isolated capsule regression; no shared edits or native IO"
 }
