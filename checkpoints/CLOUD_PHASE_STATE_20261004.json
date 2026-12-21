@@ -329,19 +329,17 @@
     }
   ],
   "lease": {
-  "owner": "CODEX:PUMP_ROOT_HANA_20261219:1797680266984",
-  "acquired_ts": 1797680266984,
-  "expires_ts": 1797685366984,
-  "expected_main": "743927c3a6953102f5a8c62f6f16f408c4b403b7",
-  "released": true,
-  "status": "RELEASED",
-  "scope": "ROOT 85min bounded admin control and separately admitted native D1 read-only HANA signal only, no market, TG, data writes, deploy, schedule or trading.",
-  "released_ts": 1797680503107,
-  "released_utc": "2026-12-19T11:41:43.107357+00:00"
+  "owner": "CODEX:PUMP_ROOT_UNIVERSAL_20261221:1797845444093",
+  "acquired_ts": 1797845444093,
+  "expires_ts": 1797850544093,
+  "expected_main": "863d0a017eb47b2840a2a80e0deda44d9e633131",
+  "released": false,
+  "status": "OWNED",
+  "scope": "ROOT 85min bounded admin control and separately admitted native D1 read-only operational audits, local staged implementation/tests. No market, TG, data writes, deploy, schedule or trading."
 },
   "spot_only_assets_included": false,
   "new_iteration_is_new_phase": false,
-  "updated_ts": 1797680503107,
+  "updated_ts": 1797845444093,
   "owner_scope_amendment": {
     "id": "OWNER_RAW24H_DEFERRAL_20261004",
     "path": "checkpoints/OWNER_RAW24H_DEFERRAL_20261004.md",
@@ -11037,10 +11035,10 @@
     "whole_day_unverified": true
   },
   "owner_deferred_106_asset": true,
-  "next_action": "Preserve prior active HL once and MANUAL3 and unknowns. No outcome inference for HANA after publication.",
-  "owned_lease": "CODEX:PUMP_ROOT_HANA_20261219:1797680266984",
-  "owned_lease_expires_ts": 1797685366984,
-  "lease_released": true,
+  "next_action": "Preserve active event once, old pauses, MANUAL3 and unknowns. No new grants to market.",
+  "owned_lease": "CODEX:PUMP_ROOT_UNIVERSAL_20261221:1797845444093",
+  "owned_lease_expires_ts": 1797850544093,
+  "lease_released": false,
   "project_complete": false,
   "all_blocks_complete": false,
   "PR386_merged": true,
@@ -20043,7 +20041,7 @@
     "status": "OFFLINE_PREPARATION_ONLY",
     "live_code_preserved": true
   },
-  "current_task": "ROOT_HANA_AUTO_REASON_20261219",
+  "current_task": "ROOT_UNIVERSAL_20261221",
   "previous_own_expiry_preserved": {
     "owner": "CODEX:PUMP_EXISTING_SOURCE_MONTH_AND_CURRENT_CHAIN_20261103:1793704480353",
     "expired_ts": 1793709580353,
