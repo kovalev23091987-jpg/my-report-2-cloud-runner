@@ -1,18 +1,18 @@
 {
   "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_V1",
   "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
-  "owner": "CODEX:OFFLINE_ANALYTICS_LIQ_ACK_BOUNDARIES:1797847786722",
-  "status": "RELEASED",
-  "released": true,
-  "acquired_ts": 1797847786722,
-  "expires_ts": 1797849586722,
-  "working_deadline_ts": 1797848986722,
-  "FULL_release_hard_deadline_ts": 1797849286722,
+  "owner": "CODEX:OFFLINE_ANALYTICS_LIQ_RENDER:1797848427705",
+  "status": "OWNED",
+  "released": false,
+  "acquired_ts": 1797848427705,
+  "expires_ts": 1797850227705,
+  "working_deadline_ts": 1797849627705,
+  "FULL_release_hard_deadline_ts": 1797849927705,
   "minimum_FULL_margin_ms": 300000,
   "expected_main": "b03583952eebd1b69f49a5f3fc3b30e37fe4bcb3",
-  "previous_own_release_ref": "3002fe189ea230574e2fa6e845ce9d564f1c3fec",
+  "previous_own_release_ref": "fe3159f25006144679d73d552bfc9f8ccda7cc0f",
   "scope": {
-    "scope": "ANALYTICS tests/analytics and handoffs/analytics only; offline boundary and ACK/summary review of saved next; no shared edits or native IO"
+    "scope": "ANALYTICS tests/analytics and handoffs/analytics only; targeted offline liquidity zones rows 9–13,48–50; no shared edits or native IO"
   },
   "fresh_authority": {
     "main": "b03583952eebd1b69f49a5f3fc3b30e37fe4bcb3",
@@ -49,7 +49,5 @@
     "root_lease_owner": "CODEX:PUMP_ROOT_UNIVERSAL_20261221:1797845444093",
     "root_lease_expires_ts": 1797850544093,
     "main_owner_scope_compatible": true
-  },
-  "released_ts": 1797848183175,
-  "artifact_sha256": "05934d7aaf63d3209fd9d015de367d51598d6254359d568973dee57ed014049d"
+  }
 }
