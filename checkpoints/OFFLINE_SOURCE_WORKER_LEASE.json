@@ -1,12 +1,12 @@
 {
   "schema": "REPORT2_OFFLINE_SOURCE_WORKER_LEASE_V1",
-  "owner": "CODEX:SOURCES:SOURCE_OPTIONAL_51_61_20261221:1797848316268",
-  "acquired_ts": 1797848316268,
-  "expires_ts": 1797853416268,
-  "internal_finish_deadline_ts": 1797853116268,
+  "owner": "CODEX:SOURCES:SOURCE_UNIVERSAL_REVIEW_20261221:1797849102007",
+  "acquired_ts": 1797849102007,
+  "expires_ts": 1797854202007,
+  "internal_finish_deadline_ts": 1797853902007,
   "expected_main": "b03583952eebd1b69f49a5f3fc3b30e37fe4bcb3",
-  "released": true,
-  "status": "RELEASED",
+  "released": false,
+  "status": "OWNED",
   "root_lease_owner": "CODEX:PUMP_ROOT_UNIVERSAL_20261221:1797845444093",
   "root_lease_status": "OWNED",
   "root_expires_ts": 1797850544093,
@@ -64,21 +64,5 @@
     "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json": "35217ee322920fe7d134bf4b1b6e049beeea4ef53897b41bc333f48d7231276b",
     "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "a752a289cd3fe0740200a48a1f5543787ebd92b8623ae8040d69c8d2fd2476b3"
   },
-  "scope": "SOURCE-only offline reconciliation of findings 51–61 and optional context integration; handoffs/sources only; no native IO, runtime or main mutation.",
-  "released_ts": 1797848975942,
-  "release_main_observed": "b03583952eebd1b69f49a5f3fc3b30e37fe4bcb3",
-  "release_reason": "SOURCE_OPTIONAL_51_61_COMPLETE",
-  "artifact_sha256": {
-    "pump-report/handoffs/sources/OPTIONAL_51_61_SOURCE_20261221_V1/54_ESTIMATED_OI_CARD.proposed.diff": "370988695ec6defd3bb89c33187182e211672c9bc25010502a7ad6416477ef05",
-    "pump-report/handoffs/sources/OPTIONAL_51_61_SOURCE_20261221_V1/54_PROPOSED_TEST.log": "8d130bf582b17c1893ee42f0ca53ac7aa0bab60b9455464187cf4937431b228d",
-    "pump-report/handoffs/sources/OPTIONAL_51_61_SOURCE_20261221_V1/CURRENT_FINAL.json": "0621f229a5df1400b6e389182f08e057e5e61a2e591a0db252b44e03a210ba81",
-    "pump-report/handoffs/sources/OPTIONAL_51_61_SOURCE_20261221_V1/CURRENT_FINAL.log": "d4303aa02a9336d986a0c78a6ec6271ed8a69d87bb53ba14faaf06cda8e0ef0e",
-    "pump-report/handoffs/sources/OPTIONAL_51_61_SOURCE_20261221_V1/MANIFEST.json": "2917a15a3cc4fa34a531799314889250215a0d347d5a0d73269bc53bff06ea4e",
-    "pump-report/handoffs/sources/OPTIONAL_51_61_SOURCE_20261221_V1/OWN_ACQUIRE_FULL.json": "e586f27619be6af649397f87ec7d03e49a0275c58b2b47b458a54dc74ebd4b34",
-    "pump-report/handoffs/sources/OPTIONAL_51_61_SOURCE_20261221_V1/REPLAY_BASELINE.log": "26a9c045dacc32c03a7952622aba81fa30a61f6f12bbefd5280cf360a2d13976",
-    "pump-report/handoffs/sources/OPTIONAL_51_61_SOURCE_20261221_V1/REVIEW_RU.md": "fe2c994b9344b15e8e2e77cab0ae5c55f2db60ae7b52056346404b10356f1f7f",
-    "pump-report/handoffs/sources/OPTIONAL_51_61_SOURCE_20261221_V1/optional-51-61.test.mjs": "d9cb587df973e8c27b1dc184a5f30a6e6cc67d54309680ff45ee2dff29ec4ad8",
-    "pump-report/handoffs/sources/OPTIONAL_51_61_SOURCE_20261221_V1/replay.py": "7b9a99308df84d983a25462e2428cb815372d9dfbd1ca669972a1b69ac29a753",
-    "pump-report/handoffs/sources/OPTIONAL_51_61_SOURCE_20261221_V1/replay_current.py": "ce391efdd35b6e9667df9ec9041fe4135df30153e9218036e228977e1a29ac9a"
-  }
+  "scope": "SOURCE-only offline review of frozen 133 source modules, targeted regression and handoff; no native IO, runtime or main mutation."
 }
