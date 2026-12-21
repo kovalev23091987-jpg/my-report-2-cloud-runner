@@ -1,18 +1,19 @@
 {
   "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_V1",
   "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
-  "owner": "CODEX:OFFLINE_ANALYTICS_ORDINARY_CROSS_VERSION:1797850484049",
-  "status": "RELEASED",
-  "released": true,
-  "acquired_ts": 1797850484049,
-  "expires_ts": 1797852284049,
-  "working_deadline_ts": 1797851684049,
-  "FULL_release_hard_deadline_ts": 1797851984049,
+  "owner": "CODEX:OFFLINE_ANALYTICS_B4_ORDINARY:1797852119507",
+  "status": "OWNED",
+  "released": false,
+  "acquired_ts": 1797852119507,
+  "expires_ts": 1797853919507,
+  "working_deadline_ts": 1797853319507,
+  "FULL_release_hard_deadline_ts": 1797853619507,
   "minimum_FULL_margin_ms": 300000,
   "expected_main": "a467507ecdfd7ba3208590b1186fb7b37d75ee7b",
-  "previous_own_release_ref": "56fabd6049ce22cb422b96da8c0d2ae088a92c2f",
+  "previous_own_release_ref": "e0861456ffff26ff2281a6854630ba5807166cf0",
   "scope": {
-    "scope": "ANALYTICS tests/analytics and handoffs/analytics only; offline ordinary outcome, plan net and cross-version compatibility, isolated patches; no shared edits or native IO"
+    "scope": "ANALYTICS tests/analytics handoffs/analytics only; offline B4/ordinary plan and outcome",
+    "no_live_io": true
   },
   "fresh_authority": {
     "main": "a467507ecdfd7ba3208590b1186fb7b37d75ee7b",
@@ -45,13 +46,8 @@
     },
     "all4_equal": true,
     "fence_active": false,
-    "root_lease_released": false,
     "root_lease_owner": "CODEX:PUMP_ROOT_ORDINARY_20261221:1797850323096",
     "root_lease_expires_ts": 1797855423096,
     "main_owner_scope_compatible": true
-  },
-  "released_ts": 1797851605666,
-  "result": "PASS_LOCAL_DISTANCE_3_OF_3_PARTIAL_ORDINARY_CROSS_VERSION",
-  "handoff_sha256": "a740ec2c4e53deafbcaedfd7dd11017e39e98cd7bacd50211ccfb3d4f27df232",
-  "reason": "Bounded offline ordinary and liquidation analytics review"
+  }
 }
