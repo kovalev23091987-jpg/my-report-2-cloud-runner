@@ -1,18 +1,18 @@
 {
   "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_V1",
   "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
-  "owner": "CODEX:OFFLINE_ANALYTICS_NINE_OUTCOME_REVIEW:1797846180426",
-  "status": "RELEASED",
-  "released": true,
-  "acquired_ts": 1797846180426,
-  "expires_ts": 1797847380426,
-  "working_deadline_ts": 1797847080426,
-  "FULL_release_hard_deadline_ts": 1797847260426,
+  "owner": "CODEX:OFFLINE_ANALYTICS_LIQ_ACK_BOUNDARIES:1797847786722",
+  "status": "OWNED",
+  "released": false,
+  "acquired_ts": 1797847786722,
+  "expires_ts": 1797849586722,
+  "working_deadline_ts": 1797848986722,
+  "FULL_release_hard_deadline_ts": 1797849286722,
   "minimum_FULL_margin_ms": 300000,
   "expected_main": "b03583952eebd1b69f49a5f3fc3b30e37fe4bcb3",
-  "previous_own_release_ref": "5e7b90763f4e23012942956cf36d5435ea9358aa",
+  "previous_own_release_ref": "3002fe189ea230574e2fa6e845ce9d564f1c3fec",
   "scope": {
-    "scope": "ANALYTICS handoffs/analytics only; offline review of nine saved universal-check outcomes, no native IO or shared edits"
+    "scope": "ANALYTICS tests/analytics and handoffs/analytics only; offline boundary and ACK/summary review of saved next; no shared edits or native IO"
   },
   "fresh_authority": {
     "main": "b03583952eebd1b69f49a5f3fc3b30e37fe4bcb3",
@@ -49,7 +49,5 @@
     "root_lease_owner": "CODEX:PUMP_ROOT_UNIVERSAL_20261221:1797845444093",
     "root_lease_expires_ts": 1797850544093,
     "main_owner_scope_compatible": true
-  },
-  "released_ts": 1797846323937,
-  "artifact_sha256": "041a3a21ee14973033bf099eda30415c6abefa7cf344454ec4ae7e55e0fb5558"
+  }
 }
