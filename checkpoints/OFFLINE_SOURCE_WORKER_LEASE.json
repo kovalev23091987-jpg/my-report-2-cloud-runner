@@ -1,12 +1,12 @@
 {
   "schema": "REPORT2_OFFLINE_SOURCE_WORKER_LEASE_V1",
-  "owner": "CODEX:SOURCES:J01_J18_SOURCE_20261221:1797847529343",
-  "acquired_ts": 1797847529343,
-  "expires_ts": 1797852629343,
-  "internal_finish_deadline_ts": 1797852329343,
+  "owner": "CODEX:SOURCES:SOURCE_BASELINE_39_44_20261221:1797847927837",
+  "acquired_ts": 1797847927837,
+  "expires_ts": 1797853027837,
+  "internal_finish_deadline_ts": 1797852727837,
   "expected_main": "b03583952eebd1b69f49a5f3fc3b30e37fe4bcb3",
-  "released": true,
-  "status": "RELEASED",
+  "released": false,
+  "status": "OWNED",
   "root_lease_owner": "CODEX:PUMP_ROOT_UNIVERSAL_20261221:1797845444093",
   "root_lease_status": "OWNED",
   "root_expires_ts": 1797850544093,
@@ -64,15 +64,5 @@
     "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json": "35217ee322920fe7d134bf4b1b6e049beeea4ef53897b41bc333f48d7231276b",
     "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "a752a289cd3fe0740200a48a1f5543787ebd92b8623ae8040d69c8d2fd2476b3"
   },
-  "scope": "SOURCE-only offline J01/J18 reproduction and ORDERLY admission review; handoffs/sources only; no native IO, runtime or main mutation.",
-  "released_ts": 1797847861038,
-  "release_main_observed": "b03583952eebd1b69f49a5f3fc3b30e37fe4bcb3",
-  "release_reason": "SOURCE_J01_J18_OFFLINE_REVIEW_COMPLETE",
-  "artifact_sha256": {
-    "pump-report/handoffs/sources/J01_J18_SOURCE_20261221_V1/J01_J18_RESULT.json": "ae3955150e2bcad32660c549470ec01d2374a4605a16183c9f35451e4207c0f6",
-    "pump-report/handoffs/sources/J01_J18_SOURCE_20261221_V1/MANIFEST.json": "66ad7d8c3eb5c81c28a30fd2f232ff33b7b226b754245f14c1ab9ad0192433f3",
-    "pump-report/handoffs/sources/J01_J18_SOURCE_20261221_V1/OWN_ACQUIRE_FULL.json": "9cce5e256cbdc0ce2a52848a3cb520ad48a933946a5841cd2a197876bed58334",
-    "pump-report/handoffs/sources/J01_J18_SOURCE_20261221_V1/REVIEW_RU.md": "f8616385a4af2aeaf7b90f085f8955ba5ab0363d1a921725c99f6656c0909a73",
-    "pump-report/handoffs/sources/J01_J18_SOURCE_20261221_V1/j01-j18.mjs": "acfb4a12214972f34426d4f687b1c5fa5b0c0c3044b5478b80d7805d2ae6b5fd"
-  }
+  "scope": "SOURCE-only offline reconciliation of source test findings 39–44 and saved funding causes; handoffs/sources only; no native IO, runtime or main mutation."
 }
