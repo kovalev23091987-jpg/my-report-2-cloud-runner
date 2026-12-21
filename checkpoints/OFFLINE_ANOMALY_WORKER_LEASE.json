@@ -1,17 +1,19 @@
 {
   "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_V1",
   "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
-  "owner": "CODEX:OFFLINE_ANALYTICS_HANA_REVIEW_20261221:1797845603029",
-  "status": "RELEASED",
-  "released": true,
-  "acquired_ts": 1797845603029,
-  "expires_ts": 1797850703029,
-  "working_deadline_ts": 1797850223029,
-  "FULL_release_hard_deadline_ts": 1797850403029,
+  "owner": "CODEX:OFFLINE_ANALYTICS_NINE_OUTCOME_REVIEW:1797846180426",
+  "status": "OWNED",
+  "released": false,
+  "acquired_ts": 1797846180426,
+  "expires_ts": 1797847380426,
+  "working_deadline_ts": 1797847080426,
+  "FULL_release_hard_deadline_ts": 1797847260426,
   "minimum_FULL_margin_ms": 300000,
   "expected_main": "b03583952eebd1b69f49a5f3fc3b30e37fe4bcb3",
-  "previous_own_release_ref": "1df9346f2b3c26a97c2462955d0d1a90930d0f40",
-  "scope": "ANALYTICS tests/analytics and handoffs/analytics only; offline HANA ordinary signal review on saved EVENT_122, no native IO or shared edits",
+  "previous_own_release_ref": "5e7b90763f4e23012942956cf36d5435ea9358aa",
+  "scope": {
+    "scope": "ANALYTICS handoffs/analytics only; offline review of nine saved universal-check outcomes, no native IO or shared edits"
+  },
   "fresh_authority": {
     "main": "b03583952eebd1b69f49a5f3fc3b30e37fe4bcb3",
     "tree": "8b89526f95c7d240195651e64f8476c20b922e9c",
@@ -47,7 +49,5 @@
     "root_lease_owner": "CODEX:PUMP_ROOT_UNIVERSAL_20261221:1797845444093",
     "root_lease_expires_ts": 1797850544093,
     "main_owner_scope_compatible": true
-  },
-  "released_ts": 1797846124728,
-  "release_reason": "SUPERSEDED_BY_EXACT_NINE_OUTCOME_SCOPE"
+  }
 }
