@@ -329,19 +329,17 @@
     }
   ],
   "lease": {
-  "owner": "CODEX:PUMP_ROOT_LABEL_COVERAGE_20261222:1797936983168",
-  "acquired_ts": 1797936983168,
-  "expires_ts": 1797942083168,
-  "expected_main": "5bcad898f446b894854971ddeef447ce49a70105",
-  "released": true,
-  "status": "RELEASED",
-  "scope": "ROOT 85min new pump private local archive qualification, new diagnostic and affected tests, static provider docs. Preserve MANUAL3, unknowns, caps, pauses and deferrals. No production changes, deploy, forced AUTO, market, SQL, TG or trades.",
-  "released_ts": 1797937337382,
-  "released_utc": "2026-12-22T11:02:17.382551+00:00"
+  "owner": "CODEX:PUMP_ROOT_GATE_PREFLIGHT_20261222:1797937386352",
+  "acquired_ts": 1797937386352,
+  "expires_ts": 1797942486352,
+  "expected_main": "f1aa7bdd8b13dffaf0ec93cf7307bd149bd598d5",
+  "released": false,
+  "status": "OWNED",
+  "scope": "ROOT 85min new pump private diagnostic, local controller and affected tests. Cloudflare control metadata and exact PK read-only D1 admission max 60R/0W total after fresh budget controls. Preserve MANUAL3, unknowns, caps, pauses and deferrals. No production changes, deploy, forced AUTO, market, TG or trades."
 },
   "spot_only_assets_included": false,
   "new_iteration_is_new_phase": false,
-  "updated_ts": 1797937337382,
+  "updated_ts": 1797937386352,
   "owner_scope_amendment": {
     "id": "OWNER_RAW24H_DEFERRAL_20261004",
     "path": "checkpoints/OWNER_RAW24H_DEFERRAL_20261004.md",
@@ -11037,10 +11035,10 @@
     "whole_day_unverified": true
   },
   "owner_deferred_106_asset": true,
-  "next_action": "See pump-report/.private/root-label-coverage-20261222-v1/NEXT.md. Qualify private single-source historical route on delivered instrument before live data. Existing CLOSED holds stay protected. Preserve MANUAL3, unknowns, protections, deferrals. No new jobs or orders.",
-  "owned_lease": "CODEX:PUMP_ROOT_LABEL_COVERAGE_20261222:1797936983168",
-  "owned_lease_expires_ts": 1797942083168,
-  "lease_released": true,
+  "next_action": "Reconcile actual runtime and source-only technical requirements; no policy edits.",
+  "owned_lease": "CODEX:PUMP_ROOT_GATE_PREFLIGHT_20261222:1797937386352",
+  "owned_lease_expires_ts": 1797942486352,
+  "lease_released": false,
   "project_complete": false,
   "all_blocks_complete": false,
   "PR386_merged": true,
@@ -20043,7 +20041,7 @@
     "status": "OFFLINE_PREPARATION_ONLY",
     "live_code_preserved": true
   },
-  "current_task": "PUMP_LABEL_COVERAGE_V1",
+  "current_task": "PUMP_GATE_PREFLIGHT_V1",
   "previous_own_expiry_preserved": {
     "owner": "CODEX:PUMP_EXISTING_SOURCE_MONTH_AND_CURRENT_CHAIN_20261103:1793704480353",
     "expired_ts": 1793709580353,
