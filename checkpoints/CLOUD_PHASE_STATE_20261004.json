@@ -333,13 +333,15 @@
   "acquired_ts": 1797936983168,
   "expires_ts": 1797942083168,
   "expected_main": "5bcad898f446b894854971ddeef447ce49a70105",
-  "released": false,
-  "status": "OWNED",
-  "scope": "ROOT 85min new pump private local archive qualification, new diagnostic and affected tests, static provider docs. Preserve MANUAL3, unknowns, caps, pauses and deferrals. No production changes, deploy, forced AUTO, market, SQL, TG or trades."
+  "released": true,
+  "status": "RELEASED",
+  "scope": "ROOT 85min new pump private local archive qualification, new diagnostic and affected tests, static provider docs. Preserve MANUAL3, unknowns, caps, pauses and deferrals. No production changes, deploy, forced AUTO, market, SQL, TG or trades.",
+  "released_ts": 1797937337382,
+  "released_utc": "2026-12-22T11:02:17.382551+00:00"
 },
   "spot_only_assets_included": false,
   "new_iteration_is_new_phase": false,
-  "updated_ts": 1797936983168,
+  "updated_ts": 1797937337382,
   "owner_scope_amendment": {
     "id": "OWNER_RAW24H_DEFERRAL_20261004",
     "path": "checkpoints/OWNER_RAW24H_DEFERRAL_20261004.md",
@@ -10931,15 +10933,15 @@
   "automatic_operational_source_priority_authorized": true,
   "automatic_source_priority_does_not_change_strategy_weights": true,
   "last_owned_lease_released": {
-    "owner": "CODEX:PUMP_ROOT_ACK_AND_OI_20261222:1797935844410",
-    "acquired_ts": 1797935844410,
-    "expires_ts": 1797940944410,
-    "expected_main": "5b91f9f7ea432d2ec79bc83493207e8d3ffa0a87",
+    "owner": "CODEX:PUMP_ROOT_LABEL_COVERAGE_20261222:1797936983168",
+    "acquired_ts": 1797936983168,
+    "expires_ts": 1797942083168,
+    "expected_main": "5bcad898f446b894854971ddeef447ce49a70105",
     "released": true,
     "status": "RELEASED",
-    "scope": "ROOT 85min new pump private local staged analytics integration, OI model diagnostic, replay and affected tests only. Preserve MANUAL3, unknowns, caps, pauses and deferrals. No production changes, deploy, forced AUTO, market, SQL, TG or trades.",
-    "released_ts": 1797936797628,
-    "released_utc": "2026-12-22T10:53:17.628607+00:00"
+    "scope": "ROOT 85min new pump private local archive qualification, new diagnostic and affected tests, static provider docs. Preserve MANUAL3, unknowns, caps, pauses and deferrals. No production changes, deploy, forced AUTO, market, SQL, TG or trades.",
+    "released_ts": 1797937337382,
+    "released_utc": "2026-12-22T11:02:17.382551+00:00"
   },
   "one_market_fallback_rule": "For an asset without HTX spot, retain qualified HTX futures only as limited information; never fabricate spot or cross-market agreement. For HTX spot with failed quote, omit spot metric. N11 remains futures-only.",
   "spot_futures_original_clock_max_pair_skew_ms": 630000,
@@ -11035,10 +11037,10 @@
     "whole_day_unverified": true
   },
   "owner_deferred_106_asset": true,
-  "next_action": "Verify cohort groupings, clocks and historical labels independently; no new costs.",
+  "next_action": "See pump-report/.private/root-label-coverage-20261222-v1/NEXT.md. Qualify private single-source historical route on delivered instrument before live data. Existing CLOSED holds stay protected. Preserve MANUAL3, unknowns, protections, deferrals. No new jobs or orders.",
   "owned_lease": "CODEX:PUMP_ROOT_LABEL_COVERAGE_20261222:1797936983168",
   "owned_lease_expires_ts": 1797942083168,
-  "lease_released": false,
+  "lease_released": true,
   "project_complete": false,
   "all_blocks_complete": false,
   "PR386_merged": true,
@@ -12319,7 +12321,7 @@
     "format_activated": false,
     "nominal_row_deficit_solved": false
   },
-  "own_lease_released_utc": "2026-12-22T10:53:17.628607+00:00",
+  "own_lease_released_utc": "2026-12-22T11:02:17.382551+00:00",
   "PR413_to415_current": {
     "PRs": [
       413,
