@@ -1,0 +1,72 @@
+{
+  "schema": "PUMP_REPORT_ANA_OUTCOME_PATH_READER_HANDOFF_V1",
+  "status": "CANDIDATE_READY_RELEASE_BLOCKED_FOR_PRODUCT_INTEGRATION",
+  "recorded_utc": "2026-12-28T15:22:42Z",
+  "scope": "pump-report/handoffs/analytics/outcome-path-reader-20261228-v1/",
+  "base": {
+    "main_commit": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "main_tree": "a70183db0a8ec18635b108143ecc68a20ab4424b",
+    "saved_outcome_reader_blob": "dbae8e2461603738a9fdf6fdd995ebdcf6067f37",
+    "worker_caller_blob": "bc91341f612cb4cdb8b205a54043e92672a0326a",
+    "presentation_blob": "2c953ed1010249baaf50fd7e5cbc7245ee673fbe",
+    "prior_root_path_storage_handoff_sha256": "2000f7eba8b04bcbe3032f352bbe1ad1140264e2a01a6002e040abb671ed0ad0",
+    "prior_root_path_storage_patch_sha256": "b41d4afab7bebd95141017b45b9def91078017d6dd9713a4936039e87a561c38"
+  },
+  "finding": {
+    "current_defect": "readSavedOutcome returns the validated frozen canonical outcome but drops signal.latest_outcome_path; the existing /pump/outcome route spreads the reader view into its authorized JSON response.",
+    "integration_point": "pump-report/runtime/saved-outcome.mjs:59-63 result return; pump-report/runtime/worker.mjs:279-281 route spreads ...view.",
+    "current_producer_boundary": "Current main has no runtime/outcome-evidence-store.mjs or analytics/outcome-path.mjs; the ROOT candidate writer is not present in main, so the new reader field remains absent until a separately admitted writer supplies it.",
+    "presentation_boundary": "Current main formatter still renders the baseline scenario_outcome only. This patch makes a verified top-level JSON path_revision available; it does not change outcome_response_text or claim a rendered user-facing update."
+  },
+  "patch": {
+    "path": "pump-report/handoffs/analytics/outcome-path-reader-20261228-v1/ROOT_SAVED_OUTCOME_READER.patch",
+    "sha256": "fe3fabcb4c6ddfbe6f7e2bb3730fa859c4d4d370c2b55a302011dbc60cb5c4c4",
+    "candidate_reader_path": "pump-report/handoffs/analytics/outcome-path-reader-20261228-v1/candidate/runtime/saved-outcome.mjs",
+    "candidate_reader_sha256": "d1008e2d019f76acbbf10eca940630fa6be8399371d72f718fa477c3be1614a8",
+    "behavior": [
+      "reads latest_outcome_path only from the already-read signal record; no new store.get",
+      "returns only PUMP_SETTLED_OUTCOME_PATH_V1 bound to the same signal, analysis and canonical HIT or MISS",
+      "rechecks baseline, revision and details digests; rejects future timestamps and records over 16 KiB",
+      "keeps the original outcome object/status unchanged and suppresses path_revision for UNKNOWN or invalid revisions",
+      "leaves SAVED_OUTCOME_READ_BOUND=4 and the existing worker route unchanged"
+    ]
+  },
+  "affected_group": {
+    "status": "PASS",
+    "runtime": "Node v24.24.0",
+    "command": "node /tmp/ana-outcome-path-reader-20261228-v1/reader.test.mjs",
+    "test_path": "pump-report/handoffs/analytics/outcome-path-reader-20261228-v1/reader.test.mjs",
+    "test_sha256": "6115aee5bdb2c075aff9c8c490ab14b01a8e05780e8ad690f6a019960d472a24",
+    "log_path": "pump-report/handoffs/analytics/outcome-path-reader-20261228-v1/test.log",
+    "log_sha256": "5d609d5653e7825732ce0554316ee476aab951080b8bc1132a4d25afd04412a9",
+    "cases": 8,
+    "assertions": [
+      "baseline HIT remains unchanged with no path revision",
+      "valid same-original HIT and MISS revisions return at top level without changing canonical outcomes",
+      "UNKNOWN remains UNKNOWN and its revision is not returned",
+      "foreign signal, tampered detail digest, future clock and oversized revision are hidden",
+      "four existing PK gets per case and no persisted-row mutation"
+    ],
+    "test_only_source_blobs": {
+      "runtime/saved-outcome.mjs": "dbae8e2461603738a9fdf6fdd995ebdcf6067f37",
+      "runtime/text-hash.mjs": "1b9d7f488ac7537210a7231cb97a3dbd4aa02329",
+      "contracts/run-purpose.mjs": "7caa8fabc131c97584b8ed80fff16005578cac1b",
+      "contracts/index.mjs": "a9d9ee4f4140fad690a29a86299f4fa2a3ef6151",
+      "contracts/wave-lifetime.mjs": "32f3572d3b9bfa5adcf6e43ddc59e0d8b8fd3599",
+      "analytics/math.mjs": "84d526f14c505e23aa5cb72a7d3fdca7d14081b4"
+    },
+    "first_harness_attempt": "Temporary stage omitted wave-lifetime.mjs, so Node stopped at module resolution before assertions. The exact current-main dependency was staged; the final affected group passed.",
+    "repeat_command": "node pump-report/handoffs/analytics/outcome-path-reader-20261228-v1/reader.test.mjs"
+  },
+  "cost_and_release": {
+    "reader_patch_additional_pk_reads": 0,
+    "reader_patch_additional_d1_writes": 0,
+    "actual_provider_http": 0,
+    "actual_d1_reads": 0,
+    "actual_d1_writes": 0,
+    "actual_telegram": 0,
+    "release_block_reason": "The current main has no path writer/evidence-store, and no new admission was requested for that writer. Do not release this reader as a claim of working path capture or display.",
+    "writer_boundary": "The separate ROOT writer candidate uses atomicPair for signal plus detail and reserves 4 reads + 4 writes per update; it is outside this reader patch and needs its own resource admission before production use.",
+    "worker_release": false
+  }
+}

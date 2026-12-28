@@ -1,0 +1,30 @@
+--- a/pump-report/runtime/saved-outcome.mjs
++++ b/pump-report/runtime/saved-outcome.mjs
+@@ -6,6 +6,19 @@
+ export const validOutcomeAnalysisKey=key=>typeof key==='string'&&/^pump:analysis:[a-f0-9]{64}$/.test(key);
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const time=n=>Number.isSafeInteger(n)&&n>=0;
++const hash=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
++async function readSettledOutcomePath(signal,outcome,observed_ts){
++  const revision=signal?.latest_outcome_path;
++  if(!['HIT','MISS'].includes(outcome?.status)||revision?.schema!=='PUMP_SETTLED_OUTCOME_PATH_V1'||
++    !hash(revision.revision_id)||!hash(revision.evidence_sha256)||!hash(revision.baseline_sha256)||!hash(revision.details_sha256)||
++    revision.signal_id!==signal.signal_id||revision.analysis_key!==signal.analysis_key||revision.baseline_status!==outcome.status||
++    revision.baseline_sha256!==await textHash(JSON.stringify(outcome))||
++    revision.revision_id!==await textHash(JSON.stringify([revision.analysis_key,revision.baseline_sha256,revision.evidence_sha256]))||
++    revision.details_sha256!==await textHash(JSON.stringify({path:revision.path,scenario:revision.scenario}))||
++    !time(revision.observed_ts)||revision.observed_ts>observed_ts||
++    new TextEncoder().encode(JSON.stringify(revision)).byteLength>16384)return null;
++  return structuredClone(revision);
++}
+ 
+ // This view reads existing records only. It neither selects a new anchor nor
+ // evaluates prices, updates statistics, collects market data or sends a card.
+@@ -59,5 +72,6 @@
+   const interval=outcome.hit_interval,intervalHit=time(interval?.start_ts)&&time(interval?.end_ts)&&
+     interval.start_ts>=o.t0&&interval.end_ts>interval.start_ts&&interval.end_ts<=Math.min(observed_ts,signal.deadline_ts);
+   if(outcome.status==='HIT'&&!exactHit&&!intervalHit)return quarantine('SAVED_HIT_WITHOUT_BOUND_TIME');
+-  return finish('RESULT','SAVED_OUTCOME_ONLY',{...details,outcome:structuredClone(outcome)});
++  const pathRevision=await readSettledOutcomePath(signal,outcome,observed_ts);
++  return finish('RESULT','SAVED_OUTCOME_ONLY',{...details,outcome:structuredClone(outcome),...(pathRevision?{path_revision:pathRevision}:{})});
+ }
