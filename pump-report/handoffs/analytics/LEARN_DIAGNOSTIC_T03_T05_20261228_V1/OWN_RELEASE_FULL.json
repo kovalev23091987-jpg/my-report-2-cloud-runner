@@ -1,0 +1,49 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OWN_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL",
+  "branch": "leases/report2-ana-learning-t03-t05-20261228-1798491721000",
+  "owner": "CODEX:ANA_LEARN_T03_T05_20261228:1798491721000",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "lease_commit": "27c48d15c9e23e20d4e947fb44329a3401e71ad7",
+  "release_code_commit": "4b03dce3d871b454d5da208bb73fefef2043d297",
+  "released_at_utc": "2026-12-28 21:23:17 UTC",
+  "expected_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "main_readback": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "main_unchanged": true,
+  "full_readback": {
+    "branch_ref_match_after_release": true,
+    "all_changed_file_contents_match_github_readback": true,
+    "readback_method": "After ref update, fetch branch ref and each scoped Git blob; compare decoded bytes with local SHA-256 manifest.",
+    "verified_git_blobs": {
+      "pump-report/handoffs/analytics/LEARN_DIAGNOSTIC_T03_T05_20261228_V1/ARCHIVE_REPRO.json": "ef2d389a70c855d54dc884f75b5542353511fedf",
+      "pump-report/handoffs/analytics/LEARN_DIAGNOSTIC_T03_T05_20261228_V1/AFFECTED_TEST_RESULT.txt": "9f26ecc08e7246c0fc6155ac80429d47d1c15f9e",
+      "pump-report/handoffs/analytics/LEARN_DIAGNOSTIC_T03_T05_20261228_V1/HANDOFF.json": "dd41cea604c67318de3f57a8a4a63abdc3e4176c",
+      "pump-report/handoffs/analytics/LEARN_DIAGNOSTIC_T03_T05_20261228_V1/README_RU.md": "404b6d2c529a7d9061cc98910f631e86d9b752ea",
+      "pump-report/handoffs/analytics/LEARN_DIAGNOSTIC_T03_T05_20261228_V1/RESULT.json": "6188ace8c0ee8f7a57fcd854efe38fd2fd1b0982",
+      "pump-report/handoffs/analytics/LEARN_DIAGNOSTIC_T03_T05_20261228_V1/SHA256SUMS": "c7048ac5f8aa63c2015bd65381b0c420f0a6498c",
+      "pump-report/handoffs/analytics/LEARN_DIAGNOSTIC_T03_T05_20261228_V1/T03_REFERENCE.json": "27ee1606f099dca52e63eda900851d9f70b4ec07",
+      "pump-report/handoffs/analytics/LEARN_DIAGNOSTIC_T03_T05_20261228_V1/T05_FREEZE.json": "dbca2c34578c95f989bcdb4556e9224aab0e8b89",
+      "pump-report/handoffs/analytics/LEARN_DIAGNOSTIC_T03_T05_20261228_V1/test_t03_t05.py": "6a8a9da47f148bd8bce81d686a1dcda1fe1817eb",
+      "pump-report/handoffs/analytics/LEARN_DIAGNOSTIC_T03_T05_20261228_V1/verify.py": "4f30a6e381b48b95e2a48c83ba2a11c99a615b4d",
+      "pump-report/handoffs/analytics/LEARN_DIAGNOSTIC_T03_T05_20261228_V1/OWN_ACQUIRE_FULL.json": "2f63dd516c289c82be7c2fff29971d9efd5b1228"
+    },
+    "receipt_itself_excluded_from_blob_map": true
+  },
+  "affected_test": {
+    "command": "python3 -B pump-report/handoffs/analytics/LEARN_DIAGNOSTIC_T03_T05_20261228_V1/test_t03_t05.py -v",
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "old_accepted_suite_repeated": false
+  },
+  "io": {
+    "provider": 0,
+    "market": 0,
+    "rpc": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  }
+}
