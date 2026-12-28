@@ -1,0 +1,30 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_FULL_RELEASE_V1",
+  "status": "FULL_READBACK_VERIFIED",
+  "recorded_utc": "2026-12-28T15:24:58Z",
+  "branch": "leases/report2-ana-outcome-path-reader-20261228-1798470770000",
+  "owner": "CODEX:OFFLINE_ANOMALIES:1798470770000",
+  "expected_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "package_commit": "a3c79192e9a081eb9e76b76d479fc5d39e60f6e7",
+  "scope_prefix": "pump-report/handoffs/analytics/outcome-path-reader-20261228-v1/",
+  "main_unchanged": true,
+  "all24_local_remote_exact": true,
+  "all4_equal": true,
+  "fence_inactive": true,
+  "artifacts": {
+    "handoff_sha256": "a4f1aadb684c5dfcb04113acc7c70223a8700e9181efb60410fc76e617a86431",
+    "patch_sha256": "fe3fabcb4c6ddfbe6f7e2bb3730fa859c4d4d370c2b55a302011dbc60cb5c4c4",
+    "test_sha256": "6115aee5bdb2c075aff9c8c490ab14b01a8e05780e8ad690f6a019960d472a24",
+    "test_log_sha256": "5d609d5653e7825732ce0554316ee476aab951080b8bc1132a4d25afd04412a9",
+    "test_status": "PASS_8_CASES"
+  },
+  "resource": {
+    "provider_HTTP": 0,
+    "d1_reads": 0,
+    "d1_writes": 0,
+    "telegram": 0,
+    "worker_release": false,
+    "reader_extra_PK_reads": 0
+  },
+  "release_boundary": "Reader patch only. Current main has no path producer; separate writer is not installed or admitted."
+}

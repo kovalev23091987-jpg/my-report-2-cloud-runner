@@ -1,6 +1,6 @@
 {
   "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_V1",
-  "status": "OWNED",
+  "status": "RELEASED",
   "owner": "CODEX:OFFLINE_ANOMALIES:1798470770000",
   "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
   "acquired_ts": 1798470770000,
@@ -12,7 +12,7 @@
   "expected_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
   "coordinator_owner": "CODEX:PUMP_OUTCOME_STATS_20261228:1798468378248",
   "coordinator_expires_ts": 1798473478248,
-  "released": false,
+  "released": true,
   "scope": {
     "prefix": "pump-report/handoffs/analytics/outcome-path-reader-20261228-v1/",
     "task": "Prepare a minimal isolated candidate for the current ROOT saved-outcome reader to return an already-stored, fully bound settled path revision; preserve canonical HIT/MISS/UNKNOWN; run only one targeted offline affected group. No Worker or main release and no D1/provider/market/Telegram IO or budget changes.",
@@ -64,5 +64,8 @@
       "main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
       "tree": "a70183db0a8ec18635b108143ecc68a20ab4424b"
     }
-  }
+  },
+  "released_ts": 1798471498000,
+  "result": "Reader-only candidate and one affected offline group completed; main/Worker not changed or released; zero provider/D1/Telegram IO.",
+  "handoff_sha256": "a4f1aadb684c5dfcb04113acc7c70223a8700e9181efb60410fc76e617a86431"
 }
