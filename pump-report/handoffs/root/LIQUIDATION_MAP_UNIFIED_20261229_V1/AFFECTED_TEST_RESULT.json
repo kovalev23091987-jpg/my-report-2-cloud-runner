@@ -1,0 +1,79 @@
+{
+  "schema": "PUMP_REPORT_LIQUIDATION_MAP_UNIFIED_AFFECTED_TEST_RESULT_V1",
+  "command": "node --test pump-report/tests/analytics/liquidation-map-geometry.test.mjs pump-report/tests/analytics/liquidity-zones.test.mjs pump-report/tests/analytics/targeted-c.test.mjs pump-report/handoffs/root/LIQUIDATION_MAP_UNIFIED_20261229_V1/NO_MAP_CARD_TEST.mjs",
+  "node": "v24.21.0",
+  "result": {
+    "tests": 34,
+    "passed": 34,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "exit_code": 0
+  },
+  "covered": [
+    "near-edge distance threshold 9.999% rejects, 10% and 10.001% pass on both sides",
+    "free gap threshold 9.999% rejects, 10% and 10.001% pass; publication rechecks changed P0",
+    "0-4 zones each side; four retained, fifth rejected; one zone has no gap condition",
+    "known absolute magnitude threshold is inclusive at 100000; relative and unknown magnitudes are not published",
+    "empty map preserves ordinary signal/entry/exit plan and prints no map or empty-side explanation",
+    "one-sided map prints only populated side",
+    "recent trade sample and sample price-response prose are hidden from card while internal findings remain",
+    "capsule reference projection retains displayed fourth-zone lineage",
+    "existing map identity, expiry, merge, comparability and C-outcome checks remain covered"
+  ],
+  "evidence_class": "local synthetic/unit tests only; no real map, source availability, or Telegram delivery proved",
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "rpc": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  },
+  "changed_file_sha256": {
+    "pump-report/analytics/feature-capsule-v2.mjs": "6f9536ea82704e48faee1895824825fe10bcb0299b2e6dc73555625222b1389c",
+    "pump-report/analytics/feature-capsule.mjs": "db19e4e23cae32b652ea2823536a3102c87f4d87d0208e361f59eda2896fa04f",
+    "pump-report/analytics/index.mjs": "96cee93ff788b844c8d9a8a1324ee70ac9375136899d4173a1bd499662e97ef6",
+    "pump-report/analytics/presentation.mjs": "be1af201523bbec57e0849ab6940edb562af06e7aad05e9f0c0239501cda04ff",
+    "pump-report/analytics/zones.mjs": "0756310ab5dc6cccaae05ff65bb27938d31c75f654c08f86a5316ad9f200df88",
+    "pump-report/profile/start-v1.mjs": "59f5fd99227747ef243d0c4783f1a26f99d8177517c2200d5b3a4ca9e2c4b894",
+    "pump-report/tests/analytics/liquidation-map-geometry.test.mjs": "86511153fa39a223ae834daadd90d17fb73758cca8beec9d11d9b3750b0156e3",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs": "a4c7140164a19f07d4bda6705bfaf827a0d1c316356c611a45f79bb1233aeb68",
+    "pump-report/tests/analytics/targeted-c.test.mjs": "585f14c36dbc85ec1cc4ff2a6c693649a6e9d91dd12e0a7c40168b35c71c98f9",
+    "pump-report/handoffs/root/LIQUIDATION_MAP_UNIFIED_20261229_V1/NO_MAP_CARD_TEST.mjs": "3026bfe0b8ca7f3fe1a252e81f3c760656373e7c221dcc358d50530850f227af"
+  },
+  "reuse_references": {
+    "strict_card_package": {
+      "path": "pump-report/handoffs/root/LIQUIDATION_MAP_STRICT_CARD_INTEGRATION_20261228_V1",
+      "handoff_sha256": "c4d3f3e33337e3642daa367702d9577c2fe3bcb9d4d11556464cddfcb7927607",
+      "affected_result_sha256": "89daf86fb325986b2de0b5ca47e25e5f002fe894171613cc416f470801ef2471",
+      "result": "31/31 pass; implementation blobs reused exactly"
+    },
+    "no_map_compat_package": {
+      "path": "pump-report/handoffs/root/LIQUIDATION_MAP_COMPAT_20261228_V1",
+      "handoff_sha256": "a0355613634a8b0af4104b518eff20c1c041f712d024d5b841f4e4090dda9e81",
+      "affected_result_sha256": "b22d019357011fb4014684e67453ef9effd0a53ead307d8ef28b102f6fa1309d",
+      "result": "3/3 pass; explicit no-map tests reused and included in 34/34 run"
+    }
+  },
+  "run_time_capture": "Exact wall-clock time was not separately captured; result is from the command recorded below in the active ROOT scope.",
+  "source_evidence_refs": {
+    "F714_saved_provider_matrix": {
+      "path": "pump-report/handoffs/analytics/package-bz89-local/BZ89_F714_LOCAL_CROSS_REVIEW_V1.json",
+      "sha256": "d57a04295c83587a44859fac5710eee18a4095a7600a26f14983d5135769bec2",
+      "scope": "static snapshot; 547 cells per provider UNKNOWN_NOT_EVALUATED; not current tool-account admission"
+    },
+    "F701_0xarchive_coinfuty_docs": {
+      "path": "pump-report/handoffs/sources/F701_0XARCHIVE_COINFUTY_DOCS_DELTA_20261228_V1/HANDOFF.json",
+      "sha256": "ac823c0cf0ec409c476a20c82a2c5b83948235b9cf296323c4f73e806ee8154e",
+      "scope": "docs-only; 0xArchive account entitlement/remaining and project rights unresolved; Coinfuty does not supply projected per-price liquidation levels"
+    }
+  },
+  "owner_rule_basis": {
+    "path": "checkpoints/pump-report-20261025/PUMP_REPORT_UNIFIED_WORKING_SPEC_RU.md",
+    "sha256": "384e038c734e02230845925fa564d46402ffc4be4555ca6345315ac5ea335048",
+    "large_zone_threshold": "100000 in declared absolute USD/USDT/USDC; large begins at 100k according to owner spec"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "PUMP_REPORT_LIQUIDATION_MAP_UNIFIED_HANDOFF_V1",
+  "scope": "Strict large-zone selection plus owner-approved empty-map card behavior, on exact main 5b402c75df17e302697a4f7d8e2775fa4b600133.",
+  "implementation_source_commit": "6d57a0a763f395abcc72810227e097f44ba58bff",
+  "strict_source_commit": "7c80255911742e68e309beafc17059981684e8e3",
+  "applied_sha256": {
+    "pump-report/analytics/feature-capsule-v2.mjs": "6f9536ea82704e48faee1895824825fe10bcb0299b2e6dc73555625222b1389c",
+    "pump-report/analytics/feature-capsule.mjs": "db19e4e23cae32b652ea2823536a3102c87f4d87d0208e361f59eda2896fa04f",
+    "pump-report/analytics/index.mjs": "96cee93ff788b844c8d9a8a1324ee70ac9375136899d4173a1bd499662e97ef6",
+    "pump-report/analytics/presentation.mjs": "be1af201523bbec57e0849ab6940edb562af06e7aad05e9f0c0239501cda04ff",
+    "pump-report/analytics/zones.mjs": "0756310ab5dc6cccaae05ff65bb27938d31c75f654c08f86a5316ad9f200df88",
+    "pump-report/profile/start-v1.mjs": "59f5fd99227747ef243d0c4783f1a26f99d8177517c2200d5b3a4ca9e2c4b894",
+    "pump-report/tests/analytics/liquidation-map-geometry.test.mjs": "86511153fa39a223ae834daadd90d17fb73758cca8beec9d11d9b3750b0156e3",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs": "a4c7140164a19f07d4bda6705bfaf827a0d1c316356c611a45f79bb1233aeb68",
+    "pump-report/tests/analytics/targeted-c.test.mjs": "585f14c36dbc85ec1cc4ff2a6c693649a6e9d91dd12e0a7c40168b35c71c98f9",
+    "pump-report/handoffs/root/LIQUIDATION_MAP_UNIFIED_20261229_V1/NO_MAP_CARD_TEST.mjs": "3026bfe0b8ca7f3fe1a252e81f3c760656373e7c221dcc358d50530850f227af"
+  },
+  "rules": {
+    "zones_per_side": "0-4",
+    "near_edge": "minimum 10% of current BingX P0, inclusive, no pre-rounding",
+    "between_zones": "minimum free gap 10% of current BingX P0, inclusive",
+    "magnitude": "Large begins at 100000 per owner working spec; require a known absolute individual component in its declared USD, USDT, or USDC unit; no unit conversion or sum of overlapping components.",
+    "empty_map": "ordinary signal and plan remain ready; no map line or empty-map explanation",
+    "card_copy": "suppress recent-trades sample and sample-response prose; show only populated sides; preserve partial caveat only when zones display"
+  },
+  "validation": {
+    "path": "pump-report/handoffs/root/LIQUIDATION_MAP_UNIFIED_20261229_V1/AFFECTED_TEST_RESULT.json",
+    "tests": 34,
+    "passed": 34,
+    "failed": 0,
+    "external_io": 0
+  },
+  "prior_test_reuse": {
+    "strict_card": "31/31 from the exact same implementation blobs; referenced in AFFECTED_TEST_RESULT.json",
+    "empty_map": "3/3 from exact same implementation blobs; rerun as part of 34/34"
+  },
+  "source_limit": "This does not add or qualify any live source. Saved F714 is a static limited matrix snapshot with 547 UNKNOWN_NOT_EVALUATED entries per provider. F701 is documentation-only; 0xArchive account entitlement/remaining and publication rights remain unresolved, and Coinfuty has no projected per-price levels. No real future liquidation zones or delivery are proven.",
+  "production": "NOT_INSTALLED",
+  "next_gate": "Fresh current Worker/settings/budget/admission evidence and an eligible real source route are separate requirements before any deploy or map claim.",
+  "source_evidence_refs": {
+    "F714_saved_provider_matrix": {
+      "path": "pump-report/handoffs/analytics/package-bz89-local/BZ89_F714_LOCAL_CROSS_REVIEW_V1.json",
+      "sha256": "d57a04295c83587a44859fac5710eee18a4095a7600a26f14983d5135769bec2",
+      "scope": "static snapshot; 547 cells per provider UNKNOWN_NOT_EVALUATED; not current tool-account admission"
+    },
+    "F701_0xarchive_coinfuty_docs": {
+      "path": "pump-report/handoffs/sources/F701_0XARCHIVE_COINFUTY_DOCS_DELTA_20261228_V1/HANDOFF.json",
+      "sha256": "ac823c0cf0ec409c476a20c82a2c5b83948235b9cf296323c4f73e806ee8154e",
+      "scope": "docs-only; 0xArchive account entitlement/remaining and project rights unresolved; Coinfuty does not supply projected per-price liquidation levels"
+    }
+  },
+  "new_connected_tool_catalog": {
+    "candidates": [
+      "0xArchive2 liquidation levels",
+      "Buildix liquidation map",
+      "ByKaranteli liqmap",
+      "TRADER.PRO liquidation radar",
+      "Coinversa liquidation heatmap",
+      "Midasflow heatmap"
+    ],
+    "status": "tool-description metadata only; no project entitlement, free quota, route binding, rights, or live map qualified; no calls made"
+  },
+  "owner_rule_basis": {
+    "path": "checkpoints/pump-report-20261025/PUMP_REPORT_UNIFIED_WORKING_SPEC_RU.md",
+    "sha256": "384e038c734e02230845925fa564d46402ffc4be4555ca6345315ac5ea335048",
+    "accepted_definition": "10k-100k medium; 100k-1m large; 1m+ very large."
+  },
+  "implementation_review": {
+    "map_compat_code": "Exact code transferred from previously FULL-released map-compat branch; code paths are byte-identical to strict-card package. The separate geometry branch was not merged because its diff removed the absolute-magnitude qualification and restored an empty-map explanation."
+  }
+}
