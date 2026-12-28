@@ -1,0 +1,66 @@
+{
+  "schema": "PUMP_REPORT_ROOT_SCOPED_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL_NOT_PRODUCTION_INSTALLED",
+  "released": true,
+  "owner": "CODEX:ROOT_LIQ_MAP_UNIFIED_20261229:1798496350834",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "branch": "leases/report2-root-map-unified-20261228-1798496090532",
+  "base_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "acquire_commit": "4c468d9c9ccdec20b78217b1b6764398f2c4b13d",
+  "completed_code_commit": "ff8ad51f828b0d3c1f3aa5c2fac86d218424ec4b",
+  "handoff_path": "pump-report/handoffs/root/LIQUIDATION_MAP_UNIFIED_20261229_V1/HANDOFF.json",
+  "handoff_sha256": "ab8e18a8fa080a4f0a4dc83ab30164a746acbeb95659245ad10462496e2c927d",
+  "test_result_path": "pump-report/handoffs/root/LIQUIDATION_MAP_UNIFIED_20261229_V1/AFFECTED_TEST_RESULT.json",
+  "test_result_sha256": "c5ca15fe66f74faa29ecd017224fff4ffcfce879e387059c649cda851d3a1e3f",
+  "test_source_path": "pump-report/handoffs/root/LIQUIDATION_MAP_UNIFIED_20261229_V1/NO_MAP_CARD_TEST.mjs",
+  "test_source_sha256": "3026bfe0b8ca7f3fe1a252e81f3c760656373e7c221dcc358d50530850f227af",
+  "focused_test": {
+    "passed": 34,
+    "failed": 0,
+    "command": "node --test pump-report/tests/analytics/liquidation-map-geometry.test.mjs pump-report/tests/analytics/liquidity-zones.test.mjs pump-report/tests/analytics/targeted-c.test.mjs pump-report/handoffs/root/LIQUIDATION_MAP_UNIFIED_20261229_V1/NO_MAP_CARD_TEST.mjs",
+    "evidence_class": "SYNTHETIC_ARTIFICIAL_ONLY"
+  },
+  "reused_prior_candidate_test": {
+    "commit": "7c80255911742e68e309beafc17059981684e8e3",
+    "passed": 31,
+    "failed": 0,
+    "basis": "strict gate code blobs byte-identical to map-compat implementation; current 34-test run includes geometry, magnitude and no-map behavior"
+  },
+  "remote_full_readback": {
+    "ref_before_release_record": "4c468d9c9ccdec20b78217b1b6764398f2c4b13d",
+    "main_after_readback": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "changed_files_read": 14,
+    "changed_files_git_blob_sha": {
+      "pump-report/analytics/feature-capsule-v2.mjs": "eda6cd0271fa301803f9527ba98832faa88d7fca",
+      "pump-report/analytics/feature-capsule.mjs": "e2eefc2449e6dbc784029b21b37bd442daa4d2e0",
+      "pump-report/analytics/index.mjs": "1e787f6ec5f4b05bcb1d753ca37cd08fd9af3f16",
+      "pump-report/analytics/presentation.mjs": "86466090082bbecf6a6171e46f7538664942aa7c",
+      "pump-report/analytics/zones.mjs": "20ee65979b3897fc1e8f2c1db3a796db20ef42a7",
+      "pump-report/handoffs/root/LIQUIDATION_MAP_UNIFIED_20261229_V1/AFFECTED_TEST_RESULT.json": "09b6c6d2c4176bc734f6ef37a8c6c2b306af7752",
+      "pump-report/handoffs/root/LIQUIDATION_MAP_UNIFIED_20261229_V1/HANDOFF.json": "b3ca9b50d07f39e53130ca0f5afdb3d63847ba7a",
+      "pump-report/handoffs/root/LIQUIDATION_MAP_UNIFIED_20261229_V1/NO_MAP_CARD_TEST.mjs": "126f30cbf2493673d8d1d095e68d449408f74a7b",
+      "pump-report/handoffs/root/LIQUIDATION_MAP_UNIFIED_20261229_V1/OWN_ACQUIRE_FULL.json": "1ad62bd1ecfd172fde6ea4a6d90e2ffd399c51b3",
+      "pump-report/handoffs/root/LIQUIDATION_MAP_UNIFIED_20261229_V1/README_RU.md": "3760e8cc1c6190555c554924cdd3692ee43c6598",
+      "pump-report/profile/start-v1.mjs": "e6aab4ae6fb7e6fc56224754874e07530346cf1f",
+      "pump-report/tests/analytics/liquidation-map-geometry.test.mjs": "a57c073d2fa93c2bb01cb482fc46b934200b6cf3",
+      "pump-report/tests/analytics/liquidity-zones.test.mjs": "a90617eca3ed2b88dc00a4e3a081c3a290008c54",
+      "pump-report/tests/analytics/targeted-c.test.mjs": "baee748b7207e9f5c9edced8e95c5538fd708dcb"
+    },
+    "all_blob_hashes_match": true,
+    "guard_files_from_exact_main_read": 24,
+    "guard_files_all_match": true,
+    "own_acquire_full_blob_sha": "7990376d16020ff8c5f4b3df1fd58ea17d350749",
+    "own_acquire_json_valid": true
+  },
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "rpc": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  },
+  "scope_result": "Strict map gate, 10% geometry, absolute large threshold and no-map copy integrated into a fully read-back scoped branch. No merge to main, Worker install, production wiring, source/provider call, database read/write, Telegram send or trading action."
+}

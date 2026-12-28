@@ -1,0 +1,163 @@
+{
+  "schema": "PUMP_REPORT_ROOT_SCOPED_ACQUIRE_FULL_V1",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "owner": "CODEX:ROOT_LIQ_MAP_UNIFIED_20261229:1798496350834",
+  "status": "OWNED",
+  "released": false,
+  "acquired_ts": 1798496350834,
+  "expires_ts": 1798499950834,
+  "working_deadline_ts": 1798499650834,
+  "FULL_release_hard_deadline_ts": 1798499950834,
+  "minimum_FULL_margin_ms": 300000,
+  "expected_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "previous_root_scopes": [
+    {
+      "branch": "leases/report2-root-map-compat-20261228-1798493155066",
+      "commit": "6d57a0a763f395abcc72810227e097f44ba58bff",
+      "status": "RELEASED_FULL_NOT_PRODUCTION_INSTALLED"
+    },
+    {
+      "branch": "leases/report2-root-map-large-filter-20261228-1798487551289",
+      "commit": "7c80255911742e68e309beafc17059981684e8e3",
+      "status": "RELEASED_FULL"
+    },
+    {
+      "branch": "leases/report2-root-liq-geometry-integration-20261228-1798480519855",
+      "commit": "64732e08e7648f2ee157bb39b3890f150ed49ca3",
+      "status": "RELEASED_FULL"
+    },
+    {
+      "branch": "leases/report2-root-learning-diagnostic-20261228-1798478679917",
+      "commit": "9155a51558c366492186ccbdef678bd1b7b4d9f0",
+      "status": "RELEASED_FULL"
+    },
+    {
+      "branch": "leases/report2-root-delivery-ack-cutoff-20261228-1798482705863",
+      "commit": "af4bf4671a28a17ec2a7d7a280a9cfdc100718e8",
+      "status": "RELEASED_FULL"
+    }
+  ],
+  "scope": {
+    "scope": "Unify the previously tested strict liquidation-card gate with the no-empty-map card contract on exact main; preserve nearest-edge and inter-zone 10% P0 checks, large absolute-magnitude qualification, ordinary plan continuity, and no-map/no-trade-sample copy. Local analytics/profile/test changes and handoff only; no provider, market, SQL, Telegram, runtime or deployment IO.",
+    "allowed_paths": [
+      "pump-report/analytics/zones.mjs",
+      "pump-report/analytics/index.mjs",
+      "pump-report/analytics/presentation.mjs",
+      "pump-report/analytics/feature-capsule.mjs",
+      "pump-report/analytics/feature-capsule-v2.mjs",
+      "pump-report/profile/start-v1.mjs",
+      "pump-report/tests/analytics/liquidity-zones.test.mjs",
+      "pump-report/tests/analytics/targeted-c.test.mjs",
+      "pump-report/tests/analytics/liquidation-map-geometry.test.mjs",
+      "pump-report/handoffs/root/LIQUIDATION_MAP_UNIFIED_20261229_V1/**"
+    ],
+    "no_live_io": true,
+    "production_changes": false,
+    "requirements": [
+      "0-4 qualified zones per side.",
+      "Nearest edge and free gap between adjacent shown zones each >=10% of current BingX P0, inclusive; use exact decimal comparison and recheck at publication.",
+      "Publish only known absolute individual magnitude >=100000 in declared USD/USDT/USDC; do not convert units or sum overlapping components.",
+      "No qualifying map: preserve ordinary signal and plan; omit all map and empty-map explanation lines.",
+      "Suppress recent trade-sample and sample-response prose from the card while retaining internal evidence.",
+      "Show only populated sides; preserve partial-map caveat if at least one qualified zone is shown.",
+      "No real delivery or provider coverage claim from synthetic tests."
+    ]
+  },
+  "fresh_authority": {
+    "main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "remote_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "required_24_named_blobs": {
+      "AGENTS.md": "a073956a9ca68b30207670583252f6842197f5a0",
+      "MY_REPORT_2_STARTUP_CONTRACT.md": "d6c2d62f3830fec1eab290fab177d7077ff7f02f",
+      "REPORT2_CURRENT_GENERATION.json": "e935be4ed1f4caa177af3ebee0cf55e4fc71856c",
+      "audit-fixes/source-optimization-20260930/execution-lock.json": "b7cfec4353c9cde30c1f836a5330d433203f9421",
+      "checkpoints/ACTIVE_WORKING_WINDOW_20261012.json": "d01559b212f302be54206010de6476336fb7ffe3",
+      "checkpoints/CLOUD_PHASE_STATE_20261004.json": "69c72193b43f0a08f2880743f7c893c6b9f79921",
+      "checkpoints/CURRENT_PROJECT_STATUS.json": "825120053260c46d83921aee2df95d3a61a228b3",
+      "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "280a45e93bc59fd3e0de1927ebc1441472e0d8a4",
+      "checkpoints/OWNER_REVIEW_RESUME_POINT_20261010.json": "fe9d7f0264b4077a223922dcdf4f30106816918c",
+      "checkpoints/PUMP_REPORT_OWNER_RESUME_20261025.json": "5f3793840e45606e7905094dd3f33fddf311977b",
+      "checkpoints/REPORT2_OWNER_PAUSED_RESUME_HANDOFF_20261024.json": "e6a167a88084b7c2f1bc1238d1f2b8d3ad1e6f91",
+      "checkpoints/pump-report-20261025/COORDINATOR_PROGRESS.json": "5a4addf47309f16fdee16be09923b0c9b5bbe57c",
+      "checkpoints/pump-report-20261025/OWNER_NO_MARKET_COMPARISON.json": "96f5022f74e45eefc056628aaf0d95df13426894",
+      "checkpoints/pump-report-20261025/OWNER_UNIFIED_LAUNCH_AND_SOURCES_AMENDMENTS.json": "7500f72e1610fbe5b5ecd2db764dc5b5850d95fb",
+      "checkpoints/pump-report-20261025/PUMP_REPORT_UNIFIED_WORKING_SPEC_RU.md": "c3b2e866c59f901959dd4fd57a790c3a5f001923",
+      "checkpoints/pump-report-20261025/ROOT_BUSINESS_SCHEDULE_ADMISSION.json": "148165151c01ddc699789f0e9206580d1b46bdca",
+      "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json": "5a4e71047f6e77ffde2297d0fd4b5576786b06c5",
+      "checkpoints/pump-report-20261025/ROOT_POST_BREACH_CONNECTED_CASE_V2.json": "cbc2cf0477452134bb6da6ec20a41f0505d9222e",
+      "checkpoints/pump-report-20261025/ROOT_POST_BREACH_PREAPPROVAL_CURRENT_FULL.json": "85ce077f34e39a1f9613f85d719e412e568612fb",
+      "checkpoints/pump-report-20261025/ROOT_POST_BREACH_QUALIFIED_ARTIFACT_V1.json": "345a12bffe74f6b15895159e7e06017022b46262",
+      "checkpoints/pump-report-20261025/ROOT_SEED_WINDOW_AUTO_ON_FULL.json": "e7028b86760e1f4c37f9e3e18a920f59bad1b6b1",
+      "checkpoints/pump-report-20261025/ROOT_SEED_WINDOW_CONNECTED_CASE_V1_REPAIR.json": "9470a8575d5fd2b260c6802e1e184b8750ca3787",
+      "pump-report/AGENTS.md": "b40651e68f6e8e4827cf8664ed129a8222380dcc",
+      "pump-report/CONTRACT_RU.md": "ee07ed10ae10032674fd6953c2da8d3a0b554619"
+    },
+    "guard_sha256_at_acquire": {
+      "AGENTS.md": "a2156f9b877c21ec70a36712f31f48efbd4f45f9499adb927b357939468f5f5c",
+      "MY_REPORT_2_STARTUP_CONTRACT.md": "34c9a89f520ffd6205ebaa38ef7e6156120551f997537690d1e4ace8785d35a3",
+      "REPORT2_CURRENT_GENERATION.json": "87df1b74ba07b0917fc8c70d7e1a619dc2b0177a2590e598d7d7598cf89fe873",
+      "audit-fixes/source-optimization-20260930/execution-lock.json": "835f02f6b395797e8242b9d76c6537fb7a055093f59956fd2cf0b7455cb85acf",
+      "checkpoints/ACTIVE_WORKING_WINDOW_20261012.json": "fa8caec256df405709d2d3e140666c99f461a1ad92d99ad94281dee3a345e5a8",
+      "checkpoints/CLOUD_PHASE_STATE_20261004.json": "f0cbc2d7d3b0f3d009063c6e378a31d77719017a9ddb8a6e482bc4e04bc7acda",
+      "checkpoints/CURRENT_PROJECT_STATUS.json": "268a88cb4bbf4906abf9a8b0bcb7cd96f5a9fbec0f76be43c0604310fedb5146",
+      "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "221f47d52d7b29467384749150de649c5203ae8252c9e71645c50043ad357db4",
+      "checkpoints/OWNER_REVIEW_RESUME_POINT_20261010.json": "6a4fb82075b52820e9186a1c543e7fb2dcb5d7785620bda993fe5cb940838753",
+      "checkpoints/PUMP_REPORT_OWNER_RESUME_20261025.json": "a4f7c37b00f418a6629cd8d410ff4fb16064bd8a152e44fd02519318656c4e15",
+      "checkpoints/REPORT2_OWNER_PAUSED_RESUME_HANDOFF_20261024.json": "35a1a7cc1dbdd5d113d54286aa1d85e54937688053e14edf509daf466a290db4",
+      "checkpoints/pump-report-20261025/COORDINATOR_PROGRESS.json": "d457a01f9ad1f805649e998875c583fa44280d03e81b15670330a6cb5c5ad30e",
+      "checkpoints/pump-report-20261025/OWNER_NO_MARKET_COMPARISON.json": "847a12d36165d5507ba8376d2b7520e8388527c1ff90dbae68667a47217db3de",
+      "checkpoints/pump-report-20261025/OWNER_UNIFIED_LAUNCH_AND_SOURCES_AMENDMENTS.json": "de6a9e15c49cfd862ccd8dec738751d2743ed1dd332365317bdfe6af71506e1f",
+      "checkpoints/pump-report-20261025/PUMP_REPORT_UNIFIED_WORKING_SPEC_RU.md": "384e038c734e02230845925fa564d46402ffc4be4555ca6345315ac5ea335048",
+      "checkpoints/pump-report-20261025/ROOT_BUSINESS_SCHEDULE_ADMISSION.json": "29865c2060e023e34e1a97710838c804cc00c34cb71a43b2ba5ebfee031f7087",
+      "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json": "35217ee322920fe7d134bf4b1b6e049beeea4ef53897b41bc333f48d7231276b",
+      "checkpoints/pump-report-20261025/ROOT_POST_BREACH_CONNECTED_CASE_V2.json": "24ebdef55923cc9cec336f6ff145cec2c9a9e350c30a89b62d353895843b32b5",
+      "checkpoints/pump-report-20261025/ROOT_POST_BREACH_PREAPPROVAL_CURRENT_FULL.json": "a4349c84ae14711d5d86e535dee4d3219b4e8fcfba84b6a65fa2f82345586202",
+      "checkpoints/pump-report-20261025/ROOT_POST_BREACH_QUALIFIED_ARTIFACT_V1.json": "68989fde8b7f9461d79c4ea1cb90230316ed228329f3696697bdc99952530bf8",
+      "checkpoints/pump-report-20261025/ROOT_SEED_WINDOW_AUTO_ON_FULL.json": "a2e1d34a58b36d9614b1b707ae5f74c5ad0dcbbb9fc19a8fea990e21a4877267",
+      "checkpoints/pump-report-20261025/ROOT_SEED_WINDOW_CONNECTED_CASE_V1_REPAIR.json": "7fd5ece22136686f043a3b6287497b5f7178711e6e87b5f70bf8e384fc87ac79",
+      "pump-report/AGENTS.md": "02326b0efb79ba7c5d6695449577c2018360c40a551da8f5baa3f6b19030da38",
+      "pump-report/CONTRACT_RU.md": "3ba03eff162c9336f2c333fed799bd7f13f43f3bc46eea72842c568cbc9148a1"
+    },
+    "guard_bytes_at_acquire": {
+      "AGENTS.md": 17385,
+      "MY_REPORT_2_STARTUP_CONTRACT.md": 2198,
+      "REPORT2_CURRENT_GENERATION.json": 72056,
+      "audit-fixes/source-optimization-20260930/execution-lock.json": 701,
+      "checkpoints/ACTIVE_WORKING_WINDOW_20261012.json": 40023,
+      "checkpoints/CLOUD_PHASE_STATE_20261004.json": 902517,
+      "checkpoints/CURRENT_PROJECT_STATUS.json": 931416,
+      "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": 1147135,
+      "checkpoints/OWNER_REVIEW_RESUME_POINT_20261010.json": 600465,
+      "checkpoints/PUMP_REPORT_OWNER_RESUME_20261025.json": 1407,
+      "checkpoints/REPORT2_OWNER_PAUSED_RESUME_HANDOFF_20261024.json": 2205,
+      "checkpoints/pump-report-20261025/COORDINATOR_PROGRESS.json": 151765,
+      "checkpoints/pump-report-20261025/OWNER_NO_MARKET_COMPARISON.json": 2529,
+      "checkpoints/pump-report-20261025/OWNER_UNIFIED_LAUNCH_AND_SOURCES_AMENDMENTS.json": 11715,
+      "checkpoints/pump-report-20261025/PUMP_REPORT_UNIFIED_WORKING_SPEC_RU.md": 117561,
+      "checkpoints/pump-report-20261025/ROOT_BUSINESS_SCHEDULE_ADMISSION.json": 80098,
+      "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json": 3009,
+      "checkpoints/pump-report-20261025/ROOT_POST_BREACH_CONNECTED_CASE_V2.json": 15764,
+      "checkpoints/pump-report-20261025/ROOT_POST_BREACH_PREAPPROVAL_CURRENT_FULL.json": 9343,
+      "checkpoints/pump-report-20261025/ROOT_POST_BREACH_QUALIFIED_ARTIFACT_V1.json": 21942,
+      "checkpoints/pump-report-20261025/ROOT_SEED_WINDOW_AUTO_ON_FULL.json": 9344,
+      "checkpoints/pump-report-20261025/ROOT_SEED_WINDOW_CONNECTED_CASE_V1_REPAIR.json": 2237,
+      "pump-report/AGENTS.md": 7791,
+      "pump-report/CONTRACT_RU.md": 29099
+    },
+    "all4_equal": true,
+    "all24_equal": true,
+    "fence_active": false,
+    "main_owner_scope_compatible": true,
+    "verified_ts": 1798496350834
+  },
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "rpc": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  }
+}

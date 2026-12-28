@@ -17,10 +17,11 @@ const wellFormed=s=>s.replace(/\p{Cs}/gu,'�');
 const label=value=>clip(String(value??'').replace(/[\r\n\p{C}]/gu,' '),128);
 const shortLabel=(value,n=32)=>{const s=label(value);return s.length>n?clip(s,n-1)+'…':s;};
 const px=value=>Number(value.toPrecision(10)).toString();
+const mapPx=value=>String(value);
 function profileReady(p){
   return typeof p?.version==='string'&&['wave_max_age_ms','wave_search_ms','impulse_window_ms','volume_baseline_ms','candle_interval_ms','sharp_speed_multiple','reclaim_closed_bars',
     'pivot_radius_bars','entry_zone_normal_range_fraction','liquidation_merge_gap_normal_range','liquidation_merge_max_width_normal_range','maximum_entry_zones','maximum_liquidation_zones_per_side'].every(k=>positive(p[k]))&&
-    p.candle_interval_ms===60000&&Number.isInteger(p.pivot_radius_bars)&&Number.isInteger(p.reclaim_closed_bars)&&p.maximum_entry_zones<=3&&p.maximum_liquidation_zones_per_side<=3;
+    p.candle_interval_ms===60000&&Number.isInteger(p.pivot_radius_bars)&&Number.isInteger(p.reclaim_closed_bars)&&p.maximum_entry_zones<=3&&Number.isSafeInteger(p.maximum_liquidation_zones_per_side)&&p.maximum_liquidation_zones_per_side>=1&&p.maximum_liquidation_zones_per_side<=4;
 }
 function currentFact(f,at,ttl){return factUsable(f,at)&&f.event_ts<=f.received_ts&&at-f.event_ts<=ttl;}
 function coreFact(f,kind,at,p,instrument){
@@ -40,21 +41,22 @@ function coreFact(f,kind,at,p,instrument){
 function mapLine(z,at,compact=false){
   let magnitude='величина не определена';
   if(finite(z.magnitude_value)&&z.magnitude_unit){
-    magnitude=px(z.magnitude_value)+' '+(compact?shortLabel(z.magnitude_unit,24):label(z.magnitude_unit));
-    if(z.magnitude_unit==='RELATIVE_INTENSITY')magnitude+=(compact?' (шкала ':' (относительная шкала ')+shortLabel(z.relative_scale?.scale_id,compact?12:24)+')';
+    const basis=z.basis_type==='OBSERVED_POSITION'?'номинал наблюдаемой позиции':'расчётная величина модели';
+    magnitude=basis+': '+px(z.magnitude_value)+' '+(compact?shortLabel(z.magnitude_unit,24):label(z.magnitude_unit));
+    if(z.magnitude_basis==='SOURCE_REPORTED_POSITION_VALUE_NOT_VALUE_AT_LIQUIDATION')magnitude+=' (не сумма ликвидации)';
     if(z.components.length>1)magnitude+=compact?'; максимум, не сумма':'; максимум одной компоненты, не сумма';
   }
   const version=z.model_version??z.relative_scale?.model_version;
   const model=z.basis_type==='EXTERNAL_MODEL'?', расчётная, модель '+shortLabel(z.model_id??'не указана',compact?14:24)+(version?' / '+shortLabel(version,compact?10:16):' (версия не указана)'):', наблюдаемые позиции';
   const time=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(z.event_ts);
   const age=Math.floor((at-z.event_ts)/1000);
-  const knownLimits={PARTIAL_SOURCE_COVERAGE:'охват источника ограничен',OBSERVED_ACCOUNTS_ONLY:'только наблюдаемые аккаунты',RETURNED_BINS_ONLY:'только опубликованный диапазон',
+  const knownLimits={PARTIAL_SOURCE_COVERAGE:'охват источника ограничен',OBSERVED_ACCOUNTS_ONLY:'только наблюдаемые аккаунты',OBSERVED_ACCOUNTS_SUBSET_NOT_MARKET_CENSUS:'только наблюдаемые аккаунты, не весь рынок',RETURNED_BINS_ONLY:'только опубликованный диапазон',
     OVERLAPPING_COVERAGE_NOT_SUMMED:'перекрывающееся покрытие не суммировалось',MERGED_MAGNITUDE_MAX_SINGLE_COMPONENT_NOT_SUMMED:'величина объединения не является суммой'};
   const limits=z.limitations?.length?(compact?'; ограничения: ':'; ограничения источника: ')+unique(z.limitations.map(k=>knownLimits[k]??'дополнительные ограничения источника')).slice(0,2).map(t=>compact?shortLabel(t,26):t).join(', ')+(compact&&z.limitations.length>2?'; др.':''):'';
-  return px(z.lower)+'–'+px(z.upper)+' — '+magnitude+', '+shortLabel(z.source,compact?18:32)+(z.venue?' / '+shortLabel(z.venue,compact?14:24):'')+model+'; данные '+time+' МСК ('+age+' с назад)'+limits;
+  return mapPx(z.lower)+'–'+mapPx(z.upper)+' — '+magnitude+', '+shortLabel(z.source,compact?18:32)+(z.venue?' / '+shortLabel(z.venue,compact?14:24):'')+model+'; данные '+time+' МСК ('+age+' с назад)'+limits;
 }
 export function renderPumpCard(result,profile=START_PROFILE){
-  const p=result.plan,narrative=result.user_narrative,selected=narrative.reasons.map(f=>wellFormed(f.text));
+  const p=result.plan,narrative=result.user_narrative,selected=narrative.reasons.filter(f=>!['TRADE_SAMPLE','TRADE_PRICE_RESPONSE'].includes(f.code)).map(f=>wellFormed(f.text));
   const funding=fundingContextLine(result,profile);
   function make(compact,includeFunding=true){
   const mode=presentationModeLines(result),lines=[label(result.instrument.native_symbol)+' · '+mode[0],...mode.slice(1),growthProofLine(result.growth_proof,compact),FUTURE_EVENT_TEXT,...(selected.length?[selected.join(' ')]:[]),
@@ -62,9 +64,12 @@ export function renderPumpCard(result,profile=START_PROFILE){
     ...planExitLines(p,{compact})];
   if(funding&&includeFunding)lines.push(funding);
   if(narrative.limitation)lines.push(narrative.limitation);
-  const map=result.liquidations;
-  if(map.map_mode==='WITHOUT_MAP')lines.push('Карта ликвидаций недоступна. Области входа и выхода определены по движению цены и объёму; текущая ликвидность проверена.');
-  else{lines.push('Ликвидации сверху: '+(map.zones_up.map(z=>mapLine(z,result.analysis_ts,compact)).join('; ')||'пригодных зон нет')+'.');lines.push('Ликвидации снизу: '+(map.zones_down.map(z=>mapLine(z,result.analysis_ts,compact)).join('; ')||'пригодных зон нет')+'.');if(map.status==='PARTIAL')lines.push('Карта неполная.');lines.push('Охват карты: только полученные данные источников.');}
+  const map=result.liquidations,up=Array.isArray(map?.zones_up)?map.zones_up:[],down=Array.isArray(map?.zones_down)?map.zones_down:[];
+  if(map?.map_mode==='WITH_MAP'){
+    if(up.length)lines.push('Ликвидации сверху: '+up.map(z=>mapLine(z,result.analysis_ts,compact)).join('; ')+'.');
+    if(down.length)lines.push('Ликвидации снизу: '+down.map(z=>mapLine(z,result.analysis_ts,compact)).join('; ')+'.');
+    if((up.length||down.length)&&map.status==='PARTIAL')lines.push('Карта неполная.');
+  }
   lines.push('Важно: '+(narrative.warning?narrative.warning+'; ':'')+'пересмотреть план при цене ниже '+px(p.invalidation.price)+'.');
   return wellFormed(lines.join('\n'));
   }
