@@ -1,0 +1,343 @@
+diff --git a/pump-report/analytics/feature-capsule-v2.mjs b/pump-report/analytics/feature-capsule-v2.mjs
+index dd3358d6e..eda6cd027 100644
+--- a/pump-report/analytics/feature-capsule-v2.mjs
++++ b/pump-report/analytics/feature-capsule-v2.mjs
+@@ -88,7 +88,7 @@ function initialFeatures(a,input,planSources){
+   add('open_interest',a.optional_context?.open_interest?.value,a.optional_context?.open_interest?.unit??null,oi);
+   add('funding_rate',a.optional_context?.funding?.value?.rate,'RATE_FRACTION',funding);
+   add('funding_period_ms',a.optional_context?.funding?.value?.period_ms,'MILLISECOND',funding);
+-  const zones=[...list(a.liquidations?.zones_up??[],3),...list(a.liquidations?.zones_down??[],3)];
++  const zones=[...list(a.liquidations?.zones_up??[],4),...list(a.liquidations?.zones_down??[],4)];
+   const mapSources=zones.map(z=>({fact_id:z.zone_id,event_ts:z.event_ts,received_ts:z.received_ts,evidence_ref:z.evidence_ref}));
+   // NO_MAP is a decision made from the original input; it is not an invented
+   // zero-valued map measurement. Distance features remain explicitly absent.
+@@ -210,7 +210,7 @@ export async function projectProtectedReferences({analysis_key,analysis,input,ca
+     if(kind==='candles')for(const row of list(f?.value??[],1440)){proofRef(analysis_key,row?.time_evidence_ref);proofRef(analysis_key,row?.volume_evidence_ref);}
+   }
+   for(const area of [...list(analysis.plan?.entry_zones??[],3),...(analysis.plan?.exit_zone?[analysis.plan.exit_zone]:[])])for(const id of strings(area.basis_fact_ids??[],16))add(analysis_key,id,'ORIGINAL_PLAN_BASIS_FACT');
+-  for(const z of [...list(analysis.liquidations?.zones_up??[],3),...list(analysis.liquidations?.zones_down??[],3)])zoneProofs(z);
++  for(const z of [...list(analysis.liquidations?.zones_up??[],4),...list(analysis.liquidations?.zones_down??[],4)])zoneProofs(z);
+   if(card){
+     const ck='pump:card:'+card.card_id;add('SUPPLIED_CARD',ck,'DELIVERY_OR_AUDIT_ORIGINAL');external(ck,card.analysis?.source_input_key);
+     if(card.receipt)external(ck,ck+'#receipt');
+diff --git a/pump-report/analytics/feature-capsule.mjs b/pump-report/analytics/feature-capsule.mjs
+index 3d43355c7..e2eefc244 100644
+--- a/pump-report/analytics/feature-capsule.mjs
++++ b/pump-report/analytics/feature-capsule.mjs
+@@ -170,7 +170,7 @@ function initialFeatures(a,input,planSources){
+   add('open_interest',a.optional_context?.open_interest?.value,a.optional_context?.open_interest?.unit??null,oi);
+   add('funding_rate',a.optional_context?.funding?.value?.rate,'RATE_FRACTION',funding);
+   add('funding_period_ms',a.optional_context?.funding?.value?.period_ms,'MILLISECOND',funding);
+-  const zones=[...list(a.liquidations?.zones_up??[],3),...list(a.liquidations?.zones_down??[],3)];
++  const zones=[...list(a.liquidations?.zones_up??[],4),...list(a.liquidations?.zones_down??[],4)];
+   const mapSources=zones.map(z=>({fact_id:z.zone_id,event_ts:z.event_ts,received_ts:z.received_ts,evidence_ref:z.evidence_ref}));
+   // NO_MAP is a decision made from the original input; it is not an invented
+   // zero-valued map measurement. Distance features remain explicitly absent.
+@@ -318,7 +318,7 @@ export async function projectProtectedReferences({analysis_key,analysis,input,ca
+     if(kind==='candles')for(const row of list(f?.value??[],1440)){proofRef(analysis_key,row?.time_evidence_ref);proofRef(analysis_key,row?.volume_evidence_ref);}
+   }
+   for(const area of [...list(analysis.plan?.entry_zones??[],3),...(analysis.plan?.exit_zone?[analysis.plan.exit_zone]:[])])for(const id of strings(area.basis_fact_ids??[],16))add(analysis_key,id,'ORIGINAL_PLAN_BASIS_FACT');
+-  for(const z of [...list(analysis.liquidations?.zones_up??[],3),...list(analysis.liquidations?.zones_down??[],3)])zoneProofs(z);
++  for(const z of [...list(analysis.liquidations?.zones_up??[],4),...list(analysis.liquidations?.zones_down??[],4)])zoneProofs(z);
+   if(card){
+     const ck='pump:card:'+card.card_id;add('SUPPLIED_CARD',ck,'DELIVERY_OR_AUDIT_ORIGINAL');external(ck,card.analysis?.source_input_key);
+     if(card.receipt)external(ck,ck+'#receipt');
+diff --git a/pump-report/analytics/index.mjs b/pump-report/analytics/index.mjs
+index f5eb4f802..bef6513c1 100644
+--- a/pump-report/analytics/index.mjs
++++ b/pump-report/analytics/index.mjs
+@@ -17,10 +17,11 @@ const wellFormed=s=>s.replace(/\p{Cs}/gu,'�');
+ const label=value=>clip(String(value??'').replace(/[\r\n\p{C}]/gu,' '),128);
+ const shortLabel=(value,n=32)=>{const s=label(value);return s.length>n?clip(s,n-1)+'…':s;};
+ const px=value=>Number(value.toPrecision(10)).toString();
++const mapPx=value=>String(value);
+ function profileReady(p){
+   return typeof p?.version==='string'&&['wave_max_age_ms','wave_search_ms','impulse_window_ms','volume_baseline_ms','candle_interval_ms','sharp_speed_multiple','reclaim_closed_bars',
+     'pivot_radius_bars','entry_zone_normal_range_fraction','liquidation_merge_gap_normal_range','liquidation_merge_max_width_normal_range','maximum_entry_zones','maximum_liquidation_zones_per_side'].every(k=>positive(p[k]))&&
+-    p.candle_interval_ms===60000&&Number.isInteger(p.pivot_radius_bars)&&Number.isInteger(p.reclaim_closed_bars)&&p.maximum_entry_zones<=3&&p.maximum_liquidation_zones_per_side<=3;
++    p.candle_interval_ms===60000&&Number.isInteger(p.pivot_radius_bars)&&Number.isInteger(p.reclaim_closed_bars)&&p.maximum_entry_zones<=3&&Number.isSafeInteger(p.maximum_liquidation_zones_per_side)&&p.maximum_liquidation_zones_per_side>=1&&p.maximum_liquidation_zones_per_side<=4;
+ }
+ function currentFact(f,at,ttl){return factUsable(f,at)&&f.event_ts<=f.received_ts&&at-f.event_ts<=ttl;}
+ function coreFact(f,kind,at,p,instrument){
+@@ -51,7 +52,7 @@ function mapLine(z,at,compact=false){
+   const knownLimits={PARTIAL_SOURCE_COVERAGE:'охват источника ограничен',OBSERVED_ACCOUNTS_ONLY:'только наблюдаемые аккаунты',RETURNED_BINS_ONLY:'только опубликованный диапазон',
+     OVERLAPPING_COVERAGE_NOT_SUMMED:'перекрывающееся покрытие не суммировалось',MERGED_MAGNITUDE_MAX_SINGLE_COMPONENT_NOT_SUMMED:'величина объединения не является суммой'};
+   const limits=z.limitations?.length?(compact?'; ограничения: ':'; ограничения источника: ')+unique(z.limitations.map(k=>knownLimits[k]??'дополнительные ограничения источника')).slice(0,2).map(t=>compact?shortLabel(t,26):t).join(', ')+(compact&&z.limitations.length>2?'; др.':''):'';
+-  return px(z.lower)+'–'+px(z.upper)+' — '+magnitude+', '+shortLabel(z.source,compact?18:32)+(z.venue?' / '+shortLabel(z.venue,compact?14:24):'')+model+'; данные '+time+' МСК ('+age+' с назад)'+limits;
++  return mapPx(z.lower)+'–'+mapPx(z.upper)+' — '+magnitude+', '+shortLabel(z.source,compact?18:32)+(z.venue?' / '+shortLabel(z.venue,compact?14:24):'')+model+'; данные '+time+' МСК ('+age+' с назад)'+limits;
+ }
+ export function renderPumpCard(result,profile=START_PROFILE){
+   const p=result.plan,narrative=result.user_narrative,selected=narrative.reasons.map(f=>wellFormed(f.text));
+diff --git a/pump-report/analytics/zones.mjs b/pump-report/analytics/zones.mjs
+index fc7489a86..f4ee83fad 100644
+--- a/pump-report/analytics/zones.mjs
++++ b/pump-report/analytics/zones.mjs
+@@ -9,6 +9,33 @@ const lineage=z=>({zone_id:z.zone_id,asset_id:z.asset_id,native_expires_ts:z.nat
+   relative_scale:z.relative_scale??null,coverage:z.coverage??null,limitations:[...(z.limitations??[])],price_currency:currency(z),price_comparability:z.price_comparability?{...z.price_comparability}:null});
+ const overlap=(a,b)=>a.lower<=b.upper&&b.lower<=a.upper;
+ const compareId=(a,b)=>String(a)<String(b)?-1:String(a)>String(b)?1:0;
++function decimalFraction(value){
++  if(!finite(value))return null;
++  const [mantissa,rawExponent='0']=String(value).toLowerCase().split('e'),[whole,decimal='']=mantissa.split('.');
++  const sign=whole.startsWith('-')?-1n:1n,digits=whole.replace('-','')+decimal,scale=decimal.length-Number(rawExponent),numerator=sign*BigInt(digits||'0');
++  return scale>=0?[numerator,10n**BigInt(scale)]:[numerator*10n**BigInt(-scale),1n];
++}
++function meetsMinimumDistance(z,reference,side){
++  const edge=decimalFraction(side==='UP'?z?.lower:z?.upper),p0=decimalFraction(reference);
++  if(!edge||!p0)return false;
++  return side==='UP'?10n*edge[0]*p0[1]>=11n*p0[0]*edge[1]:10n*edge[0]*p0[1]<=9n*p0[0]*edge[1];
++}
++function gapAtLeastTenPct(near,far,reference,side){
++  const farEdge=decimalFraction(side==='UP'?far.lower:near.lower),nearEdge=decimalFraction(side==='UP'?near.upper:far.upper),p0=decimalFraction(reference);
++  if(!farEdge||!nearEdge||!p0)return false;
++  const gapNumerator=farEdge[0]*nearEdge[1]-nearEdge[0]*farEdge[1];
++  return gapNumerator>=0n&&10n*gapNumerator*p0[1]>=p0[0]*farEdge[1]*nearEdge[1];
++}
++function spacedFromSelected(candidate,selected,reference,side){
++  return selected.every(current=>{
++    let near,far;
++    if(side==='UP'){near=candidate.lower<current.lower?candidate:current;far=near===candidate?current:candidate;}
++    else{near=candidate.upper>current.upper?candidate:current;far=near===candidate?current:candidate;}
++    return gapAtLeastTenPct(near,far,reference,side);
++  });
++}
++const cmp=(a,b)=>a<b?-1:a>b?1:0;
++const nearer=(a,b,side)=>side==='UP'?cmp(a.lower,b.lower)||cmp(a.upper,b.upper)||compareId(a.zone_id,b.zone_id):cmp(b.upper,a.upper)||cmp(b.lower,a.lower)||compareId(a.zone_id,b.zone_id);
+ function sameEconomicObject(a,b){
+   if(provider(a)!==provider(b)||a.venue!==b.venue||a.market_id!==b.market_id||a.basis_type!==b.basis_type)return false;
+   if(a.zone_id===b.zone_id)return true;
+@@ -38,6 +65,7 @@ export function selectZones(map, instrument, reference, normalRange, at, profile
+     else if(!validTime(z.event_ts)||!validTime(z.received_ts)||!validTime(z.expires_ts)||z.event_ts>z.received_ts||z.received_ts>at||z.expires_ts<at||at-z.event_ts>ttl)reason='ZONE_CLOCK_NOT_USABLE';
+     else if(currency(z)!=='USDT'||z.venue!=='BINGX'&&!z.price_comparability?.evidence_ref&&!z.price_mapping_evidence_ref)reason='ZONE_PRICE_NOT_COMPARABLE_TO_BINGX_USDT';
+     else if(!(z.upper<reference||z.lower>reference))reason='ZONE_OVERLAPS_REFERENCE';
++    else if(!meetsMinimumDistance(z,reference,z.lower>reference?'UP':'DOWN'))reason='ZONE_NEAR_EDGE_BELOW_MINIMUM_DISTANCE';
+     if(reason){rejected.push({zone_id:z?.zone_id??null,reason});continue;}
+     const magnitude=finite(z.magnitude_value)&&z.magnitude_value>=0&&z.magnitude_unit?z.magnitude_value:null;
+     kept.push({...z,magnitude_value:magnitude,magnitude_unit:magnitude!==null?z.magnitude_unit:null,position_ids:[...(z.position_ids??[])],limitations:[...(z.limitations??[])],components:[lineage(z)]});
+@@ -60,18 +88,27 @@ export function selectZones(map, instrument, reference, normalRange, at, profile
+     if(strengthComparable(c,z)&&z.magnitude_value>c.magnitude_value)c.magnitude_value=z.magnitude_value;
+     else if(!strengthComparable(c,z)){c.magnitude_value=null;c.magnitude_unit=null;}
+   }
+-  const qualified=clusters.map(c=>{const {key,...zone}=c;return {...zone,zone_id:c.member_ids.join('+'),source_ids:unique(c.components.map(x=>x.source)),
++  const qualified=clusters.filter(c=>{
++    if(meetsMinimumDistance(c,reference,c.side))return true;
++    rejected.push({zone_id:c.member_ids.join('+'),reason:'ZONE_NEAR_EDGE_BELOW_MINIMUM_DISTANCE'});return false;
++  }).map(c=>{const {key,...zone}=c;return {...zone,zone_id:c.member_ids.join('+'),source_ids:unique(c.components.map(x=>x.source)),
+     distance_pct:100*((c.side==='UP'?c.lower:c.upper)/reference-1),strength_label_ru:magnitudeTier(c),magnitude_semantics:c.components.length>1?'MAX_SINGLE_COMPONENT_NOT_SUMMED':'REPORTED_COMPONENT',
+     expires_ts:Math.min(...c.components.map(x=>x.expires_ts)),event_ts:Math.min(...c.components.map(x=>x.event_ts))};});
+   const choose=side=>{
+-    const sorted=qualified.filter(z=>z.side===side).sort((a,b)=>Math.abs(a.distance_pct)-Math.abs(b.distance_pct)||a.lower-b.lower),chosen=[];
++    const sorted=qualified.filter(z=>z.side===side).sort((a,b)=>nearer(a,b,side)),chosen=[];
+     if(!sorted.length)return chosen;
+-    chosen.push({...sorted[0],selection_role:'NEAREST'});
+-    const rest=sorted.slice(1),known=rest.find(z=>finite(z.magnitude_value)&&z.magnitude_unit),comparable=known?rest.filter(z=>strengthComparable(z,known)):[];
+-    const strongest=comparable.sort((a,b)=>b.magnitude_value-a.magnitude_value||Math.abs(a.distance_pct)-Math.abs(b.distance_pct))[0]??rest[0];
+-    if(strongest)chosen.push({...strongest,selection_role:comparable.length?'STRONGEST_COMPARABLE_REMAINING':'NEAREST_REMAINING_STRENGTH_UNKNOWN'});
+-    const distant=rest.filter(z=>!chosen.some(c=>c.zone_id===z.zone_id)).sort((a,b)=>Math.abs(b.distance_pct)-Math.abs(a.distance_pct))[0];
+-    if(distant)chosen.push({...distant,selection_role:'DISTANT_CONTEXT'});
++    const rest=sorted.slice(1),canAdd=z=>spacedFromSelected(z,chosen,reference,side),add=(z,role)=>{if(z)chosen.push({...z,selection_role:role});};
++    add(sorted.find(canAdd),'NEAREST');
++    const compatible=rest.filter(canAdd),known=compatible.find(z=>finite(z.magnitude_value)&&z.magnitude_unit),comparable=known?compatible.filter(z=>strengthComparable(z,known)):[];
++    const strongest=comparable.length?comparable.slice().sort((a,b)=>b.magnitude_value-a.magnitude_value||nearer(a,b,side))[0]:compatible[0];
++    add(strongest,comparable.length?'STRONGEST_COMPARABLE_REMAINING':'NEAREST_REMAINING_STRENGTH_UNKNOWN');
++    const distant=rest.filter(z=>!chosen.some(c=>c.zone_id===z.zone_id)&&canAdd(z)).sort((a,b)=>nearer(b,a,side))[0];
++    add(distant,'DISTANT_CONTEXT');
++    while(chosen.length<profile.maximum_liquidation_zones_per_side){
++      const additional=rest.find(z=>!chosen.some(c=>c.zone_id===z.zone_id)&&canAdd(z));
++      if(!additional)break;
++      add(additional,'ADDITIONAL_CONTEXT');
++    }
+     return chosen.slice(0,profile.maximum_liquidation_zones_per_side);
+   };
+   const up=choose('UP'),down=choose('DOWN'),any=up.length+down.length>0,partial=map?.status!=='USABLE'||rejected.length>0||!up.length||!down.length;
+@@ -95,7 +132,7 @@ export function assessPublicationMap(analysis,{at,profile}={}){
+   if(mode==='WITHOUT_MAP')return result(map.zones_up.length+map.zones_down.length===0,map.zones_up.length+map.zones_down.length===0?null:'PUBLICATION_MAP_MODE_CONFLICT');
+   if(mode!=='WITH_MAP'||map.zones_up.length+map.zones_down.length===0)return result(false,'PUBLICATION_MAP_MODE_CONFLICT');
+   const limit=profile?.maximum_liquidation_zones_per_side,fresh=profile?.freshness_ms,i=analysis?.instrument,reference=analysis?.reference_price;
+-  if(!Number.isSafeInteger(limit)||limit<1||limit>3||!fresh||!['price','observed_positions','model_map'].every(k=>Number.isSafeInteger(fresh[k])&&fresh[k]>0))return result(false,'PUBLICATION_MAP_PROFILE_REQUIRED');
++  if(!Number.isSafeInteger(limit)||limit<1||limit>4||!fresh||!['price','observed_positions','model_map'].every(k=>Number.isSafeInteger(fresh[k])&&fresh[k]>0))return result(false,'PUBLICATION_MAP_PROFILE_REQUIRED');
+   if(!object(i)||!text(i.instrument_id)||!text(i.asset_id)||i.venue!=='BINGX'||i.market_type!=='PERPETUAL'||i.quote!=='USDT'||i.settle!=='USDT'||!positive(reference))return result(false,'PUBLICATION_MAP_IDENTITY_MISMATCH');
+   let total=0;
+   // Check the complete shape before inspecting any prefix of components.
+@@ -116,6 +153,7 @@ export function assessPublicationMap(analysis,{at,profile}={}){
+     // Dedup preserves the losing original's bounds, so do not require every
+     // component interval to equal or fit inside the coherent parent interval.
+     if(!parent&&((z.side!==undefined&&z.side!==side)||(side==='UP'?z.lower<=reference:z.upper>=reference)))return 'PUBLICATION_MAP_SIDE_MISMATCH';
++    if(!meetsMinimumDistance(z,reference,side))return 'PUBLICATION_ZONE_NEAR_EDGE_BELOW_MINIMUM_DISTANCE';
+     if(!parent&&z.usable!==true)return 'PUBLICATION_ZONE_NOT_QUALIFIED';
+     const ttl=z.basis_type==='OBSERVED_POSITION'?fresh.observed_positions:fresh.model_map;
+     if(!integer(z.event_ts)||!integer(z.received_ts)||!integer(z.expires_ts)||z.event_ts>z.received_ts||z.received_ts>at||z.expires_ts<z.event_ts||!Number.isSafeInteger(z.event_ts+ttl))return 'PUBLICATION_ZONE_CLOCK_UNBOUND';
+@@ -146,5 +184,11 @@ export function assessPublicationMap(analysis,{at,profile}={}){
+       if(reason)return result(false,reason);
+     }
+   }
++  for(const [side,zones]of sides)for(let i=0;i<zones.length;i++)for(let j=i+1;j<zones.length;j++){
++    let near,far;
++    if(side==='UP'){near=zones[i].lower<zones[j].lower?zones[i]:zones[j];far=near===zones[i]?zones[j]:zones[i];}
++    else{near=zones[i].upper>zones[j].upper?zones[i]:zones[j];far=near===zones[i]?zones[j]:zones[i];}
++    if(!gapAtLeastTenPct(near,far,reference,side))return result(false,'PUBLICATION_MAP_DISPLAY_SPACING_CONFLICT');
++  }
+   return result(true,null);
+ }
+diff --git a/pump-report/profile/start-v1.mjs b/pump-report/profile/start-v1.mjs
+index d61f2fa57..e6aab4ae6 100644
+--- a/pump-report/profile/start-v1.mjs
++++ b/pump-report/profile/start-v1.mjs
+@@ -23,7 +23,7 @@ export const START_PROFILE = Object.freeze({
+   max_spread_pct: 0.5,
+   max_slippage_pct_per_side: 1,
+   maximum_entry_zones: 3,
+-  maximum_liquidation_zones_per_side: 3,
++  maximum_liquidation_zones_per_side: 4,
+   liquidation_deadline_ms: 10000,
+   liquidation_requests_per_run: 8,
+   liquidation_native_nested_reserve: 4,
+diff --git a/pump-report/tests/analytics/liquidation-map-geometry.test.mjs b/pump-report/tests/analytics/liquidation-map-geometry.test.mjs
+new file mode 100644
+index 000000000..b3cd8fc86
+--- /dev/null
++++ b/pump-report/tests/analytics/liquidation-map-geometry.test.mjs
+@@ -0,0 +1,89 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {analyzePump,renderPumpCard} from '../../analytics/index.mjs';
++import {selectZones,assessPublicationMap} from '../../analytics/zones.mjs';
++import {projectProtectedReferences as projectV2} from '../../analytics/feature-capsule-v2.mjs';
++import {projectProtectedReferences as projectV3,capsuleDigest as capsuleDigestV3} from '../../analytics/feature-capsule.mjs';
++import {START_PROFILE} from '../../profile/start-v1.mjs';
++import {input,instrument,zone,T} from './fixtures.mjs';
++
++const profile=START_PROFILE;
++const mapZone=(id,lower,upper,index=0,extra={})=>zone(id,lower,upper,{venue:'BINGX',market_id:instrument.instrument_id,
++  price_comparability:null,event_ts:T-index*1000,received_ts:T,expires_ts:T+120000,...extra});
++const select=(zones,reference=100,p=profile)=>selectZones({status:'USABLE',zones},instrument,reference,null,T,p);
++const analysis=(liquidations,reference=100)=>({instrument,reference_price:reference,liquidations});
++
++test('exact minimum distance rejects 9.999% and accepts 10% and 10.001% on both sides',()=>{
++  for(const [lower,upper,expected] of [[109.999,110.999,false],[110,111,true],[110.001,111.001,true]]){
++    const map=select([mapZone('up-'+lower,lower,upper)]);
++    assert.equal(map.zones_up.length,expected?1:0,'UP '+lower);
++  }
++  for(const [lower,upper,expected] of [[89.001,90.001,false],[89,90,true],[88.999,89.999,true]]){
++    const map=select([mapZone('down-'+upper,lower,upper)]);
++    assert.equal(map.zones_down.length,expected?1:0,'DOWN '+upper);
++  }
++});
++
++test('minimum free gap is 10% of P0, inclusive, and publication rechecks both rules after P0 changes',()=>{
++  for(const [farLower,expected] of [[124.999,1],[125,2],[125.001,2]]){
++    const map=select([mapZone('up-near',110,115,1),mapZone('up-far',farLower,farLower+1,2)]);
++    assert.equal(map.zones_up.length,expected,'UP gap '+(farLower-115));
++  }
++  for(const [farUpper,expected] of [[75.001,1],[75,2],[74.999,2]]){
++    const map=select([mapZone('down-near',85,90,1),mapZone('down-far',farUpper-1,farUpper,2)]);
++    assert.equal(map.zones_down.length,expected,'DOWN gap '+(85-farUpper));
++  }
++  const threshold=select([mapZone('up-edge',110,115,1),mapZone('up-far',125,126,2)]);
++  assert.equal(assessPublicationMap(analysis(threshold),{at:T,profile}).valid,true);
++  assert.equal(assessPublicationMap(analysis(threshold,100.3),{at:T,profile}).reason,'PUBLICATION_ZONE_NEAR_EDGE_BELOW_MINIMUM_DISTANCE');
++  const spacing=select([mapZone('up-near',111,115,1),mapZone('up-far',125,126,2),
++    mapZone('down-near',85,90,3),mapZone('down-far',74,75,4)]);
++  assert.equal(assessPublicationMap(analysis(spacing),{at:T,profile}).valid,true);
++  assert.equal(assessPublicationMap(analysis(spacing,100.01),{at:T,profile}).reason,'PUBLICATION_MAP_DISPLAY_SPACING_CONFLICT');
++});
++
++test('one zone needs no gap; 4+4 keeps nearest/strength/distant order and a fifth cannot publish',()=>{
++  assert.equal(select([mapZone('one',110,111)]).zones_up.length,1);
++  const x=input(),specs=[
++    ['U0',124,125],['U1',137,138],['U2',150,151],['U3',163,164],['U4',176,177],
++    ['D0',99,100],['D1',86.5,87.5],['D2',74,75],['D3',61.5,62.5],['D4',49,50]
++  ];
++  x.liquidations={status:'USABLE',coverage:null,zones:specs.map(([id,lo,hi],i)=>mapZone(id,lo,hi,i,{magnitude_value:200000}))};
++  const a=analyzePump(x,profile);
++  assert.equal(a.ready,true);assert.equal(a.liquidations.zones_up.length,4);assert.equal(a.liquidations.zones_down.length,4);
++  assert.deepEqual(a.liquidations.zones_up.map(z=>z.selection_role),['NEAREST','STRONGEST_COMPARABLE_REMAINING','DISTANT_CONTEXT','ADDITIONAL_CONTEXT']);
++  assert.deepEqual(a.liquidations.zones_down.map(z=>z.selection_role),['NEAREST','STRONGEST_COMPARABLE_REMAINING','DISTANT_CONTEXT','ADDITIONAL_CONTEXT']);
++  assert.deepEqual(a.liquidations.zones_up.map(z=>z.zone_id),['U0','U1','U4','U2']);
++  assert.deepEqual(a.liquidations.zones_down.map(z=>z.zone_id),['D0','D1','D4','D2']);
++  assert.equal(assessPublicationMap(a,{at:T,profile}).valid,true);
++  assert.ok(analyzePump(input(),{...profile,maximum_liquidation_zones_per_side:5}).reasons.includes('ANALYTICS_PROFILE_REQUIRED'));
++  const over=structuredClone(a);over.liquidations.zones_up.push(mapZone('U5',202,203,5));
++  assert.equal(assessPublicationMap(over,{at:T,profile}).reason,'PUBLICATION_MAP_ZONE_BOUND_EXCEEDED');
++  for(const z of [...a.liquidations.zones_up,...a.liquidations.zones_down])assert.ok(a.card_text.includes(String(z.lower)+'–'+String(z.upper)));
++  assert.ok(a.card_text.length<=4096);
++});
++
++test('map rendering keeps accepted decimal bounds and an empty map leaves the ordinary signal ready',()=>{
++  const p0=100.303030303,lower=110.33333333331,upper=111.33333333331;
++  const map=select([mapZone('precise',lower,upper)],p0),base=analyzePump(input());
++  assert.equal(assessPublicationMap(analysis(map,p0),{at:T,profile}).valid,true);
++  const card=renderPumpCard({...base,reference_price:p0,liquidations:map},profile);
++  assert.ok(card.includes(String(lower)+'–'+String(upper)));
++  assert.ok(!card.includes(Number(lower.toPrecision(10)).toString()+'–'));
++  assert.equal(select([mapZone('up-near',111,115,1),mapZone('up-far',125,126,2)],100.3).zones_up.length,1);
++  const x=input();x.liquidations={status:'NOT_CHECKED_BUDGET',reason:'ARTIFICIAL_UNCHECKED',zones:[],coverage:null};
++  const noMap=analyzePump(x,profile);assert.equal(noMap.ready,true);assert.equal(noMap.liquidations.map_mode,'WITHOUT_MAP');
++  assert.match(noMap.card_text,/Карта ликвидаций недоступна/);
++});
++
++test('both retained capsule readers preserve provenance for the fourth displayed zone per side',async()=>{
++  const x=input(),specs=[['U0',124,125],['U1',137,138],['U2',150,151],['U3',163,164],
++    ['D0',99,100],['D1',86.5,87.5],['D2',74,75],['D3',61.5,62.5]];
++  x.liquidations={status:'USABLE',coverage:null,zones:specs.map(([id,lo,hi],i)=>mapZone(id,lo,hi,i))};
++  const a=analyzePump(x,profile),analysis_key='pump:analysis:'+await capsuleDigestV3(a);
++  assert.equal(a.liquidations.zones_up.length,4);assert.equal(a.liquidations.zones_down.length,4);
++  for(const project of [projectV2,projectV3]){
++    const projected=await project({analysis_key,analysis:a,input:x}),refs=new Set(projected.edges.map(edge=>edge.to));
++    for(const z of [...a.liquidations.zones_up,...a.liquidations.zones_down])assert.ok(refs.has(z.evidence_ref),z.zone_id);
++  }
++});
+diff --git a/pump-report/tests/analytics/liquidity-zones.test.mjs b/pump-report/tests/analytics/liquidity-zones.test.mjs
+index a46ad74e3..7ef7dab3e 100644
+--- a/pump-report/tests/analytics/liquidity-zones.test.mjs
++++ b/pump-report/tests/analytics/liquidity-zones.test.mjs
+@@ -15,7 +15,7 @@ test('absent, timeout and map budget exhaustion never change a ready primary ide
+   for(const status of ['ABSENT','TIMEOUT','NOT_CHECKED_BUDGET']){const x=input();x.liquidations={status,reason:status,zones:[],coverage:null};const a=analyzePump(x);assert.equal(a.ready,true);assert.equal(a.liquidations.reason,status);}
+ });
+ test('two lower zones stay two with explicit one-sided map; nothing is fabricated',()=>{
+-  const x=input();x.liquidations={status:'PARTIAL',reason:'ONE_SIDED',zones:[zone('a',100,100.1),zone('b',90,90.1)],coverage:null};
++  const x=input();x.liquidations={status:'PARTIAL',reason:'ONE_SIDED',zones:[zone('a',100,100.1),zone('b',88,88.1)],coverage:null};
+   const a=analyzePump(x);assert.equal(a.ready,true);assert.equal(a.liquidations.zones_up.length,0);assert.equal(a.liquidations.zones_down.length,2);assert.match(a.card_text,/Карта неполная/);
+ });
+ test('same position in two provider wrappers is not double counted',()=>{
+@@ -23,12 +23,12 @@ test('same position in two provider wrappers is not double counted',()=>{
+   const q=selectZones({status:'USABLE',zones},instrument,112,1,T,p);assert.equal(q.zones_down.length,1);assert.equal(q.zones_down[0].magnitude_value,100000);assert.equal(q.zones_down[0].components.length,2);
+ });
+ test('bounded merge cannot chain across a broad range or combine incompatible source states',()=>{
+-  const zones=[zone('a',100,100.2),zone('b',101,101.2),zone('c',102,102.2),zone('d',100.3,100.4,{model_version:'2'})];
++  const zones=[zone('a',95,95.2),zone('b',96,96.2),zone('c',97,97.2),zone('d',70,70.1,{model_version:'2'})];
+   const q=selectZones({status:'USABLE',zones},instrument,112,1,T,p);
+   assert.ok(q.qualified_zone_count>=3);assert.ok(q.zones_down.every(z=>z.upper-z.lower<=2));assert.ok(q.zones_down.some(z=>z.model_version==='2'));
+ });
+ test('relative intensity retains its scale and other venue without manufactured USD',()=>{
+-  const x=input();x.liquidations={status:'USABLE',zones:[zone('a',120,121,{magnitude_value:7,magnitude_unit:'RELATIVE_INTENSITY',relative_scale:{scale_id:'ARTIFICIAL_SCALE'}})],coverage:null};
++  const x=input();x.liquidations={status:'USABLE',zones:[zone('a',125,126,{magnitude_value:7,magnitude_unit:'RELATIVE_INTENSITY',relative_scale:{scale_id:'ARTIFICIAL_SCALE'}})],coverage:null};
+   const a=analyzePump(x);assert.equal(a.ready,true);assert.match(a.card_text,/относительная шкала/);assert.match(a.card_text,/OTHER_VENUE/);assert.doesNotMatch(a.card_text,/7 USD/);assert.equal(a.probability.value_pct,null);
+ });
+ test('wrong asset, realized liquidation, expired or wrong-currency zones are excluded per zone',()=>{
+@@ -39,9 +39,9 @@ test('unknown cross-venue mapping cannot be used merely because ticker and curre
+   const q=selectZones({status:'USABLE',zones:[zone('a',120,121,{price_comparability:null})]},instrument,112,1,T,p);
+   assert.equal(q.map_mode,'WITHOUT_MAP');assert.ok(q.rejected_zones[0].reason.includes('NOT_COMPARABLE'));
+ });
+-test('at most three upper/lower zones and source scales never manufacture a probability',()=>{
+-  const x=input();x.liquidations={status:'USABLE',zones:[120,130,140,150,160,170].map((v,i)=>zone(String(i),v,v+0.1,{magnitude_value:10000*(i+1)})),coverage:null};
+-  const a=analyzePump(x);assert.equal(a.liquidations.zones_up.length,3);assert.equal(a.liquidations.zones_up[0].lower,120);assert.equal(a.probability.value_pct,null);
++test('at most four upper/lower zones and source scales never manufacture a probability',()=>{
++  const x=input();x.liquidations={status:'USABLE',zones:[124,137,150,163,176,189].map((v,i)=>zone(String(i),v,v+0.1,{magnitude_value:10000*(i+1),event_ts:T-i*1000})),coverage:null};
++  const a=analyzePump(x);assert.equal(a.liquidations.zones_up.length,4);assert.equal(a.liquidations.zones_up[0].lower,124);assert.equal(a.probability.value_pct,null);
+ });
+ test('an untraceable zone cannot enter a card from its usable flag alone',()=>{
+   const q=selectZones({status:'USABLE',zones:[zone('a',120,121,{source:null,evidence_ref:null})]},instrument,112,1,T,p);
+diff --git a/pump-report/tests/analytics/targeted-c.test.mjs b/pump-report/tests/analytics/targeted-c.test.mjs
+index 1753b523d..bd6d5efcc 100644
+--- a/pump-report/tests/analytics/targeted-c.test.mjs
++++ b/pump-report/tests/analytics/targeted-c.test.mjs
+@@ -39,7 +39,7 @@ test('uncalibrated event is named without inventing a numerical probability or u
+   const a=analyzePump(input());assert.match(a.card_text,/\+10% за 4 часа: вероятность пока не оценена/);assert.equal(a.probability.value_pct,null);assert.doesNotMatch(a.card_text,/прибыль состав|вероятность 9[0-9]/i);
+ });
+ test('six long source/model descriptions remain within Telegram length while preserving all six zones',()=>{
+-  const x=input(),zs=[];for(let i=0;i<3;i++){zs.push(zone('UP'+i,125+10*i,126+10*i));zs.push(zone('DOWN'+i,90-10*i,91-10*i));}
++  const x=input(),zs=[];for(const [i,up,down]of [[0,124,99],[1,137,86.5],[2,150,74]]){zs.push(zone('UP'+i,up,up+1));zs.push(zone('DOWN'+i,down,down+1));}
+   for(const z of zs){z.source='SOURCE'.repeat(30);z.venue='VENUE'.repeat(30);z.model_id='MODEL'.repeat(30);z.model_version='VERSION'.repeat(30);z.limitations=['SOURCE_LIMIT'];}
+   x.liquidations={status:'USABLE',zones:zs,coverage:null};const a=analyzePump(x);assert.equal(a.ready,true);assert.equal(a.liquidations.zones_up.length,3);assert.equal(a.liquidations.zones_down.length,3);assert.ok(a.card_text.length<=4096);
+ });

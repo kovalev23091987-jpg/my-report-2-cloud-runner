@@ -39,7 +39,7 @@ test('uncalibrated event is named without inventing a numerical probability or u
   const a=analyzePump(input());assert.match(a.card_text,/\+10% за 4 часа: вероятность пока не оценена/);assert.equal(a.probability.value_pct,null);assert.doesNotMatch(a.card_text,/прибыль состав|вероятность 9[0-9]/i);
 });
 test('six long source/model descriptions remain within Telegram length while preserving all six zones',()=>{
-  const x=input(),zs=[];for(let i=0;i<3;i++){zs.push(zone('UP'+i,125+10*i,126+10*i));zs.push(zone('DOWN'+i,90-10*i,91-10*i));}
+  const x=input(),zs=[];for(const [i,up,down]of [[0,124,99],[1,137,86.5],[2,150,74]]){zs.push(zone('UP'+i,up,up+1));zs.push(zone('DOWN'+i,down,down+1));}
   for(const z of zs){z.source='SOURCE'.repeat(30);z.venue='VENUE'.repeat(30);z.model_id='MODEL'.repeat(30);z.model_version='VERSION'.repeat(30);z.limitations=['SOURCE_LIMIT'];}
   x.liquidations={status:'USABLE',zones:zs,coverage:null};const a=analyzePump(x);assert.equal(a.ready,true);assert.equal(a.liquidations.zones_up.length,3);assert.equal(a.liquidations.zones_down.length,3);assert.ok(a.card_text.length<=4096);
 });

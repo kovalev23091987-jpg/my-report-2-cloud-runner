@@ -1,0 +1,32 @@
+{
+  "schema": "LIQUIDATION_MAP_GEOMETRY_AFFECTED_TESTS_V1",
+  "baseline_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "runtime": "Node.js v24.24.0",
+  "command": "node --test pump-report/tests/analytics/liquidation-map-geometry.test.mjs pump-report/tests/analytics/liquidity-zones.test.mjs pump-report/tests/analytics/targeted-c.test.mjs",
+  "result": {
+    "tests": 28,
+    "passed": 28,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 88.691083
+  },
+  "new_cases": [
+    "exact 9.999%, 10%, and 10.001% nearest-edge bounds on both sides",
+    "exact 10%-of-P0 gaps and fresh P0 rechecks for minimum distance and spacing",
+    "single zone, four per side, nearest/strength/distant/additional order, and distinct fifth-zone rejection",
+    "decimal display precision, zero-map ordinary readiness, and card length <=4096",
+    "v2 and v3 protected-reference readers retain the fourth zone on both sides"
+  ],
+  "existing_fixture_updates": [
+    "liquidity-zones.test.mjs: examples now satisfy the new 10%-of-P0 floor and spacing while continuing to cover partial map, bounded merging, other-venue scale, and cap4",
+    "targeted-c.test.mjs: long-description ranges now satisfy the new distance and spacing rules; original length and retained-zone assertions remain"
+  ],
+  "live_io": {
+    "provider_http": 0,
+    "market_rpc": 0,
+    "d1": 0,
+    "telegram": 0,
+    "deployment": 0
+  }
+}
