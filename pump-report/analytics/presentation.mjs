@@ -63,12 +63,12 @@ export function movementDetailFindings(result,fact_ids=[]){
   return out;
 }
 export function selectUserNarrative(result){
-  const stage=result.findings.find(f=>f.code===result.wave_state),activity=result.findings.find(f=>f.code==='ACTIVITY_RELATION'),trade=result.findings.find(f=>f.code==='TRADE_PRICE_RESPONSE');
+  const stage=result.findings.find(f=>f.code===result.wave_state),activity=result.findings.find(f=>f.code==='ACTIVITY_RELATION');
   const observed=result.findings.find(f=>f.code==='FAILED_PREKNOWN_HIGH_TESTS')??result.findings.find(f=>f.code==='PRICE_ACTIVITY_DECELERATION')??result.findings.find(f=>f.code==='OBSERVED_CLOSED_RETURN')??result.findings.find(f=>f.code==='CLOSED_WINDOW_ACCELERATION');
   const confluence=result.plan_context?.liquidation_confluence;let map=null;
   if(confluence?.entries?.length){const indices=confluence.entries.map(e=>e.entry_index+1);map={code:'MAP_PLAN_CONTEXT',text:(indices.length===1?'Область входа ':'Области входа ')+indices.join(', ')+(indices.length===1?' пересекается':' пересекаются')+' с пригодными нижними зонами карты.',fact_ids:[],zone_ids:confluence.entries.flatMap(e=>e.zone_ids)};}
   else if(confluence?.exit_zone_ids?.length)map={code:'MAP_PLAN_CONTEXT',text:'Область фиксации пересекается с пригодной верхней зоной карты.',fact_ids:[],zone_ids:confluence.exit_zone_ids};
-  const reasons=[];for(const candidate of [stage,observed,activity,trade,map])if(candidate&&!reasons.some(r=>r.code===candidate.code)){reasons.push(structuredClone(candidate));if(reasons.length===2)break;}
+  const reasons=[];for(const candidate of [stage,observed,activity,map])if(candidate&&!reasons.some(r=>r.code===candidate.code)){reasons.push(structuredClone(candidate));if(reasons.length===2)break;}
   const warning=result.wave_state==='SHARP_PULLBACK_UNCONFIRMED'?'возврат пока не подтверждён, области входа предварительные':result.wave_state==='SHARP_PULLBACK_RECLAIMED'&&positive(result.next_wave?.reclaim_level)&&result.reference_price<result.next_wave.reclaim_level?'цена снова ниже уровня возврата':confluence?.intervening_upper_zone_ids?.length?'до фиксации показана верхняя зона карты':observed?.code==='FAILED_PREKNOWN_HIGH_TESTS'?'прежняя вершина пока не удержана закрытием':null;
   return {version:USER_NARRATIVE_VERSION,reasons,warning,limitation:result.findings.some(f=>f.code==='SHORT_HISTORY')?'История сравнения короче обычной; вывод ограничен доступными закрытыми окнами.':null};
 }
