@@ -1,0 +1,32 @@
+{
+  "schema": "PUMP_REPORT_ROOT_SCOPED_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL",
+  "released": true,
+  "owner": "CODEX:ROOT_LIQ_MAP_STRICT_CARD_20261228:1798487551289",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "branch": "leases/report2-root-map-large-filter-20261228-1798487551289",
+  "base_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "completed_code_commit": "af6e54895028f872c08043853395ee752a66744a",
+  "handoff_path": "pump-report/handoffs/root/LIQUIDATION_MAP_STRICT_CARD_INTEGRATION_20261228_V1/HANDOFF.json",
+  "handoff_sha256": "c4d3f3e33337e3642daa367702d9577c2fe3bcb9d4d11556464cddfcb7927607",
+  "test_result_path": "pump-report/handoffs/root/LIQUIDATION_MAP_STRICT_CARD_INTEGRATION_20261228_V1/AFFECTED_TEST_RESULT.json",
+  "test_result_sha256": "89daf86fb325986b2de0b5ca47e25e5f002fe894171613cc416f470801ef2471",
+  "focused_test": {
+    "command": "node --test pump-report/tests/analytics/liquidation-map-geometry.test.mjs pump-report/tests/analytics/liquidity-zones.test.mjs pump-report/tests/analytics/targeted-c.test.mjs",
+    "passed": 31,
+    "failed": 0,
+    "external_io": 0
+  },
+  "scope_result": "Local code and affected tests completed. Private lease release only; no main merge, production wiring, deployment, provider request, database access, Telegram send, or trading action.",
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "rpc": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  },
+  "readback_requirement": "After publishing this release record, fetch every changed file from the exact resulting branch commit and compare its Git blob SHA to the local commit. Confirm main remains unchanged."
+}
