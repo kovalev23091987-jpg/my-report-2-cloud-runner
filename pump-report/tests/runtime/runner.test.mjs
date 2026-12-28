@@ -8,6 +8,7 @@ import {MemoryStore} from '../../runtime/store.mjs';
 import {createDelivery} from '../../runtime/delivery.mjs';
 import {createPumpRunner} from '../../runtime/runner.mjs';
 import {createOutcomeWorkIndex} from '../../runtime/outcome-journal.mjs';
+import {createWorkIndex} from '../../runtime/work-index.mjs';
 import {START_PROFILE} from '../../profile/start-v1.mjs';
 
 // Entirely artificial market values. This proves component wiring, not native
@@ -39,7 +40,7 @@ test('artificial wire response reaches the real engine, immutable outbox and mat
   assert.equal(result.manual_result.delivery.state,'SENT');assert.equal(f.sent.length,1);
   assert.match(f.sent[0].text,/ликвидац/i);assert.ok(!f.calls.includes('price'),'shared overview LAST reused');
   const saved=await f.store.get('pump:card:'+result.manual_result.delivery.card_id);assert.equal(saved.text,f.sent[0].text);assert.equal(saved.receipt.message_id,'123');
-  assert.equal((await f.store.get('pump:outcomes-pending')).length,1);
+  assert.equal((await createOutcomeWorkIndex({store:f.store}).page()).items.length,1);
   assert.deepEqual(await f.store.get('pump:active-instruments'),[],'manual request does not create automatic follow-up');
   assert.deepEqual(await f.store.get('pump:candidate-queue'),{});
 });
@@ -58,7 +59,7 @@ test('a simultaneous executor cannot take a still-owned run lease',async()=>{
 });
 test('a manual idempotency key cannot be reused for a different coin',async()=>{const f=assembled();await f.runner.enqueueManual('TEST',{request_id:'ARTIFICIAL_SAME'});assert.equal((await f.runner.enqueueManual('OTHER',{request_id:'ARTIFICIAL_SAME'})).status,'REQUEST_ID_CONFLICT');assert.equal((await f.store.get('pump:manual:ARTIFICIAL_SAME')).symbol,'TEST');});
 
-test('an abandoned manual job resumes under a newly acquired executor and leaves only its durable result',async()=>{const f=assembled();await f.runner.enqueueManual('TEST',{request_id:'RECOVERED'});await f.store.atomic('pump:manual:RECOVERED',job=>({state:{...job,status:'PROCESSING',executor_owner:'EXPIRED_OWNER',started_ts:T-200000},result:true}));await f.store.set('pump:executor',{owner:'EXPIRED_OWNER',expires_ts:T-1});const r=await f.runner.execute({mode:'AUTO'});assert.equal(r.manual[0].request_id,'RECOVERED');assert.equal(f.sent.length,1);assert.deepEqual(await f.store.get('pump:manual-queue'),[]);assert.equal((await f.runner.getManualResult('RECOVERED')).analysis.ready,true);assert.equal((await f.store.get('pump:manual:RECOVERED')).status,'COMPLETE');});
+test('an abandoned manual job resumes under a newly acquired executor and leaves only its durable result',async()=>{const f=assembled();await f.runner.enqueueManual('TEST',{request_id:'RECOVERED'});await f.store.atomic('pump:manual:RECOVERED',job=>({state:{...job,status:'PROCESSING',executor_owner:'EXPIRED_OWNER',started_ts:T-200000},result:true}));await f.store.set('pump:executor',{owner:'EXPIRED_OWNER',expires_ts:T-1});const r=await f.runner.execute({mode:'AUTO'});assert.equal(r.manual[0].request_id,'RECOVERED');assert.equal(f.sent.length,1);assert.equal((await createWorkIndex({store:f.store,kind:'manual',targetKey:id=>'pump:manual:'+id,completed:async target=>target.status==='COMPLETE'&&await f.store.get('pump:manual-result:'+target.request_id)!==null}).page()).items.length,0);assert.equal((await f.runner.getManualResult('RECOVERED')).analysis.ready,true);assert.equal((await f.store.get('pump:manual:RECOVERED')).status,'COMPLETE');});
 test('loss of executor ownership during source IO prevents publication and preserves the newer owner',async()=>{const f=assembled({onFetch:async({kind,store})=>{if(kind==='depth')await store.set('pump:executor',{owner:'NEW_OWNER',expires_ts:T+120000});}});await assert.rejects(f.runner.execute({mode:'MANUAL',symbol:'TEST',request_id:'LOST_OWNER'}),{code:'EXECUTOR_LEASE_EXPIRED'});assert.equal(f.sent.length,0);assert.equal((await f.store.get('pump:executor')).owner,'NEW_OWNER');});
 
 test('rate-limited outcome history is deferred with its source reason and receipt',async()=>{
