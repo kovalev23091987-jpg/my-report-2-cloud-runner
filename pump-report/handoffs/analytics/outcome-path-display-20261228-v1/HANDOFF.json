@@ -1,0 +1,59 @@
+{
+  "schema": "PUMP_REPORT_ANA_OUTCOME_PATH_DISPLAY_HANDOFF_V1",
+  "status": "ACCEPTED_ANA_CANDIDATE_ONLY",
+  "scope": "pump-report/handoffs/analytics/outcome-path-display-20261228-v1/",
+  "purpose": "Show a verified post-settlement price-path revision in the read-only saved-outcome response while keeping the frozen canonical HIT/MISS unchanged.",
+  "source": {
+    "root_handoff_sha256": "2000f7eba8b04bcbe3032f352bbe1ad1140264e2a01a6002e040abb671ed0ad0",
+    "root_patch_sha256": "b41d4afab7bebd95141017b45b9def91078017d6dd9713a4936039e87a561c38",
+    "reviewed_formatter_sha256": "e4772168c2acd01bd3cd581167d53dca586c9d13eda53d9b391b9420b90fb7e7",
+    "patched_formatter_sha256": "81dbf89ccf4b2c19aabcb5bd650e16afa80b35ff514e1aa092a6ee8558cd6f87",
+    "path_version_module_sha256": "197594c6c0042255536e1bfed87291e542dc30105f5dd89d82acc14ee33658db",
+    "saved_outcome_reader_sha256": "750b643d9e7a7837eb2f8723858fbf3d625902fe0751dbdc04bdc0f2ea8d67f1",
+    "evidence_store_sha256": "c4e86cee007eb13e88eaaceb53d31580dd22503b3c45bcd7b48a815beaa5ea83",
+    "store_sha256": "5622368501b0ec531a167ada7882ea5afe8edc7ce4cbe430b53968d56c93db8b",
+    "worker_caller_sha256": "67b7af2ca808209e443a3ea1d8a83e6cb97cd51e9d821a5ff3caa8717a0061c5"
+  },
+  "integration": {
+    "only_production_caller": "runtime/worker.mjs /pump/outcome: readSavedOutcome(...) then formatSavedOutcomeView(view)",
+    "formatter_behavior": "Use path_revision.scenario only when reader-returned revision schema, analysis_key, signal_id, baseline_status, observed clock and price-path version match; otherwise keep baseline scenario_outcome.",
+    "compatibility_boundary": "This is candidate-only. The ordinary top-level reader without path_revision will keep rendering its baseline scenario. Do not release this formatter alone; ROOT must integrate and resource-admit the writer/reader with it."
+  },
+  "affected_group": {
+    "status": "PASS",
+    "runtime": "Node v24.24.0, local MemoryStore; no D1/provider/Telegram/network calls.",
+    "harness_source_sha256": "130f6c48d84f343b65e003f314d0e1b1f8911eb77586608170cadab7e50941a5",
+    "adapted_harness_sha256": "345a0c37327372b77efae7bd40914b88d2f2caa9ecb5ebbd808981a9e02e2d69",
+    "result_log_sha256": "b56f046821568ab6bd7f81570a4988ea9db46dbdb36883d1a68e4ac984712fdb",
+    "assertions": [
+      "canonical HIT preserved when synthetic later price path is attached",
+      "baseline formatter does not show the later entry-then-exit description; verified path revision does",
+      "revision persists idempotently and reader returns it within four PK reads",
+      "foreign analysis_key, signal_id, baseline_status, future observation, tampered detail digest and future-clock revision are hidden",
+      "original/card/outcome records remain byte-equivalent"
+    ],
+    "measured": {
+      "path_revision_utf8_bytes": 2891,
+      "full_signal_json_utf8_bytes": 43345,
+      "reader_pk_reads": 4,
+      "canonical_outcome_unchanged": true,
+      "price_path_displayed_after_revision": true
+    }
+  },
+  "bounds": {
+    "settled_path_revision_bytes_max": 16384,
+    "evaluated_outcome_bytes_max": 65536,
+    "evidence_sidecar_bytes_max": 16384,
+    "evidence_reference_bytes_max": 4096,
+    "source_guards": "persistSettledOutcomePath/readSettledOutcomePath enforce the revision bound; prepareOutcomeEvidenceRecord/outcomeEvidenceText and readOutcomeEvidenceReference enforce sidecar/reference bounds; prepareOutcomeEvidenceRecord/store.outcomeEvaluationTexts enforce outcome bounds.",
+    "write_accounting": "The path writer atomically replaces two rows: signal.latest_outcome_path plus the immutable detail row. store.atomicPair reserves {read:4, write:4}; actual D1 was not used. Preserve the full four-row-write budget claim for any ROOT resource admission."
+  },
+  "release": {
+    "worker_release": "NOT_RELEASED",
+    "reason": "No current ROOT resource admission was supplied for Worker installation."
+  },
+  "files": {
+    "PATCH.diff": "b41d4afab7bebd95141017b45b9def91078017d6dd9713a4936039e87a561c38",
+    "AFFECTED_RESULT.log": "b56f046821568ab6bd7f81570a4988ea9db46dbdb36883d1a68e4ac984712fdb"
+  }
+}

@@ -1,0 +1,17 @@
+--- a/analytics/outcome-presentation.mjs
++++ b/analytics/outcome-presentation.mjs
+@@ -32,7 +32,13 @@
+     lines.push(r.status==='HIT'?'Цель +10% от исходной цены отчёта достигнута в пределах четырёх часов.':r.status==='MISS'?'Цель +10% от исходной цены отчёта не достигнута за четыре часа по пригодным данным.':'Исход неизвестен: данных недостаточно для честного вывода.');
+     lines.push('Максимальное снижение от исходной цены за всё окно: '+(r.coverage?.complete===true&&drawdown(r.drawdown_total_pct)?percent(r.drawdown_total_pct)+'%':'неизвестно')+'.');
+     if(r.status==='HIT')lines.push('Снижение до достижения цели: '+(validTime(r.hit_ts)&&!(r.reasons??[]).some(x=>['PRE_HIT_COVERAGE_INCOMPLETE','INTRABAR_FIRST_HIT_TIME_AND_ORDER_UNKNOWN'].includes(x))&&drawdown(r.drawdown_before_hit_pct)?percent(r.drawdown_before_hit_pct)+'%':'неизвестно')+'.');
+-    const s=r.scenario_outcome;
++    // readSavedOutcome verifies both digests. Only display the matching revision.
++    const rev=view.path_revision;
++    const revised=rev?.schema==='PUMP_SETTLED_OUTCOME_PATH_V1'&&rev.analysis_key===view.analysis_key&&
++      rev.signal_id===o.signal_id&&rev.baseline_status===r.status&&validTime(rev.observed_ts)&&
++      validTime(view.observed_ts)&&rev.observed_ts<=view.observed_ts&&
++      rev.scenario?.status==='PRICE_SCENARIO_ONLY'&&rev.scenario.price_evidence?.version===OUTCOME_PATH_VERSION;
++    const s=revised?rev.scenario:r.scenario_outcome;
+     if(s?.status==='PRICE_SCENARIO_ONLY'){
+       const evidence=s.price_evidence?.version===OUTCOME_PATH_VERSION?s.price_evidence:null;
+       const contact=evidence?(evidence.entry_confirmed===true?'цена во входной области подтверждена':
