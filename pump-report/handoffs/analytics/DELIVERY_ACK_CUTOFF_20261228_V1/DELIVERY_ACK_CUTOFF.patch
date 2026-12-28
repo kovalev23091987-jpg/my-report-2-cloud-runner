@@ -1,0 +1,64 @@
+--- a/pump-report/handoffs/root/LEARN_ROOT_20261221_V1/ledger.py
++++ b/pump-report/handoffs/root/LEARN_ROOT_20261221_V1/ledger.py
+@@ -114,7 +114,8 @@
+     delivery=verify_delivery_link(f,when) if s['mode']=='OBSERVED' else None
+     cut=f['cut']
+     wave=digest([f['market']['asset'],f['wave']])
+-    require(cut==when and f['event']==cut//MINUTE*MINUTE and cut<f['expires']
++    require(f['event']<=f['received']<=f['known']<=cut<=when, 'DECISION_CUTOFF')
++    require(f['event']==cut//MINUTE*MINUTE and cut<f['expires']
+             and f['mode'] in ('AUTO','MANUAL') and f['eligible'] is True, 'STALE_CUT')
+     # Price used only for the opening gap; it is not a regressor.
+     p=f['price']
+--- a/pump-report/handoffs/root/LEARN_ROOT_20261221_V1/test_delivery_binding.py
++++ b/pump-report/handoffs/root/LEARN_ROOT_20261221_V1/test_delivery_binding.py
+@@ -1,6 +1,7 @@
+ """Synthetic-only checks for linking a learning fact to its delivered card."""
+ import copy
+ import unittest
++from unittest.mock import patch
+ 
+ from ledger import blank, capture, digest, verify_delivery_link
+ from test_pipeline import T, market
+@@ -45,6 +46,41 @@
+                 with self.assertRaisesRegex(ValueError, reason):
+                     verify_delivery_link(altered, T + 300)
+ 
++    def test_observed_capture_separates_decision_cut_from_post_cut_ack(self):
++        fact = copy.deepcopy(market(7)['fact'])
++        fact.update(origin='OBSERVED', mode='AUTO', run_id='run-observed-7',
++                    source_value_json_sha256='b' * 64)
++        fact['delivery_link'] = dict(
++            state='SENT', mode='AUTO', run_purpose='PRODUCTION', run_id=fact['run_id'],
++            analysis_key=fact['original_key'], instrument_id=fact['market']['instrument'],
++            analysis_ts=fact['cut'], card_id='card-observed-7', message_id='message-observed-7',
++            text_hash='a' * 64, recipient='recipient-sim', send_started_ts=T + 100,
++            ack_received_ts=T + 200, saved_delivery_json_sha256='c' * 64,
++            source_value_json_sha256=fact['source_value_json_sha256'])
++        item = {'fact': fact, 'sha256': digest(fact)}
++        state = blank('OBSERVED')
++
++        with patch('fit_bridge.convert', return_value={'original_key': fact['original_key']}):
++            capture(state, item, T + 300)
++
++        self.assertEqual(len(state['snapshots']), 1)
++        captured = next(iter(state['snapshots'].values()))
++        self.assertEqual(captured['cut'], T)
++        self.assertEqual(captured['p0'], '107')
++        self.assertEqual(captured['delivery_link']['ack_received_ts'], T + 200)
++
++        late_source = copy.deepcopy(item)
++        late_source['fact']['known'] = T + 1
++        late_source['sha256'] = digest(late_source['fact'])
++        with self.assertRaisesRegex(ValueError, 'DECISION_CUTOFF'):
++            capture(blank('OBSERVED'), late_source, T + 300)
++
++        late_ack = copy.deepcopy(item)
++        late_ack['fact']['delivery_link']['ack_received_ts'] = T + 301
++        late_ack['sha256'] = digest(late_ack['fact'])
++        with self.assertRaisesRegex(ValueError, 'DELIVERY_CLOCK'):
++            capture(blank('OBSERVED'), late_ack, T + 300)
++
+     def test_observed_capture_requires_delivery_link_before_mutation(self):
+         fact = copy.deepcopy(market(1)['fact'])
+         fact['origin'] = 'OBSERVED'

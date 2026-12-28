@@ -1,0 +1,41 @@
+{
+  "schema": "DELIVERY_ACK_CUTOFF_AFFECTED_TESTS_V1",
+  "baseline_root_commit": "9155a51558c366492186ccbdef678bd1b7b4d9f0",
+  "baseline_files": {
+    "ledger.py": "82945af81f9566388c818af21701d0e2f75b909c",
+    "archive.py": "bcb8097d96a4194064ad539b0f696f0a43dcd625",
+    "test_delivery_binding.py": "951e105d867c10cdedb384232c6a65eedb5eda88",
+    "test_pipeline.py": "0eb6876ea44e7d6a096fb0a7d48078ae4ffbbadd",
+    "common.py": "0ab156cc6c43f2d48acf42c5287e0a051609bea9",
+    "fit_bridge.py": "4e2cbf2f519909fcccbe4b9ac70530ef9e091953"
+  },
+  "patch": "DELIVERY_ACK_CUTOFF.patch",
+  "patch_sha256": "909d2c7fbb0cf37cd5da9194c30d8815575654f34fa00af0a30f686b32972687",
+  "runtime": "Python 3.9",
+  "baseline_reproduction": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_delivery_binding.DeliveryBinding.test_observed_capture_separates_decision_cut_from_post_cut_ack",
+    "result": "EXPECTED_FAIL",
+    "first_error": "STALE_CUT",
+    "scenario": "cut=T, send=T+100, ack=T+200, processing/batch as_of=T+300"
+  },
+  "after_patch": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_delivery_binding",
+    "result": "PASS",
+    "tests": 3,
+    "passed": 3,
+    "failed": 0,
+    "duration_seconds": 0.005
+  },
+  "new_case": {
+    "positive": "A real-shaped synthetic SENT link with analysis cut T, send/ACK after T and processing by T+300 is accepted; saved snapshot cut and P0 remain T and 107.",
+    "negative_source_clock": "known=T+1 is rejected with DECISION_CUTOFF despite being before processing time.",
+    "negative_ack_clock": "ack=T+301 is rejected with DELIVERY_CLOCK when processing is T+300.",
+    "converter": "fit_bridge.convert is mocked only in this focused test to isolate capture time guards; no model fit or prediction runs."
+  },
+  "patch_check": {
+    "command": "patch -p1 --dry-run < ../output/DELIVERY_ACK_CUTOFF.patch",
+    "result": "PASS; both exact target files apply cleanly to the pinned source copies"
+  },
+  "io": {"provider_http": 0, "market_rpc": 0, "d1": 0, "telegram": 0, "deploy": 0},
+  "scope_limit": "Synthetic local guard test only. Does not authenticate a real ACK, authorize observed batches, or enable model/trading/publication; root process gate remains unchanged."
+}
