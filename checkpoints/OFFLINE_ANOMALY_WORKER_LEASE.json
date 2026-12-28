@@ -1,6 +1,6 @@
 {
   "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_V1",
-  "status": "OWNED",
+  "status": "RELEASED",
   "owner": "CODEX:OFFLINE_ANOMALIES:1798468912349",
   "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
   "acquired_ts": 1798468912349,
@@ -12,7 +12,7 @@
   "expected_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
   "coordinator_owner": "CODEX:PUMP_OUTCOME_STATS_20261228:1798468378248",
   "coordinator_expires_ts": 1798473478248,
-  "released": false,
+  "released": true,
   "scope": {
     "prefix": "pump-report/handoffs/analytics/outcome-path-display-20261228-v1/",
     "task": "Integrate the root settled outcome path display fix in an ANA-owned isolated offline stage based on the verified root candidate; check existing callers and size limits; run one affected offline group only. No shared runtime, main product install, Worker release, D1, Cloudflare, market/provider, Telegram, trading, or additional suites.",
@@ -71,5 +71,8 @@
     "owner": "CODEX:OFFLINE_ANOMALIES:1797869347863",
     "commit": "f42810e6fb7ab1c637dca73926bed5d66312d351",
     "status": "RELEASED"
-  }
+  },
+  "released_ts": 1798469709000,
+  "result": "ANA_OUTCOME_PATH_DISPLAY_AFFECTED_PASS",
+  "handoff_sha256": "576d60fb81b3bc02ab4adda0f0bbadbda5d44d1473ead798860ee1a179cee962"
 }
