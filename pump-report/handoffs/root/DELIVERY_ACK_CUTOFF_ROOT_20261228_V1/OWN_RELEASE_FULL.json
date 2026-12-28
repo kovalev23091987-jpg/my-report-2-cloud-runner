@@ -1,0 +1,81 @@
+{
+  "schema": "ROOT_OFFLINE_LEASE_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL",
+  "full": true,
+  "owner": "CODEX:ROOT_DELIVERY_ACK_CUTOFF_20261228:1798482705863",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "scope": "ROOT offline integration and focused acceptance of the ANA delivery ACK/cutoff patch for the frozen learning diagnostic only; no production wiring, observed learning admission, model influence on reports, or external IO.",
+  "branch": "refs/heads/leases/report2-root-delivery-ack-cutoff-20261228-1798482705863",
+  "acquire_commit": "f701fcdca824718d142f4a911f30ec3beedca339",
+  "code_commit": "14ee7e938098578b1d33018ede601b23c02bb2ad",
+  "code_tree": "4b57942a8b505caa4d09887b11aa8ee847aa299f",
+  "code_commit_parent": "f701fcdca824718d142f4a911f30ec3beedca339",
+  "main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "main_at_pre_release_readback": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "all24_named_main_guard_match": true,
+  "pre_release_main_ref_readback": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "acquired_ts": 1798482705863,
+  "expires_ts": 1798486905863,
+  "released_at_utc": "2026-12-28T18:39:05.003854Z",
+  "files": {
+    "ledger.py": {
+      "path": "pump-report/handoffs/root/LEARN_ROOT_20261221_V1/ledger.py",
+      "sha256": "462e84f22185438ae4f74963ceb0a812d048b0421469e3df285d3b942811d49a",
+      "git_blob_sha": "27304f24b539cab8fe0020d7cfb679cede27417a"
+    },
+    "test_delivery_binding.py": {
+      "path": "pump-report/handoffs/root/LEARN_ROOT_20261221_V1/test_delivery_binding.py",
+      "sha256": "c4d07b1811932be33c9db08e4efa87f6363b1aca37391b8f3ee85b5914464ed9",
+      "git_blob_sha": "131ac71fe57fee343a1b6221830a8747c00f897d"
+    },
+    "AFFECTED_TEST_RESULT.json": {
+      "path": "pump-report/handoffs/root/DELIVERY_ACK_CUTOFF_ROOT_20261228_V1/AFFECTED_TEST_RESULT.json",
+      "sha256": "335f14f535d1498f455f806e13740bfb79497a6d804285e316a2014dd0d835b3",
+      "git_blob_sha": "e40e868955fea3cfe4d7564176f2f5bfa206bf35"
+    },
+    "HANDOFF.json": {
+      "path": "pump-report/handoffs/root/DELIVERY_ACK_CUTOFF_ROOT_20261228_V1/HANDOFF.json",
+      "sha256": "922df0ba8195f9678e2816252f7f5d9848f4828706551577ae025bb94e146096",
+      "git_blob_sha": "e5d9a11b1052cb3c402b73e7d7c231caa240914f"
+    },
+    "UPSTREAM_ANA_PATCH.patch": {
+      "path": "pump-report/handoffs/root/DELIVERY_ACK_CUTOFF_ROOT_20261228_V1/UPSTREAM_ANA_PATCH.patch",
+      "sha256": "909d2c7fbb0cf37cd5da9194c30d8815575654f34fa00af0a30f686b32972687",
+      "git_blob_sha": "785ef20828d49fa27bf77ccfe5f449a3f60db290"
+    },
+    "OWN_ACQUIRE_FULL.json": {
+      "path": "pump-report/handoffs/root/DELIVERY_ACK_CUTOFF_ROOT_20261228_V1/OWN_ACQUIRE_FULL.json",
+      "git_blob_sha": "c8246d52c70ab74a8ee599e5fb5a6b91abcbdc8d"
+    }
+  },
+  "upstream_ana": {
+    "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+    "release_commit": "24d7ddce426c95b67bf985d4c0bcdeec6ec7da07",
+    "release_status": "RELEASED_FULL",
+    "handoff_sha256": "201d79afe0e40a5da1e1b456d3e91a81f8dd93690ed04525d088426a31423d8f",
+    "patch_sha256": "909d2c7fbb0cf37cd5da9194c30d8815575654f34fa00af0a30f686b32972687",
+    "focused_test": "3/3 PASS"
+  },
+  "test": {
+    "path": "pump-report/handoffs/root/DELIVERY_ACK_CUTOFF_ROOT_20261228_V1/AFFECTED_TEST_RESULT.json",
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_delivery_binding",
+    "result": "3/3 PASS",
+    "diff_check": "PASS"
+  },
+  "io": {
+    "provider": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "rpc": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  },
+  "production_wiring": false,
+  "full_readback": {
+    "required_after_release_ref_update": true,
+    "branch_ref_and_release_marker_to_be_verified": true,
+    "main_must_remain_exactly": "5b402c75df17e302697a4f7d8e2775fa4b600133"
+  },
+  "limitations": "The test only corrects decision-cut versus ACK-processing time. It does not admit observed training data, authenticate a real Telegram ACK, establish liquidation labels, or create a live liquidation map."
+}
