@@ -1,0 +1,35 @@
+{
+  "schema": "PUMP_ANALYTICS_CARD_RENDER_AFFECTED_TEST_V1",
+  "status": "PASS",
+  "base_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "scope_branch": "leases/report2-analytics-label-render-20261228-1798485352000",
+  "test": {
+    "command": "node --test tests/analytics/liquidation-display.test.mjs",
+    "passed": 4,
+    "failed": 0,
+    "cases": [
+      "WITHOUT_MAP keeps the ordinary plan and prints no map explanation or empty side",
+      "PARTIAL map with zero selected zones stays silent while retaining its diagnostics",
+      "one populated side and two selected zones show only those zones",
+      "four supplied zones per side render and trade sample text is hidden without mutating evidence"
+    ]
+  },
+  "checks": {
+    "ordinary_plan_kept_without_map": true,
+    "empty_and_partial_map_explanations_hidden": true,
+    "only_populated_sides_rendered": true,
+    "up_to_four_supplied_rows_rendered_per_side": true,
+    "trade_findings_and_context_unchanged": true,
+    "not_a_selection_or_publication_qualification_test": true
+  },
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "rpc": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  }
+}
