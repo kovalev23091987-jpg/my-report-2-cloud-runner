@@ -1,0 +1,82 @@
+{
+  "schema": "LEARN_DIAGNOSTIC_V1",
+  "created_ms": 1797862179447,
+  "git_main": "798fb943b23ba469f5e4649cf4c16dadefd511c2",
+  "tasks": {
+    "T01": "ROOT inputs/decision provenance",
+    "T02": "SOURCE",
+    "T03": "ANALYTICS",
+    "T04": "ROOT maturation, snapshots, rollback",
+    "T05": "ROOT independent evaluation + ANALYTICS",
+    "T06": "ROOT integration and controls"
+  },
+  "dispatch": [
+    "01a1de6d-dd8b-7b91-8205-11de43940d91",
+    "01a1de6f-2d6f-7953-af96-c0860e1d493b"
+  ],
+  "delegated_turns": [
+    "01a298ea-a073-7e02-9d82-214a9f11a34d",
+    "01a298ea-a0c2-79b2-8e9c-b53b319e044c"
+  ],
+  "materials_sha": "f4ec33b13804d98cd52dc86e1a87fbdde125ce95b65bc869d5c35fa8a9fada8f",
+  "previous_shadow_sha": "f665ac309aba50280b59e9e0b60f9aa814f6370acbb5b84dceadbdb701fc4880",
+  "unit": "first eligible exact exchange+contract+edition+economic asset and wave+cut_ms+target+revision; repeated history quarter-hour windows development only",
+  "clock": "close<=received<=first_available<=cut<expires; feature start floor_minute(cut)-75m; target [ceil_minute(cut),ceil_minute(cut)+15m); full open to close aligned direction, +/-R0 inclusive; prior-close target separate development only",
+  "targets": [
+    "PRICE15_OPEN_V1",
+    "DELTA_OI_OBSERVED",
+    "OBSERVED_EXPOSURE",
+    "FORCED_CLOSE",
+    "TOUCH",
+    "PLAN_ACK_THEN_EXIT"
+  ],
+  "reject": [
+    "model_as_label",
+    "future",
+    "cross_venue",
+    "duplicate",
+    "no_independent_evidence",
+    "partial",
+    "unit_mismatch"
+  ],
+  "design": {
+    "training": "2027-01-02/2027-01-15",
+    "calibration": "2027-01-17/2027-01-23",
+    "test": "2027-01-25/2027-02-28",
+    "timezone": "Europe/Moscow; dates inclusive; whole occupied interval inside one fold",
+    "embargo_ms": 14400000,
+    "cohorts": [
+      "held out economic identities absent in train+calibration",
+      "later observations of known assets"
+    ],
+    "regimes": [
+      "first/recurrent",
+      "liquidity",
+      "listing age",
+      "impulse in R0",
+      "UNKNOWN kept"
+    ],
+    "forbidden": [
+      "435:443",
+      "IDOL",
+      "any artificial",
+      "any December or overlapping prior shadow",
+      "unverified economic alias"
+    ],
+    "control": "M1",
+    "challenger": "M1_PLUS",
+    "arguments": [
+      "abs(delta15)/R0",
+      "ln(V15/(3*median(V5_bg)))*(1-efficiency)"
+    ],
+    "missing_volume": "score M1 on both; count abstention",
+    "calibration_method": "frozen raw probabilities, calibration diagnostic only, no refitting",
+    "train": "400 steps 0.15 penalty .1 standardized on training only clip +/-4, equal economic identities and waves within identity",
+    "metric": "unhalved macro Brier, delta challenger minus control. Include unavailable rows; same coverage. Show calibration, harmful and helped, worst, drop best, per-asset/day. Independent two-way resampling of assets and days, 95% paired interval when >=20 clusters of each, else null.",
+    "promotion": "No promotion; interval must exclude zero in right direction, adequate coverage and retention, additional independent validation needed. No optional stopping.",
+    "limits": "Local offline only. No added live reads or writes. Must fit existing limits including 65536 bytes, 48 fields; independent IO approval required for any live path. No new schedule."
+  },
+  "current": "INCONCLUSIVE",
+  "operational": false,
+  "automatic_promotion": false
+}

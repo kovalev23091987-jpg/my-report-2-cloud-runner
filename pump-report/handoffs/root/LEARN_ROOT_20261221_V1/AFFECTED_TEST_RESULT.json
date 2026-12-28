@@ -1,0 +1,35 @@
+{
+  "schema": "ROOT_AFFECTED_TEST_RESULT_V1",
+  "scope": "offline structural delivery-link guard for learning facts; no production wiring",
+  "command": "python3 -B -m unittest -v test_delivery_binding",
+  "tests": [
+    {
+      "name": "test_exact_delivery_link_and_rejections",
+      "result": "PASS"
+    },
+    {
+      "name": "test_observed_capture_requires_delivery_link_before_mutation",
+      "result": "PASS"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.002
+  },
+  "inputs": "synthetic identifiers and timestamps only",
+  "io": {
+    "provider": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "rpc": 0,
+    "telegram": 0,
+    "deploy": 0
+  },
+  "file_sha256": {
+    "archive.py": "188a2abf9e6a085ff4a76ebc8522afcc10295410866f1d203afd51b71eaf20c8",
+    "ledger.py": "76750cad2d7703df6fc9c4291808c4a35fbc525b2ea2044eaba24fdd69681cbd",
+    "test_delivery_binding.py": "d9a25bf370a54721bcd8e6a62f4075a55fb738a09f60979bb141a82d3d7679b6"
+  }
+}

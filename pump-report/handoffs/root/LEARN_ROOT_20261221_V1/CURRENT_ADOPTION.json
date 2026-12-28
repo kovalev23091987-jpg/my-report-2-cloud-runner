@@ -1,0 +1,52 @@
+{
+  "schema": "ROOT_LEARNING_DIAGNOSTIC_CURRENT_ADOPTION_V1",
+  "as_of": "2026-12-28",
+  "authority": {
+    "main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "tree": "a70183db0a8ec18635b108143ecc68a20ab4424b",
+    "all24_equal": true,
+    "all4_equal": true,
+    "lease_ref": "refs/heads/leases/report2-root-learning-diagnostic-20261228-1798478679917",
+    "lease_commit": "2b6b98d695f838415a5ed40eaa0ac32a2d21d75d",
+    "lease_expires_ts": 1798483479917,
+    "scope": "ROOT offline implementation and acceptance of the T01 frozen-input diagnostic contract and T04 delayed-answer/replay/rollback path for learning-v1; one meaningful affected test group. No production wiring, model influence on reports, data/provider/D1/RPC/Telegram/deploy or trading IO."
+  },
+  "adoption": {
+    "historical_bundle": "HANDOFF.json and its listed source files are preserved as copied inputs; historical records were not rewritten",
+    "changed_files": {
+      "archive.py": "188a2abf9e6a085ff4a76ebc8522afcc10295410866f1d203afd51b71eaf20c8",
+      "ledger.py": "76750cad2d7703df6fc9c4291808c4a35fbc525b2ea2044eaba24fdd69681cbd",
+      "test_delivery_binding.py": "d9a25bf370a54721bcd8e6a62f4075a55fb738a09f60979bb141a82d3d7679b6",
+      "AFFECTED_TEST_RESULT.json": "0200c8e8b31137efb44698fc8689e5d99deeb5053db38e78551b72ebf5b046b3"
+    },
+    "behavior": "OBSERVED capture requires a structural SENT/AUTO/PRODUCTION link bound to run_id, analysis_key, instrument, analysis timestamp and source value_json SHA; accepted capsule retains this link",
+    "test_result": "AFFECTED_TEST_RESULT.json",
+    "production_wiring": false,
+    "model_influence_on_report": false,
+    "observed_training_admitted": false,
+    "live_liquidation_zones_added": false
+  },
+  "current_liquidation_route_static_read": {
+    "pinned_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "ready_candidate_calls_getLiquidations": true,
+    "provider_request_occurs_without_route": false,
+    "all_550_nonexcluded_registry_entries_have_empty_routes": true,
+    "current_map_state": "NOT_CHECKED / NO_VERIFIED_LIQUIDATION_ROUTE",
+    "provider_io": 0,
+    "implication": "The code reaches map evaluation for primary-ready candidates, but no configured route exists to request or calculate a map."
+  },
+  "limitations_and_next": [
+    "This package is an offline guard for future diagnostic learning; it is not a liquidation estimator and is not in the live worker.",
+    "The learning pipeline still rejects OBSERVED batches with NO_APPROVED_OBSERVED_BATCH.",
+    "A real future-zone route needs verified inputs, rights, route-specific admission and budget proof; no provider request or deployment is included.",
+    "ANA geometry work was still in acceptance/release when this note was written; consume it only after its full handoff/readback."
+  ],
+  "io": {
+    "provider": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "rpc": 0,
+    "telegram": 0,
+    "deploy": 0
+  }
+}
