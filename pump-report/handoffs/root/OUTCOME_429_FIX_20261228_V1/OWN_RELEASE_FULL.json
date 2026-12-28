@@ -1,0 +1,62 @@
+{
+  "schema": "PUMP_ROOT_OWN_RELEASE_FULL_V1",
+  "lease_owner": "CODEX:PUMP_ROOT_OUTCOME_429_FIX_20261228:1798473600000",
+  "branch": "leases/report2-root-outcome-429-20261228-1798473600000",
+  "released_ts": 1798475193000,
+  "expires_ts": 1798476300000,
+  "timely_release": true,
+  "FULL_before_expiry": true,
+  "minimum_FULL_margin_ms": 300000,
+  "expected_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "current_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "current_main_tree": "a70183db0a8ec18635b108143ecc68a20ab4424b",
+  "full_authority_reused": {
+    "acquisition_marker_blob": "eb5516862d60efa274e122a382b580a848083809",
+    "all24_equal": true,
+    "all4_equal": true,
+    "reused_immutable_proof_blob": "d4933f68b47759cfda4d0626b76dc60c0999b7b6",
+    "prior_local_fresh_authority_sha256": "28616e6a4f5108d6f39a3d689841dd081aa92d889680ec4d42ef61a8f51363d1"
+  },
+  "implementation_and_validation_commit": "66c76d7855a1afeb59aa0dee933ba35852c0561c",
+  "actual_ref_match_before_release": true,
+  "files": {
+    "pump-report/runtime/runner.mjs": {
+      "git_blob_sha": "752058c36be1beb0c8aec5e5f8663541351fbdd9",
+      "sha256": "9faa4638574c39a04ec7f6e1dcc28562ad1dd01e3a4caa771afa2073f24ad6aa"
+    },
+    "pump-report/tests/runtime/runner.test.mjs": {
+      "git_blob_sha": "5df40bc0a23cd45bd3a2fcfc4ec08a2750b82ef8",
+      "sha256": "1767d5e8d5491c48db2732e802e787d8b7d5afff7d471d5c85dea4aec5faade4"
+    },
+    "pump-report/handoffs/root/OUTCOME_429_FIX_20261228_V1/HANDOFF.json": {
+      "git_blob_sha": "577d9a4dccc1a32f9563e0dd1ee4847899927b66"
+    },
+    "pump-report/handoffs/root/OUTCOME_429_FIX_20261228_V1/HANDOFF_RU.md": {
+      "git_blob_sha": "3efa71890bcc9aef574bff29d15dc3f57bbf98ef"
+    },
+    "pump-report/handoffs/root/OUTCOME_429_FIX_20261228_V1/VALIDATION.json": {
+      "git_blob_sha": "5d59cabae707f15ac1d48cf091f90411d2be1855"
+    }
+  },
+  "tests": {
+    "command": "node --test tests/runtime/runner.test.mjs",
+    "node": "v24.24.0",
+    "passed": 7,
+    "failed": 0,
+    "baseline_unrelated_failures_fixed_in_test_assertions": 2
+  },
+  "reviews": {
+    "sources": "PASS_READ_ONLY",
+    "analytics": "PASS_READ_ONLY"
+  },
+  "external_io": {
+    "provider_http": 0,
+    "native_d1": 0,
+    "rpc": 0,
+    "telegram": 0,
+    "deploy": 0
+  },
+  "runtime_activation": false,
+  "statistics_read_status": "UNKNOWN_NO_D1_ROWS_READ; fresh budget control returned HTTP 401 before SQL; do not claim zero outcomes",
+  "preservation": "No worker install/settings/crons/pointers, budgets, reserves, unknowns, owner deferrals or old report changed."
+}
