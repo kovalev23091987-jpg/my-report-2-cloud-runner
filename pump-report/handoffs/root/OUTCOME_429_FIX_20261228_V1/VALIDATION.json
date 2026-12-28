@@ -1,0 +1,24 @@
+{
+  "schema": "PUMP_OUTCOME_429_REPAIR_VALIDATION_V1",
+  "branch": "leases/report2-root-outcome-429-20261228-1798473600000",
+  "implementation_commit": "e41b34a09abe96843ab4d334f164dbc27dd42825",
+  "base_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "source_review": "PASS_READ_ONLY",
+  "analytics_review": "PASS_READ_ONLY",
+  "test_command": "node --test tests/runtime/runner.test.mjs",
+  "test_result": {
+    "total": 7,
+    "pass": 7,
+    "fail": 0,
+    "node": "v24.24.0"
+  },
+  "production_status": "NOT_DEPLOYED_NOT_ACTIVATED",
+  "external_io": {
+    "provider_http": 0,
+    "d1": 0,
+    "rpc": 0,
+    "telegram": 0,
+    "deploy": 0
+  },
+  "baseline_note": "Before test-only assertion updates, the current-main runner test file had two stale work-queue assertions and failed 2/6; assertions now check the current derived indexes. No runtime behavior changed for those cases."
+}

@@ -1,0 +1,68 @@
+{
+  "schema": "PUMP_OUTCOME_429_REPAIR_HANDOFF_V1",
+  "status": "LOCAL_TESTS_PASS_BRANCH_ONLY_NOT_DEPLOYED",
+  "project": "pump-report v2",
+  "branch": "leases/report2-root-outcome-429-20261228-1798473600000",
+  "implementation_commit": "e41b34a09abe96843ab4d334f164dbc27dd42825",
+  "base_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "files": {
+    "pump-report/runtime/runner.mjs": {
+      "git_blob_sha": "752058c36be1beb0c8aec5e5f8663541351fbdd9",
+      "sha256": "9faa4638574c39a04ec7f6e1dcc28562ad1dd01e3a4caa771afa2073f24ad6aa"
+    },
+    "pump-report/tests/runtime/runner.test.mjs": {
+      "git_blob_sha": "5df40bc0a23cd45bd3a2fcfc4ec08a2750b82ef8",
+      "sha256": "1767d5e8d5491c48db2732e802e787d8b7d5afff7d471d5c85dea4aec5faade4"
+    }
+  },
+  "defect": {
+    "source_path": "pump-report/sources/index.mjs",
+    "source_git_blob_sha": "46321e517136d72619d0f502e9eeaf6d04934949",
+    "observed_mapping": "HTTP 429 -> SOURCE_RATE_LIMITED; failed() returns NOT_CHECKED fact with the original receipt_id as evidence_ref.",
+    "prior_runner_behavior": "RATE_LIMIT was missing from the defer classifier, so the evaluator received an empty candle list and could persist UNKNOWN.",
+    "affected_historical_deliveries": "Not established. No D1 outcome rows were read."
+  },
+  "fix": {
+    "classification": "RATE_LIMIT is now a deferred-history condition.",
+    "result": "DEFERRED keeps the exact source reason and source_receipt_id; the evaluator, outcome write, and work completion do not run.",
+    "retry": "No retry was added. The existing broker budget and backoff remain unchanged."
+  },
+  "verification": {
+    "runtime": "Node v24.24.0",
+    "command": "node --test tests/runtime/runner.test.mjs",
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "local_only": true,
+    "artificial_rate_limit_case": "coverage.evidence_ref=null; facts.candles.evidence_ref contains the original receipt; one history call, zero evaluator calls, no pump:outcome row, work item remains active.",
+    "scope": "Temporary local copy. Runner and test blobs matched this branch; current-main imports and the store module matched pinned current-main Git blobs."
+  },
+  "independent_reviews": {
+    "sources": "Confirmed source receipt fallback is covered by the final fixture; no tests or writes performed by reviewer.",
+    "analytics": "Confirmed maturity is not an observed outcome; all 13 windows matured but actual D1 marks remain unknown after HTTP 401 before SQL."
+  },
+  "accumulated_statistics": {
+    "deliveries": 13,
+    "contracts": 11,
+    "utc_days": 4,
+    "last_window_end": "2026-12-22T13:03:15.573Z",
+    "windows_matured_as_of": "2026-12-28",
+    "confirmed_hit_miss_in_saved_local_artifacts": 0,
+    "actual_d1_outcome_count": "UNKNOWN_NOT_READ",
+    "dependency_components": 2,
+    "caveats": [
+      "Maturity proves the observation period ended, not HIT or MISS.",
+      "HTTP 401 happened before SQL; the count is not zero.",
+      "No proof this 429 path affected these 13 deliveries.",
+      "Signal 447 lacks a delivery-receipt SHA."
+    ]
+  },
+  "external_io": {
+    "provider_http": 0,
+    "d1": 0,
+    "rpc": 0,
+    "telegram": 0,
+    "deploy": 0
+  },
+  "next_gate": "Obtain a fresh positive bounded D1 read admission and successful control-plane read. Then run the existing exact-PK outcome SELECT plan; only report actual D1 rows after the query."
+}
