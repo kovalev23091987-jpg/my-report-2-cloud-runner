@@ -1,0 +1,75 @@
+{
+  "schema": "LEARN_T03_T05_HANDOFF_V1",
+  "recorded_at_utc": "2026-12-28T15:51:18Z",
+  "status": "COMPLETE_DIAGNOSTIC_HANDOFF; NO_PRODUCTION_ACTIVATION",
+  "scope": {
+    "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+    "base_main_sha": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "branch": "leases/report2-ana-learn-t03-t05-20261228-1798472424000",
+    "acquisition_commit": "1da57a16dc3b58e2d7f1df33a12b55d8d0d884fd",
+    "allowed_path_prefix": "pump-report/handoffs/analytics/LEARN_T03_T05_20261228_V1/",
+    "code_changed": false,
+    "tests_added_or_run": 0,
+    "new_input_reads": false,
+    "external_io": {
+      "provider": 0,
+      "d1_read": 0,
+      "d1_write": 0,
+      "rpc": 0,
+      "telegram": 0,
+      "deploy": 0
+    }
+  },
+  "outputs": [
+    {
+      "path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261228_V1/T03_T05_RESULT.json",
+      "sha256": "f7f3314ac5d642610b4ff2802d4f4c7bd406de9c3c4c7efc4bb762fae99f829f",
+      "role": "Consolidated T-03 and ANA T-05 result"
+    },
+    {
+      "path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261228_V1/T05_FROZEN_PLAN.json",
+      "sha256": "b6e5cbc69efe93d37a0375df280d3fb18c0a9fd6c03068764804bf8056f5cbaf",
+      "role": "Pointer freeze of the existing preregistered T-05 protocol"
+    }
+  ],
+  "t03_conclusion": {
+    "state": "development diagnostic only",
+    "price_response_model": "Existing M1 and M1_VOLUME_EFF metrics retained; no prospective independent evaluation.",
+    "oi": "INCONCLUSIVE: no qualified pairs; source proves OI was not requested, not zero or provider failure.",
+    "h": "UNKNOWN on all nine; publishable=false; threshold, mass, size, class, forced volume null. Opposite-margin same-tape robustness remains unestablished."
+  },
+  "t05_conclusion": {
+    "state": "INCONCLUSIVE",
+    "protocol": "Frozen pointer preserves the existing REGISTER splits and protected prior-shadow hash.",
+    "independent_prospective_rows": 0,
+    "verified_forced_liquidation_labels": 0,
+    "qualified_oi_pairs": 0,
+    "coverage_denominator_known": false,
+    "error_estimates": null,
+    "confidence_intervals": null,
+    "activation_allowed": false
+  },
+  "source_cause": {
+    "status": "NOT_CHECKED / OPTIONAL_KIND_NOT_REQUESTED",
+    "requested_kinds": [
+      "trades",
+      "funding"
+    ],
+    "omitted_kind": "open_interest",
+    "implication": "No OI HTTP occurred. Do not infer zero OI or a source failure, and do not change the request selection without separate admission and qualification."
+  },
+  "prior_evidence": {
+    "analytics_handoff_sha256": "dd8c47833a7ef99e7185c0dc4b1230da615b2d437ae4a63b55937cbca18af010",
+    "metrics_sha256": "7c37a2b4ad814913bc29ca46eed44f62ec83c02d86fada7d775f534c7d1a421d",
+    "source_rows_sha256": "3731e5e0c113b2b57d9819cba2c7aa1241e97dbb8da68b49a4451bfc89164ab7",
+    "root_register_sha256": "49d8719d9ec20a6f10f59f4e176f766512153678f346f207f296594a967dfd36",
+    "existing_test_log_sha256": "1ac1f87f9459837aa363e72db4ff401d8bda1d603e87c584584ad701a5f07600",
+    "existing_test_log_was_rerun": false
+  },
+  "release": {
+    "marker_path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261228_V1/OWN_ACQUIRE_FULL.json",
+    "marker_expected_status": "RELEASED",
+    "method": "Final scoped commit will mark the own lease released. Post-update FULL readback will compare branch head, marker, and all three output files.",
+    "no_main_update": true
+  }
+}

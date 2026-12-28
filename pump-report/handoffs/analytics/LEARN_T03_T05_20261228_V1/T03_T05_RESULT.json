@@ -1,0 +1,177 @@
+{
+  "schema": "LEARN_T03_T05_RESULT_V1",
+  "recorded_at_utc": "2026-12-28T15:49:12Z",
+  "status": {
+    "t03": "DIAGNOSTIC_ONLY; OI AND H RESULTS INCONCLUSIVE",
+    "t05": "PREREGISTERED_PLAN_FROZEN; NO_NEW_INDEPENDENT_OUTCOMES"
+  },
+  "authority": {
+    "main_sha": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "own_branch": "leases/report2-ana-learn-t03-t05-20261228-1798472424000",
+    "acquisition_commit": "1da57a16dc3b58e2d7f1df33a12b55d8d0d884fd",
+    "scope": "ANA handoffs/analytics/LEARN_T03_T05_20261228_V1 only"
+  },
+  "evidence": {
+    "specification": {
+      "path": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/outputs/pump-audit-20261221/learning-v1/spec.md",
+      "sha256": "9e7df64113ad4a1a06d92cda1d193716c0119da7ab6ebb872f474785a6b06052"
+    },
+    "training_rules": {
+      "path": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/outputs/pump-audit-20261221/learning-v1/TRAINING_RU.md",
+      "sha256": "78d2ca58a30623ff281eccdde1a6415404d20d4e71406e1bfa8db2fc66fd24ec"
+    },
+    "evidence_rules": {
+      "path": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/outputs/pump-audit-20261221/learning-v1/EVIDENCE_RU.md",
+      "sha256": "0cebf82324ee7bf6af241b6f8c495e54859035b594b200dc659d68975a1b57f7"
+    },
+    "prior_analytics_handoff": {
+      "path": "pump-report/handoffs/analytics/LEARN_ANALYTICS_20261221_V1/HANDOFF.json",
+      "sha256": "dd8c47833a7ef99e7185c0dc4b1230da615b2d437ae4a63b55937cbca18af010"
+    },
+    "prior_analytics_module": {
+      "path": "pump-report/handoffs/analytics/LEARN_ANALYTICS_20261221_V1/learn.py",
+      "sha256": "30efe3a20fbb93ab50c6fa84a7fb98118e7188ed9295cb749f6eb4c9817afcf5"
+    },
+    "prior_metrics": {
+      "path": "pump-report/handoffs/analytics/LEARN_ANALYTICS_20261221_V1/METRICS.json",
+      "sha256": "7c37a2b4ad814913bc29ca46eed44f62ec83c02d86fada7d775f534c7d1a421d"
+    },
+    "source_rows": {
+      "path": "pump-report/handoffs/sources/LEARN_SOURCE_20261221_V1/SOURCE_ROWS.json",
+      "sha256": "3731e5e0c113b2b57d9819cba2c7aa1241e97dbb8da68b49a4451bfc89164ab7"
+    },
+    "source_handoff": {
+      "path": "pump-report/handoffs/sources/LEARN_SOURCE_20261221_V1/HANDOFF.json",
+      "sha256": "716b6c3885a80ccb3eef614106b0e26133714f8d706a2a7fa3155bc392247b4c"
+    },
+    "t05_register": {
+      "path": "pump-report/handoffs/root/LEARN_ROOT_20261221_V1/REGISTER.json",
+      "sha256": "49d8719d9ec20a6f10f59f4e176f766512153678f346f207f296594a967dfd36"
+    },
+    "prior_accepted_test_log": {
+      "path": "pump-report/handoffs/analytics/LEARN_ANALYTICS_20261221_V1/FINAL_TESTS.log",
+      "sha256": "1ac1f87f9459837aa363e72db4ff401d8bda1d603e87c584584ad701a5f07600",
+      "status": "historical accepted evidence; not rerun in this package"
+    }
+  },
+  "t03": {
+    "learning_entrypoint": "Existing learn.py fit/predict API; retained unchanged.",
+    "evidence_population": {
+      "saved_signals": 9,
+      "distinct_contracts": 8,
+      "first_available_ms_proven": 0,
+      "minute_alignment": {
+        "CYS": "304/305 minutes",
+        "POWER": "304/305 minutes",
+        "mismatched_edge": "one 60-second boundary"
+      },
+      "development_price_response_windows": {
+        "training": 43,
+        "evaluation": 71,
+        "actual_liquidation_labels": 0,
+        "independent_mass_labels": 0,
+        "prospective_independent_windows": 0
+      }
+    },
+    "price_response_model": {
+      "purpose": "development comparison only; not a liquidation-event model",
+      "evaluation_windows": 71,
+      "assets": 8,
+      "brier": {
+        "M1": 0.600365,
+        "M1_VOLUME_EFF": 0.597999
+      },
+      "paired_window_counts": {
+        "M1_VOLUME_EFF_helped": 40,
+        "M1_VOLUME_EFF_harmed": 31
+      },
+      "sensitivity_without_POWER": {
+        "M1_VOLUME_EFF_minus_M1_brier": 0.003953,
+        "interpretation": "degradation without POWER; no generalization claim"
+      },
+      "known_asset_holdout": {
+        "windows": 14,
+        "asset": "SKYAI",
+        "M1_brier": 0.7090606,
+        "M0_brier": 0.6959515,
+        "interpretation": "one asset/day slice; descriptive only"
+      },
+      "inference": "Development measurements do not establish prospective or cross-asset improvement."
+    },
+    "blind_oi_check": {
+      "status": "INCONCLUSIVE",
+      "qualified_pairs": 0,
+      "observed_statuses": {
+        "NOT_CHECKED": 9
+      },
+      "rejected_reason_counts": {
+        "FEATURE_BINDING_INVALID": 3,
+        "LABEL_MISSING": 6
+      },
+      "cause": "The optional request selection passes only ['trades','funding'] to getOptional; open_interest is omitted before any HTTP request. This proves not-requested status, not provider failure and not zero OI.",
+      "source_route": "A BingX V2 OI route/parser exists; route availability alone does not qualify unit, side, timing, or economic binding.",
+      "guard": "Do not change request selection or treat OI as usable without separate admission and qualification."
+    },
+    "h_diagnostic": {
+      "rows": 9,
+      "status": "UNKNOWN for all rows",
+      "publishable": false,
+      "public_threshold": null,
+      "public_mass": null,
+      "public_size": null,
+      "public_class": null,
+      "forced_volume": null,
+      "map_zones": [],
+      "independent_lower_bound": null,
+      "interpretation": "Zero may serve as a conservative internal lower bound where the qualified lower side is absent. It does not prove actual exposure is zero.",
+      "opposite_margin_same_tape_check": "NOT_ESTABLISHED",
+      "existing_coverage": "Existing HBounds evidence covers a synthetic fixed-margin short case, conditional threshold, publishable=false, and conflict/expiry/mismatch guards. It does not verify the same tape under opposite margin/distribution assumptions."
+    },
+    "execution": {
+      "new_code": false,
+      "new_tests_run": 0,
+      "provider_http": 0,
+      "d1_reads": 0,
+      "d1_writes": 0,
+      "rpc": 0,
+      "telegram": 0,
+      "deploys": 0
+    }
+  },
+  "t05": {
+    "plan_pointer": "T05_FROZEN_PLAN.json",
+    "plan_source_sha256": "49d8719d9ec20a6f10f59f4e176f766512153678f346f207f296594a967dfd36",
+    "prior_shadow_sha256": "f665ac309aba50280b59e9e0b60f9aa814f6370acbb5b84dceadbdb701fc4880",
+    "register_or_shadow_changed": false,
+    "evidence": {
+      "development_windows": 114,
+      "separate_known_asset_windows": 14,
+      "new_independent_prospective_rows": 0,
+      "verified_forced_liquidation_labels": 0,
+      "qualified_oi_pairs": 0,
+      "independently_bound_mass_targets": 0,
+      "qualified_maps": 0,
+      "coverage_denominator_known": false,
+      "errors": null,
+      "confidence_intervals": null,
+      "decision": "INCONCLUSIVE",
+      "activation_allowed": false,
+      "interpretation": "No eligible rows in this reviewed package; this is not evidence that no events occurred. The universe denominator is unknown."
+    },
+    "next_evidence_gate": "Use only future observations within the frozen folds, with event_ms, received_ms, first_available_ms, known_ms, stable instrument/wave identity, and independently qualified liquidation evidence. Keep price-response outcomes separate from forced-liquidation labels."
+  },
+  "disposition": {
+    "diff": null,
+    "tests": "No new tests run under the latest ROOT direction. Existing test log is cited as prior evidence only.",
+    "changes_to_model_or_register": false,
+    "activation": false
+  },
+  "cost": {
+    "provider_requests": 0,
+    "d1_reads": 0,
+    "d1_writes": 0,
+    "rpc_requests": 0,
+    "telegram_requests": 0,
+    "deployments": 0
+  }
+}

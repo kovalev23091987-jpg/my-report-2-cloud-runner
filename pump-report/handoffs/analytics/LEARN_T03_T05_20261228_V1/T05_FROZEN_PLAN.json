@@ -1,0 +1,69 @@
+{
+  "schema": "LEARN_T05_FROZEN_POINTER_V1",
+  "recorded_at_utc": "2026-12-28T15:49:12Z",
+  "purpose": "Separate pointer freeze of the existing preregistered prospective evaluation plan. This file does not alter REGISTER.json or SHADOW_REGISTER.",
+  "status": "FROZEN_PLAN_ONLY_NO_EVALUATION",
+  "preregistration": {
+    "source_path": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/report2-bingx-migration-20261024/pump-report/handoffs/root/LEARN_ROOT_20261221_V1/REGISTER.json",
+    "source_sha256": "49d8719d9ec20a6f10f59f4e176f766512153678f346f207f296594a967dfd36",
+    "preregistered_at_ms": 1797866163044,
+    "preregistered_at_utc": "2026-12-21T15:16:03.044Z",
+    "protected_previous_shadow_sha256": "f665ac309aba50280b59e9e0b60f9aa814f6370acbb5b84dceadbdb701fc4880",
+    "register_or_shadow_mutated": false
+  },
+  "folds": {
+    "training_msk_inclusive": [
+      "2027-01-02",
+      "2027-01-15"
+    ],
+    "calibration_msk_inclusive": [
+      "2027-01-17",
+      "2027-01-23"
+    ],
+    "test_msk_inclusive": [
+      "2027-01-25",
+      "2027-02-28"
+    ],
+    "embargo_ms": 14400000,
+    "whole_occupied_interval_in_one_fold": true
+  },
+  "cohorts": {
+    "held_out_economic_identities_absent_from_training_and_calibration": true,
+    "later_observations_of_known_assets": true,
+    "retain_unknown_regimes": true,
+    "regime_fields": [
+      "first_or_recurrent",
+      "liquidity",
+      "listing_age",
+      "impulse_in_R0"
+    ]
+  },
+  "fixed_comparison": {
+    "control": "M1",
+    "challenger": "M1_PLUS",
+    "selection_or_threshold_retuning": false,
+    "optional_stopping": false
+  },
+  "exclusions": [
+    "435:443",
+    "IDOL",
+    "artificial examples",
+    "December observations",
+    "overlapping prior shadow observations",
+    "unverified aliases"
+  ],
+  "current_evidence_state": {
+    "new_independent_prospective_rows": 0,
+    "verified_forced_liquidation_labels": 0,
+    "qualified_oi_pairs": 0,
+    "independently_bound_mass_targets": 0,
+    "qualified_maps": 0,
+    "coverage_denominator_known": false,
+    "coverage_fraction": null,
+    "error_estimates": null,
+    "confidence_intervals": null,
+    "decision": "INCONCLUSIVE",
+    "activation_allowed": false,
+    "interpretation": "Zero eligible rows in the reviewed package does not establish zero events or zero universe coverage."
+  }
+}

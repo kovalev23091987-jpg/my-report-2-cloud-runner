@@ -2,8 +2,8 @@
   "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_V1",
   "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
   "owner": "CODEX:ANA_LEARN_T03_T05_20261228:1798472424000",
-  "status": "OWNED",
-  "released": false,
+  "status": "RELEASED",
+  "released": true,
   "acquired_ts": 1798472424000,
   "expires_ts": 1798474824000,
   "working_deadline_ts": 1798474524000,
@@ -52,5 +52,23 @@
     "root_lease_expires_ts": 1798473478248,
     "main_owner_scope_compatible": true,
     "verified_ts": 1798472424000
+  },
+  "released_ts": 1798473078000,
+  "release_evidence": {
+    "handoff_path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261228_V1/HANDOFF.json",
+    "handoff_sha256": "d0834ea76c6178eb6fa7576d461dbb84c5ad43f7d2a3b51e1cf031403b364832",
+    "result_path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261228_V1/T03_T05_RESULT.json",
+    "result_sha256": "f7f3314ac5d642610b4ff2802d4f4c7bd406de9c3c4c7efc4bb762fae99f829f",
+    "t05_plan_path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261228_V1/T05_FROZEN_PLAN.json",
+    "t05_plan_sha256": "b6e5cbc69efe93d37a0375df280d3fb18c0a9fd6c03068764804bf8056f5cbaf",
+    "full_readback_required_after_ref_update": true,
+    "external_io": {
+      "provider": 0,
+      "d1_read": 0,
+      "d1_write": 0,
+      "rpc": 0,
+      "telegram": 0,
+      "deploy": 0
+    }
   }
 }
