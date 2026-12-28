@@ -40,7 +40,7 @@ test('artificial wire response reaches the real engine, immutable outbox and mat
   assert.equal(result.manual_result.delivery.state,'SENT');assert.equal(f.sent.length,1);
   assert.match(f.sent[0].text,/ликвидац/i);assert.ok(!f.calls.includes('price'),'shared overview LAST reused');
   const saved=await f.store.get('pump:card:'+result.manual_result.delivery.card_id);assert.equal(saved.text,f.sent[0].text);assert.equal(saved.receipt.message_id,'123');
-  assert.equal((await createOutcomeWorkIndex({store:f.store}).page()).items.length,1);
+  assert.equal((await createOutcomeWorkIndex({store:f.store}).page()).items.length,0,'manual-only signal does not create automatic outcome work');
   assert.deepEqual(await f.store.get('pump:active-instruments'),[],'manual request does not create automatic follow-up');
   assert.deepEqual(await f.store.get('pump:candidate-queue'),{});
 });
