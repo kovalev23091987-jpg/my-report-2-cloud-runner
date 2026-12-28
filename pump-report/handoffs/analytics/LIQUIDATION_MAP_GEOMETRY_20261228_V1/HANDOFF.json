@@ -1,0 +1,74 @@
+{
+  "schema": "PUMP_REPORT_LIQUIDATION_MAP_GEOMETRY_HANDOFF_V1",
+  "status": "CODE_AND_AFFECTED_CHECKS_COMPLETE",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "owner": "CODEX:ANA_LIQUIDATION_MAP_GEOMETRY_20261228:1798478093457",
+  "baseline_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "code_commit": "4b6e8ffcc32530897c0ef0ba5fde0186b8fed2d4",
+  "scope": "Offline analytics/profile/map selection, presentation, capsule provenance and targeted tests. No production wiring, source, provider, market, RPC, D1, Telegram, build or deploy changes.",
+  "requirements_implemented": {
+    "minimum_distance_from_current_reference": {
+      "UP": "10 * lower >= 11 * P0",
+      "DOWN": "10 * upper <= 9 * P0",
+      "inclusive": true,
+      "rechecked_at_selection_and_publication": true,
+      "comparison": "BigInt rational comparison derived from the canonical shortest decimal String(number); no percent rounding"
+    },
+    "minimum_free_gap_between_displayed_zones": {
+      "UP": "far.lower - near.upper >= 0.10 * P0",
+      "DOWN": "near.lower - far.upper >= 0.10 * P0",
+      "inclusive": true,
+      "pairwise_selection_and_publication_recheck": true
+    },
+    "display_cap": "Up to four zones per side; nearest, strongest comparable remaining, most distant, then nearest remaining qualifying context. Candidate additions must satisfy the gap from every selected zone.",
+    "provenance": "Both v2 and v3 feature capsule readers retain a fourth zone and its protected references on each side.",
+    "rendering": "Displayed map bounds use String(number), preserving the full canonical decimal representation instead of toPrecision(10).",
+    "zero_map": "An ordinary ready signal remains ready with WITHOUT_MAP; existing no-map rendering remains available."
+  },
+  "archived_e2_basis": {
+    "handoff_path": "pump-report/handoffs/analytics/ordinary-cross-version-20261221-v2/HANDOFF.json",
+    "handoff_sha256": "a740ec2c4e53deafbcaedfd7dd11017e39e98cd7bacd50211ccfb3d4f27df232",
+    "distance_patch_sha256": "aec3a2df543861aa3f2b128f81346fc2872ee100b5ce779064ca7ce4ed55b538",
+    "old_test_patch_sha256": "fb9538d72cea5d0df947d6e4c327183d2cc8376a651c2a72869e3fef00ce51a7",
+    "old_evidence": "Three artificial tests covered minimum edge, minimum gap, and P0/witness recheck. This package did not copy the old cross-main patch; it adds missing current-main cap4/fifth-zone and capsule/render checks."
+  },
+  "affected_test_evidence": {
+    "path": "pump-report/handoffs/analytics/LIQUIDATION_MAP_GEOMETRY_20261228_V1/AFFECTED_TESTS.json",
+    "sha256": "db50c4878a69b57a30c8d787f225b981f52fd43526cf4bdcd1d33b8dbbb1d12d",
+    "command": "node --test pump-report/tests/analytics/liquidation-map-geometry.test.mjs pump-report/tests/analytics/liquidity-zones.test.mjs pump-report/tests/analytics/targeted-c.test.mjs",
+    "result": "28/28 passed; 0 failed, 0 skipped",
+    "coverage": ["9.999/10/10.001 percent edge", "10 percent P0 gap and P0 rechecks", "single zone", "4+4", "distinct fifth publication rejection", "renderer/card length and zero map", "v2/v3 fourth-zone provenance", "updated existing fixtures for newly required geometry"]
+  },
+  "patch": {
+    "path": "pump-report/handoffs/analytics/LIQUIDATION_MAP_GEOMETRY_20261228_V1/DISTANCE_CAP4.patch",
+    "sha256": "6a429afeeb0f950d41a66feae3e6ce3529c7cfaa91e446559a63bd0e579a33ea"
+  },
+  "changed_files": {
+    "pump-report/analytics/zones.mjs": "83b09e6089e7585592b2425ee4e1f694361a7ab4c7159724c325e47f7ecf7e86",
+    "pump-report/analytics/index.mjs": "c55a1717e994073f64e30a17551d678c01a1bc8298ff146b089d55aa4a4bc297",
+    "pump-report/profile/start-v1.mjs": "59f5fd99227747ef243d0c4783f1a26f99d8177517c2200d5b3a4ca9e2c4b894",
+    "pump-report/analytics/feature-capsule-v2.mjs": "6f9536ea82704e48faee1895824825fe10bcb0299b2e6dc73555625222b1389c",
+    "pump-report/analytics/feature-capsule.mjs": "db19e4e23cae32b652ea2823536a3102c87f4d87d0208e361f59eda2896fa04f",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs": "d839b5e85e3d31dd6bd346cb889176fb3a62d42f84edee49f19948a328709fb3",
+    "pump-report/tests/analytics/targeted-c.test.mjs": "7d90649e1a3fd75840d7498470e3e8aae25cfb0d11a7bc746819a321bf93c117",
+    "pump-report/tests/analytics/liquidation-map-geometry.test.mjs": "663156b02c786eb0092500ba9899a2ad352b4fcc593109d217edcfe0db65c9c0"
+  },
+  "fresh_scope": {
+    "own_acquire_blob_sha": "c5890626c53d492d07fe747343cfec98247af3ba",
+    "own_branch": "leases/report2-ana-liquidation-map-geometry-20261228-1798478093457",
+    "own_acquire_status": "OWNED",
+    "fresh_main_rechecked": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "other_active_root_scope_nonoverlap": true,
+    "fresh_main_all24_named_blobs": true,
+    "new_local_affected_tests_only": true
+  },
+  "resource_use": {
+    "provider_http": 0,
+    "market_rpc": 0,
+    "d1": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "production_changes": false,
+    "main_updated": false
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OWN_RELEASE_FULL_V1",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "owner": "CODEX:ANA_LIQUIDATION_MAP_GEOMETRY_20261228:1798478093457",
+  "status": "RELEASED",
+  "branch": "leases/report2-ana-liquidation-map-geometry-20261228-1798478093457",
+  "baseline_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "acquired_ts": 1798478093457,
+  "released_ts": 1798479889000,
+  "expires_ts": 1798483493457,
+  "timely_release": true,
+  "release_code_commit": "4b6e8ffcc32530897c0ef0ba5fde0186b8fed2d4",
+  "handoff": {
+    "path": "pump-report/handoffs/analytics/LIQUIDATION_MAP_GEOMETRY_20261228_V1/HANDOFF.json",
+    "sha256": "c9b2b8bf391c050c7e5296e8eb1ac175f3b1abf4899578fbbf0d17ecd799b7c0",
+    "github_blob": "eb59a2eeac6279799401fe984d3b5091cd0c8014"
+  },
+  "patch": {
+    "path": "pump-report/handoffs/analytics/LIQUIDATION_MAP_GEOMETRY_20261228_V1/DISTANCE_CAP4.patch",
+    "sha256": "6a429afeeb0f950d41a66feae3e6ce3529c7cfaa91e446559a63bd0e579a33ea"
+  },
+  "tests": {
+    "path": "pump-report/handoffs/analytics/LIQUIDATION_MAP_GEOMETRY_20261228_V1/AFFECTED_TESTS.json",
+    "sha256": "db50c4878a69b57a30c8d787f225b981f52fd43526cf4bdcd1d33b8dbbb1d12d",
+    "result": "28/28 passed"
+  },
+  "pre_release_fresh_guard": {
+    "main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "own_branch_head": "4b6e8ffcc32530897c0ef0ba5fde0186b8fed2d4",
+    "own_acquire_blob_sha": "c5890626c53d492d07fe747343cfec98247af3ba",
+    "root_branch_head": "2b6b98d695f838415a5ed40eaa0ac32a2d21d75d",
+    "root_scope_nonoverlap": true,
+    "all24_named_main_guard_match": true,
+    "fence": null
+  },
+  "resource_use": {
+    "provider_http": 0,
+    "market_rpc": 0,
+    "d1": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "production_changes": false,
+    "main_updated": false
+  },
+  "full_readback": "Final branch ref and release marker are verified by the concluding FULL readback."
+}

@@ -2,8 +2,8 @@
   "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_V1",
   "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
   "owner": "CODEX:ANA_LIQUIDATION_MAP_GEOMETRY_20261228:1798478093457",
-  "status": "OWNED",
-  "released": false,
+  "status": "RELEASED",
+  "released": true,
   "acquired_ts": 1798478093457,
   "expires_ts": 1798483493457,
   "working_deadline_ts": 1798483193457,
@@ -69,5 +69,10 @@
       "telegram": 0,
       "deploy": 0
     }
-  }
+  },
+  "released_ts": 1798479889000,
+  "released_before_expiry": true,
+  "release_code_commit": "4b6e8ffcc32530897c0ef0ba5fde0186b8fed2d4",
+  "release_receipt_path": "pump-report/handoffs/analytics/LIQUIDATION_MAP_GEOMETRY_20261228_V1/OWN_RELEASE_FULL.json",
+  "release_reason": "Implemented exact 10%-of-P0 edge and inter-zone gap, cap4, rendering and capsule provenance; targeted affected checks passed; no production or live IO."
 }
