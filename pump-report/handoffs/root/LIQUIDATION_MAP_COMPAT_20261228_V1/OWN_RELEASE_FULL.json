@@ -1,0 +1,138 @@
+{
+  "schema": "PUMP_REPORT_ROOT_SCOPED_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL_NOT_PRODUCTION_INSTALLED",
+  "released": true,
+  "owner": "CODEX:ROOT_LIQ_MAP_COMPAT_20261228:1798493155066",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "branch": "leases/report2-root-map-compat-20261228-1798493155066",
+  "base_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "acquire_commit": "c262afda1d9585d295a56664e4e97bfad988565f",
+  "completed_code_commit": "3450c74026bdbb3a809392daf5522450fef6e4c5",
+  "handoff_path": "pump-report/handoffs/root/LIQUIDATION_MAP_COMPAT_20261228_V1/HANDOFF.json",
+  "handoff_sha256": "a0355613634a8b0af4104b518eff20c1c041f712d024d5b841f4e4090dda9e81",
+  "test_result_path": "pump-report/handoffs/root/LIQUIDATION_MAP_COMPAT_20261228_V1/AFFECTED_TEST_RESULT.json",
+  "test_result_sha256": "b22d019357011fb4014684e67453ef9effd0a53ead307d8ef28b102f6fa1309d",
+  "test_source_path": "pump-report/handoffs/root/LIQUIDATION_MAP_COMPAT_20261228_V1/NO_MAP_CARD_TEST.mjs",
+  "test_source_sha256": "3026bfe0b8ca7f3fe1a252e81f3c760656373e7c221dcc358d50530850f227af",
+  "focused_test": {
+    "passed": 3,
+    "failed": 0,
+    "command": "node --test pump-report/handoffs/root/LIQUIDATION_MAP_COMPAT_20261228_V1/NO_MAP_CARD_TEST.mjs",
+    "evidence_class": "SYNTHETIC_ARTIFICIAL_ONLY"
+  },
+  "reused_prior_candidate_test": {
+    "commit": "af6e54895028f872c08043853395ee752a66744a",
+    "passed": 31,
+    "failed": 0,
+    "basis": "all 11 integrated candidate blobs matched byte-for-byte; see strict-map handoff"
+  },
+  "remote_full_readback": {
+    "ref_before_release_record": "3450c74026bdbb3a809392daf5522450fef6e4c5",
+    "main_after_readback": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "changed_files_read": 15,
+    "all_blob_hashes_match": true,
+    "files": [
+      {
+        "path": "pump-report/analytics/feature-capsule-v2.mjs",
+        "local_git_blob_sha": "eda6cd0271fa301803f9527ba98832faa88d7fca",
+        "remote_github_fetch_file_match": true,
+        "remote_git_blob_sha": "eda6cd0271fa301803f9527ba98832faa88d7fca"
+      },
+      {
+        "path": "pump-report/analytics/feature-capsule.mjs",
+        "local_git_blob_sha": "e2eefc2449e6dbc784029b21b37bd442daa4d2e0",
+        "remote_github_fetch_file_match": true,
+        "remote_git_blob_sha": "e2eefc2449e6dbc784029b21b37bd442daa4d2e0"
+      },
+      {
+        "path": "pump-report/analytics/index.mjs",
+        "local_git_blob_sha": "1e787f6ec5f4b05bcb1d753ca37cd08fd9af3f16",
+        "remote_github_fetch_file_match": true,
+        "remote_git_blob_sha": "1e787f6ec5f4b05bcb1d753ca37cd08fd9af3f16"
+      },
+      {
+        "path": "pump-report/analytics/presentation.mjs",
+        "local_git_blob_sha": "86466090082bbecf6a6171e46f7538664942aa7c",
+        "remote_github_fetch_file_match": true,
+        "remote_git_blob_sha": "86466090082bbecf6a6171e46f7538664942aa7c"
+      },
+      {
+        "path": "pump-report/analytics/zones.mjs",
+        "local_git_blob_sha": "20ee65979b3897fc1e8f2c1db3a796db20ef42a7",
+        "remote_github_fetch_file_match": true,
+        "remote_git_blob_sha": "20ee65979b3897fc1e8f2c1db3a796db20ef42a7"
+      },
+      {
+        "path": "pump-report/handoffs/root/LIQUIDATION_MAP_COMPAT_20261228_V1/AFFECTED_TEST_RESULT.json",
+        "local_git_blob_sha": "c9d40b1d82a5b4b9d59cfef90c7b47fa1f535e22",
+        "remote_github_fetch_file_match": true,
+        "remote_git_blob_sha": "c9d40b1d82a5b4b9d59cfef90c7b47fa1f535e22"
+      },
+      {
+        "path": "pump-report/handoffs/root/LIQUIDATION_MAP_COMPAT_20261228_V1/HANDOFF.json",
+        "local_git_blob_sha": "893e2154dfa23d7b5e0948c40210f50ce7cc6167",
+        "remote_github_fetch_file_match": true,
+        "remote_git_blob_sha": "893e2154dfa23d7b5e0948c40210f50ce7cc6167"
+      },
+      {
+        "path": "pump-report/handoffs/root/LIQUIDATION_MAP_COMPAT_20261228_V1/NO_MAP_CARD_TEST.mjs",
+        "local_git_blob_sha": "126f30cbf2493673d8d1d095e68d449408f74a7b",
+        "remote_github_fetch_file_match": true,
+        "remote_git_blob_sha": "126f30cbf2493673d8d1d095e68d449408f74a7b"
+      },
+      {
+        "path": "pump-report/handoffs/root/LIQUIDATION_MAP_COMPAT_20261228_V1/README_RU.md",
+        "local_git_blob_sha": "ff379680cf9495df9932d0d0408ccc0e9fa398ae",
+        "remote_github_fetch_file_match": true,
+        "remote_git_blob_sha": "ff379680cf9495df9932d0d0408ccc0e9fa398ae"
+      },
+      {
+        "path": "pump-report/handoffs/root/LIQUIDATION_MAP_STRICT_CARD_INTEGRATION_20261228_V1/HANDOFF.json",
+        "local_git_blob_sha": "5a2fd09e68f7cd29d8277944d67b589e4493bdac",
+        "remote_github_fetch_file_match": true,
+        "remote_git_blob_sha": "5a2fd09e68f7cd29d8277944d67b589e4493bdac"
+      },
+      {
+        "path": "pump-report/handoffs/root/LIQUIDATION_MAP_STRICT_CARD_INTEGRATION_20261228_V1/README_RU.md",
+        "local_git_blob_sha": "7019ae965257e7f05a8480e44a9d3dac8b044cf1",
+        "remote_github_fetch_file_match": true,
+        "remote_git_blob_sha": "7019ae965257e7f05a8480e44a9d3dac8b044cf1"
+      },
+      {
+        "path": "pump-report/profile/start-v1.mjs",
+        "local_git_blob_sha": "e6aab4ae6fb7e6fc56224754874e07530346cf1f",
+        "remote_github_fetch_file_match": true,
+        "remote_git_blob_sha": "e6aab4ae6fb7e6fc56224754874e07530346cf1f"
+      },
+      {
+        "path": "pump-report/tests/analytics/liquidation-map-geometry.test.mjs",
+        "local_git_blob_sha": "a57c073d2fa93c2bb01cb482fc46b934200b6cf3",
+        "remote_github_fetch_file_match": true,
+        "remote_git_blob_sha": "a57c073d2fa93c2bb01cb482fc46b934200b6cf3"
+      },
+      {
+        "path": "pump-report/tests/analytics/liquidity-zones.test.mjs",
+        "local_git_blob_sha": "a90617eca3ed2b88dc00a4e3a081c3a290008c54",
+        "remote_github_fetch_file_match": true,
+        "remote_git_blob_sha": "a90617eca3ed2b88dc00a4e3a081c3a290008c54"
+      },
+      {
+        "path": "pump-report/tests/analytics/targeted-c.test.mjs",
+        "local_git_blob_sha": "baee748b7207e9f5c9edced8e95c5538fd708dcb",
+        "remote_github_fetch_file_match": true,
+        "remote_git_blob_sha": "baee748b7207e9f5c9edced8e95c5538fd708dcb"
+      }
+    ]
+  },
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "rpc": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  },
+  "scope_result": "Private scoped branch updated and fully read back. No merge to main, Worker install, production wiring, market/provider call, database read/write, Telegram send, or trading action."
+}
