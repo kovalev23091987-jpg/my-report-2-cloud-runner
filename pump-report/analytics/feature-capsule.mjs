@@ -170,7 +170,7 @@ function initialFeatures(a,input,planSources){
   add('open_interest',a.optional_context?.open_interest?.value,a.optional_context?.open_interest?.unit??null,oi);
   add('funding_rate',a.optional_context?.funding?.value?.rate,'RATE_FRACTION',funding);
   add('funding_period_ms',a.optional_context?.funding?.value?.period_ms,'MILLISECOND',funding);
-  const zones=[...list(a.liquidations?.zones_up??[],3),...list(a.liquidations?.zones_down??[],3)];
+  const zones=[...list(a.liquidations?.zones_up??[],4),...list(a.liquidations?.zones_down??[],4)];
   const mapSources=zones.map(z=>({fact_id:z.zone_id,event_ts:z.event_ts,received_ts:z.received_ts,evidence_ref:z.evidence_ref}));
   // NO_MAP is a decision made from the original input; it is not an invented
   // zero-valued map measurement. Distance features remain explicitly absent.
@@ -318,7 +318,7 @@ export async function projectProtectedReferences({analysis_key,analysis,input,ca
     if(kind==='candles')for(const row of list(f?.value??[],1440)){proofRef(analysis_key,row?.time_evidence_ref);proofRef(analysis_key,row?.volume_evidence_ref);}
   }
   for(const area of [...list(analysis.plan?.entry_zones??[],3),...(analysis.plan?.exit_zone?[analysis.plan.exit_zone]:[])])for(const id of strings(area.basis_fact_ids??[],16))add(analysis_key,id,'ORIGINAL_PLAN_BASIS_FACT');
-  for(const z of [...list(analysis.liquidations?.zones_up??[],3),...list(analysis.liquidations?.zones_down??[],3)])zoneProofs(z);
+  for(const z of [...list(analysis.liquidations?.zones_up??[],4),...list(analysis.liquidations?.zones_down??[],4)])zoneProofs(z);
   if(card){
     const ck='pump:card:'+card.card_id;add('SUPPLIED_CARD',ck,'DELIVERY_OR_AUDIT_ORIGINAL');external(ck,card.analysis?.source_input_key);
     if(card.receipt)external(ck,ck+'#receipt');

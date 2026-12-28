@@ -1,0 +1,111 @@
+{
+  "schema": "PUMP_REPORT_ROOT_LIQUIDATION_MAP_COMPAT_HANDOFF_V1",
+  "status": "LOCAL_INTEGRATION_TESTED_PENDING_FULL_RELEASE",
+  "scope_owner": "CODEX:ROOT_LIQ_MAP_COMPAT_20261228:1798493155066",
+  "branch": "leases/report2-root-map-compat-20261228-1798493155066",
+  "lease_acquire_commit": "c262afda1d9585d295a56664e4e97bfad988565f",
+  "base_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "strict_map_source_commit": "af6e54895028f872c08043853395ee752a66744a",
+  "requirement": {
+    "no_qualifying_large_zone": "Keep the ordinary signal and plan; omit all liquidation map lines and empty-map explanations.",
+    "qualified_zone_output": "Show only qualifying large zones, at most four per side; omit an empty opposite side.",
+    "map_distance": "Each nearest edge and each free gap between neighboring map zones is at least 10% of current BingX P0, inclusive.",
+    "magnitude": "A known individual component of at least 100000 in declared USD, USDT, or USDC; never convert units or sum overlapping components."
+  },
+  "integration": {
+    "staged_paths_match_candidate_blobs": 11,
+    "candidate_blob_matches": [
+      {
+        "path": "pump-report/analytics/feature-capsule-v2.mjs",
+        "candidate_blob": "eda6cd0271fa301803f9527ba98832faa88d7fca",
+        "lease_blob": "eda6cd0271fa301803f9527ba98832faa88d7fca",
+        "equal": true
+      },
+      {
+        "path": "pump-report/analytics/feature-capsule.mjs",
+        "candidate_blob": "e2eefc2449e6dbc784029b21b37bd442daa4d2e0",
+        "lease_blob": "e2eefc2449e6dbc784029b21b37bd442daa4d2e0",
+        "equal": true
+      },
+      {
+        "path": "pump-report/analytics/index.mjs",
+        "candidate_blob": "1e787f6ec5f4b05bcb1d753ca37cd08fd9af3f16",
+        "lease_blob": "1e787f6ec5f4b05bcb1d753ca37cd08fd9af3f16",
+        "equal": true
+      },
+      {
+        "path": "pump-report/analytics/presentation.mjs",
+        "candidate_blob": "86466090082bbecf6a6171e46f7538664942aa7c",
+        "lease_blob": "86466090082bbecf6a6171e46f7538664942aa7c",
+        "equal": true
+      },
+      {
+        "path": "pump-report/analytics/zones.mjs",
+        "candidate_blob": "20ee65979b3897fc1e8f2c1db3a796db20ef42a7",
+        "lease_blob": "20ee65979b3897fc1e8f2c1db3a796db20ef42a7",
+        "equal": true
+      },
+      {
+        "path": "pump-report/handoffs/root/LIQUIDATION_MAP_STRICT_CARD_INTEGRATION_20261228_V1/HANDOFF.json",
+        "candidate_blob": "5a2fd09e68f7cd29d8277944d67b589e4493bdac",
+        "lease_blob": "5a2fd09e68f7cd29d8277944d67b589e4493bdac",
+        "equal": true
+      },
+      {
+        "path": "pump-report/handoffs/root/LIQUIDATION_MAP_STRICT_CARD_INTEGRATION_20261228_V1/README_RU.md",
+        "candidate_blob": "7019ae965257e7f05a8480e44a9d3dac8b044cf1",
+        "lease_blob": "7019ae965257e7f05a8480e44a9d3dac8b044cf1",
+        "equal": true
+      },
+      {
+        "path": "pump-report/profile/start-v1.mjs",
+        "candidate_blob": "e6aab4ae6fb7e6fc56224754874e07530346cf1f",
+        "lease_blob": "e6aab4ae6fb7e6fc56224754874e07530346cf1f",
+        "equal": true
+      },
+      {
+        "path": "pump-report/tests/analytics/liquidation-map-geometry.test.mjs",
+        "candidate_blob": "a57c073d2fa93c2bb01cb482fc46b934200b6cf3",
+        "lease_blob": "a57c073d2fa93c2bb01cb482fc46b934200b6cf3",
+        "equal": true
+      },
+      {
+        "path": "pump-report/tests/analytics/liquidity-zones.test.mjs",
+        "candidate_blob": "a90617eca3ed2b88dc00a4e3a081c3a290008c54",
+        "lease_blob": "a90617eca3ed2b88dc00a4e3a081c3a290008c54",
+        "equal": true
+      },
+      {
+        "path": "pump-report/tests/analytics/targeted-c.test.mjs",
+        "candidate_blob": "baee748b7207e9f5c9edced8e95c5538fd708dcb",
+        "lease_blob": "baee748b7207e9f5c9edced8e95c5538fd708dcb",
+        "equal": true
+      }
+    ],
+    "all_equal": true
+  },
+  "tests": {
+    "prior_exact_candidate_result": "31 passed, 0 failed, recorded by prior strict-map package; reused unchanged candidate blobs",
+    "new_focused_result_path": "pump-report/handoffs/root/LIQUIDATION_MAP_COMPAT_20261228_V1/AFFECTED_TEST_RESULT.json",
+    "new_focused_result_sha256": "b22d019357011fb4014684e67453ef9effd0a53ead307d8ef28b102f6fa1309d"
+  },
+  "data_and_coverage": {
+    "new_sources": 0,
+    "new_route": 0,
+    "new_live_facts": 0,
+    "current_known_hyperliquid_bindings": 5,
+    "broad_market_coverage_proven": false,
+    "independent_liquidation_labels": 0
+  },
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "rpc": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  },
+  "next_scope": "Durable ANA acceptance for the no-map card assertions and separate source/label work for broad future-zone coverage. Do not label this package a real Telegram map or a production installation."
+}

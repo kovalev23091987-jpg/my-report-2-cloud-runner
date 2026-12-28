@@ -1,0 +1,55 @@
+{
+  "schema": "PUMP_REPORT_ROOT_LIQUIDATION_MAP_STRICT_CARD_INTEGRATION_V1",
+  "status": "LOCAL_IMPLEMENTATION_TESTED_NOT_PRODUCTION_INSTALLED",
+  "branch": "leases/report2-root-map-large-filter-20261228-1798487551289",
+  "base_commit": "b0f7583818069975b630f46248faf08e43a31e35",
+  "base_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "requirements": {
+    "zones_per_side": "0-4",
+    "minimum_near_edge_distance": "10% of current BingX P0, inclusive",
+    "minimum_free_gap_between_zones": "10% of current BingX P0, inclusive",
+    "magnitude": "only a known absolute component >= 100000 in its declared USD, USDT, or USDC unit; no unit conversion or summing overlapping components",
+    "no_qualifying_map": "keep the ordinary signal and omit all map and empty-map explanation lines",
+    "card_copy": "hide the recent-trades sample and its price-response text; retain internal evidence and partial-map caveat when at least one zone is shown"
+  },
+  "changes": [
+    "analytics/zones.mjs: exact decimal geometry, per-zone magnitude gate, four-zone selection, and publication recheck",
+    "analytics/index.mjs and analytics/presentation.mjs: strict card output, no empty map copy, no recent-trades prose, explicit observed-position value wording",
+    "profile/start-v1.mjs and both retained feature-capsule readers: support up to four zones per side",
+    "tests/analytics/liquidity-zones.test.mjs, tests/analytics/targeted-c.test.mjs, tests/analytics/liquidation-map-geometry.test.mjs: regression coverage"
+  ],
+  "verification": {
+    "command": "node --test pump-report/tests/analytics/liquidation-map-geometry.test.mjs pump-report/tests/analytics/liquidity-zones.test.mjs pump-report/tests/analytics/targeted-c.test.mjs",
+    "result": "31 tests passed, 0 failed",
+    "diff_check": "git diff --check passed",
+    "external_io": {
+      "market_provider": 0,
+      "RPC": 0,
+      "D1_read": 0,
+      "D1_write": 0,
+      "Telegram": 0,
+      "deployment": 0,
+      "trading": 0
+    }
+  },
+  "source_limits_from_saved_review": {
+    "swole": "relative intensity only; cannot pass the absolute-magnitude gate",
+    "hyperliquid": "source-reported value of observed account positions only; not a market-wide or liquidation-time aggregate",
+    "orderly": "zero usable zones in current adapter until its common bound-clock contract is met",
+    "runtime": "saved production admission allowlist does not admit Swole, Orderly, or Hyperliquid provider calls",
+    "coverage": "this code change does not add a route, source data, training labels, or a real map; no current market-wide large-zone coverage is proven"
+  },
+  "accepted_review_inputs": [
+    {
+      "workspace_root": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/report2-bingx-migration-20261024/pump-report",
+      "path": "handoffs/sources/F700_LIQUIDATION_MAGNITUDE_STATIC_REVIEW_20261228_V1/HANDOFF.json",
+      "sha256": "185731b95107d31bf3078a55ca4b50fd2ab177158c22ae2120e52b5ccb06ff73"
+    },
+    {
+      "workspace_root": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/report2-bingx-migration-20261024/pump-report",
+      "path": "handoffs/analytics/LEARN_ANALYTICS_20261221_V1/CARD_RENDER_20261228_V1/HANDOFF.json",
+      "sha256": "4852bde1e5cf5907a45a7d6d0a444364bbcb24acba68e03ce94dfbf8936a76c4"
+    }
+  ],
+  "production_installation": false
+}

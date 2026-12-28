@@ -1,0 +1,34 @@
+{
+  "schema": "PUMP_REPORT_ROOT_LIQUIDATION_MAP_COMPAT_AFFECTED_TEST_V1",
+  "status": "LOCAL_SYNTHETIC_TEST_PASS_NOT_PRODUCTION",
+  "branch": "leases/report2-root-map-compat-20261228-1798493155066",
+  "lease_acquire_commit": "c262afda1d9585d295a56664e4e97bfad988565f",
+  "base_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "candidate_code_commit": "af6e54895028f872c08043853395ee752a66744a",
+  "test_path": "pump-report/handoffs/root/LIQUIDATION_MAP_COMPAT_20261228_V1/NO_MAP_CARD_TEST.mjs",
+  "test_sha256": "3026bfe0b8ca7f3fe1a252e81f3c760656373e7c221dcc358d50530850f227af",
+  "command": "node --test pump-report/handoffs/root/LIQUIDATION_MAP_COMPAT_20261228_V1/NO_MAP_CARD_TEST.mjs",
+  "tests": 3,
+  "passed": 3,
+  "failed": 0,
+  "cases": [
+    "no qualified large zone retains ordinary signal and prints no map explanation",
+    "relative magnitude is suppressed",
+    "one qualified large zone prints only its existing side"
+  ],
+  "evidence_class": "SYNTHETIC_ARTIFICIAL_ONLY",
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "rpc": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  },
+  "limitations": [
+    "Does not prove live position data, broad coin coverage, independent liquidation labels, or Telegram delivery.",
+    "Uses only artificial fixtures to verify rendering and existing strict selection behavior."
+  ]
+}
