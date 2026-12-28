@@ -1,0 +1,37 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL",
+  "released": true,
+  "owner": "CODEX:ANA_LABEL_DISPLAY_20261228:1798485352000",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "branch": "leases/report2-analytics-label-render-20261228-1798485352000",
+  "base_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "completed_code_commit": "cc2823d051b93f726971ac78c7b05a8a2c6aa2a8",
+  "handoff_path": "pump-report/handoffs/analytics/LEARN_ANALYTICS_20261221_V1/CARD_RENDER_20261228_V1/HANDOFF.json",
+  "handoff_sha256": "4852bde1e5cf5907a45a7d6d0a444364bbcb24acba68e03ce94dfbf8936a76c4",
+  "patch_sha256": "c9619153a1f7644b755ffc8b3ce975b75cb58ff8d9216eedab566c6e724a2814",
+  "test_result_sha256": "3b6c470fe28cae9a3e8e4d59f8d096d07073bba084caff2dea342410cb5041fe",
+  "focused_test": {
+    "path": "pump-report/tests/analytics/liquidation-display.test.mjs",
+    "command": "node --test tests/analytics/liquidation-display.test.mjs",
+    "passed": 4,
+    "failed": 0,
+    "external_io": 0
+  },
+  "scope_result": "Focused renderer/card-copy patch completed. This is a private lease release only; no merge to main, deployment, Telegram send, provider call, database read/write, or trading action.",
+  "release_readback": {
+    "full_branch_readback_required_after_ref_update": true,
+    "main_unchanged": true,
+    "root_lease_before_release": "RELEASED_FULL"
+  },
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "rpc": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  }
+}

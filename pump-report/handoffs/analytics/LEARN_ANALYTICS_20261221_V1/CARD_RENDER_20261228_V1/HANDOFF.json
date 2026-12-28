@@ -1,0 +1,72 @@
+{
+  "schema": "PUMP_ANALYTICS_CARD_RENDER_HANDOFF_V1",
+  "status": "SCOPED_RENDER_FIX_COMPLETE_NOT_PRODUCTION_RELEASE",
+  "base_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "branch": "leases/report2-analytics-label-render-20261228-1798485352000",
+  "code_commit": "cc2823d051b93f726971ac78c7b05a8a2c6aa2a8",
+  "changes": [
+    {
+      "path": "pump-report/analytics/index.mjs",
+      "github_blob_sha": "8e8bc068ff5a735747fe0e2f0122f387b6380446",
+      "local_sha256": "4ec3521d87f3f65e08a97f226a05e209d39e8869955222583e6015014328f8e2"
+    },
+    {
+      "path": "pump-report/analytics/presentation.mjs",
+      "github_blob_sha": "86466090082bbecf6a6171e46f7538664942aa7c",
+      "local_sha256": "be1af201523bbec57e0849ab6940edb562af06e7aad05e9f0c0239501cda04ff"
+    },
+    {
+      "path": "pump-report/tests/analytics/liquidation-display.test.mjs",
+      "github_blob_sha": "de00c3c2bb5a60e1d9d63b20ef0bb24e73fe5362",
+      "local_sha256": "0755afd47c73085e948a58833213ad4c3af8682bf6cc0445fb0cf0f1bb83d001"
+    }
+  ],
+  "patch_artifact": {
+    "path": "pump-report/handoffs/analytics/LEARN_ANALYTICS_20261221_V1/CARD_RENDER_20261228_V1/RENDER_PATCH.diff",
+    "sha256": "c9619153a1f7644b755ffc8b3ce975b75cb58ff8d9216eedab566c6e724a2814",
+    "source": "GitHub commit diff for code_commit"
+  },
+  "affected_test_result": {
+    "path": "pump-report/handoffs/analytics/LEARN_ANALYTICS_20261221_V1/CARD_RENDER_20261228_V1/AFFECTED_TEST_RESULT.json",
+    "local_sha256": "3b6c470fe28cae9a3e8e4d59f8d096d07073bba084caff2dea342410cb5041fe",
+    "passed": 4,
+    "failed": 0
+  },
+  "learning_adapter": {
+    "reused": true,
+    "path": "pump-report/handoffs/analytics/LEARN_ANALYTICS_20261221_V1/responses.py",
+    "sha256": "a475fd4e1200761b0c450d612524e5ac4124f942101a94881422ad4bc4358638",
+    "entrypoint": "assess_responses",
+    "scope": ["price_touch", "position", "forced_close"],
+    "limits": [
+      "No admitted independent mass or forced-execution labels are present; verified_liquidation_labels remains zero.",
+      "The adapter does not promote price touch or OI change to liquidation evidence.",
+      "The current evidence does not establish a new large-zone threshold class; missing source coverage remains UNKNOWN, not zero."
+    ]
+  },
+  "renderer_behavior": {
+    "trade_sample_and_trade_price_response_hidden_from_card": true,
+    "trade_findings_context_and_diagnostics_retained": true,
+    "without_map_silent": true,
+    "empty_partial_map_silent": true,
+    "only_populated_selected_sides_rendered": true,
+    "ordinary_plan_kept_when_map_is_absent": true
+  },
+  "upstream_map_boundary": {
+    "geometry_and_class_selection_not_changed_in_this_scoped_patch": true,
+    "current_selector_does_not_enforce_owner_10_percent_minimum": true,
+    "current_selector_does_not_filter_to_large_or_very_large_classes": true,
+    "current_profile_and_publication_validator_cap_is_three_per_side": true,
+    "four_per_side_test_is_renderer_only_and_not_end_to_end_admission": true
+  },
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "rpc": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  }
+}
