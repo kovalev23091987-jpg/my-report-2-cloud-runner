@@ -334,7 +334,9 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
       const summary=budget.summary();if(summary.lanes.statistics>=summary.limits.lanes.statistics||summary.total>=summary.limits.http_per_run){results.push({status:'DEFERRED',reason:'STATISTICS_HTTP_BUDGET_EXHAUSTED'});break;}
       if(typeof sources.getOutcomeHistory!=='function'){results.push({signal_id:signal.signal_id,status:'UNKNOWN',reason:'OUTCOME_HISTORY_ROUTE_NOT_CONNECTED'});continue;}
       const history=await sources.getOutcomeHistory({instrument:signal.instrument,run_id,start_ts:signal.t0,end_ts:signal.deadline_ts});
-      if(/BUDGET|RESERVE|EXHAUSTED|BACKOFF/.test(history.coverage?.reason??history.facts?.candles?.reason??'')){results.push({signal_id:signal.signal_id,status:'DEFERRED',reason:history.coverage?.reason??history.facts.candles.reason});break;}
+      const historyReason=history.coverage?.reason??history.facts?.candles?.reason??null;
+      const historyReceipt=history.coverage?.evidence_ref??history.facts?.candles?.evidence_ref??null;
+      if(/BUDGET|RESERVE|EXHAUSTED|BACKOFF|RATE_LIMIT/.test(historyReason??'')){results.push({signal_id:signal.signal_id,status:'DEFERRED',reason:historyReason,...(historyReceipt?{source_receipt_id:historyReceipt}:{})});break;}
       const outcome=evaluateOutcome({signal,candles:history.facts?.candles?.value??[],price_points:[],as_of_ts:clock()});
       await db.set('pump:outcome:'+signal.signal_id,outcome);const evidence_key=await stageObservations.record(signal,outcome);results.push(outcome);
       if(['HIT','MISS'].includes(outcome.status))await stageOutcomeWork.complete(key,{evidence_key});

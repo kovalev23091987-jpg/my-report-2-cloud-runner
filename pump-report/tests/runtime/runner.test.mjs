@@ -7,6 +7,7 @@ import {createUnifiedBudget,createRequestBroker} from '../../runtime/budget.mjs'
 import {MemoryStore} from '../../runtime/store.mjs';
 import {createDelivery} from '../../runtime/delivery.mjs';
 import {createPumpRunner} from '../../runtime/runner.mjs';
+import {createOutcomeWorkIndex} from '../../runtime/outcome-journal.mjs';
 import {START_PROFILE} from '../../profile/start-v1.mjs';
 
 // Entirely artificial market values. This proves component wiring, not native
@@ -59,3 +60,26 @@ test('a manual idempotency key cannot be reused for a different coin',async()=>{
 
 test('an abandoned manual job resumes under a newly acquired executor and leaves only its durable result',async()=>{const f=assembled();await f.runner.enqueueManual('TEST',{request_id:'RECOVERED'});await f.store.atomic('pump:manual:RECOVERED',job=>({state:{...job,status:'PROCESSING',executor_owner:'EXPIRED_OWNER',started_ts:T-200000},result:true}));await f.store.set('pump:executor',{owner:'EXPIRED_OWNER',expires_ts:T-1});const r=await f.runner.execute({mode:'AUTO'});assert.equal(r.manual[0].request_id,'RECOVERED');assert.equal(f.sent.length,1);assert.deepEqual(await f.store.get('pump:manual-queue'),[]);assert.equal((await f.runner.getManualResult('RECOVERED')).analysis.ready,true);assert.equal((await f.store.get('pump:manual:RECOVERED')).status,'COMPLETE');});
 test('loss of executor ownership during source IO prevents publication and preserves the newer owner',async()=>{const f=assembled({onFetch:async({kind,store})=>{if(kind==='depth')await store.set('pump:executor',{owner:'NEW_OWNER',expires_ts:T+120000});}});await assert.rejects(f.runner.execute({mode:'MANUAL',symbol:'TEST',request_id:'LOST_OWNER'}),{code:'EXECUTOR_LEASE_EXPIRED'});assert.equal(f.sent.length,0);assert.equal((await f.store.get('pump:executor')).owner,'NEW_OWNER');});
+
+test('rate-limited outcome history is deferred with its source reason and receipt',async()=>{
+  const store=new MemoryStore(),signal_id='ARTIFICIAL_RATE_LIMIT_SIGNAL',signal_key='pump:signal:ARTIFICIAL_RATE_LIMIT';
+  const signal={signal_id,instrument,t0:T-4*60*60*1000,deadline_ts:T-1,origin:{run_purpose:'PRODUCTION',evidence_class:'OBSERVED',signal_id}};
+  await store.set(signal_key,signal);
+  const work=createOutcomeWorkIndex({store});await work.add(signal_key);
+  const reason='SOURCE_RATE_LIMITED',receipt='ARTIFICIAL_SOURCE_RATE_LIMIT_RECEIPT';
+  let historyCalls=0,evaluations=0;
+  const runner=createPumpRunner({
+    store,
+    sources:{getCore(){throw Error('UNUSED_CORE');},async getOutcomeHistory(){
+      historyCalls++;return {coverage:{reason,evidence_ref:receipt},facts:{candles:{status:'NOT_CHECKED',reason,evidence_ref:receipt,value:null}}};
+    }},
+    delivery:{},budget:{setMode(){},summary(){return {mode:'STATISTICS',total:0,lanes:{statistics:0},limits:{http_per_run:164,lanes:{statistics:12}}};}},
+    clock:()=>T,analyzePump(){throw Error('UNUSED_ANALYSIS');},
+    evaluateOutcome(){evaluations++;throw Error('UNQUALIFIED_HISTORY_MUST_NOT_BE_EVALUATED');}
+  });
+  const result=await runner.checkOutcomes({run_id:'ARTIFICIAL_RATE_LIMIT_CHECK'});
+  assert.deepEqual(result,[{signal_id,status:'DEFERRED',reason,source_receipt_id:receipt}]);
+  assert.equal(historyCalls,1);assert.equal(evaluations,0);
+  assert.equal(await store.get('pump:outcome:'+signal_id),null,'a limited response must not become an UNKNOWN outcome');
+  assert.equal((await work.page({advance:false})).items.length,1,'deferred work remains available for a later permitted attempt');
+});
