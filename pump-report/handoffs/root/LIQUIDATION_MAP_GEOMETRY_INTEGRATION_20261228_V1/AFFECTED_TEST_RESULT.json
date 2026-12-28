@@ -1,0 +1,28 @@
+{
+  "command": "node --test pump-report/tests/analytics/liquidation-map-geometry.test.mjs pump-report/tests/analytics/liquidity-zones.test.mjs pump-report/tests/analytics/targeted-c.test.mjs",
+  "result": {
+    "tests": 28,
+    "passed": 28,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "covered": [
+    "9.999% rejected; 10% and 10.001% accepted on both sides",
+    "minimum free gap is 10% of P0 and publication rechecks after P0 changes",
+    "one zone requires no gap; 4 zones per side are retained; a fifth cannot publish",
+    "card rendering preserves accepted decimal bounds and an empty map does not block the ordinary signal",
+    "both retained feature-capsule readers preserve provenance for the fourth displayed zone per side",
+    "existing map absence, merge, comparability, magnitude and ordinary-plan cases"
+  ],
+  "external_io": {
+    "market": 0,
+    "provider": 0,
+    "d1_sql": 0,
+    "rpc": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  },
+  "evidence_class": "local synthetic/unit tests; not a live liquidation map or production delivery"
+}

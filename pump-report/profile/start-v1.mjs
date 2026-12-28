@@ -23,7 +23,7 @@ export const START_PROFILE = Object.freeze({
   max_spread_pct: 0.5,
   max_slippage_pct_per_side: 1,
   maximum_entry_zones: 3,
-  maximum_liquidation_zones_per_side: 3,
+  maximum_liquidation_zones_per_side: 4,
   liquidation_deadline_ms: 10000,
   liquidation_requests_per_run: 8,
   liquidation_native_nested_reserve: 4,

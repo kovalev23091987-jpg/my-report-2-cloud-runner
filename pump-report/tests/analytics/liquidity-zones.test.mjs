@@ -15,7 +15,7 @@ test('absent, timeout and map budget exhaustion never change a ready primary ide
   for(const status of ['ABSENT','TIMEOUT','NOT_CHECKED_BUDGET']){const x=input();x.liquidations={status,reason:status,zones:[],coverage:null};const a=analyzePump(x);assert.equal(a.ready,true);assert.equal(a.liquidations.reason,status);}
 });
 test('two lower zones stay two with explicit one-sided map; nothing is fabricated',()=>{
-  const x=input();x.liquidations={status:'PARTIAL',reason:'ONE_SIDED',zones:[zone('a',100,100.1),zone('b',90,90.1)],coverage:null};
+  const x=input();x.liquidations={status:'PARTIAL',reason:'ONE_SIDED',zones:[zone('a',100,100.1),zone('b',88,88.1)],coverage:null};
   const a=analyzePump(x);assert.equal(a.ready,true);assert.equal(a.liquidations.zones_up.length,0);assert.equal(a.liquidations.zones_down.length,2);assert.match(a.card_text,/Карта неполная/);
 });
 test('same position in two provider wrappers is not double counted',()=>{
@@ -23,12 +23,12 @@ test('same position in two provider wrappers is not double counted',()=>{
   const q=selectZones({status:'USABLE',zones},instrument,112,1,T,p);assert.equal(q.zones_down.length,1);assert.equal(q.zones_down[0].magnitude_value,100000);assert.equal(q.zones_down[0].components.length,2);
 });
 test('bounded merge cannot chain across a broad range or combine incompatible source states',()=>{
-  const zones=[zone('a',100,100.2),zone('b',101,101.2),zone('c',102,102.2),zone('d',100.3,100.4,{model_version:'2'})];
+  const zones=[zone('a',95,95.2),zone('b',96,96.2),zone('c',97,97.2),zone('d',70,70.1,{model_version:'2'})];
   const q=selectZones({status:'USABLE',zones},instrument,112,1,T,p);
   assert.ok(q.qualified_zone_count>=3);assert.ok(q.zones_down.every(z=>z.upper-z.lower<=2));assert.ok(q.zones_down.some(z=>z.model_version==='2'));
 });
 test('relative intensity retains its scale and other venue without manufactured USD',()=>{
-  const x=input();x.liquidations={status:'USABLE',zones:[zone('a',120,121,{magnitude_value:7,magnitude_unit:'RELATIVE_INTENSITY',relative_scale:{scale_id:'ARTIFICIAL_SCALE'}})],coverage:null};
+  const x=input();x.liquidations={status:'USABLE',zones:[zone('a',125,126,{magnitude_value:7,magnitude_unit:'RELATIVE_INTENSITY',relative_scale:{scale_id:'ARTIFICIAL_SCALE'}})],coverage:null};
   const a=analyzePump(x);assert.equal(a.ready,true);assert.match(a.card_text,/относительная шкала/);assert.match(a.card_text,/OTHER_VENUE/);assert.doesNotMatch(a.card_text,/7 USD/);assert.equal(a.probability.value_pct,null);
 });
 test('wrong asset, realized liquidation, expired or wrong-currency zones are excluded per zone',()=>{
@@ -39,9 +39,9 @@ test('unknown cross-venue mapping cannot be used merely because ticker and curre
   const q=selectZones({status:'USABLE',zones:[zone('a',120,121,{price_comparability:null})]},instrument,112,1,T,p);
   assert.equal(q.map_mode,'WITHOUT_MAP');assert.ok(q.rejected_zones[0].reason.includes('NOT_COMPARABLE'));
 });
-test('at most three upper/lower zones and source scales never manufacture a probability',()=>{
-  const x=input();x.liquidations={status:'USABLE',zones:[120,130,140,150,160,170].map((v,i)=>zone(String(i),v,v+0.1,{magnitude_value:10000*(i+1)})),coverage:null};
-  const a=analyzePump(x);assert.equal(a.liquidations.zones_up.length,3);assert.equal(a.liquidations.zones_up[0].lower,120);assert.equal(a.probability.value_pct,null);
+test('at most four upper/lower zones and source scales never manufacture a probability',()=>{
+  const x=input();x.liquidations={status:'USABLE',zones:[124,137,150,163,176,189].map((v,i)=>zone(String(i),v,v+0.1,{magnitude_value:10000*(i+1),event_ts:T-i*1000})),coverage:null};
+  const a=analyzePump(x);assert.equal(a.liquidations.zones_up.length,4);assert.equal(a.liquidations.zones_up[0].lower,124);assert.equal(a.probability.value_pct,null);
 });
 test('an untraceable zone cannot enter a card from its usable flag alone',()=>{
   const q=selectZones({status:'USABLE',zones:[zone('a',120,121,{source:null,evidence_ref:null})]},instrument,112,1,T,p);
