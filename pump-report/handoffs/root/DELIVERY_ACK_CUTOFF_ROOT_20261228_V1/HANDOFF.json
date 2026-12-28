@@ -1,0 +1,39 @@
+{
+  "schema": "DELIVERY_ACK_CUTOFF_ROOT_HANDOFF_V1",
+  "status": "ROOT_PATCH_APPLIED_AND_FOCUSED_TEST_PASS_PENDING_FULL_RELEASE",
+  "recorded_at_utc": "2026-12-28T18:35:34.681211Z",
+  "owner": "CODEX:ROOT_DELIVERY_ACK_CUTOFF_20261228:1798482705863",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "scope": "ROOT offline integration of the ANA-reviewed cutoff fix into the frozen learning diagnostic. No production wiring, observed learning admission, model influence on reports, external IO, or Telegram publication.",
+  "baseline_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "root_base_commit": "9155a51558c366492186ccbdef678bd1b7b4d9f0",
+  "root_acquire_commit": "f701fcdca824718d142f4a911f30ec3beedca339",
+  "upstream_ana": {
+    "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+    "release_commit": "24d7ddce426c95b67bf985d4c0bcdeec6ec7da07",
+    "handoff_path": "pump-report/handoffs/analytics/DELIVERY_ACK_CUTOFF_20261228_V1/HANDOFF.json",
+    "handoff_sha256": "201d79afe0e40a5da1e1b456d3e91a81f8dd93690ed04525d088426a31423d8f",
+    "patch_sha256": "909d2c7fbb0cf37cd5da9194c30d8815575654f34fa00af0a30f686b32972687",
+    "own_release_git_blob_sha": "63285ca659b13b4001456723c9114f2f00d326c9",
+    "status": "RELEASED_FULL"
+  },
+  "change": {
+    "path": "pump-report/handoffs/root/LEARN_ROOT_20261221_V1/ledger.py",
+    "behavior": "Separate decision cutoff T from processing time. Require event<=received<=known<=T<=processing_time, and keep delivery ACK<=processing_time.",
+    "unchanged": "Delivery IDs/hashes and structural checks remain; no observed batch processing admission was added."
+  },
+  "test_result_path": "pump-report/handoffs/root/DELIVERY_ACK_CUTOFF_ROOT_20261228_V1/AFFECTED_TEST_RESULT.json",
+  "test_result_sha256": "335f14f535d1498f455f806e13740bfb79497a6d804285e316a2014dd0d835b3",
+  "upstream_patch_copy_path": "pump-report/handoffs/root/DELIVERY_ACK_CUTOFF_ROOT_20261228_V1/UPSTREAM_ANA_PATCH.patch",
+  "upstream_patch_copy_sha256": "909d2c7fbb0cf37cd5da9194c30d8815575654f34fa00af0a30f686b32972687",
+  "no_io": {
+    "provider_http": 0,
+    "market_rpc": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  },
+  "training_status": "NOT_ADMITTED; this fixes historical cutoff linkage only and does not create liquidation truth labels or a live liquidation map."
+}

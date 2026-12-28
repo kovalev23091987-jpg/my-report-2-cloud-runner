@@ -114,7 +114,8 @@ def capture(s,e,when):
     delivery=verify_delivery_link(f,when) if s['mode']=='OBSERVED' else None
     cut=f['cut']
     wave=digest([f['market']['asset'],f['wave']])
-    require(cut==when and f['event']==cut//MINUTE*MINUTE and cut<f['expires']
+    require(f['event']<=f['received']<=f['known']<=cut<=when, 'DECISION_CUTOFF')
+    require(f['event']==cut//MINUTE*MINUTE and cut<f['expires']
             and f['mode'] in ('AUTO','MANUAL') and f['eligible'] is True, 'STALE_CUT')
     # Price used only for the opening gap; it is not a regressor.
     p=f['price']

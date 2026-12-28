@@ -1,0 +1,30 @@
+{
+  "schema": "DELIVERY_ACK_CUTOFF_ROOT_AFFECTED_TESTS_V1",
+  "status": "PASS",
+  "scope": "Synthetic offline regression only; no observed learning admission, model fitting, provider, market, SQL, RPC, Telegram, trading, or deployment IO.",
+  "baseline_root_commit": "9155a51558c366492186ccbdef678bd1b7b4d9f0",
+  "root_acquire_commit": "f701fcdca824718d142f4a911f30ec3beedca339",
+  "upstream_ana_patch_sha256": "909d2c7fbb0cf37cd5da9194c30d8815575654f34fa00af0a30f686b32972687",
+  "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_delivery_binding",
+  "result": "3/3 passed",
+  "cases": [
+    "test_exact_delivery_link_and_rejections",
+    "test_observed_capture_requires_delivery_link_before_mutation",
+    "test_observed_capture_separates_decision_cut_from_post_cut_ack"
+  ],
+  "negative_control": "Before patch, exact synthetic post-cut ACK case failed with STALE_CUT.",
+  "positive_control": "Source facts known by decision cutoff T; send T+100 and ACK T+200; capture at T+300 keeps cut=T and passes.",
+  "rejections": "Future-known source raises DECISION_CUTOFF; ACK later than processing raises DELIVERY_CLOCK.",
+  "diff_check": "PASS",
+  "tested_at_utc": "2026-12-28T18:35:34.681211Z",
+  "sha256": {
+    "ledger.py": "462e84f22185438ae4f74963ceb0a812d048b0421469e3df285d3b942811d49a",
+    "test_delivery_binding.py": "c4d07b1811932be33c9db08e4efa87f6363b1aca37391b8f3ee85b5914464ed9",
+    "upstream_patch_copy": "909d2c7fbb0cf37cd5da9194c30d8815575654f34fa00af0a30f686b32972687"
+  },
+  "git_blob_sha": {
+    "ledger.py": "27304f24b539cab8fe0020d7cfb679cede27417a",
+    "test_delivery_binding.py": "131ac71fe57fee343a1b6221830a8747c00f897d",
+    "upstream_patch_copy": "785ef20828d49fa27bf77ccfe5f449a3f60db290"
+  }
+}
