@@ -72,7 +72,7 @@ test('rate-limited outcome history is deferred with its source reason and receip
   const runner=createPumpRunner({
     store,
     sources:{getCore(){throw Error('UNUSED_CORE');},async getOutcomeHistory(){
-      historyCalls++;return {coverage:{reason,evidence_ref:receipt},facts:{candles:{status:'NOT_CHECKED',reason,evidence_ref:receipt,value:null}}};
+      historyCalls++;return {coverage:{reason,evidence_ref:null},facts:{candles:{status:'NOT_CHECKED',reason,evidence_ref:receipt,value:null}}};
     }},
     delivery:{},budget:{setMode(){},summary(){return {mode:'STATISTICS',total:0,lanes:{statistics:0},limits:{http_per_run:164,lanes:{statistics:12}}};}},
     clock:()=>T,analyzePump(){throw Error('UNUSED_ANALYSIS');},
