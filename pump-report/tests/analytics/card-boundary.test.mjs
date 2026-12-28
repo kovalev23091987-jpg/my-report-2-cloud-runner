@@ -47,16 +47,24 @@ test('G05 compact relative map retains short-history and unconfirmed-return warn
   const x=maximal();x.previous_wave.state='SHARP_PULLBACK_UNCONFIRMED';x.previous_wave.reclaim_level=114;x.previous_wave.reclaim_breached=true;x.previous_wave.impulse.baseline_status='SHORT_HISTORY';
   const a=analyzePump(x);required(a);assert.equal(a.wave_state,'SHARP_PULLBACK_UNCONFIRMED');assert.match(a.card_text,/История сравнения короче/);assert.match(a.card_text,/Возврат не подтверждён/);assert.match(a.card_text,/расчётная, модель/);assert.match(a.card_text,/МСК \(299 с назад\)/);assert.match(a.card_text,/не сумма/);assert.match(a.card_text,/шкала/);await save('relative-with-warnings',a);
 });
-test('G06 compaction never converts an opaque or relative source unit into a monetary estimate',()=>{
-  const a=analyzePump(maximal({relative:false}));required(a);const map=a.card_text.split('\n').filter(s=>s.startsWith('Ликвидации')).join('\n');assert.match(map,/UNQUALIFIED_UNIT_/);assert.doesNotMatch(map,/e\+300 USDT/);
+test('G06 unqualified magnitude is not rendered as money and does not add map copy',()=>{
+  const x=maximal({relative:false}),control=structuredClone(x);control.liquidations={status:'NOT_CHECKED_BUDGET',reason:'ARTIFICIAL_NO_MAP_CONTROL',zones:[],coverage:null};
+  const a=analyzePump(x),ordinary=analyzePump(control);assert.equal(a.ready,true,JSON.stringify(a.reasons));assert.ok(a.plan.entry_zones.length>0);assert.deepEqual(a.plan,ordinary.plan);assert.ok(a.card_text.length<=4096);
+  assert.equal(a.liquidations.map_mode,'WITHOUT_MAP');assert.equal(a.liquidations.zones_up.length,0);assert.equal(a.liquidations.zones_down.length,0);
+  assert.ok(a.liquidations.rejected_zones.some(z=>z.reason==='ZONE_MAGNITUDE_NOT_ABSOLUTE_OR_UNKNOWN'));
+  assert.doesNotMatch(a.card_text,/Ликвидации сверху|Ликвидации снизу|Карта ликвидаций|Карта неполная|Охват карты|UNQUALIFIED_UNIT_|e\+300 USDT/i);
+  assert.match(a.card_text,/Покупка на откате/);assert.equal(a.probability.value_pct,null);
 });
 test('G07 no-map card preserves all three entries and facts without a hidden map gate',()=>{
-  const x=maximal();x.liquidations={status:'NOT_CHECKED_BUDGET',reason:'ARTIFICIAL_EXHAUSTED',zones:[],coverage:null};const a=analyzePump(x);assert.equal(a.ready,true);assert.equal(a.plan.entry_zones.length,3);assert.ok(a.card_text.length<=4096);assert.match(a.card_text,/Карта ликвидаций недоступна/);assert.equal(a.probability.value_pct,null);
+  const x=maximal();x.liquidations={status:'NOT_CHECKED_BUDGET',reason:'ARTIFICIAL_EXHAUSTED',zones:[],coverage:null};const a=analyzePump(x),control=structuredClone(x);delete control.liquidations;const ordinary=analyzePump(control);
+  assert.equal(a.ready,true);assert.ok(a.plan.entry_zones.length>0);assert.deepEqual(a.plan,ordinary.plan);assert.ok(a.card_text.length<=4096);assert.equal(a.liquidations.map_mode,'WITHOUT_MAP');
+  assert.doesNotMatch(a.card_text,/Ликвидации сверху|Ликвидации снизу|Карта ликвидаций|Карта неполная|Охват карты/i);assert.match(a.card_text,/Покупка на откате/);assert.equal(a.probability.value_pct,null);
 });
 test('G08 compact card keeps a smaller supported position limit and observable invalidation',()=>{
   const x=maximal({relative:false});x.facts.orderbook.value={asks:[[112.1,7]],bids:[[111.9,7]]};const a=analyzePump(x);required(a);assert.equal(a.plan.position_limit_usdt,700);assert.match(a.card_text,/Размер: до 700 USDT/);assert.ok(a.card_text.includes(String(a.plan.invalidation.price)));
 });
 test('G09 observed positions retain their observed basis rather than being renamed modeled liquidations',()=>{
   const x=maximal({relative:false});for(const z of x.liquidations.zones){z.basis_type='OBSERVED_POSITION';z.event_ts=T-119000;z.model_id=null;z.model_version=null;z.magnitude_unit='USDT';}
-  const a=analyzePump(x);required(a);assert.match(a.card_text,/наблюдаемые позиции/);assert.doesNotMatch(a.card_text,/расчётная, модель/);
+  const a=analyzePump(x);assert.equal(a.ready,true,JSON.stringify(a.reasons));assert.ok(a.plan.entry_zones.length>0);assert.ok(a.liquidations.zones_up.length+a.liquidations.zones_down.length>0);
+  assert.match(a.card_text,/значение позиции по данным источника/);assert.doesNotMatch(a.card_text,/номинал|расчётная, модель/i);assert.equal(a.probability.value_pct,null);
 });

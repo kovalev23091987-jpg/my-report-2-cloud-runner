@@ -1,0 +1,12 @@
+Command (run from repository root):
+node --test --test-name-pattern='G06|G07|G09|L01|P01' pump-report/tests/analytics/card-boundary.test.mjs pump-report/tests/analytics/owner-presentation.test.mjs pump-report/tests/analytics/concise-user-copy.test.mjs
+
+Result: 5 tests, 5 pass, 0 fail, 0 skipped.
+G06 unqualified magnitude hidden from money/map copy: PASS
+G07 no-map ordinary plan preserved with zero map copy: PASS
+G09 observed position label uses source wording: PASS
+L01 no-map ordinary AUTO card preserved: PASS
+P01 no-map copy hidden; trades/OI/funding facts retained internally: PASS
+
+git diff --check: PASS
+Non-provider IO: 0. Market, RPC, D1 read/write, Telegram, deploy, trading: 0.

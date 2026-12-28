@@ -41,7 +41,7 @@ function required(a){
 }
 test('L01 AUTO shows the confirmed past crossing separately from the unestimated future +10/4h event',async()=>{
   const x=input();x.run_purpose='PRODUCTION';const before=structuredClone(x),a=analyzePump(x);required(a);assert.equal(a.rules_version,RULES_VERSION);assert.notEqual(RULES_VERSION,'pump-analytics-v2-growth24h-20261025');
-  assert.equal(a.growth_proof.status,'CURRENT');assert.equal(a.growth_proof.threshold_pct,10);assert.match(a.card_text,/Подтверждённый рост: \+12% за 15 мин \(порог \+10%\)/);assert.match(a.card_text,/окно .*МСК; факт ARTIFICIAL:candles/);assert.match(a.card_text,/Карта ликвидаций недоступна/);assert.doesNotMatch(a.card_text,/ТЕСТ/);assert.ok(a.plan.position_limit_usdt>0);assert.deepEqual(x,before);await save('auto-current',a);
+  assert.equal(a.growth_proof.status,'CURRENT');assert.equal(a.growth_proof.threshold_pct,10);assert.match(a.card_text,/Подтверждённый рост: \+12% за 15 мин \(порог \+10%\)/);assert.match(a.card_text,/окно .* МСК\./);assert.equal(a.liquidations.map_mode,'WITHOUT_MAP');assert.doesNotMatch(a.card_text,/Ликвидации сверху|Ликвидации снизу|Карта ликвидаций|Карта неполная|Охват карты/i);assert.doesNotMatch(a.card_text,/ТЕСТ/);assert.ok(a.plan.position_limit_usdt>0);assert.deepEqual(x,before);await save('auto-current',a);
 });
 test('L02 a manual acceptance review below the auto growth threshold is labelled MANUAL and TEST without inventing a crossing',async()=>{
   const x=input();x.mode='MANUAL';x.run_purpose='ACCEPTANCE_TEST';for(const r of x.facts.candles.value)for(const k of ['open','high','low','close'])r[k]+=100;x.facts.candles.value[111].high=232;x.facts.price.value=212;

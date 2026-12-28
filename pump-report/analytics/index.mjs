@@ -41,7 +41,7 @@ function coreFact(f,kind,at,p,instrument){
 function mapLine(z,at,compact=false){
   let magnitude='величина не определена';
   if(finite(z.magnitude_value)&&z.magnitude_unit){
-    const basis=z.basis_type==='OBSERVED_POSITION'?'номинал наблюдаемой позиции':'расчётная величина модели';
+    const basis=z.basis_type==='OBSERVED_POSITION'?'значение позиции по данным источника':'расчётная величина модели';
     magnitude=basis+': '+px(z.magnitude_value)+' '+(compact?shortLabel(z.magnitude_unit,24):label(z.magnitude_unit));
     if(z.magnitude_basis==='SOURCE_REPORTED_POSITION_VALUE_NOT_VALUE_AT_LIQUIDATION')magnitude+=' (не сумма ликвидации)';
     if(z.components.length>1)magnitude+=compact?'; максимум, не сумма':'; максимум одной компоненты, не сумма';

@@ -1,0 +1,64 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_CARD_COPY_HANDOFF_V1",
+  "status": "AFFECTED_TESTS_PASS",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "owner": "CODEX:ANA_MAP_CARD_COPY_20261228:1798490476716",
+  "scope": "Analytics card-copy compatibility only; no main merge or production rollout.",
+  "base": {
+    "main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "root_integration_branch": "leases/report2-root-map-large-filter-20261228-1798487551289",
+    "root_integration_head": "7c80255911742e68e309beafc17059981684e8e3",
+    "own_lease_branch": "leases/report2-ana-card-copy-20261228-1798490476716",
+    "own_lease_commit": "b54010b1a7860fb2791e42a3e815e12dfddf2d07"
+  },
+  "changes": [
+    {
+      "path": "pump-report/analytics/index.mjs",
+      "change": "Observed-position card label now says 'значение позиции по данным источника'; no use of 'номинал'."
+    },
+    {
+      "path": "pump-report/tests/analytics/card-boundary.test.mjs",
+      "change": "G06/G07 verify no-map copy is absent and ordinary entry plan remains; G09 verifies source wording for observed positions."
+    },
+    {
+      "path": "pump-report/tests/analytics/owner-presentation.test.mjs",
+      "change": "L01 expects a normal no-map AUTO card without liquidation lines."
+    },
+    {
+      "path": "pump-report/tests/analytics/concise-user-copy.test.mjs",
+      "change": "P01 expects no map copy while verifying trades/OI/funding facts remain in internal analysis. Removed obsolete RELATIVE_RETURN finding assertion; current path does not generate that finding."
+    }
+  ],
+  "preserved": [
+    "No change to map eligibility, magnitude threshold, geometry, ordinary-plan selection, runtime, budget, or source facts.",
+    "The existing PARTIAL map line remains conditional on map_mode WITH_MAP and at least one selected zone.",
+    "The prior ROOT 31/31 result remains historical and was not rerun."
+  ],
+  "affected_test": {
+    "command": "node --test --test-name-pattern='G06|G07|G09|L01|P01' pump-report/tests/analytics/card-boundary.test.mjs pump-report/tests/analytics/owner-presentation.test.mjs pump-report/tests/analytics/concise-user-copy.test.mjs",
+    "test_count": 5,
+    "pass": 5,
+    "fail": 0,
+    "skipped": 0,
+    "diff_check": "PASS"
+  },
+  "io": {
+    "provider": 0,
+    "market": 0,
+    "rpc": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  },
+  "sha256": {
+    "pump-report/analytics/index.mjs": "95d9127f1bb06270e3b7b8a8a4c129200266a31293bb581cbae851a34f5daeed",
+    "pump-report/tests/analytics/card-boundary.test.mjs": "5ba3eb2d5fa9ccb0f14958e1785bf0b8417c2ad6fa462385b37c1c05f2e7fafe",
+    "pump-report/tests/analytics/owner-presentation.test.mjs": "2d9a154a71f4cbeb2bb1f3f316480008e228f0a6480db29561455792be503442",
+    "pump-report/tests/analytics/concise-user-copy.test.mjs": "17e4cfe4b39d9c2af3aa1e4d0791dc3255e17a9b884e2a4ff1edb6c85062b715",
+    "PATCH.diff": "058451ef0d5d8a9015eb52797254ae6c244032f9f9ed08e82a0e7632d08985b3",
+    "AFFECTED_TEST_RESULT.txt": "be260228a27d64463526e4790e8e183daee57cd5e4795e901b5ba0f7d6477842"
+  },
+  "release": "Pending branch CAS and exact FULL readback."
+}
