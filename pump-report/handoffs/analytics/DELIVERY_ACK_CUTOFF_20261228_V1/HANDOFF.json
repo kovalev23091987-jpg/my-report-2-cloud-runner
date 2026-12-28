@@ -1,0 +1,57 @@
+{
+  "schema": "DELIVERY_ACK_CUTOFF_ANA_HANDOFF_V1",
+  "status": "PATCH_AND_FOCUSED_REGRESSION_READY_FOR_ROOT_APPLICATION",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "owner": "CODEX:ANA_DELIVERY_ACK_CUTOFF_20261228:1798481343000",
+  "baseline_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "root_donor_branch": "leases/report2-root-learning-diagnostic-20261228-1798478679917",
+  "root_donor_commit": "9155a51558c366492186ccbdef678bd1b7b4d9f0",
+  "ana_content_commit": "66c29492bd08390111914b33c76de57e2a76aaeb",
+  "scope": "Only analytics-owned handoff artifacts. The ROOT ledger.py and test_delivery_binding.py remain unchanged in the shared project and on main. No provider, market, RPC, D1, Telegram, trading, build, or deploy IO.",
+  "defect": {
+    "reproduction": "The synthetic link has decision analysis_ts=cut=T, send_started_ts=T+100, ack_received_ts=T+200. verify_delivery_link(f, T+300) succeeds, but capture(..., when=T+300) rejects it as STALE_CUT because capture requires cut==when. Processing at when=T instead rejects the valid post-cut ACK as DELIVERY_CLOCK.",
+    "cause": "capture conflates the historical decision cutoff with batch processing/as-of time. The delivery link already models ACK receipt separately and binds analysis_ts to the decision cutoff.",
+    "false_positive_boundary": "The patch keeps verify_delivery_link and all ID/hash checks unchanged, requires source event<=received<=known<=decision_cut, and retains the existing no-approved-observed-batches process gate. This is not a real ACK authentication or observed-training admission."
+  },
+  "patch": {
+    "path": "pump-report/handoffs/analytics/DELIVERY_ACK_CUTOFF_20261228_V1/DELIVERY_ACK_CUTOFF.patch",
+    "sha256": "909d2c7fbb0cf37cd5da9194c30d8815575654f34fa00af0a30f686b32972687",
+    "targets": [
+      "pump-report/handoffs/root/LEARN_ROOT_20261221_V1/ledger.py",
+      "pump-report/handoffs/root/LEARN_ROOT_20261221_V1/test_delivery_binding.py"
+    ],
+    "base_files": {
+      "ledger.py": "82945af81f9566388c818af21701d0e2f75b909c",
+      "test_delivery_binding.py": "951e105d867c10cdedb384232c6a65eedb5eda88"
+    }
+  },
+  "behavior_after_patch": {
+    "decision_clock": "event <= received <= known <= cut <= processing_time",
+    "delivery_clock": "analysis_ts == cut <= send_started_ts <= ack_received_ts <= processing_time",
+    "future_source_knowledge": "Rejected with DECISION_CUTOFF even if it is known before processing time.",
+    "ack_after_processing": "Rejected with DELIVERY_CLOCK.",
+    "snapshot": "Keeps original cut, P0 and model feature cutoff; processing time only closes the delivery receipt availability window."
+  },
+  "test_evidence": {
+    "path": "pump-report/handoffs/analytics/DELIVERY_ACK_CUTOFF_20261228_V1/TEST_RESULT.json",
+    "sha256": "beaac477f703bb5e009e19064847133a04807042368decf0c3184d5331b0bda0",
+    "before_patch": "Focused new test fails against exact donor ledger with STALE_CUT.",
+    "after_patch": "test_delivery_binding: 3/3 passed. New case covers post-cut send/ACK, future-known source rejection, and ACK-after-processing rejection.",
+    "patch_dry_run": "Both target files apply cleanly to the exact donor source copies.",
+    "converter": "The new test stubs fit_bridge.convert to isolate the capture clock guard; no fitting or prediction was run."
+  },
+  "source_review": {
+    "archive_py_sha": "bcb8097d96a4194064ad539b0f696f0a43dcd625",
+    "archive_linkage": "Archive replay derives source_value_json_sha256 from the exact retained source value_json and maps the verified receipt ACK/message/card/text_hash/recipient/send/ACK timestamps. Root ledger still treats the link structurally, as documented.",
+    "process_gate_unchanged": "OBSERVED batches remain blocked until a separately reviewed release/admission."
+  },
+  "lease": {
+    "branch": "leases/report2-ana-delivery-ack-cutoff-20261228-1798481343000",
+    "acquire_commit": "6fdf7bd764c5c5fcac921c3529d66f0e2a4cc2e3",
+    "status_at_handoff": "OWNED; release follows in separate receipt",
+    "main_unchanged": true,
+    "root_scope_nonoverlap": true,
+    "24_guard_blobs_matched_at_acquisition": true
+  },
+  "remaining_root_step": "Apply the two-file patch to the stated ROOT donor base, run only the affected delivery-binding test, review the final release under ROOT authority. No ANA production file change is proposed."
+}

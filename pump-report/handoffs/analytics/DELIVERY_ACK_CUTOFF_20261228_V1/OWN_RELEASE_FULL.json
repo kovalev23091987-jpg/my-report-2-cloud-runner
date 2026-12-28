@@ -1,0 +1,46 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OWN_RELEASE_FULL_V1",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "owner": "CODEX:ANA_DELIVERY_ACK_CUTOFF_20261228:1798481343000",
+  "status": "RELEASED",
+  "branch": "leases/report2-ana-delivery-ack-cutoff-20261228-1798481343000",
+  "baseline_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "acquired_ts": 1798481343000,
+  "released_ts": 1798482195000,
+  "expires_ts": 1798484943000,
+  "timely_release": true,
+  "release_code_commit": "66c29492bd08390111914b33c76de57e2a76aaeb",
+  "handoff": {
+    "path": "pump-report/handoffs/analytics/DELIVERY_ACK_CUTOFF_20261228_V1/HANDOFF.json",
+    "sha256": "201d79afe0e40a5da1e1b456d3e91a81f8dd93690ed04525d088426a31423d8f",
+    "github_blob": "02275f0284a73b6a23a2b352c57c74be9e04dbcb"
+  },
+  "patch": {
+    "path": "pump-report/handoffs/analytics/DELIVERY_ACK_CUTOFF_20261228_V1/DELIVERY_ACK_CUTOFF.patch",
+    "sha256": "909d2c7fbb0cf37cd5da9194c30d8815575654f34fa00af0a30f686b32972687"
+  },
+  "tests": {
+    "path": "pump-report/handoffs/analytics/DELIVERY_ACK_CUTOFF_20261228_V1/TEST_RESULT.json",
+    "sha256": "beaac477f703bb5e009e19064847133a04807042368decf0c3184d5331b0bda0",
+    "result": "3/3 passed; baseline negative reproduced; patch dry-run passed"
+  },
+  "pre_release_fresh_guard": {
+    "main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "own_branch_head": "66c29492bd08390111914b33c76de57e2a76aaeb",
+    "own_acquire_blob_sha": "f2df7b35491a2cc898bcda7701add9e12becdf5a",
+    "root_branch_head": "9155a51558c366492186ccbdef678bd1b7b4d9f0",
+    "root_scope_nonoverlap": true,
+    "all24_named_main_guard_match": true,
+    "fence": null
+  },
+  "resource_use": {
+    "provider_http": 0,
+    "market_rpc": 0,
+    "d1": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "production_changes": false,
+    "main_updated": false
+  },
+  "full_readback": "Final branch ref and release marker verified by concluding FULL readback."
+}

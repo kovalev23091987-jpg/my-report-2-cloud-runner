@@ -2,8 +2,8 @@
   "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_V1",
   "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
   "owner": "CODEX:ANA_DELIVERY_ACK_CUTOFF_20261228:1798481343000",
-  "status": "OWNED",
-  "released": false,
+  "status": "RELEASED",
+  "released": true,
   "acquired_ts": 1798481343000,
   "expires_ts": 1798484943000,
   "working_deadline_ts": 1798484643000,
@@ -67,5 +67,10 @@
     "d1": 0,
     "telegram": 0,
     "deploy": 0
-  }
+  },
+  "released_ts": 1798482195000,
+  "released_before_expiry": true,
+  "release_code_commit": "66c29492bd08390111914b33c76de57e2a76aaeb",
+  "release_receipt_path": "pump-report/handoffs/analytics/DELIVERY_ACK_CUTOFF_20261228_V1/OWN_RELEASE_FULL.json",
+  "release_reason": "Completed scoped delivery cutoff patch and focused regression evidence; no live IO or production changes."
 }
