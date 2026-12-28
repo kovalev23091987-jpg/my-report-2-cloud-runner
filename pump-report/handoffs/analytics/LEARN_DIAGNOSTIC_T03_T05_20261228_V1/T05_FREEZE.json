@@ -1,0 +1,40 @@
+{
+  "schema": "LEARN_T05_INDEPENDENT_PROSPECTIVE_SLICE_V1",
+  "freeze_id": "LEARN_T05_INDEPENDENT_FUTURE_20261228_V1",
+  "frozen_at_utc": "2026-12-28T21:10:01Z",
+  "source_scope": "ONLY_CURRENTLY_SAVED_AND_HASH_VERIFIED_LOCAL_ARCHIVES; NO_NEW_SOURCE_READ",
+  "separate_from": "SHADOW_REGISTER",
+  "shadow_register_read_or_write": false,
+  "unit": ["instrument_id", "asset_id", "wave_id", "cutoff_ms"],
+  "selected_rows": [],
+  "eligible_independent_future_rows": 0,
+  "intended_population_denominator": null,
+  "coverage": {
+    "status": "UNKNOWN_DENOMINATOR",
+    "eligible_rows": 0,
+    "denominator": null,
+    "percent": null
+  },
+  "already_exposed_development_windows_excluded": {
+    "training_43": 43,
+    "prior_new_asset_comparison_71": 71,
+    "prior_known_asset_comparison_14": 14,
+    "counts_are_separate_cohorts_not_a_population_coverage_denominator": true
+  },
+  "skip_and_unknown_reasons": {
+    "NO_UNSEEN_POST_FREEZE_WINDOW_IN_SAVED_INPUTS": 1,
+    "FIRST_AVAILABLE_CLOCK_UNPROVEN_FOR_ARCHIVED_ORIGINALS": 9,
+    "OI_NOT_CHECKED_NOT_ZERO": 9,
+    "NO_VERIFIED_OI_PAIRS": 0,
+    "NO_INDEPENDENT_FORCED_EXECUTION_OR_MASS_LABELS": 0
+  },
+  "processing_errors": 0,
+  "decision": "INCONCLUSIVE",
+  "publishable": false,
+  "affects_selection": false,
+  "affects_plan": false,
+  "affects_tp": false,
+  "affects_k": false,
+  "affects_map": false,
+  "note": "The empty eligible set is not full-population coverage. The 43/71 and 14 known-asset development windows were already used and are not an independent future holdout. Price response/touch is not a liquidation event label."
+}

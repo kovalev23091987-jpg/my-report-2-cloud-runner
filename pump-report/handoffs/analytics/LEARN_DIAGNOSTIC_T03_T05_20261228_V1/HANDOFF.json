@@ -1,0 +1,135 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_LEARN_T03_T05_HANDOFF_V1",
+  "status": "PREPARED_FOR_FULL_RELEASE",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "owner": "CODEX:ANA_LEARN_T03_T05_20261228:1798491721000",
+  "scope": "T-03 diagnostic learner reconciliation and ANA T-05 independent holdout freeze; local development only.",
+  "base": {
+    "main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "branch": "leases/report2-ana-learning-t03-t05-20261228-1798491721000",
+    "lease_commit": "27c48d15c9e23e20d4e947fb44329a3401e71ad7",
+    "expected_main_unchanged": true
+  },
+  "t03": {
+    "reproduction": "outputs/pump-audit-20261221/learning-v1/audit_windows.py",
+    "reproduction_sha256": "63307d59e0002c9ee965e28f578b80b514c9f19631684579a501d4ef6d533732",
+    "input_manifest_sha256": "f4ec33b13804d98cd52dc86e1a87fbdde125ce95b65bc869d5c35fa8a9fada8f",
+    "source_sha256": {
+      "SOURCE0": "7478ffb290858535823127f80343c8e73af46ec47891aad8ee12e00ebf17e1c8",
+      "SOURCE3": "b096724fdc579c0b5d6fe46538f971a54143d630381a632d670c306bcba06149",
+      "SOURCE6": "0c89865eb07d79e8583243be51d76fe0fdb48a6391c83e9d69b98ff3ebf1a12b"
+    },
+    "window_plan_sha256": "ed3a4f8e556a337971b2838188c60df209bfd419aef925084854f80230387281",
+    "cohorts": {
+      "snapshots": 9,
+      "assets": 8,
+      "training_windows": 43,
+      "comparison_windows": 71,
+      "excluded_repeat": [
+        "SKYAI-USDT"
+      ]
+    },
+    "metrics": {
+      "epsilon": 1e-06,
+      "M0": 0.6095700011573622,
+      "M1": 0.6003645570750095,
+      "M2": 0.6089652408772459,
+      "M3": 0.6088970596089485,
+      "delta_M1_minus_M0": -0.0092054440823527,
+      "delta_M2_minus_M0": -0.0006047602801163,
+      "delta_M3_minus_M0": -0.0006729420584137
+    },
+    "existing_learner_reused": {
+      "path": "pump-report/handoffs/analytics/LEARN_ANALYTICS_20261221_V1/learn.py",
+      "sha256": "30efe3a20fbb93ab50c6fa84a7fb98118e7188ed9295cb749f6eb4c9817afcf5",
+      "fit": "fit(rows, *, as_of_ms, task, target_version, window_ms, regime, variant='M1', allow_development=False, parent=None)",
+      "predict": "predict(model, row, *, allow_development=False)",
+      "prior_accepted_test_log_sha256": "1ac1f87f9459837aa363e72db4ff401d8bda1d603e87c584584ad701a5f07600",
+      "prior_test_result": "8/8 PASS; not rerun"
+    },
+    "interpretation": "Retrospective selected archive development only. first_available is unproven for all 9; real timely future predictions=0; no activation claim."
+  },
+  "oi_and_h": {
+    "oi_states": {
+      "NOT_CHECKED": 9
+    },
+    "qualified_oi_pairs": 0,
+    "oi_ablation": "NOT_RUN_NO_VALID_PAIRS",
+    "forced_execution_labels": 0,
+    "independent_mass_labels": 0,
+    "h_status": "UNKNOWN",
+    "h_unknown": 9,
+    "h_publishable": 0,
+    "magnitude_or_size_claim": null,
+    "map_zones": null,
+    "reason": "No independent mass/forced-execution labels. Price response/touch and OI state alone do not prove a liquidation event, direction, or price-band concentration."
+  },
+  "t05": {
+    "freeze_path": "T05_FREEZE.json",
+    "eligible_independent_future_rows": 0,
+    "denominator": null,
+    "coverage": "UNKNOWN_DENOMINATOR",
+    "decision": "INCONCLUSIVE",
+    "publishable": false,
+    "shadow_register_read_or_write": false,
+    "already_used_and_excluded": {
+      "train": 43,
+      "prior_new_asset_comparison": 71,
+      "prior_known_asset_comparison": 14
+    },
+    "processing_errors": 0,
+    "interpretation": "Empty eligible rows do not establish full-population 0% coverage; no unseen post-freeze future window is in the saved inputs."
+  },
+  "candidate_source": {
+    "name": "Coinalyze liquidation-history",
+    "source": "Static OpenAPI description supplied by ROOT; not independently fetched and not queried.",
+    "possible_fields": [
+      "l",
+      "s",
+      "oi_lq_vol_denominated_in"
+    ],
+    "admitted": false,
+    "required_before_any_label_use": [
+      "exact instrument identity",
+      "side meaning",
+      "unit/multiplier",
+      "coverage/gaps",
+      "event/receive/first_available clocks",
+      "access rights"
+    ],
+    "limit": "May support historical interval forced-execution volume only after qualification; does not by itself locate a price cluster or future zone."
+  },
+  "focused_check": {
+    "command": "python3 -B pump-report/handoffs/analytics/LEARN_DIAGNOSTIC_T03_T05_20261228_V1/test_t03_t05.py -v",
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "meaning": "Verifies frozen metric reconciliation, repeat exclusion, unknown-vs-zero and empty T-05 holdout semantics.",
+    "old_accepted_suite_repeated": false
+  },
+  "io": {
+    "provider": 0,
+    "market": 0,
+    "rpc": 0,
+    "d1_read": 0,
+    "d1_write": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  },
+  "files_sha256": {
+    "ARCHIVE_REPRO.json": "7c21629f954800399bd8b469fd698c8d7c8a69992c894859d50b9a4943e7dea7",
+    "AFFECTED_TEST_RESULT.txt": "ab6f2cb18f37bec5b5e307d6024be167346b07c9000f1636a936d27336f87124",
+    "README_RU.md": "479b90266ec9e5e39dda9079b1757f4c5f73d08adeb27aff7afee1eb89e18ad9",
+    "RESULT.json": "0f201a3bf61cebaa3eef68c888173696d4aa4d50baddfa0617cf46b74b00e382",
+    "T03_REFERENCE.json": "f046bac8f5aad1a61c7f237f5e2a9fcc6353ca13d13119d88b1a71f7e223aa6c",
+    "T05_FREEZE.json": "cc850cbe6e898df16809bcbd2de08b3819f614372ca624b6d9c7964f25d1f621",
+    "test_t03_t05.py": "432e09b6142cb5595ef9ddd24a5d9f5a80b1a83a5afdcfeb02a6989881db61e9",
+    "verify.py": "7be446d27196d3c5e66276077f8511b195b20030a06f69e1ccef86736dd0116f"
+  },
+  "release": {
+    "code_commit": null,
+    "own_release_receipt": "OWN_RELEASE_FULL.json",
+    "full_readback_required": true
+  }
+}

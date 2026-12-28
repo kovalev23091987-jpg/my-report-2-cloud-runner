@@ -1,0 +1,10 @@
+Command: python3 -B pump-report/handoffs/analytics/LEARN_DIAGNOSTIC_T03_T05_20261228_V1/test_t03_t05.py -v
+
+Result: 1 focused test, 1 passed, 0 failed.
+- Frozen M0-M3 archive reproduction matches prior control values within epsilon 1e-6.
+- Training/comparison windows 43/71; one repeated SKYAI excluded.
+- OI remains NOT_CHECKED (9), no valid OI pairs; no ablation.
+- T05 empty eligible slice preserves unknown denominator and INCONCLUSIVE decision.
+
+Additional syntax check: python3 -B -m py_compile verify.py test_t03_t05.py — PASS.
+Provider/market/RPC/D1/TG/deploy/trading I/O: 0.
