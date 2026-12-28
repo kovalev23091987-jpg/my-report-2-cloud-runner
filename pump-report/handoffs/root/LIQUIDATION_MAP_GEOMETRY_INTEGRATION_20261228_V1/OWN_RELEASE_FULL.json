@@ -1,0 +1,27 @@
+{
+  "schema": "PUMP_REPORT_ROOT_SCOPED_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL",
+  "owner": "CODEX:ROOT_LIQ_MAP_GEOMETRY_INTEGRATION_20261228:1798480519855",
+  "lease_branch": "refs/heads/leases/report2-root-liq-geometry-integration-20261228-1798480519855",
+  "acquisition_commit": "93cfbfae85a74554e827c305c93c008343db09e7",
+  "integration_commit": "cc4cf240c212d040fe4919cfedb4a5f572e63141",
+  "integration_tree": "f9d4ca3de2365368d36cad901f16f40f91e3e46a",
+  "expected_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "current_main_readback": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "remote_full_readback": {
+    "commit_api_verified": true,
+    "remote_branch_ref_verified": true,
+    "commit_parent": "93cfbfae85a74554e827c305c93c008343db09e7",
+    "changed_paths_count": 11,
+    "paths_are_limited_to_acquired_scope": true
+  },
+  "tests": {
+    "command": "node --test pump-report/tests/analytics/liquidation-map-geometry.test.mjs pump-report/tests/analytics/liquidity-zones.test.mjs pump-report/tests/analytics/targeted-c.test.mjs",
+    "passed": 28,
+    "failed": 0
+  },
+  "live_io": false,
+  "main_merge": false,
+  "production_deploy": false,
+  "released_full": true
+}
