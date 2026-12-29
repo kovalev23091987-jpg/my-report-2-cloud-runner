@@ -67,6 +67,23 @@ test('direct builder signs symbol and timestamp; chartSymbols is not part of thi
     e=>e.code==='BINGX_SIGNED_ROUTE_NOT_ALLOWLISTED');
 });
 
+test('source price and clock stay exact or unknown without becoming publication inputs',async()=>{
+  for(const [price,expected,qualification] of [[undefined,null,'MISSING'],[0.17,null,'INVALID'],['0.1700','0.1700','EXACT_POSITIVE_DECIMAL_STRING']]){
+    const data={...row}; if(price!==undefined)data.currentPrice=price; else delete data.currentPrice;
+    const {adapter,calls}=setup(async()=>response({code:0,data}));
+    const result=await adapter.read({instrument,run_id:RUN,deadline_ts:T+5000});
+    assert.equal(calls.length,1); assert.equal(result.status,'CAPTURED_UNQUALIFIED');
+    assert.equal(result.source_current_price,expected); assert.equal(result.source_current_price_qualification,qualification);
+    assert.equal(result.absolute_magnitude_value,null); assert.equal(result.publishable,false);
+  }
+  const noClock={code:0,data:{symbol,intensityUnit:'modelIntensity',points:[]}};
+  const {adapter}=setup(async()=>response(noClock));
+  const result=await adapter.read({instrument,run_id:RUN,deadline_ts:T+5000});
+  assert.equal(result.status,'CAPTURED_UNQUALIFIED');
+  assert.equal(result.source_clock.update_time_ms,null); assert.equal(result.source_clock.refresh_window_ms,null);
+  assert.equal(result.source_clock.inside_source_refresh_window,null);
+});
+
 test('business failure, absent or malformed payload and duplicate exact symbol fail closed without retry',async()=>{
   const cases=[
     [{code:100001,data:[]},'BINGX_LEVELS_EXACT_PAYLOAD_UNKNOWN'],
