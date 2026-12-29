@@ -1,0 +1,54 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_V1",
+  "owner": "CODEX:ANALYTICS_LIQUIDATION_DISTANCE_SPACING_20261229:1798533755032",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "acquired_ts": 1798533755032,
+  "expires_ts": 1798536455032,
+  "expected_main": "df904797e214d26684a35af9352c423f77cd1be0",
+  "scope": {
+    "summary": "Add exact-decimal 10% P0 edge and spacing qualification for selected liquidation map zones; allow up to four zones per side and recheck final publication geometry after P0 changes. Preserve source lineage, merge bounds, and nonblocking primary plan. Do not change map size thresholds, policy, budget, routes, or publication dispatch.",
+    "allowed_paths": [
+      "pump-report/analytics/math.mjs",
+      "pump-report/analytics/zones.mjs",
+      "pump-report/analytics/index.mjs",
+      "pump-report/analytics/feature-capsule.mjs",
+      "pump-report/analytics/feature-capsule-v2.mjs",
+      "pump-report/profile/start-v1.mjs",
+      "pump-report/tests/analytics/liquidity-zones.test.mjs",
+      "pump-report/handoffs/analytics/LIQUIDATION_DISTANCE_SPACING_20261229_V1/**"
+    ],
+    "offline_only": true,
+    "provider_calls": 0,
+    "market_calls": 0,
+    "d1_sql": 0,
+    "cloudflare_io": 0,
+    "telegram": 0,
+    "secret_access": false,
+    "production_changes": false,
+    "main_mutation": false,
+    "deploy_or_trade": false,
+    "tests": "One focused affected test group only: tests/analytics/liquidity-zones.test.mjs; no old suites."
+  },
+  "authority_readback": {
+    "main": "df904797e214d26684a35af9352c423f77cd1be0",
+    "root_agents_sha256": "a2156f9b877c21ec70a36712f31f48efbd4f45f9499adb927b357939468f5f5c",
+    "project_agents_sha256": "02326b0efb79ba7c5d6695449577c2018360c40a551da8f5baa3f6b19030da38",
+    "project_contract_sha256": "3ba03eff162c9336f2c333fed799bd7f13f43f3bc46eea72842c568cbc9148a1",
+    "current_project_status_sha256": "1a3136360f2e76331528e475a6beb5742d184ec7488c1c394a9ba37ef6956b95",
+    "owner_resume_point_sha256": "0be7335d81c01667027dc1be30b5255185426dd45c595dcd9e922f760764ac1d",
+    "active_working_window_sha256": "fa8caec256df405709d2d3e140666c99f461a1ad92d99ad94281dee3a345e5a8",
+    "phase_state_sha256": "a690da90af710c87480c4c6753d0737125401ec51d14fb36d4b50cee4bb3c837",
+    "phase_fence": null,
+    "phase_lease_observed": "RELEASED",
+    "current_generation_pointer_sha256": "87df1b74ba07b0917fc8c70d7e1a619dc2b0177a2590e598d7d7598cf89fe873",
+    "generation_sha256": "2361e0c65ef67cd77ddd4ff72deb175e7bc9dc2a9f8160c1aec1c6fa9f1e9580",
+    "integration_checkpoint_sha256": "5ca0c1557402459026032eb2c83ba4906c59780b4e09ed9f15b06dc4c125cab0",
+    "last_three_window_paths": [
+      "checkpoints/pump-report-20261025/ROOT_SEED_WINDOW_AUTO_ON_FULL.json",
+      "checkpoints/pump-report-20261025/ROOT_SEED_WINDOW_CONNECTED_CASE_V1_REPAIR.json",
+      "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json"
+    ],
+    "direct_task_authority": "Current owner instruction in this conversation overrides the historical paused task pointer only for this exact scoped offline analytics change."
+  },
+  "release": null
+}
