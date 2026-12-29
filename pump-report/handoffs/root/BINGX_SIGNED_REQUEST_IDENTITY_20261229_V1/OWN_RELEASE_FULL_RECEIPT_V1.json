@@ -1,0 +1,52 @@
+{
+  "schema": "PUMP_ROOT_OWN_RELEASE_FULL_RECEIPT_V1",
+  "status": "OWN_SCOPE_RELEASED_FULL_READBACK_VERIFIED",
+  "scope_owner": "CODEX:PUMP_ROOT_SIGNED_BINGX_BROKER_20261229:1798531710774",
+  "scope_acquired_ts": 1798531710774,
+  "scope_expired_ts": 1798536210774,
+  "scope_released_ts": 1798532888061,
+  "release_main": "df904797e214d26684a35af9352c423f77cd1be0",
+  "verified_package_commit": "3695784db463e867262d20b7758a995d77433f36",
+  "package_files": [
+    {
+      "path": "pump-report/runtime/budget.mjs",
+      "sha256": "6f723a90cb589b34388e097e70813e3fe0d9e61d91cc8850551febafe2e0c3bf"
+    },
+    {
+      "path": "pump-report/tests/runtime/bingx-signed-request-identity.test.mjs",
+      "sha256": "9da2a32513b94be113076438706dddf21dfc68c9c5cc0e5b52db8cdaca65d661"
+    },
+    {
+      "path": "pump-report/handoffs/root/BINGX_SIGNED_REQUEST_IDENTITY_20261229_V1/HANDOFF.json",
+      "sha256": "29ccc8c9376bd6af9297ae1c0f5107d601cc0a3b56374a0a43584eb9876cbbe9"
+    },
+    {
+      "path": "pump-report/handoffs/root/BINGX_SIGNED_REQUEST_IDENTITY_20261229_V1/README_RU.md",
+      "sha256": "6d6367f091073364a59a762a3f581677f3afc23a639c045dbea8a53f4e14d386"
+    }
+  ],
+  "full_main_readback": {
+    "main_sha": "df904797e214d26684a35af9352c423f77cd1be0",
+    "all_four_json_valid": true,
+    "all_four_lease_owner_and_release_fields_match": true,
+    "mirrors": [
+      {
+        "path": "checkpoints/CLOUD_PHASE_STATE_20261004.json",
+        "sha256": "a690da90af710c87480c4c6753d0737125401ec51d14fb36d4b50cee4bb3c837"
+      },
+      {
+        "path": "checkpoints/CURRENT_PROJECT_STATUS.json",
+        "sha256": "1a3136360f2e76331528e475a6beb5742d184ec7488c1c394a9ba37ef6956b95"
+      },
+      {
+        "path": "checkpoints/OWNER_REVIEW_RESUME_POINT_20261010.json",
+        "sha256": "0be7335d81c01667027dc1be30b5255185426dd45c595dcd9e922f760764ac1d"
+      },
+      {
+        "path": "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json",
+        "sha256": "7701890a650cd29c57b46b97a4df8b24c378e9fc9994b8c20abb1da62843b580"
+      }
+    ]
+  },
+  "no_production_io_or_deployment": true
+}
