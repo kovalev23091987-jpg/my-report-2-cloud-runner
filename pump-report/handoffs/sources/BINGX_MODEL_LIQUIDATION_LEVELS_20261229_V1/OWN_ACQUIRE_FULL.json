@@ -1,0 +1,43 @@
+{
+  "schema": "PUMP_REPORT_SOURCES_OFFLINE_BOUNDED_V1",
+  "owner": "CODEX:SOURCE_BINGX_MODEL_LEVELS_20261229:1798529163000",
+  "acquired_ts": 1798529163000,
+  "expires_ts": 1798531863000,
+  "expected_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "scope": {
+    "summary": "Build a SOURCE-owned offline BingX signed chartSymbols/liquidation-levels adapter contract and one focused test. Preserve modelIntensity and raw parsed payload/provenance; no route activation.",
+    "allowed_paths": [
+      "pump-report/sources/bingx-liquidation-levels.mjs",
+      "pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+      "pump-report/handoffs/sources/BINGX_MODEL_LIQUIDATION_LEVELS_20261229_V1/**"
+    ],
+    "no_live_io": true,
+    "provider_calls": 0,
+    "secret_access": false,
+    "production_changes": false,
+    "runtime_worker_budget_provider_policy_route_admission_changes": false,
+    "main_mutation": false,
+    "d1_telegram_cloudflare_deploy_trade": false,
+    "tests": "one focused offline Node test group only"
+  },
+  "authority_readback": {
+    "main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "project_agents_sha256": "02326b0efb79ba7c5d6695449577c2018360c40a551da8f5baa3f6b19030da38",
+    "current_project_status_sha256": "268a88cb4bbf4906abf9a8b0bcb7cd96f5a9fbec0f76be43c0604310fedb5146",
+    "cloud_phase_state_sha256": "f0cbc2d7d3b0f3d009063c6e378a31d77719017a9ddb8a6e482bc4e04bc7acda",
+    "owner_resume_point_sha256": "6a4fb82075b52820e9186a1c543e7fb2dcb5d7785620bda993fe5cb940838753",
+    "full_owner_task_register_sha256": "221f47d52d7b29467384749150de649c5203ae8252c9e71645c50043ad357db4",
+    "active_working_window_sha256": "fa8caec256df405709d2d3e140666c99f461a1ad92d99ad94281dee3a345e5a8",
+    "current_generation_sha256": "2361e0c65ef67cd77ddd4ff72deb175e7bc9dc2a9f8160c1aec1c6fa9f1e9580",
+    "coordinator_progress_sha256": "d457a01f9ad1f805649e998875c583fa44280d03e81b15670330a6cb5c5ad30e",
+    "coordinator_progress_recorded_utc": "2026-12-28T14:32:58.309182+00:00",
+    "root_lease_on_main": {
+      "owner": "CODEX:PUMP_OUTCOME_STATS_20261228:1798468378248",
+      "expected_main": "578de869c46a038633cf2bc45c811ca08dfb180d",
+      "expires_ts": 1798473478248,
+      "observed": "expired against current UTC; not reused"
+    },
+    "direct_task_authority": "Current direct owner task in this conversation"
+  },
+  "release": null
+}

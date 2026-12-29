@@ -1,0 +1,58 @@
+{
+  "schema": "PUMP_REPORT_SOURCES_OFFLINE_HANDOFF_V1",
+  "status": "SOURCE_ADAPTER_PREPARED_NOT_PRODUCTION_CONNECTED",
+  "lease": {
+    "branch": "leases/report2-sources-bingx-levels-20261229-1798528942001",
+    "owner": "CODEX:SOURCE_BINGX_MODEL_LEVELS_20261229:1798529163000",
+    "expected_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+    "acquire_commit": "2a668e055ee9e1e47a2a923601098bf099100d64",
+    "acquired_ts": 1798529163000,
+    "expires_ts": 1798531863000,
+    "release_receipt": "pump-report/handoffs/sources/BINGX_MODEL_LIQUIDATION_LEVELS_20261229_V1/OWN_RELEASE_FULL_RECEIPT_V1.json"
+  },
+  "files": {
+    "module": {
+      "path": "pump-report/sources/bingx-liquidation-levels.mjs",
+      "sha256": "74fc8102f9cb7629d1b5e6d729e913822f6ca58de1fc736e74a1f5a073660de7"
+    },
+    "test": {
+      "path": "pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+      "sha256": "1c21b7e784d29d78d1aec0233c49970e8542ccdbc1648ce4405ead38c6a781fc"
+    }
+  },
+  "implementation": {
+    "exact_binding_before_broker": [
+      "instrument_id=BINGX:USDT_M:<contractId>:<base>-USDT",
+      "asset_id=BINGX_UNDERLYING:<base>",
+      "native_symbol=<base>-USDT",
+      "venue=BINGX, market_type=PERPETUAL, quote=USDT, settle=USDT",
+      "optional native_contract_id and margin must agree when present"
+    ],
+    "mismatch_result": "NOT_CHECKED/BINGX_FULL_INSTRUMENT_BINDING_REQUIRED; zero broker calls",
+    "signed_routes": [
+      "GET /openApi/swap/v1/quote/chartSymbols",
+      "GET /openApi/swap/v1/liquidation/levels"
+    ],
+    "cold_http_cost": "2 separate HTTP calls per exact candidate when chartSymbols confirms liquidationLevels=true; otherwise 1. No retries; TTL 0.",
+    "payload": "Preserves parsed chart/levels payload, receipts, updateTime, refreshSeconds, points and intensityUnit=modelIntensity. Exact wire body bytes are not exposed by the current broker.",
+    "classification": "CAPTURED_UNQUALIFIED, basis EXTERNAL_MODEL, absolute magnitude remains null, publishable=false. modelIntensity is not USD and cannot pass the >=100000 USD/USDT zone gate without independent calibration.",
+    "credentials": "Adapter accepts environment-injected apiKey/apiSecret; it does not read process env or access real credentials. HMAC-SHA256 signing uses WebCrypto. Synthetic values only in offline tests."
+  },
+  "production_blockers": [
+    "Pinned runtime/budget.mjs has no requestSignedRead. Its ordinary request identity includes the URL; passing a signed URL there could put the HMAC signature in internal in-flight/cache identity. Adapter therefore returns NOT_CHECKED/BINGX_SIGNED_BROKER_IDENTITY_REQUIRED with zero calls.",
+    "Pinned sources/index.mjs has no BingX liquidation route; runtime/worker.mjs owns the env-to-source injection seam. No production wiring was changed.",
+    "Pinned provider policy does not admit these signed BingX paths. Positive provider admission is absent.",
+    "Current profile map_http_upper_bound is 1; a supported cold read needs 2 HTTP calls. No budget or cap was changed.",
+    "Synthetic contract fixture and chart capability code path do not establish actual support for any BingX contract. No market request was made."
+  ],
+  "verification": {
+    "command": "node --test pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+    "result": "6 passed, 0 failed",
+    "scope": "Focused offline Node test group; injected synthetic fetch only. git diff --check passed.",
+    "provider_calls": 0,
+    "secret_access": false,
+    "production_route_or_policy_changes": false,
+    "main_changed": false
+  },
+  "next_root_seam": "Only in a later separately admitted ROOT scope: add a signed-safe broker method whose internal/in-flight/cache/negative-cache identity excludes signature and API-key material; positively admit the two exact paths; inject env credentials through the worker factory; wire exact route and budget for up to 2 cold HTTP; then qualify rights, real contract support, source freshness and model intensity. Until then this adapter is not callable through the pinned production broker."
+}
