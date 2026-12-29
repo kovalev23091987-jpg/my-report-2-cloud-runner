@@ -1,0 +1,57 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_V1",
+  "owner": "CODEX:ANALYTICS_LIQUIDATION_DISTANCE_SPACING_RESUME_20261229:1798575120497",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "acquired_ts": 1798575120497,
+  "expires_ts": 1798577820497,
+  "expected_main": "34d79befc3a78d21cbf789a0f45ed7154001fcae",
+  "scope": {
+    "summary": "Resume exact 10% P0 liquidation-zone edge and spacing gates with max 4 per side on a fresh current main. Reuse the previously verified geometry patch only after a no-overlap check; rerun the focused affected group on this base. Preserve normal plan, source lineage, merge bounds, and absent-map behavior.",
+    "allowed_paths": [
+      "pump-report/analytics/math.mjs",
+      "pump-report/analytics/zones.mjs",
+      "pump-report/analytics/index.mjs",
+      "pump-report/analytics/feature-capsule.mjs",
+      "pump-report/analytics/feature-capsule-v2.mjs",
+      "pump-report/profile/start-v1.mjs",
+      "pump-report/tests/analytics/liquidity-zones.test.mjs",
+      "pump-report/handoffs/analytics/LIQUIDATION_DISTANCE_SPACING_RESUME_20261229_V1/**"
+    ],
+    "offline_only": true,
+    "provider_calls": 0,
+    "market_calls": 0,
+    "d1_sql": 0,
+    "cloudflare_io": 0,
+    "telegram": 0,
+    "deploy_or_trade": false,
+    "main_mutation": false,
+    "tests": "Only pump-report/tests/analytics/liquidity-zones.test.mjs"
+  },
+  "authority_readback": {
+    "main": "34d79befc3a78d21cbf789a0f45ed7154001fcae",
+    "root_agents_sha256": "a2156f9b877c21ec70a36712f31f48efbd4f45f9499adb927b357939468f5f5c",
+    "project_agents_sha256": "02326b0efb79ba7c5d6695449577c2018360c40a551da8f5baa3f6b19030da38",
+    "project_contract_sha256": "3ba03eff162c9336f2c333fed799bd7f13f43f3bc46eea72842c568cbc9148a1",
+    "current_project_status_sha256": "750650b37700917cc4fe63b8659564b9c251188388f76fbb29df65cab4c1d646",
+    "owner_resume_point_sha256": "298c79b6da4a8569e4009fefe5b5bed6b844127a157fd0720057de9ea7e62e78",
+    "active_working_window_sha256": "fa8caec256df405709d2d3e140666c99f461a1ad92d99ad94281dee3a345e5a8",
+    "phase_state_sha256": "2a986195c5c148f27d40d4b1beb611bbd0d24999f67822b31d2ab7d60d362a54",
+    "phase_fence": null,
+    "root_scoped_lease_status": "RELEASED",
+    "current_generation_pointer_sha256": "87df1b74ba07b0917fc8c70d7e1a619dc2b0177a2590e598d7d7598cf89fe873",
+    "generation_sha256": "2361e0c65ef67cd77ddd4ff72deb175e7bc9dc2a9f8160c1aec1c6fa9f1e9580",
+    "integration_checkpoint_sha256": "5ca0c1557402459026032eb2c83ba4906c59780b4e09ed9f15b06dc4c125cab0",
+    "owner_paused": false,
+    "remote_main_unchanged_at_acquire": true,
+    "old_geometry_scope_delta_on_current_main": "none across all allowed E2 implementation and test paths"
+  },
+  "reuse": {
+    "source_branch": "leases/report2-anomalies-liquidation-distance-20261229-1798533755032",
+    "source_commit": "105dcd2c5962f580c740568496add6fd5337790c",
+    "source_release_head": "df9be6af013ef6e911a5289f58b43e1441558524",
+    "source_handoff_sha256": "f8a1b76bb4c5d8bc5d7acc27fcef397fd895ca2d47ff8af3de24aa4d844d3cb6",
+    "scope_paths_unchanged_from_old_base": true,
+    "transfer_method": "Apply only the previously committed E2 implementation/test diff; verify and rerun the single focused test group against this new main."
+  },
+  "release": null
+}
