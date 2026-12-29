@@ -1,0 +1,83 @@
+{
+  "schema": "ANA_BINGX_MODEL_INTENSITY_ADMISSION_GEOMETRY_HANDOFF_V1",
+  "status": "LOCAL_DIAGNOSTIC_HARNESS_ONLY",
+  "created_utc_date": "2026-12-29",
+  "base_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "branch": "leases/report2-anomalies-bingx-model-intensity-20261229-1798529371000",
+  "lease": {
+    "owner": "CODEX:ANALYTICS_BINGX_MODEL_INTENSITY_20261229:1798529371000",
+    "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+    "acquire_commit": "768bd5c8fc253ba1447aa0660520d1b05a50d3c9",
+    "acquire_file": "pump-report/handoffs/analytics/BINGX_MODEL_INTENSITY_CALIBRATION_20261229_V1/OWN_ACQUIRE_FULL.json",
+    "acquire_file_sha256": "5a6e2412fd121578d2df4b7a1c219d93be4c1b6b8c8243125bb8afd42386a1fd",
+    "acquired_ts_ms": 1798529371000,
+    "expires_ts_ms": 1798532071000
+  },
+  "files": {
+    "module": {
+      "path": "pump-report/analytics/bingx-model-intensity.mjs",
+      "sha256": "ba8a1b81725fd24c766e373b90e5ad6b283e16af952b8295148aee90a9545b8a"
+    },
+    "test": {
+      "path": "pump-report/tests/analytics/bingx-model-intensity.test.mjs",
+      "sha256": "121f6f05ca3108cea6aeb2836ffc295d7f826fbfaf243a2d74dbc213d4900223"
+    }
+  },
+  "entrypoint": {
+    "export": "assessBingxModelIntensityEvidence",
+    "input": "{ snapshot, labels = [], evaluation_as_of_ts, outcome_window_end_ts }",
+    "result": "diagnostic candidates, independent-event evidence status, explicit unknowns and non-publishable geometry"
+  },
+  "identity_contract": {
+    "instrument_id": "BINGX:USDT_M:<contractId>:<base>-USDT",
+    "asset_id": "BINGX_UNDERLYING:<base>",
+    "venue": "BINGX",
+    "market_type": "PERPETUAL",
+    "quote_and_settle": "USDT",
+    "binding": "contract_id, native_symbol, symbol, market_id, instrument_id and asset_id must match the same contract; mismatches fail closed before candidate rows"
+  },
+  "semantics": {
+    "model_id": "BINGX_LIQUIDATION_LEVELS",
+    "scale_id": "modelIntensity",
+    "intensity_is_usd": false,
+    "price_touch_or_oi_only_is_liquidation_label": false,
+    "price_touch_and_oi_only": "remain UNKNOWN / rejected as liquidation labels",
+    "forced_execution": "may be admitted as independently evidenced event observation, but does not establish a large-zone class",
+    "negative_label": "requires explicit mature complete raw-event coverage with zero events; incomplete or late coverage remains UNKNOWN",
+    "geometry": "exact decimal 10% P0 edge and free-spacing checks on both sides; no more than four candidate bands per side; overlapping bands merge using maximum component intensity, never a sum",
+    "synthetic_fixtures": "marked synthetic and cannot establish a real-world class or publication readiness"
+  },
+  "explicit_non_claims": [
+    "This is an admission and geometry harness, not a model trainer.",
+    "No calibration fit, blind validation, predictive output, or production-ready learning rows are produced.",
+    "No source-defined/calibrated mapping from modelIntensity to a large class is available here; no USD threshold or synthetic policy is introduced.",
+    "publishable is always false; large_class, target_class, magnitude_value and magnitude_unit remain null.",
+    "The package contains no real independent liquidation labels and does not claim live benefit or production readiness."
+  ],
+  "focused_test": {
+    "command": "node --test tests/analytics/bingx-model-intensity.test.mjs",
+    "working_directory": "pump-report/",
+    "result": "10 tests passed, 0 failed",
+    "coverage": [
+      "missing, price-only, and OI-only labels",
+      "stale/future source and P0 clocks and provenance failures",
+      "exact edge and spacing boundaries on both sides",
+      "four-per-side limit and fifth-band rejection",
+      "duplicate and overlap handling without summing intensity",
+      "event and complete-negative coverage admission without large-class promotion",
+      "mixed symbol/scale, future labels, duplicate conflicts, and strict instrument tuple mismatch"
+    ]
+  },
+  "io_and_scope": {
+    "provider_http": 0,
+    "market_io": 0,
+    "d1_sql": 0,
+    "rpc": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "shared_runtime_or_policy_changed": false,
+    "production_publication": false
+  },
+  "next_boundary": "An admitted source must provide exact raw model snapshots and independent, correctly scoped liquidation-event/coverage evidence. A separately owner-approved calibration and blind-validation policy is required before any model-to-large-class mapping or publication."
+}
