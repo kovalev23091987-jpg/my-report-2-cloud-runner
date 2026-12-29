@@ -1,0 +1,76 @@
+{
+  "schema": "PUMP_REPORT_SOURCES_OFFLINE_HANDOFF_V1",
+  "status": "SOURCE_CURRENT_PRICE_PRESERVED_NOT_PRIMARY_PRICE_OR_ZONE",
+  "main_base": "df904797e214d26684a35af9352c423f77cd1be0",
+  "files": {
+    "module": {
+      "path": "pump-report/sources/bingx-liquidation-levels.mjs",
+      "sha256": "80adbec26664b8d8caca2a963b3627f29eec4bb4a1f1a20f606e450beebbd523"
+    },
+    "test": {
+      "path": "pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+      "sha256": "f7a8ac14941f6d04eb82134809f04ab674f31678b63c5cad3ae7b73db7ca2039"
+    },
+    "run_local_parent_handoff": {
+      "path": "pump-report/handoffs/sources/BINGX_MODEL_LIQUIDATION_LEVELS_20261229_V1/GLOBAL_CHART_SYMBOLS_RUN_SCOPE_V2.json",
+      "sha256": "7b1d8da713b3744667ea11fcc17541eb803de2e79104a7ff018e135f51edc7f8"
+    }
+  },
+  "source_contract": {
+    "field": "GET /openApi/swap/v1/liquidation/levels response data.currentPrice",
+    "documented_type": "decimal string",
+    "normalized_field": "source_current_price",
+    "preservation": "A positive decimal string is copied byte-for-byte as a string; no Number conversion, rounding, or formatting is applied. The parsed original provider body remains unchanged under raw.liquidation_levels.",
+    "qualification_fields": {
+      "valid": {
+        "source_current_price_qualification": "EXACT_POSITIVE_DECIMAL_STRING",
+        "source_current_price_reason": null
+      },
+      "missing": {
+        "source_current_price": null,
+        "source_current_price_qualification": "MISSING",
+        "source_current_price_reason": "BINGX_SOURCE_CURRENT_PRICE_MISSING"
+      },
+      "invalid": {
+        "source_current_price": null,
+        "source_current_price_qualification": "INVALID",
+        "source_current_price_reason": "BINGX_SOURCE_CURRENT_PRICE_INVALID_DECIMAL_STRING"
+      }
+    },
+    "price_boundary": "This is the levels endpoint's source current reference price. It is not automatically the report's required BingX P0 or an independently qualified quote. It does not convert modelIntensity to USD, establish a liquidation interval or magnitude, or make the result publishable."
+  },
+  "unchanged_semantics": {
+    "top_level_reason": "MODEL_INTENSITY_NOT_ABSOLUTE_USD_SIZE",
+    "model_intensity_unit": "modelIntensity",
+    "absolute_magnitude_value": null,
+    "absolute_magnitude_unit": null,
+    "publishable": false,
+    "route_policy_budget_worker_or_runtime_changed": false
+  },
+  "verification": {
+    "command": "node --test pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+    "result": "14 passed, 0 failed",
+    "affected_cases": [
+      "exact decimal string 0.1700 is preserved exactly",
+      "missing currentPrice remains null with the missing reason",
+      "numeric currentPrice and zero decimal string remain null with the invalid reason",
+      "raw provider payload is unchanged and publishable remains false in each case"
+    ],
+    "scope": "Offline synthetic injected fetch only; no provider/data calls, credentials, or live IO. git diff --check passed."
+  },
+  "lease": {
+    "ref": "refs/heads/leases/report2-sources",
+    "owner": "CODEX:SOURCE_BINGX_SOURCE_PRICE_20261229:1798533792606",
+    "acquire_commit": "a81243c32ba9763d4f269746180432de04253042",
+    "lease_record_sha256": "1703ee987c9e561e63eaab1f6a369ac60bf33ea42d33a22d4847fa4f1c405fae",
+    "expected_main": "df904797e214d26684a35af9352c423f77cd1be0",
+    "expires_ts": 1798534692606,
+    "release": "A separate FULL exact-readback release record is stored in checkpoints/OFFLINE_SOURCE_WORKER_LEASE.json on the lease ref."
+  },
+  "documentation": {
+    "url": "https://github.com/BingX-API/api-ai-skills/blob/main/skills/swap-account/api-reference.md",
+    "section": "13. Liquidation Levels",
+    "documented_currentPrice": "current reference price as a decimal string",
+    "documented_intensity_boundary": "intensityUnit is always modelIntensity"
+  }
+}

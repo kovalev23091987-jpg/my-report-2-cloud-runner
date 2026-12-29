@@ -1,0 +1,90 @@
+{
+  "schema": "PUMP_REPORT_SOURCES_OFFLINE_HANDOFF_V2",
+  "status": "RUN_LOCAL_CAPABILITY_SHARING_PREPARED_NOT_PRODUCTION_CONNECTED",
+  "supersedes": {
+    "path": "pump-report/handoffs/sources/BINGX_MODEL_LIQUIDATION_LEVELS_20261229_V1/HANDOFF.json",
+    "note": "The earlier handoff described two cold HTTP requests per candidate. This addendum replaces that cost model only; prior evidence remains intact."
+  },
+  "source_artifacts": {
+    "module": {
+      "path": "pump-report/sources/bingx-liquidation-levels.mjs",
+      "sha256": "d504b020e1e8975f793e6604d922bf68fff5cb897307c98fb3ebd587efdcb18e"
+    },
+    "test": {
+      "path": "pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+      "sha256": "e628b9c0077f70c2dfaa5be2751e8c54f3476fa5993498896f8d2c6a4b9cf29a"
+    },
+    "own_acquire_full": {
+      "path": "pump-report/handoffs/sources/BINGX_MODEL_LIQUIDATION_LEVELS_20261229_V1/OWN_ACQUIRE_FULL_V2.json",
+      "sha256": "d4b5aaf26408ce14c5fb45685b6647b2d039cc96e82e675b35ee409e6254e230"
+    }
+  },
+  "official_documentation": {
+    "url": "https://github.com/BingX-API/api-ai-skills/blob/main/skills/swap-account/api-reference.md",
+    "checked_utc": "2026-12-29",
+    "chart_symbols": {
+      "route": "GET /openApi/swap/v1/quote/chartSymbols",
+      "documented_rate_limit": "2 requests/second per UID",
+      "symbol_parameter": "Optional; omit or pass empty string to request all supported pairs",
+      "response_fields": ["data[].symbol", "data[].chartSupport.liquidationLevels:boolean"],
+      "auth": "HMAC-SHA256; API Key permission Read"
+    },
+    "liquidation_levels": {
+      "route": "GET /openApi/swap/v1/liquidation/levels",
+      "documented_rate_limit": "2 requests/second per UID",
+      "symbol_parameter": "Required exact uppercase pair",
+      "response_fields": ["data.symbol", "data.updateTime", "data.refreshSeconds", "data.currentPrice", "data.intensityUnit", "data.points"],
+      "auth": "HMAC-SHA256; API Key permission Read",
+      "magnitude_boundary": "intensityUnit is modelIntensity; no USD magnitude is established"
+    },
+    "unknown_documentation": [
+      "No pagination, maximum global response row count, or response-size bound was found in the cited reference.",
+      "Documentation does not establish support for any particular current project contract; only a future admitted response could do that."
+    ]
+  },
+  "run_local_contract": {
+    "scope": "Construct one adapter instance per unique run_id and absolute run_expires_ts.",
+    "global_capability": "The adapter sends chartSymbols once with symbol omitted, retains its promise only in that instance, and requires exactly one exact native_symbol row with chartSupport.liquidationLevels === true before levels.",
+    "candidate_request": "At most one exact-symbol liquidation/levels request per instrument_id in that adapter instance.",
+    "reuse": "No state is shared between adapter instances/runs. Reads after run expiry or with a different run_id return NOT_CHECKED. Candidate capture is reused only while its source updateTime + refreshSeconds remains live; expired/missing freshness returns NOT_CHECKED without another request.",
+    "receipt_linkage": "Each checked candidate result carries the shared capability_receipt and its candidate_receipt; receipts also contains both. Unsupported, duplicate, missing, malformed, run-mismatch, and expiry outcomes remain NOT_CHECKED.",
+    "cold_http_cost": "For S exact candidates whose global chartSupport confirms levels, one run costs 1 + S HTTP (one no-symbol chartSymbols request plus one levels request per supported candidate). Candidates without confirmed support add no levels request. No retry; broker ttl_ms is 0.",
+    "value_class": "EXTERNAL_MODEL / CAPTURED_UNQUALIFIED; modelIntensity is preserved verbatim, absolute magnitude is null, publishable=false."
+  },
+  "test_evidence": {
+    "command": "node --test pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+    "result": "9 passed, 0 failed",
+    "covered_scenarios": [
+      "Two supported candidates in one run produce exactly 1 global + 2 levels requests; repeating a candidate adds no request.",
+      "A separate adapter for another run repeats the global capability request.",
+      "Run-id mismatch and expired run are NOT_CHECKED with zero broker calls.",
+      "No-symbol request and exact global row matching; missing, duplicate, unsupported, or unknown exact chart support stops before levels."
+    ],
+    "scope": "Synthetic injected fetch only; no provider/data calls, credentials, or production worker changes. git diff --check passed."
+  },
+  "current_production_gate": {
+    "main_commit_checked_at_final_readback": "df904797e214d26684a35af9352c423f77cd1be0",
+    "source_branch_base_and_lease_expected_main": "083e6e7722b8419158fd78974e9c72ae7bcb6d25",
+    "main_advance_after_lease_acquire": {
+      "commit": "df904797e214d26684a35af9352c423f77cd1be0",
+      "summary": "ROOT release of its signed-BingX-broker lease; only four shared checkpoint lease mirrors changed. Provider policy, runtime budget, and source files were unchanged by this commit."
+    },
+    "provider_policy_path": "pump-report/runtime/provider-policy.mjs",
+    "provider_policy_blob_sha": "7270572633e57245c4b18ece98b7750172b919e2",
+    "admission": "The current BINGX allowlist does not include either /openApi/swap/v1/quote/chartSymbols or /openApi/swap/v1/liquidation/levels. No provider policy or admission was changed.",
+    "profile_path": "pump-report/handoffs/analytics/package-bz62/stage/profile/start-v1.mjs",
+    "profile_blob_sha": "d61f2fa57141dc042ab1e2a9055b26703ac57da8",
+    "profile_map_http_upper_bound": 1,
+    "budget_path": "pump-report/runtime/budget.mjs",
+    "budget_blob_sha": "12b6ee687da9095b32dcfedf5dd4d8a06df89f35",
+    "signed_safe_broker": "Pinned main does not expose requestSignedRead; this module fails closed before any request unless a later ROOT-owned signed-safe seam is present.",
+    "next_gate": "Exact official route evidence is documented, but actual route enablement still requires a separate fresh provider/whole admission and a ROOT-owned signed-safe broker seam. Preserve all existing caps; the current map cap of 1 cannot cover a 1 + S cold request plan for any supported candidate. Do not infer real symbol support or publish a large USD zone from this source."
+  },
+  "ownership": {
+    "source_scope_only": true,
+    "runtime_worker_budget_provider_policy_or_admission_changed": false,
+    "main_changed_by_source": false,
+    "main_advanced_externally_after_source_lease_acquire": true,
+    "live_io_performed": false
+  }
+}
