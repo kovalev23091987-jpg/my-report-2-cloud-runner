@@ -63,7 +63,12 @@
     "scope": "Synthetic injected fetch only; no provider/data calls, credentials, or production worker changes. git diff --check passed."
   },
   "current_production_gate": {
-    "main_commit_checked": "083e6e7722b8419158fd78974e9c72ae7bcb6d25",
+    "main_commit_checked_at_final_readback": "df904797e214d26684a35af9352c423f77cd1be0",
+    "source_branch_base_and_lease_expected_main": "083e6e7722b8419158fd78974e9c72ae7bcb6d25",
+    "main_advance_after_lease_acquire": {
+      "commit": "df904797e214d26684a35af9352c423f77cd1be0",
+      "summary": "ROOT release of its signed-BingX-broker lease; only four shared checkpoint lease mirrors changed. Provider policy, runtime budget, and source files were unchanged by this commit."
+    },
     "provider_policy_path": "pump-report/runtime/provider-policy.mjs",
     "provider_policy_blob_sha": "7270572633e57245c4b18ece98b7750172b919e2",
     "admission": "The current BINGX allowlist does not include either /openApi/swap/v1/quote/chartSymbols or /openApi/swap/v1/liquidation/levels. No provider policy or admission was changed.",
@@ -78,7 +83,8 @@
   "ownership": {
     "source_scope_only": true,
     "runtime_worker_budget_provider_policy_or_admission_changed": false,
-    "main_changed": false,
+    "main_changed_by_source": false,
+    "main_advanced_externally_after_source_lease_acquire": true,
     "live_io_performed": false
   }
 }
