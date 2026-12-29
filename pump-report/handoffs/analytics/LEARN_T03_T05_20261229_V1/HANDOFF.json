@@ -1,0 +1,83 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_LEARN_T03_T05_HANDOFF_V1",
+  "status": "LOCAL_DIAGNOSTIC_ONLY",
+  "created_utc": "2026-12-29T21:36:23Z",
+  "owner": "ANALYTICS",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "base_main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
+  "branch": "leases/report2-anomalies-learning-t03-t05-20261229-1798578629132",
+  "acquire_commit": "27c6de504f1ffa4f29df717f7315b8602ff2ae9d",
+  "lease": {
+    "path": "checkpoints/OFFLINE_ANOMALY_WORKER_LEASE.json",
+    "sha256": "3d835c372a2a338330c378540412643c903687a9b2ae8a45e283e6a1ce18a2d5",
+    "owner": "CODEX:OFFLINE_ANALYTICS_LEARN_T03_T05_20261229:1798578629132",
+    "acquired_ts": 1798578629132,
+    "expires_ts": 1798581329132,
+    "expected_main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
+    "all4_equal_at_acquire": true,
+    "fresh_24_blobs_match_at_acquire": true,
+    "fence_active_at_acquire": false,
+    "root_lease_released_at_acquire": true
+  },
+  "scope": [
+    "pump-report/analytics/learning-window-diagnostic.mjs",
+    "pump-report/tests/analytics/learning-window-diagnostic.test.mjs",
+    "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/**"
+  ],
+  "files": {
+    "pump-report/analytics/learning-window-diagnostic.mjs": "7ee47b9c96e3225ba24a7a179baa1428b5118265802f09699d411821155fd899",
+    "pump-report/tests/analytics/learning-window-diagnostic.test.mjs": "0c0eec2b9d86683c7e2713e6d8919ea6ff71be85b97518e0e2d0b99ac30a1ffb"
+  },
+  "api": {
+    "auditLearningWindows": {
+      "signature": "auditLearningWindows(rows, { as_of_ms, split_ms })",
+      "row_unit": "instrument_id + wave_id + cutoff_ms UTC",
+      "feature": "75 complete closed UTC minute bars ending exactly at cutoff_ms",
+      "target": "15 complete closed UTC minute bars beginning at cutoff_ms and ending at cutoff_ms + 900000",
+      "clock_fields": ["event_ts", "received_ts", "first_available_ms", "expires_ts"],
+      "oi": "status/value/unit/evidence_ref/unit_evidence_ref/identity/clocks; NOT_CHECKED, missing, late, estimated, or unqualified remains UNKNOWN",
+      "result": "development PRICE_RESPONSE label only; no liquidation label, model fit, model update, or publication"
+    },
+    "auditFrozenSignalBundle": {
+      "signature": "auditFrozenSignalBundle(parsed_value_json_records, { as_of_ms })",
+      "purpose": "archive input identity, fact clocks, shared-minute alignment, first-availability, and OI-state audit"
+    }
+  },
+  "test": {
+    "path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/TEST_RESULT.json",
+    "sha256": "a16c23527cdb7e1404bec7d3a10d50cad66bece6c859f79b6e42a19e0aee01d0",
+    "command": "node --test pump-report/tests/analytics/learning-window-diagnostic.test.mjs",
+    "result": "6/6 PASS"
+  },
+  "frozen_replay": {
+    "path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/FROZEN_REPLAY.json",
+    "sha256": "f7f2a3a90639f43caff7d5d3a375248fb89ef59798d875091dbfe69ce8169742",
+    "result": "9 records; 2743 common-minute matches; 0 duplicate/conflicting keys; 0 contract switches; 0 shared-minute conflicts; 9/9 missing proven first_available; OI UNKNOWN 9/9; 0 real future predictions; 0 verified liquidation labels; no model update; T05 INCONCLUSIVE"
+  },
+  "t05_freeze": {
+    "slice_id": "LEARN_T05_INDEPENDENT_20261229_V1",
+    "state": "PROSPECTIVE_DIAGNOSTIC_FROZEN_NOT_EVALUATED",
+    "frozen_at_utc": "2026-12-29T21:36:23Z",
+    "comparison_unit": "unique instrument_id + wave_id; window key adds cutoff_ms",
+    "include": "only new exact originals with point-in-time feature clocks and a complete later 15-minute target; retain UNKNOWN and skipped rows in coverage",
+    "exclude": "prior 2026-12-19/20 development rows, all existing SHADOW_REGISTER keys, duplicate/conflicting or overlapping target windows, missing/late/future provenance",
+    "model_predictions": 0,
+    "decision": "INCONCLUSIVE; this package has no real-time prediction cohort to score"
+  },
+  "limitations": [
+    "No trainer or predictor was added because the frozen archive has no proven first_available clocks, no qualified OI pairs, no independent mass labels, and no precommitted real future predictions.",
+    "PRICE_RESPONSE is only a close-price movement class. It is not a position-at-risk, liquidation event, liquidation size, or future map label.",
+    "Caller-supplied evidence fields and digest shape are not native provenance authentication; external_provenance_authenticated remains false.",
+    "The module is not integrated into a Worker, queue, SHADOW_REGISTER, profile, or publication path."
+  ],
+  "cost": {
+    "provider_http": 0,
+    "market_io": 0,
+    "d1_sql": 0,
+    "cloudflare_io": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "release_receipt_path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/OWN_RELEASE_FULL.json"
+}
