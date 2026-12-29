@@ -333,13 +333,20 @@
     "acquired_ts": 1798575623654,
     "expires_ts": 1798578323654,
     "expected_main": "44d3e31dc8803e5fec02c634d55c287f567a12eb",
-    "released": false,
-    "status": "OWNED",
-    "scope": "ROOT integrate the separately FULL-released ANA E2 liquidation geometry into current main without strategy or runtime policy changes: exact 10% nearest edge and inter-zone gap from current P0, maximum 4 per side, final publication recheck and existing capsule lineage. Run only the focused affected offline group. No provider/market HTTP, credentials, SQL/D1, Cloudflare, Telegram, deployment, trade, route or budget admission."
+    "released": true,
+    "status": "RELEASED",
+    "scope": "ROOT integrate the separately FULL-released ANA E2 liquidation geometry into current main without strategy or runtime policy changes: exact 10% nearest edge and inter-zone gap from current P0, maximum 4 per side, final publication recheck and existing capsule lineage. Run only the focused affected offline group. No provider/market HTTP, credentials, SQL/D1, Cloudflare, Telegram, deployment, trade, route or budget admission.",
+    "released_ts": 1798575919580,
+    "released_utc": "2026-12-29T20:25:19.580Z",
+    "release_reason": "E2_GEOMETRY_RELEASED_TO_MAIN;15_OF_15;NO_LIVE_IO",
+    "release_main_commit": "ff898b39637ab86db8d1b1741e29c0b33ccbef71",
+    "release_handoff": "pump-report/handoffs/root/LIQUIDATION_GEOMETRY_MAIN_INTEGRATION_20261229_V1/HANDOFF.json",
+    "release_handoff_sha256": "8e2c1ec33179fe814a84f4c0e75ecf85d40526569ef2aa17267634ef70a45e9e",
+    "code_and_handoff_full_readback": true
   },
   "spot_only_assets_included": false,
   "new_iteration_is_new_phase": false,
-  "updated_ts": 1798575623654,
+  "updated_ts": 1798575919580,
   "owner_scope_amendment": {
     "id": "OWNER_RAW24H_DEFERRAL_20261004",
     "path": "checkpoints/OWNER_RAW24H_DEFERRAL_20261004.md",
@@ -6813,7 +6820,7 @@
     "full_TZ_complete": false,
     "next_action": "Continue normal scheduled reports under measured closed admission. On the next actual native-approved SENT/OBSERVE, retain its original trigger and verify the same idea at the required fresh recheck through ENTRY or exact refusal/cancellation. Keep expanded history and mature empirical outcomes open separately."
   },
-  "updated_utc": "2026-12-29T20:20:23.654Z",
+  "updated_utc": "2026-12-29T20:25:19.580Z",
   "latest_no_work_audit_false_failure_repair": {
     "status": "NATURAL_PRODUCTION_ACCEPTED",
     "checkpoint": "checkpoints/PR277_NATURAL_NO_WORK_AUDIT_ACCEPTANCE_20261010.json",
@@ -11035,10 +11042,10 @@
       "whole_day_unverified": true
     },
     "owner_deferred_106_asset": true,
-    "next_action": "ROOT: integrate the independently FULL-released ANA E2 geometry into main, verify 10% edge/gap, 4+4 cap and no-map behavior; keep provider route and budget unchanged.",
+    "next_action": "ROOT: continue toward actual liquidation coverage. Next remove user-rejected trade-sample/preliminary lines from Telegram copy via ANA on a fresh own lease; separately prepare only the necessary owner step for signed BingX read-only key/rights and 1+N source budget. Do not treat modelIntensity as USD or enable route without admissions.",
     "owned_lease": "CODEX:PUMP_ROOT_ANA_GEOMETRY_MAIN_INTEGRATION_20261229:1798575623654",
     "owned_lease_expires_ts": 1798578323654,
-    "lease_released": false,
+    "lease_released": true,
     "project_complete": false,
     "all_blocks_complete": false,
     "PR386_merged": true,
@@ -20063,24 +20070,21 @@
       "FULL_proof_sha256": "13b3350b5d4d5f3a3beca9a3f10ac374ec7aadb2bcbfd30010d23c6e0e90b46a"
     },
     "last_completed_root_package": {
-      "schema": "PUMP_ROOT_BINGX_MODEL_LEVELS_SOURCE_MAIN_INTEGRATION_V1",
-      "status": "MAINLINE_SOURCE_LIBRARY_PRESENT;NO_PRODUCTION_USE",
-      "owner": "CODEX:PUMP_ROOT_BINGX_SOURCE_ADAPTER_MAIN_INTEGRATION_20261229:1798575158339",
-      "released_ts": 1798575437102,
-      "code_main_commit": "46219457339447c5bf6922802bb3b37fcd1e44f2",
-      "handoff": "pump-report/handoffs/root/BINGX_MODEL_LEVELS_SOURCE_MAIN_INTEGRATION_20261229_V1/HANDOFF.json",
-      "handoff_sha256": "4bccc95dd5c255904cfb30919d52c2bdcb75d664e18be4e1b16dd14843cbc354",
-      "source_module_sha256": "80adbec26664b8d8caca2a963b3627f29eec4bb4a1f1a20f606e450beebbd523",
-      "source_test_sha256": "f7a8ac14941f6d04eb82134809f04ab674f31678b63c5cad3ae7b73db7ca2039",
-      "verification": "21 passed, 0 failed; provider/network calls 0; diff check PASS",
-      "production_ready": false,
-      "critical_gates": [
-        "routes not admitted",
-        "credentials/rights unconfirmed",
-        "fresh budget admission absent",
-        "worker wiring absent",
-        "model intensity not calibrated to absolute size",
-        "actual Telegram map/ACK absent"
+      "schema": "PUMP_ROOT_LIQUIDATION_GEOMETRY_MAIN_INTEGRATION_V1",
+      "status": "E2_GEOMETRY_RELEASED_TO_MAIN;NO_LIVE_LIQUIDATION_DATA",
+      "owner": "CODEX:PUMP_ROOT_ANA_GEOMETRY_MAIN_INTEGRATION_20261229:1798575623654",
+      "released_ts": 1798575919580,
+      "code_main_commit": "ff898b39637ab86db8d1b1741e29c0b33ccbef71",
+      "handoff": "pump-report/handoffs/root/LIQUIDATION_GEOMETRY_MAIN_INTEGRATION_20261229_V1/HANDOFF.json",
+      "handoff_sha256": "8e2c1ec33179fe814a84f4c0e75ecf85d40526569ef2aa17267634ef70a45e9e",
+      "verification": "15/15 focused offline tests; external I/O 0; exact code readback verified",
+      "project_complete": false,
+      "remaining": [
+        "real liquidation source and permissions/admission",
+        "budget for 1+N candidate cost",
+        "absolute-size/calibration evidence",
+        "Worker connection and actual Telegram original/ACK",
+        "other v2 audit requirements"
       ]
     }
   },
@@ -20227,9 +20231,16 @@
     "acquired_ts": 1798575623654,
     "expires_ts": 1798578323654,
     "expected_main": "44d3e31dc8803e5fec02c634d55c287f567a12eb",
-    "released": false,
-    "status": "OWNED",
-    "scope": "ROOT integrate the separately FULL-released ANA E2 liquidation geometry into current main without strategy or runtime policy changes: exact 10% nearest edge and inter-zone gap from current P0, maximum 4 per side, final publication recheck and existing capsule lineage. Run only the focused affected offline group. No provider/market HTTP, credentials, SQL/D1, Cloudflare, Telegram, deployment, trade, route or budget admission."
+    "released": true,
+    "status": "RELEASED",
+    "scope": "ROOT integrate the separately FULL-released ANA E2 liquidation geometry into current main without strategy or runtime policy changes: exact 10% nearest edge and inter-zone gap from current P0, maximum 4 per side, final publication recheck and existing capsule lineage. Run only the focused affected offline group. No provider/market HTTP, credentials, SQL/D1, Cloudflare, Telegram, deployment, trade, route or budget admission.",
+    "released_ts": 1798575919580,
+    "released_utc": "2026-12-29T20:25:19.580Z",
+    "release_reason": "E2_GEOMETRY_RELEASED_TO_MAIN;15_OF_15;NO_LIVE_IO",
+    "release_main_commit": "ff898b39637ab86db8d1b1741e29c0b33ccbef71",
+    "release_handoff": "pump-report/handoffs/root/LIQUIDATION_GEOMETRY_MAIN_INTEGRATION_20261229_V1/HANDOFF.json",
+    "release_handoff_sha256": "8e2c1ec33179fe814a84f4c0e75ecf85d40526569ef2aa17267634ef70a45e9e",
+    "code_and_handoff_full_readback": true
   },
   "latest_private_reader_and_natural_copy": "checkpoints/PRIVATE_CANONICAL_READER_AND_NATURAL_COPY_20261013.json",
   "latest_scheduled_evidence_shared_slot_budget": "checkpoints/ACTIVE_EVIDENCE_SHARED_SLOT_BUDGET_20261013.json",
