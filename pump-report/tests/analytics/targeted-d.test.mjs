@@ -88,8 +88,8 @@ test('D summary consumes eligible frozen origins and separates mode, map and del
 test('D all optional contexts create attributed factual explanations without changing the plan',()=>{
   const x=contexts(),before=structuredClone(x),a=analyzePump(x),base=analyzePump(input());assert.equal(a.ready,true);assert.deepEqual(a.plan,base.plan);assert.equal(a.reference_price,base.reference_price);
   assert.equal(a.trade_context.buy_usdt,224);assert.equal(a.trade_context.sell_usdt,112);
-  for(const code of ['TRADE_SAMPLE','OI_SNAPSHOT','FUNDING_SNAPSHOT','RELATIVE_RETURN'])assert.ok(a.findings.some(f=>f.code===code));
-  assert.match(a.card_text,/покупки 224 USDT, продажи 112 USDT/);assert.match(a.card_text,/0.01% за 8 ч/);assert.match(a.card_text,/BTC 1%, ETH -1%/);assert.match(a.card_text,/Открытый интерес/);assert.deepEqual(x,before);
+  for(const code of ['TRADE_SAMPLE','OI_SNAPSHOT','FUNDING_SNAPSHOT'])assert.ok(a.findings.some(f=>f.code===code));assert.ok(!a.findings.some(f=>f.code==='RELATIVE_RETURN'));
+  assert.doesNotMatch(a.card_text,/В полученной выборке|Только выборка, не весь рынок|покупки \d|продажи \d/);assert.ok(a.trade_context);assert.deepEqual(x,before);
 });
 test('D optional trades use source row clocks rather than a fresh envelope',()=>{
   const x=contexts();x.facts.trades.value.push({event_ts:T-31000,price:112,quantity_base:99999,aggressor_side:'BUY'},{event_ts:T+1,price:112,quantity_base:99999,aggressor_side:'SELL'});
@@ -163,8 +163,8 @@ test('D map overlap and a zone before the exit explain context while preserving 
   x.liquidations={status:'USABLE',zones:[zone('ENTRY',entry.lower,entry.upper),zone('BEFORE_EXIT',113,113.1),zone('EXIT',base.plan.exit_zone.lower,base.plan.exit_zone.upper)],coverage:null};
   const a=analyzePump(x);assert.deepEqual(a.plan,base.plan);assert.ok(a.plan_context.liquidation_confluence.entries.some(e=>e.entry_index===0));assert.ok(a.plan_context.liquidation_confluence.intervening_upper_zone_ids.includes('BEFORE_EXIT'));assert.match(a.card_text,/пересекаются/);assert.match(a.card_text,/не гарантирует остановку/);
 });
-test('D context text is rendered once and does not replace the core movement/plan explanation',()=>{
-  const a=analyzePump(contexts());assert.equal(a.card_text.split('покупки 224 USDT').length-1,1);assert.match(a.card_text,/Вход и выход обоснованы/);assert.match(a.card_text,/спокойный откат/);
+test('D sampled trade facts stay internal and do not replace the core movement/plan explanation',()=>{
+  const a=analyzePump(contexts());assert.doesNotMatch(a.card_text,/В полученной выборке|Только выборка, не весь рынок|покупки \d|продажи \d/);assert.ok(a.findings.some(f=>f.code==='TRADE_SAMPLE'));assert.ok(a.trade_context);assert.match(a.card_text,/Покупка на откате/);assert.match(a.card_text,/Фиксация всей позиции/);assert.match(a.card_text,/спокойный откат/);
 });
 test('D immutable anchor also binds the saved analysis digest so plan or feature changes cannot hide behind unchanged P0',()=>{
   const publications=[event('S','A',1000)],a=select({publications}),rows=[snapshot('A'),snapshot('B',MINUTE)];rows[0].analysis_sha256='b'.repeat(64);
