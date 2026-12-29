@@ -54,7 +54,7 @@ function mapLine(z,at,compact=false){
   return px(z.lower)+'–'+px(z.upper)+' — '+magnitude+', '+shortLabel(z.source,compact?18:32)+(z.venue?' / '+shortLabel(z.venue,compact?14:24):'')+model+'; данные '+time+' МСК ('+age+' с назад)'+limits;
 }
 export function renderPumpCard(result,profile=START_PROFILE){
-  const p=result.plan,narrative=result.user_narrative,selected=narrative.reasons.map(f=>wellFormed(f.text));
+  const p=result.plan,narrative=result.user_narrative,selected=narrative.reasons.filter(f=>!['TRADE_SAMPLE','TRADE_PRICE_RESPONSE'].includes(f.code)).map(f=>wellFormed(f.text));
   const funding=fundingContextLine(result,profile);
   function make(compact,includeFunding=true){
   const mode=presentationModeLines(result),lines=[label(result.instrument.native_symbol)+' · '+mode[0],...mode.slice(1),growthProofLine(result.growth_proof,compact),FUTURE_EVENT_TEXT,...(selected.length?[selected.join(' ')]:[]),
