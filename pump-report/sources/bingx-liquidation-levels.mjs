@@ -1,6 +1,5 @@
 const HOST = 'https://open-api.bingx.com';
 const ROUTES = Object.freeze({
-  chart_symbols: '/openApi/swap/v1/quote/chartSymbols',
   liquidation_levels: '/openApi/swap/v1/liquidation/levels'
 });
 
@@ -29,9 +28,9 @@ const errorCode = error => /^[A-Z0-9_:.-]{1,160}$/.test(error?.code ?? '') ? err
 
 function fail(code) { throw Object.assign(new Error(code), {code}); }
 
-function queryFor(kind, symbol, timestamp) {
-  const fields = kind === 'chart_symbols' ? {timestamp: String(timestamp)} : {symbol, timestamp: String(timestamp)};
-  return new URLSearchParams(Object.entries(fields).sort(([a], [b]) => a.localeCompare(b))).toString();
+function queryFor(symbol, timestamp) {
+  return new URLSearchParams(Object.entries({symbol, timestamp: String(timestamp)})
+    .sort(([a], [b]) => a.localeCompare(b))).toString();
 }
 
 /**
@@ -41,13 +40,11 @@ function queryFor(kind, symbol, timestamp) {
 export async function buildBingxSignedReadRequest({kind, symbol, timestamp, apiKey, apiSecret, crypto_impl = globalThis.crypto} = {}) {
   const path = ROUTES[kind];
   if (!path) fail('BINGX_SIGNED_ROUTE_NOT_ALLOWLISTED');
-  if (kind === 'chart_symbols' ? symbol !== undefined && symbol !== '' : !exactSymbol(symbol)) {
-    fail(kind === 'chart_symbols' ? 'BINGX_GLOBAL_CHART_SYMBOLS_QUERY_ONLY' : 'BINGX_EXACT_USDT_SYMBOL_REQUIRED');
-  }
+  if (!exactSymbol(symbol)) fail('BINGX_EXACT_USDT_SYMBOL_REQUIRED');
   if (epochMs(timestamp) === null) fail('BINGX_SIGNING_TIMESTAMP_MS_REQUIRED');
   if (!safeText(apiKey) || !safeText(apiSecret)) fail('BINGX_READ_CREDENTIALS_REQUIRED');
   if (typeof crypto_impl?.subtle?.importKey !== 'function' || typeof crypto_impl.subtle.sign !== 'function') fail('BINGX_WEBCRYPTO_HMAC_REQUIRED');
-  const query = queryFor(kind, symbol, timestamp);
+  const query = queryFor(symbol, timestamp);
   const key = await crypto_impl.subtle.importKey('raw', new TextEncoder().encode(apiSecret),
     {name: 'HMAC', hash: 'SHA-256'}, false, ['sign']);
   const signatureBytes = new Uint8Array(await crypto_impl.subtle.sign('HMAC', key, new TextEncoder().encode(query)));
@@ -57,15 +54,15 @@ export async function buildBingxSignedReadRequest({kind, symbol, timestamp, apiK
     url: `${HOST}${path}?${query}&signature=${signature}`,
     headers: {'X-BX-APIKEY': apiKey},
     // Keep this stable identity free of the API key, secret, and one-time signature.
-    cache_key: `BINGX_MODEL_LEVELS_V1:${kind}:${kind === 'chart_symbols' ? 'ALL' : symbol}`,
+    cache_key: `BINGX_MODEL_LEVELS_V1:${kind}:${symbol}`,
     signing: {algorithm: 'HMAC-SHA256', timestamp_ms: timestamp,
-      signed_query_fields: kind === 'chart_symbols' ? ['timestamp'] : ['symbol', 'timestamp']}
+      signed_query_fields: ['symbol', 'timestamp']}
   };
 }
 
 function rowsFrom(body) {
   if (!object(body) || body.code !== 0) return null;
-  if (Array.isArray(body.data)) return body.data.filter(object);
+  if (Array.isArray(body.data)) return body.data.every(object) ? body.data : null;
   return object(body.data) ? [body.data] : null;
 }
 
@@ -105,8 +102,8 @@ function notChecked(reason, {instrument, symbol = null, receipts = [], raw = nul
 }
 
 /**
- * One instance belongs to one run: share its global chart capability, then read
- * one exact-symbol model snapshot per candidate. This grants no provider admission.
+ * One instance belongs to one run: read one exact-symbol model snapshot per candidate.
+ * Repeated reads coalesce only within this run. This grants no provider admission.
  */
 export function createBingxLiquidationLevelsAdapter({broker, credentials, clock = Date.now, crypto_impl = globalThis.crypto,
   run_id, run_expires_ts} = {}) {
@@ -115,12 +112,10 @@ export function createBingxLiquidationLevelsAdapter({broker, credentials, clock 
   const apiSecret = credentials?.apiSecret;
   const scopedRunId = typeof run_id === 'string' && /^[A-Za-z0-9._:-]{1,160}$/.test(run_id) ? run_id : null;
   const runExpiry = epochMs(run_expires_ts);
-  let capabilityPromise = null;
   const candidateReads = new Map();
 
-  async function issue(kind, instrument, {deadline_ts, timeout_ms}) {
-    const symbol = kind === 'chart_symbols' ? undefined : instrument.native_symbol;
-    const request = await buildBingxSignedReadRequest({kind, symbol,
+  async function issue(instrument, {deadline_ts, timeout_ms}) {
+    const request = await buildBingxSignedReadRequest({kind: 'liquidation_levels', symbol: instrument.native_symbol,
       timestamp: clock(), apiKey, apiSecret, crypto_impl});
     const response = await broker.requestSignedRead({
       provider: 'BINGX', family: 'LIQUIDATIONS', purpose: 'CORE',
@@ -143,52 +138,27 @@ export function createBingxLiquidationLevelsAdapter({broker, credentials, clock 
     return {response, proof};
   }
 
-  async function loadCapability() {
-    const now = clock();
-    if (runExpiry === null || now >= runExpiry) {
-      return {ok: false, reason: 'BINGX_RUN_SCOPE_EXPIRED', receipt: null, payload: null};
-    }
-    try {
-      const result = await issue('chart_symbols', null, {
-        deadline_ts: runExpiry,
-        timeout_ms: Math.min(10000, runExpiry - now)
-      });
-      const payload = clone(result.response.data);
-      if (!object(payload) || payload.code !== 0 || !Array.isArray(payload.data) || !payload.data.every(object)) {
-        return {ok: false, reason: 'BINGX_GLOBAL_CHART_SYMBOLS_RESPONSE_UNKNOWN', receipt: result.proof, payload};
-      }
-      return {ok: true, rows: payload.data, receipt: result.proof, payload};
-    } catch (error) {
-      return {ok: false, reason: errorCode(error), receipt: receipt(error), payload: null};
-    }
-  }
-
-  async function readLevelCandidate({instrument, chartMatch, capability, deadline_ts, timeout_ms}) {
+  async function readLevelCandidate({instrument, deadline_ts, timeout_ms}) {
     if (clock() >= deadline_ts) {
-      return notChecked('BINGX_LEVELS_DEADLINE_EXPIRED_AFTER_GLOBAL_CHECK', {instrument,
-        symbol: instrument.native_symbol, capability_receipt: capability.receipt,
-        receipts: capability.receipt ? [capability.receipt] : [], raw: {chart_symbols_match: chartMatch}});
+      return notChecked('BINGX_LEVELS_DEADLINE_EXPIRED', {instrument, symbol: instrument.native_symbol});
     }
     let levels;
     try {
-      levels = await issue('liquidation_levels', instrument, {
+      levels = await issue(instrument, {
         deadline_ts, timeout_ms: Math.min(timeout_ms, deadline_ts - clock())
       });
     } catch (error) {
       const code = errorCode(error);
       const failedReceipt = receipt(error);
       return notChecked(code, {instrument, symbol: instrument.native_symbol,
-        capability_receipt: capability.receipt,
-        receipts: [capability.receipt, ...(failedReceipt ? [failedReceipt] : [])].filter(Boolean),
-        raw: {chart_symbols_match: chartMatch}});
+        receipts: failedReceipt ? [failedReceipt] : []});
     }
     const payload = clone(levels.response.data);
     const matched = exactRows(payload, instrument.native_symbol);
-    const receipts = [capability.receipt, levels.proof].filter(Boolean);
+    const receipts = [levels.proof];
     if (!matched || matched.length !== 1 || !Array.isArray(matched[0].points)) {
       return notChecked(matched?.length > 1 ? 'BINGX_LEVELS_DUPLICATE_EXACT_MATCH' : 'BINGX_LEVELS_EXACT_PAYLOAD_UNKNOWN',
-        {instrument, symbol: instrument.native_symbol, receipts, capability_receipt: capability.receipt,
-          raw: {chart_symbols_match: chartMatch, liquidation_levels: payload}});
+        {instrument, symbol: instrument.native_symbol, receipts, raw: {liquidation_levels: payload}});
     }
 
     const row = matched[0];
@@ -218,7 +188,7 @@ export function createBingxLiquidationLevelsAdapter({broker, credentials, clock 
       absolute_magnitude_value: null,
       absolute_magnitude_unit: null,
       publishable: false,
-      capability_receipt: capability.receipt,
+      capability_receipt: null,
       candidate_receipt: levels.proof,
       source_clock: {
         update_time_raw: row.updateTime ?? null,
@@ -233,7 +203,7 @@ export function createBingxLiquidationLevelsAdapter({broker, credentials, clock 
       point_count: row.points.length,
       checked_sources: ['BINGX'],
       receipts,
-      raw: {chart_symbols_match: clone(chartMatch), liquidation_levels: payload},
+      raw: {liquidation_levels: payload},
       raw_basis: 'BROKER_PARSED_JSON_PAYLOAD; EXACT_WIRE_BYTES_NOT_EXPOSED_BY_CURRENT_BROKER'
     };
   }
@@ -264,27 +234,6 @@ export function createBingxLiquidationLevelsAdapter({broker, credentials, clock 
     const deadline = Math.min(deadline_ts ?? at + timeout_ms, runExpiry);
     if (clock() >= deadline) return notChecked('BINGX_RUN_OR_REQUEST_DEADLINE_EXPIRED', {instrument, symbol: instrument.native_symbol});
 
-    capabilityPromise ??= loadCapability();
-    const capability = await capabilityPromise;
-    const parentReceipts = capability.receipt ? [capability.receipt] : [];
-    if (!capability.ok) {
-      return notChecked(capability.reason, {instrument, symbol: instrument.native_symbol,
-        capability_receipt: capability.receipt, receipts: parentReceipts,
-        raw: capability.payload === null ? null : {chart_symbols: capability.payload}});
-    }
-    const charts = capability.rows.filter(row => row.symbol === instrument.native_symbol);
-    if (charts.length !== 1) {
-      return notChecked(charts.length > 1 ? 'BINGX_CHART_SYMBOL_DUPLICATE_EXACT_MATCH' : 'BINGX_GLOBAL_CHART_SYMBOL_EXACT_MATCH_UNKNOWN',
-        {instrument, symbol: instrument.native_symbol, capability_receipt: capability.receipt,
-          receipts: parentReceipts, raw: {chart_symbols_match: charts}});
-    }
-    const chartMatch = charts[0];
-    const supported = chartMatch.chartSupport?.liquidationLevels;
-    if (supported !== true) {
-      return notChecked(supported === false ? 'BINGX_EXACT_SYMBOL_LEVELS_UNSUPPORTED' : 'BINGX_EXACT_SYMBOL_LEVELS_SUPPORT_UNKNOWN',
-        {instrument, symbol: instrument.native_symbol, capability_receipt: capability.receipt,
-          receipts: parentReceipts, raw: {chart_symbols_match: chartMatch}});
-    }
     if (candidateReads.has(instrument.instrument_id)) {
       const cached = await candidateReads.get(instrument.instrument_id);
       if (cached.status === 'CAPTURED_UNQUALIFIED') {
@@ -292,12 +241,12 @@ export function createBingxLiquidationLevelsAdapter({broker, credentials, clock 
           ? cached.source_clock.update_time_ms + cached.source_clock.refresh_window_ms : null;
         if (validUntil === null || clock() >= validUntil) {
           return notChecked('BINGX_RUN_CANDIDATE_LEVELS_REUSE_EXPIRED', {instrument, symbol: instrument.native_symbol,
-            capability_receipt: capability.receipt, receipts: cached.receipts, raw: cached.raw});
+            receipts: cached.receipts, raw: cached.raw});
         }
       }
       return clone(cached);
     }
-    const pending = readLevelCandidate({instrument, chartMatch, capability, deadline_ts: deadline, timeout_ms});
+    const pending = readLevelCandidate({instrument, deadline_ts: deadline, timeout_ms});
     candidateReads.set(instrument.instrument_id, pending);
     return clone(await pending);
   }
