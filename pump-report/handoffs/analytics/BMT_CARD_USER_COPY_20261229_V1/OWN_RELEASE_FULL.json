@@ -1,0 +1,47 @@
+{
+  "schema": "ANA_OWN_RELEASE_FULL_V1",
+  "owner": "CODEX:OFFLINE_ANALYTICS_BMT_CARD_COPY_20261229:1798576650959",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "branch": "leases/report2-anomalies-bmt-card-copy-20261229-1798576650959",
+  "expected_main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
+  "acquire_commit": "dcecad7db4b4edd0f2a41bc0c1a38a807117781e",
+  "code_handoff_commit": "8dc750294e2a51fb82e21e307ce7e099547c288a",
+  "code_handoff_remote_readback": {
+    "ref": "leases/report2-anomalies-bmt-card-copy-20261229-1798576650959",
+    "commit": "8dc750294e2a51fb82e21e307ce7e099547c288a",
+    "verified": true,
+    "method": "git fetch origin exact ref; git show exact handoff/module/test result bytes"
+  },
+  "released_ts": 1798577862881,
+  "expires_ts": 1798579350959,
+  "timely_release": true,
+  "lease_scope_only": true,
+  "handoff_path": "pump-report/handoffs/analytics/BMT_CARD_USER_COPY_20261229_V1/HANDOFF.json",
+  "handoff_sha256": "2ad778211ffdcbc270479c2dc81a0fbfbf3e4b1824ef1e8d22c082020aba0370",
+  "tests": {
+    "group": "selected focused BMT user-copy cases",
+    "count": 6,
+    "passed": 6,
+    "failed": 0,
+    "execution": "offline scratch copy; source files byte-matched worktree"
+  },
+  "io": {
+    "provider_http": 0,
+    "d1_sql": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0
+  },
+  "production_changed": false,
+  "main_changed": false,
+  "sha256": {
+    "pump-report/analytics/index.mjs": "edfc7a37aba9ed5eee599c78d9587352d5607272c1a65d85f29a89535b695861",
+    "pump-report/tests/analytics/concise-user-copy.test.mjs": "42c796e0d5ce7f04af4e8c8a19c4d7a14ba826dba5551d4e54f3ff7e438ee50b",
+    "pump-report/tests/analytics/owner-no-market-comparison.test.mjs": "c72b2c446ef1c7e08b0198b7982e1333c826bd7ad81d554b845376f143a182cc",
+    "pump-report/tests/analytics/targeted-d.test.mjs": "e1df58cb55467493579400ec8d6f735d1a9796837ac0b2827e4da88363cca4c8",
+    "pump-report/tests/analytics/trade-price-response.test.mjs": "d801723451f5c716b5c67b8038fa573c00f6c8c1917cb90a933a860affe928e4",
+    "pump-report/tests/analytics/trade-quote-notional.test.mjs": "31f2c38d2e509f55419a6591613a2a470ba55c87073cf9b2a76141434e04c709",
+    "pump-report/handoffs/analytics/BMT_CARD_USER_COPY_20261229_V1/TEST_COMMAND.txt": "32be1923825526c9d652659b1c99a41521a3544c2519eafa8bafde56ef32f7a2",
+    "pump-report/handoffs/analytics/BMT_CARD_USER_COPY_20261229_V1/TEST_RESULT.log": "abfc80f649035c8750249974ce33a13c818c9e2d0b2123191740c447e6310777"
+  }
+}
