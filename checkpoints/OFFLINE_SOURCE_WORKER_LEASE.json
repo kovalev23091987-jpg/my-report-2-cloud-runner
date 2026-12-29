@@ -5,8 +5,8 @@
   "expires_ts": 1798534692606,
   "internal_finish_deadline_ts": 1798534392606,
   "expected_main": "df904797e214d26684a35af9352c423f77cd1be0",
-  "released": false,
-  "status": "OWNED",
+  "released": true,
+  "status": "RELEASED",
   "lease_ref": "refs/heads/leases/report2-sources",
   "root_lease_owner": "CODEX:PUMP_ROOT_SIGNED_BINGX_BROKER_20261229:1798531710774",
   "root_lease_status": "RELEASED",
@@ -67,5 +67,21 @@
     "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "7701890a650cd29c57b46b97a4df8b24c378e9fc9994b8c20abb1da62843b580"
   },
   "scope": "SOURCE only: preserve BingX liquidation levels data.currentPrice as exact provider decimal string in normalized source_current_price; keep original payload and publishable=false; targeted offline cases for exact/missing/invalid. Update only pump-report/sources/bingx-liquidation-levels.mjs, tests/sources/bingx-liquidation-levels.test.mjs, and handoffs/sources/BINGX_MODEL_LIQUIDATION_LEVELS_20261229_V1/**. No production route/policy/budget/worker changes, no provider/data calls, credentials, SQL/D1, Cloudflare, Telegram, deployment, trade, or main mutation.",
-  "release": null
+  "release": null,
+  "released_ts": 1798534090265,
+  "release_main_observed": "df904797e214d26684a35af9352c423f77cd1be0",
+  "release_reason": "SOURCE_CURRENT_PRICE_FIELD_V1_OFFLINE_COMPLETE",
+  "full_readback": true,
+  "remote_source_branch": "refs/heads/work/report2-sources-bingx-source-price-20261229",
+  "remote_source_commit": "1b4f8c30ffa8318fa456934d624198bc52b9f3dd",
+  "artifact_sha256": {
+    "pump-report/sources/bingx-liquidation-levels.mjs": "80adbec26664b8d8caca2a963b3627f29eec4bb4a1f1a20f606e450beebbd523",
+    "pump-report/tests/sources/bingx-liquidation-levels.test.mjs": "f7a8ac14941f6d04eb82134809f04ab674f31678b63c5cad3ae7b73db7ca2039",
+    "pump-report/handoffs/sources/BINGX_MODEL_LIQUIDATION_LEVELS_20261229_V1/SOURCE_CURRENT_PRICE_FIELD_V1.json": "28fa62413cc52f324e90b81dd98517655d7ec91d710993d4c9c822fb7e60b62a"
+  },
+  "verification": {
+    "focused_test": "14 passed, 0 failed",
+    "provider_calls": 0,
+    "main_mutation": false
+  }
 }
