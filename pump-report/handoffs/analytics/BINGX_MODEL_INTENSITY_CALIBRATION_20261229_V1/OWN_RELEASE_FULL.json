@@ -1,0 +1,35 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_RELEASE_V1",
+  "status": "RELEASED",
+  "owner": "CODEX:ANALYTICS_BINGX_MODEL_INTENSITY_20261229:1798529371000",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "released_ts_ms": 1798531172413,
+  "expected_main": "5b402c75df17e302697a4f7d8e2775fa4b600133",
+  "own_ref": "refs/heads/leases/report2-anomalies-bingx-model-intensity-20261229-1798529371000",
+  "acquire_commit": "768bd5c8fc253ba1447aa0660520d1b05a50d3c9",
+  "implementation_commit": "7aee0a3ae580ac4dfc05f7268129c0a08614f600",
+  "acquire_file_sha256": "5a6e2412fd121578d2df4b7a1c219d93be4c1b6b8c8243125bb8afd42386a1fd",
+  "handoff_path": "pump-report/handoffs/analytics/BINGX_MODEL_INTENSITY_CALIBRATION_20261229_V1/HANDOFF.json",
+  "worktree": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/report2-bingx-migration-20261024/.worktrees/ana-bingx-intensity-20261229",
+  "final_test": {
+    "command": "node --test tests/analytics/bingx-model-intensity.test.mjs",
+    "result": "10 passed, 0 failed"
+  },
+  "io": {
+    "provider_http": 0,
+    "market": 0,
+    "d1_sql": 0,
+    "rpc": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0
+  },
+  "scope_paths": [
+    "pump-report/analytics/bingx-model-intensity.mjs",
+    "pump-report/tests/analytics/bingx-model-intensity.test.mjs",
+    "pump-report/handoffs/analytics/BINGX_MODEL_INTENSITY_CALIBRATION_20261229_V1/**"
+  ],
+  "main_mutated": false,
+  "production_changed": false,
+  "handoff_boundary": "Admission/geometry only. No model training, blind validation, predictive output, calibrated large class, or publication readiness is claimed."
+}
