@@ -22,6 +22,17 @@ export function growthAtLeast(price, anchor, percent) {
   const [p,pd]=fraction(price),[a,ad]=fraction(anchor),[r,rd]=fraction(percent);
   return p*ad*100n*rd >= a*pd*(100n*rd+r);
 }
+export function declineAtLeast(price, anchor, percent) {
+  if (!positive(price) || !positive(anchor) || !finite(percent) || percent < 0 || percent >= 100) return false;
+  const [p,pd]=fraction(price),[a,ad]=fraction(anchor),[r,rd]=fraction(percent);
+  return p*ad*100n*rd <= a*pd*(100n*rd-r);
+}
+export function distanceAtLeastPercent(high, low, anchor, percent) {
+  if (![high,low,anchor,percent].every(finite) || !positive(anchor) || percent < 0) return false;
+  const [h,hd]=fraction(high),[l,ld]=fraction(low),[a,ad]=fraction(anchor),[r,rd]=fraction(percent);
+  const difference=h*ld-l*hd;
+  return difference >= 0n && difference*ad*100n*rd >= a*hd*ld*r;
+}
 export function plusTenPrice(price) {
   const [n,d]=fraction(price);
   return Number(n*11n)/Number(d*10n);

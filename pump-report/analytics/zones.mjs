@@ -1,5 +1,5 @@
 import {positive, finite, validTime} from '../contracts/index.mjs';
-import {unique} from './math.mjs';
+import {unique, growthAtLeast, declineAtLeast, distanceAtLeastPercent} from './math.mjs';
 
 const provider=z=>z.primary_provider??z.source;
 const currency=z=>z.price_currency??z.price_quote??null;
@@ -9,6 +9,7 @@ const lineage=z=>({zone_id:z.zone_id,asset_id:z.asset_id,native_expires_ts:z.nat
   relative_scale:z.relative_scale??null,coverage:z.coverage??null,limitations:[...(z.limitations??[])],price_currency:currency(z),price_comparability:z.price_comparability?{...z.price_comparability}:null});
 const overlap=(a,b)=>a.lower<=b.upper&&b.lower<=a.upper;
 const compareId=(a,b)=>String(a)<String(b)?-1:String(a)>String(b)?1:0;
+const comparePrice=(a,b)=>a<b?-1:a>b?1:0;
 function sameEconomicObject(a,b){
   if(provider(a)!==provider(b)||a.venue!==b.venue||a.market_id!==b.market_id||a.basis_type!==b.basis_type)return false;
   if(a.zone_id===b.zone_id)return true;
@@ -63,8 +64,20 @@ export function selectZones(map, instrument, reference, normalRange, at, profile
   const qualified=clusters.map(c=>{const {key,...zone}=c;return {...zone,zone_id:c.member_ids.join('+'),source_ids:unique(c.components.map(x=>x.source)),
     distance_pct:100*((c.side==='UP'?c.lower:c.upper)/reference-1),strength_label_ru:magnitudeTier(c),magnitude_semantics:c.components.length>1?'MAX_SINGLE_COMPONENT_NOT_SUMMED':'REPORTED_COMPONENT',
     expires_ts:Math.min(...c.components.map(x=>x.expires_ts)),event_ts:Math.min(...c.components.map(x=>x.event_ts))};});
+  const geometricallyQualified=[];
+  for(const side of ['UP','DOWN']){
+    const ordered=qualified.filter(z=>z.side===side).sort((a,b)=>side==='UP'?comparePrice(a.lower,b.lower)||compareId(a.zone_id,b.zone_id):comparePrice(b.upper,a.upper)||compareId(a.zone_id,b.zone_id));
+    let previous=null;
+    for(const z of ordered){
+      const edgePass=side==='UP'?growthAtLeast(z.lower,reference,10):declineAtLeast(z.upper,reference,10);
+      if(!edgePass){rejected.push({zone_id:z.zone_id,reason:'MINIMUM_DISTANCE_BELOW_10_PERCENT_P0'});continue;}
+      const gapPass=!previous||(side==='UP'?distanceAtLeastPercent(z.lower,previous.upper,reference,10):distanceAtLeastPercent(previous.lower,z.upper,reference,10));
+      if(!gapPass){rejected.push({zone_id:z.zone_id,reason:'SPACING_BELOW_10_PERCENT_P0'});continue;}
+      geometricallyQualified.push(z);previous=z;
+    }
+  }
   const choose=side=>{
-    const sorted=qualified.filter(z=>z.side===side).sort((a,b)=>Math.abs(a.distance_pct)-Math.abs(b.distance_pct)||a.lower-b.lower),chosen=[];
+    const sorted=geometricallyQualified.filter(z=>z.side===side).sort((a,b)=>Math.abs(a.distance_pct)-Math.abs(b.distance_pct)||comparePrice(a.lower,b.lower)),chosen=[];
     if(!sorted.length)return chosen;
     chosen.push({...sorted[0],selection_role:'NEAREST'});
     const rest=sorted.slice(1),known=rest.find(z=>finite(z.magnitude_value)&&z.magnitude_unit),comparable=known?rest.filter(z=>strengthComparable(z,known)):[];
@@ -72,7 +85,10 @@ export function selectZones(map, instrument, reference, normalRange, at, profile
     if(strongest)chosen.push({...strongest,selection_role:comparable.length?'STRONGEST_COMPARABLE_REMAINING':'NEAREST_REMAINING_STRENGTH_UNKNOWN'});
     const distant=rest.filter(z=>!chosen.some(c=>c.zone_id===z.zone_id)).sort((a,b)=>Math.abs(b.distance_pct)-Math.abs(a.distance_pct))[0];
     if(distant)chosen.push({...distant,selection_role:'DISTANT_CONTEXT'});
-    return chosen.slice(0,profile.maximum_liquidation_zones_per_side);
+    for(const z of rest)if(chosen.length<profile.maximum_liquidation_zones_per_side&&!chosen.some(c=>c.zone_id===z.zone_id))chosen.push({...z,selection_role:'NEAREST_REMAINING'});
+    const limited=chosen.slice(0,profile.maximum_liquidation_zones_per_side);
+    for(const z of sorted)if(!limited.some(c=>c.zone_id===z.zone_id))rejected.push({zone_id:z.zone_id,reason:`SIDE_LIMIT_${profile.maximum_liquidation_zones_per_side}`});
+    return limited;
   };
   const up=choose('UP'),down=choose('DOWN'),any=up.length+down.length>0,partial=map?.status!=='USABLE'||rejected.length>0||!up.length||!down.length;
   return {status:any?(partial?'PARTIAL':'USABLE'):(rows.length?'ABSENT':map?.status??'NOT_CHECKED'),reason:any?(partial?map?.reason??'PARTIAL_QUALIFIED_MAP':null):map?.reason??'NO_QUALIFIED_ZONES',
@@ -82,6 +98,18 @@ export function selectZones(map, instrument, reference, normalRange, at, profile
 // Structural bound from getLiquidations: one Swole response has at most
 // 1000 LONG + 1000 SHORT rows; Hyperliquid <=2 and Orderly emits no zones.
 export const PUBLICATION_MAP_MAX_COMPONENTS=2000;
+function publicationGeometryReason(zones,side,reference){
+  const ordered=zones.slice().sort((a,b)=>side==='UP'?comparePrice(a.lower,b.lower)||compareId(a.zone_id,b.zone_id):comparePrice(b.upper,a.upper)||compareId(a.zone_id,b.zone_id));
+  let previous=null;
+  for(const z of ordered){
+    const edgePass=side==='UP'?growthAtLeast(z.lower,reference,10):declineAtLeast(z.upper,reference,10);
+    if(!edgePass)return 'PUBLICATION_MAP_MINIMUM_DISTANCE_BELOW_10_PERCENT_P0';
+    const gapPass=!previous||(side==='UP'?distanceAtLeastPercent(z.lower,previous.upper,reference,10):distanceAtLeastPercent(previous.lower,z.upper,reference,10));
+    if(!gapPass)return 'PUBLICATION_MAP_SPACING_BELOW_10_PERCENT_P0';
+    previous=z;
+  }
+  return null;
+}
 export function assessPublicationMap(analysis,{at,profile}={}){
   const map=analysis?.liquidations,mode=map?.map_mode??'UNKNOWN';
   let components_checked=0,deadline=null;
@@ -95,7 +123,7 @@ export function assessPublicationMap(analysis,{at,profile}={}){
   if(mode==='WITHOUT_MAP')return result(map.zones_up.length+map.zones_down.length===0,map.zones_up.length+map.zones_down.length===0?null:'PUBLICATION_MAP_MODE_CONFLICT');
   if(mode!=='WITH_MAP'||map.zones_up.length+map.zones_down.length===0)return result(false,'PUBLICATION_MAP_MODE_CONFLICT');
   const limit=profile?.maximum_liquidation_zones_per_side,fresh=profile?.freshness_ms,i=analysis?.instrument,reference=analysis?.reference_price;
-  if(!Number.isSafeInteger(limit)||limit<1||limit>3||!fresh||!['price','observed_positions','model_map'].every(k=>Number.isSafeInteger(fresh[k])&&fresh[k]>0))return result(false,'PUBLICATION_MAP_PROFILE_REQUIRED');
+  if(!Number.isSafeInteger(limit)||limit<1||limit>4||!fresh||!['price','observed_positions','model_map'].every(k=>Number.isSafeInteger(fresh[k])&&fresh[k]>0))return result(false,'PUBLICATION_MAP_PROFILE_REQUIRED');
   if(!object(i)||!text(i.instrument_id)||!text(i.asset_id)||i.venue!=='BINGX'||i.market_type!=='PERPETUAL'||i.quote!=='USDT'||i.settle!=='USDT'||!positive(reference))return result(false,'PUBLICATION_MAP_IDENTITY_MISMATCH');
   let total=0;
   // Check the complete shape before inspecting any prefix of components.
@@ -145,6 +173,10 @@ export function assessPublicationMap(analysis,{at,profile}={}){
       const reason=check(c,side,z);
       if(reason)return result(false,reason);
     }
+  }
+  for(const [side,zones]of sides){
+    const geometryReason=publicationGeometryReason(zones,side,reference);
+    if(geometryReason)return result(false,geometryReason);
   }
   return result(true,null);
 }
