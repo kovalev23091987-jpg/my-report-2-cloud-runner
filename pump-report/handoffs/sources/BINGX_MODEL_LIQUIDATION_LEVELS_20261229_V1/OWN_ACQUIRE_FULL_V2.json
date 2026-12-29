@@ -1,0 +1,49 @@
+{
+  "schema": "PUMP_REPORT_SOURCES_OFFLINE_BOUNDED_V2",
+  "owner": "CODEX:SOURCE_BINGX_GLOBAL_CHART_CAPABILITY_20261229:1798532053583",
+  "acquired_ts": 1798532053583,
+  "expires_ts": 1798533853583,
+  "expected_main": "083e6e7722b8419158fd78974e9c72ae7bcb6d25",
+  "scope": {
+    "summary": "Make BingX chartSymbols one global capability check per unique unexpired run-scoped adapter; reuse only in that instance; issue one exact levels request per valid candidate. Add one affected offline group and source handoff. Preserve fail-closed production behavior.",
+    "allowed_paths": [
+      "pump-report/sources/bingx-liquidation-levels.mjs",
+      "pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+      "pump-report/handoffs/sources/BINGX_MODEL_LIQUIDATION_LEVELS_20261229_V1/**"
+    ],
+    "forbidden": [
+      "network/provider/API data calls",
+      "runtime/worker/budget/provider-policy/index route or admissions",
+      "caps/profile/budget changes",
+      "production credentials or secret reads",
+      "main changes, SQL/D1, Cloudflare, Telegram, deployment, trade"
+    ],
+    "tests": "one new affected offline Node test group only"
+  },
+  "fresh_authority": {
+    "main": "083e6e7722b8419158fd78974e9c72ae7bcb6d25",
+    "agents_sha256": "02326b0efb79ba7c5d6695449577c2018360c40a551da8f5baa3f6b19030da38",
+    "current_project_status_sha256": "3722aca6ba18fa17264a11bf46246710ae81281084babd74f032c659e539d82c",
+    "owner_resume_sha256": "b6bd2786add2ceb7a2dc4ca249a152d218afd31af24fd6c0cfff3cf250a339e3",
+    "active_working_window_sha256": "fa8caec256df405709d2d3e140666c99f461a1ad92d99ad94281dee3a345e5a8",
+    "cloud_phase_sha256": "193e42ceafc00ea61ede07448885737b5c83ee71ac75ac397785b5740e7d106e",
+    "full_owner_task_register_sha256": "3f0424a88989481b597120a2a9b01967632ab5b0a254ad6203b10774f9bab0a7",
+    "coordinator_progress_sha256": "d457a01f9ad1f805649e998875c583fa44280d03e81b15670330a6cb5c5ad30e",
+    "generation_sha256": "2361e0c65ef67cd77ddd4ff72deb175e7bc9dc2a9f8160c1aec1c6fa9f1e9580",
+    "all4_owner_lease_mirror": {
+      "files": [
+        "checkpoints/CURRENT_PROJECT_STATUS.json",
+        "checkpoints/OWNER_REVIEW_RESUME_POINT_20261010.json",
+        "checkpoints/CLOUD_PHASE_STATE_20261004.json",
+        "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json"
+      ],
+      "owner": "CODEX:PUMP_ROOT_SIGNED_BINGX_BROKER_20261229:1798531710774",
+      "expires_ts": 1798536210774,
+      "released": false,
+      "scope": "ROOT runtime signed-request identity seam; independent of this SOURCE-only code/test/handoff scope"
+    },
+    "coordinator_progress_old_lease": "Expired; not reused. The four current guard mirrors above carry the newer ROOT lease.",
+    "direct_task_authority": "Current direct owner task in this conversation"
+  },
+  "release": null
+}
