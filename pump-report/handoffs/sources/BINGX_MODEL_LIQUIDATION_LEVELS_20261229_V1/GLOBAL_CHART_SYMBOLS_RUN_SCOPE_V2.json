@@ -24,12 +24,14 @@
     "checked_utc": "2026-12-29",
     "chart_symbols": {
       "route": "GET /openApi/swap/v1/quote/chartSymbols",
+      "documented_rate_limit": "2 requests/second per UID",
       "symbol_parameter": "Optional; omit or pass empty string to request all supported pairs",
       "response_fields": ["data[].symbol", "data[].chartSupport.liquidationLevels:boolean"],
       "auth": "HMAC-SHA256; API Key permission Read"
     },
     "liquidation_levels": {
       "route": "GET /openApi/swap/v1/liquidation/levels",
+      "documented_rate_limit": "2 requests/second per UID",
       "symbol_parameter": "Required exact uppercase pair",
       "response_fields": ["data.symbol", "data.updateTime", "data.refreshSeconds", "data.currentPrice", "data.intensityUnit", "data.points"],
       "auth": "HMAC-SHA256; API Key permission Read",
