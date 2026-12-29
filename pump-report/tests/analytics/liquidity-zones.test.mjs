@@ -1,5 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {measureLiquidity} from '../../analytics/liquidity.mjs';import {selectZones} from '../../analytics/zones.mjs';import {analyzePump} from '../../analytics/index.mjs';
+import {measureLiquidity} from '../../analytics/liquidity.mjs';import {selectZones,assessPublicationMap} from '../../analytics/zones.mjs';import {analyzePump} from '../../analytics/index.mjs';
+import {capsuleDigest,projectProtectedReferences} from '../../analytics/feature-capsule.mjs';
+import {capsuleDigest as capsuleDigestV2,projectProtectedReferences as projectProtectedReferencesV2} from '../../analytics/feature-capsule-v2.mjs';
 import {START_PROFILE as p} from '../../profile/start-v1.mjs';import {instrument,input,zone,T} from './fixtures.mjs';
 test('700 and 1000 pass, 2000 fails; whole-step buy budget and same-quantity exit are measured',()=>{
   const q=measureLiquidity({asks:[[100,10],[110,100]],bids:[[99.8,10],[90,100]]},{...instrument,quantity_step:1},p);
@@ -15,7 +17,7 @@ test('absent, timeout and map budget exhaustion never change a ready primary ide
   for(const status of ['ABSENT','TIMEOUT','NOT_CHECKED_BUDGET']){const x=input();x.liquidations={status,reason:status,zones:[],coverage:null};const a=analyzePump(x);assert.equal(a.ready,true);assert.equal(a.liquidations.reason,status);}
 });
 test('two lower zones stay two with explicit one-sided map; nothing is fabricated',()=>{
-  const x=input();x.liquidations={status:'PARTIAL',reason:'ONE_SIDED',zones:[zone('a',100,100.1),zone('b',90,90.1)],coverage:null};
+  const x=input();x.liquidations={status:'PARTIAL',reason:'ONE_SIDED',zones:[zone('a',100,100.1),zone('b',80,80.1)],coverage:null};
   const a=analyzePump(x);assert.equal(a.ready,true);assert.equal(a.liquidations.zones_up.length,0);assert.equal(a.liquidations.zones_down.length,2);assert.match(a.card_text,/Карта неполная/);
 });
 test('same position in two provider wrappers is not double counted',()=>{
@@ -23,12 +25,12 @@ test('same position in two provider wrappers is not double counted',()=>{
   const q=selectZones({status:'USABLE',zones},instrument,112,1,T,p);assert.equal(q.zones_down.length,1);assert.equal(q.zones_down[0].magnitude_value,100000);assert.equal(q.zones_down[0].components.length,2);
 });
 test('bounded merge cannot chain across a broad range or combine incompatible source states',()=>{
-  const zones=[zone('a',100,100.2),zone('b',101,101.2),zone('c',102,102.2),zone('d',100.3,100.4,{model_version:'2'})];
-  const q=selectZones({status:'USABLE',zones},instrument,112,1,T,p);
-  assert.ok(q.qualified_zone_count>=3);assert.ok(q.zones_down.every(z=>z.upper-z.lower<=2));assert.ok(q.zones_down.some(z=>z.model_version==='2'));
+  const zones=[zone('a',100,100.02),zone('b',100.12,100.14),zone('c',100.24,100.26),zone('d',100.36,100.38,{model_version:'2'})];
+  const q=selectZones({status:'USABLE',zones},instrument,1,0.05,T,p);
+  assert.ok(q.qualified_zone_count>=3);assert.ok(q.zones_up.every(z=>z.upper-z.lower<=2));assert.ok(q.zones_up.some(z=>z.model_version==='2'));
 });
 test('relative intensity retains its scale and other venue without manufactured USD',()=>{
-  const x=input();x.liquidations={status:'USABLE',zones:[zone('a',120,121,{magnitude_value:7,magnitude_unit:'RELATIVE_INTENSITY',relative_scale:{scale_id:'ARTIFICIAL_SCALE'}})],coverage:null};
+  const x=input();x.liquidations={status:'USABLE',zones:[zone('a',125,126,{magnitude_value:7,magnitude_unit:'RELATIVE_INTENSITY',relative_scale:{scale_id:'ARTIFICIAL_SCALE'}})],coverage:null};
   const a=analyzePump(x);assert.equal(a.ready,true);assert.match(a.card_text,/относительная шкала/);assert.match(a.card_text,/OTHER_VENUE/);assert.doesNotMatch(a.card_text,/7 USD/);assert.equal(a.probability.value_pct,null);
 });
 test('wrong asset, realized liquidation, expired or wrong-currency zones are excluded per zone',()=>{
@@ -39,9 +41,69 @@ test('unknown cross-venue mapping cannot be used merely because ticker and curre
   const q=selectZones({status:'USABLE',zones:[zone('a',120,121,{price_comparability:null})]},instrument,112,1,T,p);
   assert.equal(q.map_mode,'WITHOUT_MAP');assert.ok(q.rejected_zones[0].reason.includes('NOT_COMPARABLE'));
 });
-test('at most three upper/lower zones and source scales never manufacture a probability',()=>{
-  const x=input();x.liquidations={status:'USABLE',zones:[120,130,140,150,160,170].map((v,i)=>zone(String(i),v,v+0.1,{magnitude_value:10000*(i+1)})),coverage:null};
-  const a=analyzePump(x);assert.equal(a.liquidations.zones_up.length,3);assert.equal(a.liquidations.zones_up[0].lower,120);assert.equal(a.probability.value_pct,null);
+test('up to four upper/lower zones pass while the normal plan remains unchanged',()=>{
+  const own=(id,lo,hi)=>zone(id,lo,hi,{source:'BINGX_POSITION',primary_provider:'BINGX',venue:'BINGX',market_id:'BINGX:USDT_M:1:TEST-USDT',basis_type:'OBSERVED_POSITION',model_id:null,model_version:null,price_comparability:null,position_ids:['POS-'+id]});
+  const x=input();x.liquidations={status:'USABLE',zones:[
+    ...[[123.2,124],[135.2,136],[147.2,148],[159.2,160],[171.2,172]].map(([lo,hi],i)=>own('U'+i,lo,hi)),
+    ...[[100,100.8],[88,88.8],[76,76.8],[64,64.8],[52,52.8]].map(([lo,hi],i)=>own('D'+i,lo,hi))
+  ],coverage:null};
+  const baseline=analyzePump(input()),a=analyzePump(x);assert.equal(p.maximum_liquidation_zones_per_side,4);assert.equal(a.ready,true);assert.deepEqual(a.plan,baseline.plan);
+  assert.equal(a.liquidations.zones_up.length,4);assert.equal(a.liquidations.zones_down.length,4);assert.equal(a.liquidations.zones_up[0].selection_role,'NEAREST');
+  assert.equal(a.liquidations.rejected_zones.filter(z=>z.reason==='SIDE_LIMIT_4').length,2);assert.equal(a.probability.value_pct,null);
+  const publication=assessPublicationMap(a,{at:T,profile:p});assert.equal(publication.valid,true,publication.reason);
+});
+test('exact ten-percent edges and free gaps qualify on both sides without rounding',()=>{
+  const one=rows=>selectZones({status:'USABLE',zones:rows},instrument,100,1,T,p);
+  for(const [z,expected]of [
+    [zone('u-under',109.999,110.5),0],[zone('u-edge',110,115),1],[zone('u-over',110.001,115),1],
+    [zone('d-under',85,90.001),0],[zone('d-edge',85,90),1],[zone('d-over',85,89.999),1]
+  ]){
+    const q=one([z]);assert.equal(z.zone_id.startsWith('u')?q.zones_up.length:q.zones_down.length,expected,z.zone_id);
+  }
+  for(const [far,expected,side]of [
+    [zone('u-gap-under',124.999,125),0,'UP'],[zone('u-gap-edge',125,126),1,'UP'],[zone('u-gap-over',125.001,126),1,'UP'],
+    [zone('d-gap-under',70,75.001),0,'DOWN'],[zone('d-gap-edge',70,75),1,'DOWN'],[zone('d-gap-over',70,74.999),1,'DOWN']
+  ]){
+    const near=side==='UP'?zone('near',110,115):zone('near',85,90),q=one([near,far]);
+    const retained=q[side==='UP'?'zones_up':'zones_down'].some(z=>z.zone_id===far.zone_id);
+    assert.equal(retained,Boolean(expected),far.zone_id);
+    if(!expected)assert.ok(q.rejected_zones.some(z=>z.zone_id===far.zone_id&&z.reason==='SPACING_BELOW_10_PERCENT_P0'),far.zone_id);
+  }
+});
+test('nearest valid zone survives an invalid closer candidate; far zones have no upper-distance cap',()=>{
+  const q=selectZones({status:'USABLE',zones:[zone('too-near',105,108),zone('near',110,115),zone('far',125,126),zone('very-far',1000,1001)]},instrument,100,1,T,p);
+  assert.equal(q.zones_up[0].zone_id,'near');assert.ok(q.zones_up.some(z=>z.zone_id==='far'||z.zone_id==='very-far'));
+  assert.ok(q.rejected_zones.some(z=>z.zone_id==='too-near'&&z.reason==='MINIMUM_DISTANCE_BELOW_10_PERCENT_P0'));
+});
+test('final publication validator rechecks P0 edge, spacing and the four-zone bound after mutation',()=>{
+  const own=(id,lo,hi)=>zone(id,lo,hi,{source:'BINGX_POSITION',primary_provider:'BINGX',venue:'BINGX',market_id:'BINGX:USDT_M:1:TEST-USDT',basis_type:'OBSERVED_POSITION',model_id:null,model_version:null,price_comparability:null,position_ids:['POS-'+id]});
+  const baseZones=[own('near',120,121),own('far',131,132)];
+  const map=selectZones({status:'USABLE',zones:baseZones},instrument,100,1,T,p);
+  const analysis={instrument,reference_price:100,liquidations:map};
+  assert.equal(assessPublicationMap(analysis,{at:T,profile:p}).valid,true);
+  assert.equal(assessPublicationMap({...analysis,reference_price:109.1},{at:T,profile:p}).reason,'PUBLICATION_MAP_MINIMUM_DISTANCE_BELOW_10_PERCENT_P0');
+  const badGap=structuredClone(analysis);badGap.liquidations.zones_up.find(z=>z.zone_id==='far').lower=130.999;
+  assert.equal(assessPublicationMap(badGap,{at:T,profile:p}).reason,'PUBLICATION_MAP_SPACING_BELOW_10_PERCENT_P0');
+  const five=structuredClone(analysis);five.liquidations.zones_up.push(...Array.from({length:3},()=>structuredClone(five.liquidations.zones_up[0])));
+  assert.equal(assessPublicationMap(five,{at:T,profile:p}).reason,'PUBLICATION_MAP_ZONE_BOUND_EXCEEDED');
+  const changedP0ForSpacing=structuredClone(analysis);changedP0ForSpacing.reference_price=100.1;
+  assert.equal(assessPublicationMap(changedP0ForSpacing,{at:T,profile:p}).reason,'PUBLICATION_MAP_SPACING_BELOW_10_PERCENT_P0');
+});
+test('BingX observed positions and external model zones retain lineage; v2 and v3 capsules keep fourth-zone proof',async()=>{
+  const own=zone('own',110,115,{source:'BINGX_POSITION',primary_provider:'BINGX',venue:'BINGX',market_id:'BINGX:USDT_M:1:TEST-USDT',basis_type:'OBSERVED_POSITION',model_id:null,model_version:null,relative_scale:null,price_comparability:null,position_ids:['P-OWN']}),
+    external=zone('external',125,126,{source:'MODEL_SOURCE',primary_provider:'MODEL_SOURCE',venue:'OTHER_VENUE',market_id:'MODEL-TEST-PERP',basis_type:'EXTERNAL_MODEL',model_id:'MODEL',model_version:'1',price_comparability:{status:'VERIFIED',evidence_ref:'ARTIFICIAL_MAPPING',from_market_id:'MODEL-TEST-PERP',to_instrument_id:instrument.instrument_id,from_currency:'USDT',to_currency:'USDT',multiplier:1,event_ts:T,expires_ts:T+120000}});
+  const selected=selectZones({status:'USABLE',zones:[own,external]},instrument,100,1,T,p);
+  assert.equal(selected.zones_up.length,2);assert.equal(selected.zones_up.find(z=>z.zone_id==='own').components[0].basis_type,'OBSERVED_POSITION');
+  assert.equal(selected.zones_up.find(z=>z.zone_id==='external').components[0].basis_type,'EXTERNAL_MODEL');
+  assert.equal(assessPublicationMap({instrument,reference_price:100,liquidations:selected},{at:T,profile:p}).valid,true);
+  const ownCaps=(id,lo,hi)=>zone(id,lo,hi,{source:'BINGX_POSITION',primary_provider:'BINGX',venue:'BINGX',market_id:'BINGX:USDT_M:1:TEST-USDT',basis_type:'OBSERVED_POSITION',model_id:null,model_version:null,price_comparability:null,position_ids:['POS-'+id]});
+  const x=input();x.liquidations={status:'USABLE',zones:[...[[123.2,124],[135.2,136],[147.2,148],[159.2,160]].map(([lo,hi],i)=>ownCaps('CAP-U'+i,lo,hi)),...[[100,100.8],[88,88.8],[76,76.8],[64,64.8]].map(([lo,hi],i)=>ownCaps('CAP-D'+i,lo,hi))],coverage:null};
+  const analysis=analyzePump(x),analysisKey='pump:analysis:'+await capsuleDigest(analysis);
+  for(const project of [projectProtectedReferences,projectProtectedReferencesV2]){
+    const result=await project({analysis_key:analysisKey,analysis,input:x}),targets=new Set(result.edges.map(edge=>edge.to));
+    for(const z of [...analysis.liquidations.zones_up,...analysis.liquidations.zones_down])assert.ok(targets.has(z.evidence_ref),z.evidence_ref);
+  }
+  assert.equal(await capsuleDigestV2(analysis),await capsuleDigest(analysis));
 });
 test('an untraceable zone cannot enter a card from its usable flag alone',()=>{
   const q=selectZones({status:'USABLE',zones:[zone('a',120,121,{source:null,evidence_ref:null})]},instrument,112,1,T,p);
