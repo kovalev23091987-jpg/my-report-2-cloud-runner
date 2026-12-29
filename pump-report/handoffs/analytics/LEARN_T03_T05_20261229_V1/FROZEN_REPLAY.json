@@ -1,0 +1,56 @@
+{
+  "schema": "LEARN_T03_T05_FROZEN_ARCHIVE_REPLAY_V1",
+  "purpose": "offline clock, alignment, and source-state diagnostic only",
+  "as_of_ms": 1797772313824,
+  "input_paths": [
+    "pump-report/.private/root-universal-check-20261221-v1/SOURCE0.private.json",
+    "pump-report/.private/root-universal-check-20261221-v1/SOURCE3.private.json",
+    "pump-report/.private/root-universal-check-20261221-v1/SOURCE6.private.json"
+  ],
+  "input_sha256": {
+    "SOURCE0.private.json": "7478ffb290858535823127f80343c8e73af46ec47891aad8ee12e00ebf17e1c8",
+    "SOURCE3.private.json": "b096724fdc579c0b5d6fe46538f971a54143d630381a632d670c306bcba06149",
+    "SOURCE6.private.json": "0c89865eb07d79e8583243be51d76fe0fdb48a6391c83e9d69b98ff3ebf1a12b"
+  },
+  "result": {
+    "input_records": 9,
+    "duplicate_replays": 0,
+    "conflicting_original_keys": 0,
+    "contract_switch_groups": 0,
+    "common_minute_total": 2743,
+    "shared_minute_conflicts": 0,
+    "unproven_first_available_records": 9,
+    "unproven_first_available_fact_counts": {
+      "candles": 9,
+      "price_structure": 9
+    },
+    "oi_counts": {
+      "UNKNOWN": 9,
+      "VERIFIED_ZERO": 0,
+      "VERIFIED_VALUE": 0
+    },
+    "real_future_predictions": 0,
+    "verified_liquidation_labels": 0,
+    "model_update_allowed": false,
+    "publishable": false,
+    "t05_status": "INCONCLUSIVE"
+  },
+  "not_repeated": [
+    "43/71 window metric replay",
+    "M0-M3 fitting and scoring"
+  ],
+  "limits": [
+    "Existing archive has no proven first_available_ms for its price feeds, so it cannot establish point-in-time feature availability.",
+    "OHLC price response is not a position, liquidation, or liquidation-mass label.",
+    "The diagnostic does not authenticate external evidence or fit/predict a model."
+  ],
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "d1_sql": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  }
+}
