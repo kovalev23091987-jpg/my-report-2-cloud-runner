@@ -11,6 +11,36 @@ const integer = n => Number.isSafeInteger(n) && n >= 0;
 export class BudgetRefusal extends Error {
   constructor(code, details = {}) { super(code); this.code = code; this.details = details; }
 }
+const BINGX_SIGNED_READ_PATHS = new Set([
+  '/openApi/swap/v1/quote/chartSymbols',
+  '/openApi/swap/v1/liquidation/levels'
+]);
+function signedBingxReadIdentity(input) {
+  const {provider,url,method,headers,cache_key,ttl_ms}=input??{};
+  if(provider!=='BINGX'||method!=='GET')throw new BudgetRefusal('SIGNED_BINGX_READ_SCOPE_REQUIRED');
+  let target;try{target=new URL(url);}catch{throw new BudgetRefusal('SIGNED_BINGX_URL_REQUIRED');}
+  if(target.protocol!=='https:'||target.hostname!=='open-api.bingx.com'||target.port||target.username||target.password||target.hash||!BINGX_SIGNED_READ_PATHS.has(target.pathname))throw new BudgetRefusal('SIGNED_BINGX_ROUTE_NOT_ALLOWLISTED');
+  const symbol=target.searchParams.getAll('symbol'),timestamp=target.searchParams.getAll('timestamp'),signature=target.searchParams.getAll('signature');
+  if(symbol.length!==1||timestamp.length!==1||signature.length!==1||[...target.searchParams.keys()].length!==3
+    ||!/^[A-Z0-9][A-Z0-9._-]{0,79}-USDT$/.test(symbol[0])||!/^\d{1,16}$/.test(timestamp[0])||!/^[a-f0-9]{64}$/.test(signature[0]))throw new BudgetRefusal('SIGNED_BINGX_QUERY_REQUIRED');
+  const canonical=new URLSearchParams(Object.entries({symbol:symbol[0],timestamp:timestamp[0]}).sort(([a],[b])=>a.localeCompare(b))).toString();
+  if(target.search.slice(1)!==`${canonical}&signature=${signature[0]}`)throw new BudgetRefusal('SIGNED_BINGX_QUERY_CANONICAL_REQUIRED');
+  if(ttl_ms!==0)throw new BudgetRefusal('SIGNED_BINGX_PERSISTENT_CACHE_REFUSED');
+  const headerEntries=Object.entries(headers??{}),apiKeyEntries=headerEntries.filter(([name])=>name.toLowerCase()==='x-bx-apikey');
+  if(headerEntries.length!==1||apiKeyEntries.length!==1||typeof apiKeyEntries[0][1]!=='string'||apiKeyEntries[0][1].length<1||apiKeyEntries[0][1].length>512||/[\r\n]/.test(apiKeyEntries[0][1]))throw new BudgetRefusal('SIGNED_BINGX_API_KEY_HEADER_REQUIRED');
+  if(typeof cache_key!=='string'||cache_key.length<1||cache_key.length>240||!/^[A-Za-z0-9._:-]+$/.test(cache_key)||cache_key.includes(signature[0])||cache_key.includes(apiKeyEntries[0][1]))throw new BudgetRefusal('SIGNED_BINGX_STABLE_CACHE_ID_REQUIRED');
+  target.searchParams.delete('signature');
+  return target.toString();
+}
+function safeSignedBingxError(error,extra={}) {
+  const code=error instanceof BudgetRefusal&&/^[A-Z0-9_:.-]{1,160}$/.test(error.code)?error.code:'BINGX_SIGNED_REQUEST_FAILED';
+  const safe=new BudgetRefusal(code);
+  for(const key of ['receipt_id','request_started_ts','received_ts','status','body_bytes','cache_hit','network_attempted']){
+    const value=extra[key]??error?.[key];
+    if(key==='receipt_id'&&typeof value==='string'||['request_started_ts','received_ts','status','body_bytes'].includes(key)&&Number.isSafeInteger(value)||['cache_hit','network_attempted'].includes(key)&&typeof value==='boolean')safe[key]=value;
+  }
+  return safe;
+}
 export const utcDay = ts => new Date(ts).toISOString().slice(0,10);
 export const utcMonth = ts => new Date(ts).toISOString().slice(0,7);
 const inc = (map,key,n=1) => {map[key]=(map[key]??0)+n;};
@@ -285,28 +315,31 @@ export function createRequestBroker({budget,store,fetch_impl=globalThis.fetch.bi
     });providerQueues.set(provider,next);
     try{return await next;}finally{if(providerQueues.get(provider)===next)providerQueues.delete(provider);}
   }
-  async function request({provider,family='CORE',purpose='CORE',cache_key,url,method='GET',timeout_ms=10000,ttl_ms=0,headers={},json_body=null,candidate_id=null,estimated_cost={http:1},deadline_ts=null}) {
+  async function executeRequest({provider,family='CORE',purpose='CORE',cache_key,url,method='GET',timeout_ms=10000,ttl_ms=0,headers={},json_body=null,candidate_id=null,estimated_cost={http:1},deadline_ts=null},{signed_read=false,identity_url=null}={}) {
     if(!['GET','POST'].includes(method)||method==='GET'&&json_body!==null||!cache_key||!provider)throw new BudgetRefusal('INVALID_SOURCE_REQUEST');
     if(!Number.isSafeInteger(timeout_ms)||timeout_ms<=0||timeout_ms>60000||deadline_ts!==null&&!Number.isSafeInteger(deadline_ts))throw new BudgetRefusal('INVALID_SOURCE_DEADLINE');
     const deadline=Math.min(deadline_ts??Infinity,clock()+timeout_ms);
     const target=new URL(url);
     if(target.protocol!=='https:'||target.username||target.password)throw new BudgetRefusal('HTTPS_SOURCE_REQUIRED');
+    if(!signed_read&&provider==='BINGX'&&target.hostname==='open-api.bingx.com'&&BINGX_SIGNED_READ_PATHS.has(target.pathname)&&target.searchParams.has('signature'))throw new BudgetRefusal('SIGNED_BINGX_READ_API_REQUIRED');
+    if(signed_read&&(!identity_url||ttl_ms!==0))throw new BudgetRefusal('SIGNED_BINGX_IDENTITY_REQUIRED');
     const route=budget.assertTarget(provider,url,{purpose,candidate_id,method,json_body});
     if(method==='POST'&&(route?.method!=='POST'||route.read_only_json_post!==true||typeof route.body_text!=='string'))throw new BudgetRefusal('EXACT_READONLY_JSON_POST_NOT_ADMITTED');
-    const key=provider+':'+cache_key+':'+target.toString()+(method==='POST'?':POST:'+await textHash(route.body_text):'');
-    if(inFlight.has(key))return inFlight.get(key);
+    const key=provider+':'+cache_key+':'+(identity_url??target.toString())+(method==='POST'?':POST:'+await textHash(route.body_text):'');
+    if(!signed_read&&inFlight.has(key))return inFlight.get(key);
     const work=(async()=>{
-      const negative=await store.get('pump:negative-cache:'+key);
+      try {
+      const negative=signed_read?null:await store.get('pump:negative-cache:'+key);
       if(negative&&negative.expires_ts>clock())return {...negative.result,cache_hit:true,negative_cache_hit:true,negative_reason:negative.reason,negative_expires_ts:negative.expires_ts};
-      const cached=ttl_ms>0?await store.get('pump:cache:'+key):null;
+      const cached=!signed_read&&ttl_ms>0?await store.get('pump:cache:'+key):null;
       if(cached&&cached.received_ts+ttl_ms>=clock())return {...cached,cache_hit:true};
       return paced(provider,async()=>{
       const remaining=deadline-clock();if(remaining<=0)throw new BudgetRefusal('SOURCE_DEADLINE_EXPIRED');
       const request_id=crypto.randomUUID();
       const receipt=await budget.reserve({provider,family,purpose,candidate_id,request_id,cost:estimated_cost.http});
-      let response;
+      let response,request_started_ts=null;
       try {
-        const request_started_ts=clock();
+        request_started_ts=clock();
         // The durable reservation itself can outlive the source deadline.
         // Keep its conservative charge, but never start HTTP after that wait.
         const fetchRemaining=deadline-request_started_ts;
@@ -328,18 +361,23 @@ export function createRequestBroker({budget,store,fetch_impl=globalThis.fetch.bi
         const effectiveBackoff=retryAfter??(response.status===429||businessRateLimited?60000:null);
         await budget.finalize(receipt,{http_status:response.status,retry_after_ms:effectiveBackoff,temporary_failure:disposition==='TEMPORARY',successful_response:disposition==='SUCCESS'});
         const result={ok:response.ok,status:response.status,data,headers:{date:response.headers.get('date'),'retry-after':retry},received_ts,request_started_ts,latency_ms,latency_basis:'FETCH_START_TO_PARSED_RESPONSE_BODY',body_bytes:total,body_bytes_basis:'FETCH_RESPONSE_BODY_BYTES_NOT_COMPRESSED_NETWORK_WIRE',wire_bytes:null,cache_hit:false,receipt_id:request_id,semantic_status:disposition};
-        if(disposition==='ROUTE_UNAVAILABLE')await store.set('pump:negative-cache:'+key,{reason:'EXACT_ROUTE_UNAVAILABLE_NOT_ASSET_CLASSIFICATION',expires_ts:result.received_ts+SOURCE_ERROR_PROFILE.negative_ttl_ms,result});
-        if(disposition==='SUCCESS'&&ttl_ms>0)await store.set('pump:cache:'+key,result);
+        if(!signed_read&&disposition==='ROUTE_UNAVAILABLE')await store.set('pump:negative-cache:'+key,{reason:'EXACT_ROUTE_UNAVAILABLE_NOT_ASSET_CLASSIFICATION',expires_ts:result.received_ts+SOURCE_ERROR_PROFILE.negative_ttl_ms,result});
+        if(!signed_read&&disposition==='SUCCESS'&&ttl_ms>0)await store.set('pump:cache:'+key,result);
         return result;
       } catch(error) {
         // A request that might have crossed the network remains charged.
         if(receipt.state==='RESERVED')await budget.finalize(receipt,{state:'UNKNOWN',http_status:response?.status??null,temporary_failure:error.message!=='SOURCE_BODY_LIMIT'});
+        if(signed_read)throw safeSignedBingxError(error,{receipt_id:request_id,request_started_ts,status:response?.status??null,cache_hit:false,network_attempted:request_started_ts!==null});
         throw error;
       }
       },deadline);
-    })();inFlight.set(key,work);
+      }catch(error){if(signed_read)throw safeSignedBingxError(error);throw error;}
+    })();if(!signed_read)inFlight.set(key,work);
+    if(signed_read)return work;
     try{return await work;}finally{inFlight.delete(key);}
   }
+  async function request(options){return executeRequest(options);}
+  async function requestSignedRead(options){const identity_url=signedBingxReadIdentity(options);return executeRequest(options,{signed_read:true,identity_url});}
   async function awaitProviderWindow({provider,cost,deadline_ts=clock()+60001,before_wait=async()=>{}}){
     if(!Number.isSafeInteger(deadline_ts)||deadline_ts<=clock())throw new BudgetRefusal('SOURCE_WINDOW_DEADLINE_EXPIRED');
     // This read forecasts availability, grants no HTTP and changes no counters.
@@ -352,5 +390,5 @@ export function createRequestBroker({budget,store,fetch_impl=globalThis.fetch.bi
     }
     throw new BudgetRefusal('SOURCE_WINDOW_CONCURRENTLY_BUSY');
   }
-  return {request,awaitProviderWindow,summary:budget.summary};
+  return {request,requestSignedRead,awaitProviderWindow,summary:budget.summary};
 }
