@@ -1,6 +1,6 @@
 {
   "schema": "report2-authoritative-current-status-v1",
-  "updated_utc": "2026-12-29T09:00:51.437Z",
+  "updated_utc": "2026-12-29T20:17:17.102Z",
   "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
   "working_ref": "refs/heads/main",
   "version_resolution": "RESOLVE_FRESH_MAIN_AND_READ_ALL_CURRENT_DOCUMENTS_AT_THAT_EXACT_SHA; DO_NOT_PIN_TO_THIS_DOCUMENT_COMMIT_OR_A_TEST_BRANCH",
@@ -11866,10 +11866,10 @@
       "whole_day_unverified": true
     },
     "owner_deferred_106_asset": true,
-    "next_action": "ROOT: integrate only the already FULL-released SOURCE BingX adapter/currentPrice package into main without Worker wiring or route admission; preserve all budgets and publishable=false.",
+    "next_action": "ROOT: after release, continue the liquidation path from current evidence: accept ANA E2 only after its fresh own FULL and integrate the exact 10%-edge/spacing rule; then resolve provider rights/credential and 1+N cold-cost admission before any live BingX call. Keep publishable=false and preserve all caps.",
     "owned_lease": "CODEX:PUMP_ROOT_BINGX_SOURCE_ADAPTER_MAIN_INTEGRATION_20261229:1798575158339",
     "owned_lease_expires_ts": 1798577858339,
-    "lease_released": false,
+    "lease_released": true,
     "project_complete": false,
     "all_blocks_complete": false,
     "PR386_merged": true,
@@ -20894,23 +20894,24 @@
       "FULL_proof_sha256": "13b3350b5d4d5f3a3beca9a3f10ac374ec7aadb2bcbfd30010d23c6e0e90b46a"
     },
     "last_completed_root_package": {
-      "schema": "PUMP_ROOT_SIGNED_BINGX_BROKER_MAIN_INTEGRATION_V1",
-      "status": "CODE_AND_OFFLINE_TEST_RELEASED;PROVIDER_ROUTE_NOT_ADMITTED",
-      "owner": "CODEX:PUMP_ROOT_BINGX_BROKER_MAIN_INTEGRATION_20261229:1798534120630",
-      "released_ts": 1798534851437,
-      "code_main_commit": "84e7864f5f33f1573fba54fa2c156aa3245a9073",
-      "handoff": "pump-report/handoffs/root/BINGX_SIGNED_REQUEST_IDENTITY_MAIN_INTEGRATION_20261229_V1/HANDOFF.json",
-      "code_sha256": "6f723a90cb589b34388e097e70813e3fe0d9e61d91cc8850551febafe2e0c3bf",
-      "test_sha256": "9da2a32513b94be113076438706dddf21dfc68c9c5cc0e5b52db8cdaca65d661",
-      "verification": "7 passed, 0 failed; provider/network calls 0; diff check PASS",
-      "code_and_handoff_full_main_readback": true,
+      "schema": "PUMP_ROOT_BINGX_MODEL_LEVELS_SOURCE_MAIN_INTEGRATION_V1",
+      "status": "MAINLINE_SOURCE_LIBRARY_PRESENT;NO_PRODUCTION_USE",
+      "owner": "CODEX:PUMP_ROOT_BINGX_SOURCE_ADAPTER_MAIN_INTEGRATION_20261229:1798575158339",
+      "released_ts": 1798575437102,
+      "code_main_commit": "46219457339447c5bf6922802bb3b37fcd1e44f2",
+      "handoff": "pump-report/handoffs/root/BINGX_MODEL_LEVELS_SOURCE_MAIN_INTEGRATION_20261229_V1/HANDOFF.json",
+      "handoff_sha256": "4bccc95dd5c255904cfb30919d52c2bdcb75d664e18be4e1b16dd14843cbc354",
+      "source_module_sha256": "80adbec26664b8d8caca2a963b3627f29eec4bb4a1f1a20f606e450beebbd523",
+      "source_test_sha256": "f7a8ac14941f6d04eb82134809f04ab674f31678b63c5cad3ae7b73db7ca2039",
+      "verification": "21 passed, 0 failed; provider/network calls 0; diff check PASS",
       "production_ready": false,
-      "remaining_gates": [
-        "BingX v1 provider routes not admitted",
-        "API key and use rights unconfirmed",
-        "fresh provider/whole budget admission absent",
-        "source adapter not connected to runtime",
-        "no actual liquidation response or Telegram map"
+      "critical_gates": [
+        "routes not admitted",
+        "credentials/rights unconfirmed",
+        "fresh budget admission absent",
+        "worker wiring absent",
+        "model intensity not calibrated to absolute size",
+        "actual Telegram map/ACK absent"
       ]
     }
   },
@@ -21162,6 +21163,27 @@
       "fresh provider/whole budget admission absent",
       "source adapter not connected to runtime",
       "no actual liquidation response or Telegram map"
+    ]
+  },
+  "latest_pump_v2_root_bingx_source_adapter_integration": {
+    "schema": "PUMP_ROOT_BINGX_MODEL_LEVELS_SOURCE_MAIN_INTEGRATION_V1",
+    "status": "MAINLINE_SOURCE_LIBRARY_PRESENT;NO_PRODUCTION_USE",
+    "owner": "CODEX:PUMP_ROOT_BINGX_SOURCE_ADAPTER_MAIN_INTEGRATION_20261229:1798575158339",
+    "released_ts": 1798575437102,
+    "code_main_commit": "46219457339447c5bf6922802bb3b37fcd1e44f2",
+    "handoff": "pump-report/handoffs/root/BINGX_MODEL_LEVELS_SOURCE_MAIN_INTEGRATION_20261229_V1/HANDOFF.json",
+    "handoff_sha256": "4bccc95dd5c255904cfb30919d52c2bdcb75d664e18be4e1b16dd14843cbc354",
+    "source_module_sha256": "80adbec26664b8d8caca2a963b3627f29eec4bb4a1f1a20f606e450beebbd523",
+    "source_test_sha256": "f7a8ac14941f6d04eb82134809f04ab674f31678b63c5cad3ae7b73db7ca2039",
+    "verification": "21 passed, 0 failed; provider/network calls 0; diff check PASS",
+    "production_ready": false,
+    "critical_gates": [
+      "routes not admitted",
+      "credentials/rights unconfirmed",
+      "fresh budget admission absent",
+      "worker wiring absent",
+      "model intensity not calibrated to absolute size",
+      "actual Telegram map/ACK absent"
     ]
   }
 }
