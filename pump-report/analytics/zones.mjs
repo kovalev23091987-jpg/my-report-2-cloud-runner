@@ -145,6 +145,7 @@ export function assessPublicationMap(analysis,{at,profile}={}){
     const until=Math.min(z.expires_ts,z.event_ts+ttl);
     if(at>=until)return 'PUBLICATION_ZONE_EXPIRED';
     include(until);
+    if(!['большая','огромная'].includes(magnitudeTier(z)))return 'PUBLICATION_ZONE_ABSOLUTE_MAGNITUDE_NOT_QUALIFIED';
     if(z.native_expires_ts!==null&&z.native_expires_ts!==undefined){
       if(!integer(z.native_expires_ts)||z.native_expires_ts<z.event_ts||z.expires_ts>z.native_expires_ts)return 'PUBLICATION_ZONE_NATIVE_EXPIRY_CONFLICT';
       include(z.native_expires_ts);

@@ -100,6 +100,13 @@ test('final publication validator rechecks P0 edge, spacing and the four-zone bo
   assert.equal(assessPublicationMap(five,{at:T,profile:p}).reason,'PUBLICATION_MAP_ZONE_BOUND_EXCEEDED');
   const changedP0ForSpacing=structuredClone(analysis);changedP0ForSpacing.reference_price=100.1;
   assert.equal(assessPublicationMap(changedP0ForSpacing,{at:T,profile:p}).reason,'PUBLICATION_MAP_SPACING_BELOW_10_PERCENT_P0');
+  const small=structuredClone(analysis);small.liquidations.zones_up[0].magnitude_value=99999;
+  assert.equal(assessPublicationMap(small,{at:T,profile:p}).reason,'PUBLICATION_ZONE_ABSOLUTE_MAGNITUDE_NOT_QUALIFIED');
+  const relativeParent=structuredClone(analysis);relativeParent.liquidations.zones_up[0].magnitude_unit='RELATIVE_INTENSITY';
+  assert.equal(assessPublicationMap(relativeParent,{at:T,profile:p}).reason,'PUBLICATION_ZONE_ABSOLUTE_MAGNITUDE_NOT_QUALIFIED');
+  const relativeComponent=structuredClone(analysis);relativeComponent.liquidations.zones_up[0].components[0].magnitude_value=7;
+  relativeComponent.liquidations.zones_up[0].components[0].magnitude_unit='RELATIVE_INTENSITY';
+  assert.equal(assessPublicationMap(relativeComponent,{at:T,profile:p}).reason,'PUBLICATION_ZONE_ABSOLUTE_MAGNITUDE_NOT_QUALIFIED');
 });
 test('BingX observed positions and external model zones retain lineage; v2 and v3 capsules keep fourth-zone proof',async()=>{
   const own=zone('own',110,115,{source:'BINGX_POSITION',primary_provider:'BINGX',venue:'BINGX',market_id:'BINGX:USDT_M:1:TEST-USDT',basis_type:'OBSERVED_POSITION',model_id:null,model_version:null,relative_scale:null,price_comparability:null,position_ids:['P-OWN']}),
