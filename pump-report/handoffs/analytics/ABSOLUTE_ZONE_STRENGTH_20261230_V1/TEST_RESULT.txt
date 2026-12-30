@@ -1,0 +1,14 @@
+Command:
+node --test --test-name-pattern='only large absolute|up to four upper/lower|exact ten-percent|nearest valid zone|final publication|BingX observed positions|untraceable zone' pump-report/tests/analytics/liquidity-zones.test.mjs
+
+Node: v24.21.0
+Result: 7 tests, 7 passed, 0 failed, 0 skipped.
+Provider/market/D1/Cloudflare/Telegram/deploy/trade I/O: 0.
+
+Selected checks:
+✓ exact existing 100k and 1m large tiers; below-threshold, unknown, and relative intensity excluded
+✓ five synthetic qualified zones per side choose the strongest four; equal strengths use deterministic proximity/price/zone_id tie-breaks
+✓ exact edge and spacing boundaries retained; plan unchanged; repeated selection deterministic
+✓ five mixed USD/USDT candidates do not get falsely cross-ranked
+✓ stronger but too-near zone is rejected and does not block the next eligible zone
+✓ final publication validator still accepts the selected geometry

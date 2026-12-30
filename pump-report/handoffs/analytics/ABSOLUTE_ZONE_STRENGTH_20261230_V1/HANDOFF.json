@@ -1,0 +1,60 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_ABSOLUTE_ZONE_STRENGTH_HANDOFF_V1",
+  "status": "LOCAL_BRANCH_ONLY; release status is authoritative in OWN_RELEASE_FULL.json",
+  "owner": "CODEX:ANA_ABSOLUTE_ZONE_STRENGTH:1798624634000",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "branch": "leases/report2-anomalies-absolute-zone-rank-20261230-1798624509000",
+  "base_main": "711438829faee2c594a3b1b23649793510c8ed5a",
+  "main_at_final_review": "f6e98aa9ad24460cc141a2d720de780faa93b050",
+  "main_scope_delta": "ROOT-only checkpoint/runtime/handoff changes; no ANA analytics, profile, or test paths changed since base.",
+  "acquire_commit": "cd4fe1a2c4f9646e688fb2aa59c6caaa8434fc44",
+  "acquire_full_sha256": "c2bc968e87afd0aff114d00f00f9581fd96ef4e286b628e672e7745d2692cff9",
+  "code_commit": "607fdbdec2047cf20b2be88458a1b249bba057b4",
+  "scope": [
+    "pump-report/analytics/zones.mjs",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs",
+    "pump-report/handoffs/analytics/ABSOLUTE_ZONE_STRENGTH_20261230_V1/**"
+  ],
+  "implementation": {
+    "summary": "The selector now rejects non-large absolute, unknown, and relative-intensity magnitudes, ranks remaining candidates by descending amount within the same unit, uses deterministic distance/price/zone_id tie-breaks, then applies the existing edge, pairwise spacing, and four-per-side rules. Mixed units are never compared as amounts; an over-cap mixed-unit set fails closed.",
+    "bingx_model_intensity": "No change to the BingX modelIntensity helper; its relative values remain unqualified and are never converted or ranked as USD amounts.",
+    "existing_magnitude_tiers_unchanged": {
+      "large": ">=100000 USD/USDT/USDC",
+      "very_large": ">=1000000 USD/USDT/USDC"
+    },
+    "relative_intensity": "UNQUALIFIED; never converted to USD",
+    "geometry": {
+      "up_edge": "lower >= P0 * 1.10",
+      "down_edge": "upper <= P0 * 0.90",
+      "between_selected_zones": "free interval gap >= 0.10 * P0",
+      "maximum_per_side": 4,
+      "upper_distance_cap": null
+    },
+    "main_or_publication_policy_changed": false
+  },
+  "file_sha256": {
+    "pump-report/analytics/zones.mjs": "c09cfeb1cef7d9bdda5a3f3d99b13099d6d30db50c74857de80820f10c1cfe5f",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs": "4fa4ccdeed7f7df1b61b11931d58a00dd7ba28808a335c990f9878266d95605b",
+    "pump-report/handoffs/analytics/ABSOLUTE_ZONE_STRENGTH_20261230_V1/TEST_RESULT.txt": "fbd34a58cda4856572860917bf285baf2bf99221d2ad234bc52e2e383afcec1f"
+  },
+  "verification": {
+    "command": "node --test --test-name-pattern='only large absolute|up to four upper/lower|exact ten-percent|nearest valid zone|final publication|BingX observed positions|untraceable zone' pump-report/tests/analytics/liquidity-zones.test.mjs",
+    "node": "v24.21.0",
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "result_artifact": "pump-report/handoffs/analytics/ABSOLUTE_ZONE_STRENGTH_20261230_V1/TEST_RESULT.txt"
+  },
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "d1_sql": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "deployment_status": "NOT_PROMOTED_TO_MAIN_OR_PRODUCTION",
+  "release_full_record": "pump-report/handoffs/analytics/ABSOLUTE_ZONE_STRENGTH_20261230_V1/OWN_RELEASE_FULL.json"
+}

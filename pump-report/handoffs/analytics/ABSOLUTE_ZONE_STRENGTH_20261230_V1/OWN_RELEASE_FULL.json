@@ -1,0 +1,50 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_RELEASE_FULL_V1",
+  "owner": "CODEX:ANA_ABSOLUTE_ZONE_STRENGTH:1798624634000",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "branch": "leases/report2-anomalies-absolute-zone-rank-20261230-1798624509000",
+  "expected_main_at_acquire": "711438829faee2c594a3b1b23649793510c8ed5a",
+  "main_at_release": "f6e98aa9ad24460cc141a2d720de780faa93b050",
+  "main_scope_delta_review": {
+    "since_acquire": true,
+    "ana_analytics_profile_test_paths_changed": false,
+    "observed_changes": "ROOT-only checkpoint/runtime/handoff changes; no overlap with this ANA scope."
+  },
+  "acquire_commit": "cd4fe1a2c4f9646e688fb2aa59c6caaa8434fc44",
+  "source_commit": "607fdbdec2047cf20b2be88458a1b249bba057b4",
+  "released_ts": 1798625749000,
+  "expires_ts": 1798627334000,
+  "release_before_expiry": true,
+  "allowed_scope": [
+    "pump-report/analytics/zones.mjs",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs",
+    "pump-report/handoffs/analytics/ABSOLUTE_ZONE_STRENGTH_20261230_V1/**"
+  ],
+  "files_sha256": {
+    "pump-report/analytics/zones.mjs": "c09cfeb1cef7d9bdda5a3f3d99b13099d6d30db50c74857de80820f10c1cfe5f",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs": "4fa4ccdeed7f7df1b61b11931d58a00dd7ba28808a335c990f9878266d95605b",
+    "pump-report/handoffs/analytics/ABSOLUTE_ZONE_STRENGTH_20261230_V1/HANDOFF.json": "fb6fd92dee950848ecf51d6690d997af2435460c87e6f60694a521488ce820a8",
+    "pump-report/handoffs/analytics/ABSOLUTE_ZONE_STRENGTH_20261230_V1/TEST_RESULT.txt": "fbd34a58cda4856572860917bf285baf2bf99221d2ad234bc52e2e383afcec1f"
+  },
+  "verification": {
+    "command": "node --test --test-name-pattern='only large absolute|up to four upper/lower|exact ten-percent|nearest valid zone|final publication|BingX observed positions|untraceable zone' pump-report/tests/analytics/liquidity-zones.test.mjs",
+    "node": "v24.21.0",
+    "tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "diff_check": "PASS"
+  },
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "d1_sql": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "main_mutated": false,
+  "production_deployed": false,
+  "release_semantics": "ANA bounded offline scope released with FULL record; not promoted to main or production."
+}
