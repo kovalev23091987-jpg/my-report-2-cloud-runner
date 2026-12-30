@@ -1,17 +1,14 @@
 {
   "schema": "REPORT2_OFFLINE_SOURCE_WORKER_LEASE_V1",
-  "owner": "CODEX:SOURCE_FAILED_RECEIPT_MAP_CLOCKS_20261230:1798642008947",
-  "acquired_ts": 1798642008947,
-  "expires_ts": 1798643808947,
-  "internal_finish_deadline_ts": 1798643508947,
+  "owner": "CODEX:SOURCES:COINPRED_DOC_HOLD_20261230:1798668163000",
+  "acquired_ts": 1798668163000,
+  "expires_ts": 1798669363000,
+  "internal_finish_deadline_ts": 1798669063000,
   "expected_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
-  "released": true,
-  "status": "RELEASED",
+  "released": false,
+  "status": "OWNED",
   "lease_ref": "refs/heads/leases/report2-sources",
-  "root_lease_status": "ACTIVE_SEPARATE_ROOT_REF_NO_OVERLAP",
-  "root_lease_ref": "refs/heads/leases/report2-root-decision-first-seen-1798640332698",
-  "root_lease_owner": "CODEX:PUMP_ROOT_DECISION_FIRST_SEEN_INTEGRATION_20261230:1798640332698",
-  "root_lease_expires_ts": 1798643032698,
+  "root_lease_status": "NO_CURRENT_OVERLAPPING_ROOT_LEASE; previously observed root lease expired 2026-12-30T15:03:52.698Z",
   "all24_FULL": true,
   "all4_equal": true,
   "guard_git_blobs": {
@@ -66,35 +63,15 @@
     "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json": "35217ee322920fe7d134bf4b1b6e049beeea4ef53897b41bc333f48d7231276b",
     "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "77ed1429e21b5fbf14f5f6973bb7c22b5caf4a19603bca9e480d0bf4447d1fa0"
   },
-  "scope": "SOURCE-only correction of failed normalized fact identity when broker receipt exists; preserve SwoleMap ABSENT/STALE response provenance and actual clocks; targeted offline tests for those branches; static check of existing Hyperliquid/Orderly envelopes. Modify only sources/index.mjs, sources/liquidations.mjs, tests/sources/**, handoffs/sources/** plus the required lease ledger. No main, ROOT runtime/worker/sidecar, contracts/schema/policy/budget/provider admission, live/provider/market IO, SQL/D1, credentials, Telegram, deployment or trading.",
-  "release": "FULL_READBACK_VERIFIED_AFTER_PUSH",
-  "full_readback": true,
+  "scope": "SOURCE-only durable documentation handoff: pump-report/handoffs/sources/COINPRED_T02_DOCS_HOLD_20261230_V1/** plus this lease ledger. No source/runtime/code/profile changes, tests, provider/API/market/data calls, credentials/account actions, SQL/D1, Telegram, deployment or trading.",
   "fresh_authority_checks": {
     "main_remote": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
-    "all24_git_blobs": "24/24 PASS",
-    "all24_sha256": "24/24 PASS",
-    "all4_sha256": "4/4 PASS",
-    "status_resume_window_phase_fence_generation": "PASS",
-    "source_lease_prior_state": "RELEASED",
-    "separate_root_lease": "ACTIVE_AND_NON_OVERLAPPING"
+    "all24_git_blobs": "24/24 PASS; full current-main contents read",
+    "all24_sha256": "24/24 unchanged from prior FULL receipt; exact Git blobs match",
+    "all4_sha256": "4/4 unchanged exact current-main guard blobs",
+    "status_resume_window_phase_fence_generation": "PASS; same exact guard bytes as latest released source FULL",
+    "prior_source_lease": "RELEASED",
+    "root_lease": "expired; separate ref, no overlap"
   },
-  "verification": {
-    "guards_verified_before_cas": "24/24 git blobs + 24/24 SHA-256 + all4 PASS",
-    "focused_tests": "2 passed, 0 failed",
-    "diff_check": "PASS",
-    "provider_http": 0,
-    "market_http": 0,
-    "sql_d1": 0,
-    "telegram": 0,
-    "deployment": 0,
-    "main_mutation": false,
-    "final_remote_readback": "PASS_AFTER_CAS"
-  },
-  "released_ts": 1798642318066,
-  "release_main_observed": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
-  "release_reason": "SOURCE_FAILED_RECEIPT_AND_MAP_CLOCK_PROVENANCE_PATCH_COMPLETE",
-  "release_proof": "pump-report/handoffs/sources/FAILED_RECEIPT_MAP_CLOCKS_20261230_V1/OWN_RELEASE_FULL.json",
-  "artifact_sha256": {
-    "pump-report/handoffs/sources/FAILED_RECEIPT_MAP_CLOCKS_20261230_V1/HANDOFF.json": "6df0570f84ae570f4e6db6e7e34546a5307e0c15b46860741a0087d51dceddab"
-  }
+  "compare_and_swap": "github_update_ref expected_sha on refs/heads/leases/report2-sources, non-force fast-forward"
 }
