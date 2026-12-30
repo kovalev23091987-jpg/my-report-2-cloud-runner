@@ -1,0 +1,34 @@
+{
+  "schema": "PUMP_ANALYTICS_OWN_RELEASE_FULL_V1",
+  "owner": "CODEX:ANALYTICS:BMT_EMPTY_MAP_COPY_20261230:1798618820334",
+  "release_status": "RELEASED_FULL",
+  "released_ts": 1798619344177,
+  "expected_main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
+  "scope_branch": "leases/report2-analytics-bmt-empty-map-copy-20261230-1798618820000",
+  "scope": "analytics test and handoff only; no main/production/runtime changes",
+  "acquire_file": "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_20261230_V1/OWN_ACQUIRE_FULL.json",
+  "acquire_file_sha256": "f82cd14fb1ce4fcb56e27720791ab4a74436f25e43fb4a5fa6b7329d514fcf71",
+  "handoff_file": "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_20261230_V1/HANDOFF.json",
+  "handoff_sha256": "92012775c9f0c818e62acfa3598656877c34ca0351fb7618fac637bcee8c05b6",
+  "patch_file": "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_20261230_V1/TEST_FIX.diff",
+  "patch_sha256": "c476d772651ea33f9ce6597cfe0e2f3b3206e44662d1db389080611bab38a3e3",
+  "test_file_sha256": "ad62eda8e32b48e8585e00e82d2a7ea346e50b774484f2812c38a38114600ee2",
+  "test_result_file": "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_20261230_V1/TEST_RESULT.log",
+  "test_result_sha256": "e58ab7f28335d2388b1c747ddc3a2627f8b56d91ea23b08bbb1b99b81424cb7d",
+  "test_result": "PASS_4_OF_4",
+  "git_diff_check": "PASS",
+  "provider_market_sql_d1_cloudflare_telegram_deploy_io": 0,
+  "main_changed": false,
+  "production_changed": false,
+  "full_readback": {
+    "acquire_lease": "RELEASED_FULL read back on owned branch",
+    "handoff": "read back",
+    "patch": "read back",
+    "test_result": "read back",
+    "main_pointer": "unchanged at expected main"
+  },
+  "limits": [
+    "Patch applies to ROOT candidate 1849a1205f89b59e133dcab9137e4a811c130960, not to production/main.",
+    "Only one focused test file was executed."
+  ]
+}
