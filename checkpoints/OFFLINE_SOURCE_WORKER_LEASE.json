@@ -5,8 +5,8 @@
   "expires_ts": 1798621154383,
   "internal_finish_deadline_ts": 1798620854383,
   "expected_main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
-  "released": false,
-  "status": "OWNED",
+  "released": true,
+  "status": "RELEASED",
   "lease_ref": "refs/heads/leases/report2-sources",
   "root_lease_status": "RELEASED",
   "all24_FULL": true,
@@ -65,5 +65,23 @@
   },
   "scope": "SOURCE-only durable handoff of the already-read official Bybit public allLiquidation documentation and retained project archive facts. Write only pump-report/handoffs/sources/BYBIT_ALL_LIQUIDATION_DOCS_REVIEW_20261230_V1/HANDOFF.json. No provider/API/WebSocket/data calls, credentials, tests, runtime/registry/policy changes, main mutation, or publication claims.",
   "release": null,
-  "full_readback": false
+  "full_readback": true,
+  "released_ts": 1798619572808,
+  "release_main_observed": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
+  "release_reason": "BYBIT_ALL_LIQUIDATION_DOCUMENTARY_HANDOFF_COMPLETE",
+  "remote_source_branch": "refs/heads/work/report2-source-bybit-all-liquidation-docs-20261230-1798619386413",
+  "remote_source_commit": "0e102f9d661d5d93d0d20236470f58257f0d1e21",
+  "artifact_sha256": {
+    "pump-report/handoffs/sources/BYBIT_ALL_LIQUIDATION_DOCS_REVIEW_20261230_V1/HANDOFF.json": "332f956f88b61aa099b46b1c2509aaeea7dfdac4b37d8baf2524bc39cfd0b472"
+  },
+  "verification": {
+    "provider_calls": 0,
+    "websocket_connections": 0,
+    "account_or_key": 0,
+    "tests": 0,
+    "production_claims": false,
+    "artifact_full_readback": true,
+    "sha256_verified": true,
+    "main_mutation": false
+  }
 }
