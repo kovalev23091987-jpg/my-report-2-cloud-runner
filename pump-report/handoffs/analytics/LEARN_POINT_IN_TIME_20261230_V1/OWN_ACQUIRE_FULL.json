@@ -6,8 +6,8 @@
   "expires_ts": 1798621847831,
   "internal_finish_deadline_ts": 1798621547831,
   "expected_main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
-  "status": "ACQUIRED",
-  "released": false,
+  "status": "RELEASED_FULL",
+  "released": true,
   "scope": "pump-report/handoffs/analytics/LEARN_POINT_IN_TIME_20261230_V1/** only; diagnostic protocol artifact; no code/tests/provider/market/SQL/D1/Cloudflare/TG/deploy/publish",
   "cas": "CREATE_ABSENT_BRANCH_SCOPED_LEASE_FILE",
   "remote_main_pointer_checked": true,
@@ -51,5 +51,15 @@
       "git_sha1": "e935be4ed1f4caa177af3ebee0cf55e4fc71856c"
     }
   ],
-  "authority_note": "Main and all listed guard files were read at exact main SHA and main pointer was rechecked unchanged. Artifact is diagnostic only; no live source reads or publication actions."
+  "authority_note": "Main and all listed guard files were read at exact main SHA and main pointer was rechecked unchanged. Artifact is diagnostic only; no live source reads or publication actions.",
+  "released_ts": 1798620264769,
+  "full_readback": {
+    "handoff_file": "pump-report/handoffs/analytics/LEARN_POINT_IN_TIME_20261230_V1/HANDOFF_RU.md",
+    "handoff_sha256": "1e2de2fcccc405960e60d330697e12d67f70212a62eefee20e6c0d31930d312f",
+    "accepted_t03_t05_handoff_sha256": "dd8c47833a7ef99e7185c0dc4b1230da615b2d437ae4a63b55937cbca18af010",
+    "accepted_t03_metrics_sha256": "7c37a2b4ad814913bc29ca46eed44f62ec83c02d86fada7d775f534c7d1a421d",
+    "source_handoff_sha256": "716b6c3885a80ccb3eef614106b0e26133714f8d706a2a7fa3155bc392247b4c",
+    "data_io": 0,
+    "tests_run": 0
+  }
 }
