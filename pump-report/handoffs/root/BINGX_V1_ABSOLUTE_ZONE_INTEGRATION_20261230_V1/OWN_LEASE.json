@@ -4,7 +4,7 @@
   "acquired_ts": 1798626584390,
   "expires_ts": 1798630184390,
   "expected_main": "f6e98aa9ad24460cc141a2d720de780faa93b050",
-  "scope": "ROOT offline integration of the released BingX signed-source header and ANA absolute-zone-strength selection only. Run one focused offline affected test group. Keep modelIntensity relative/unqualified, absolute magnitude null, publication false, provider admission/caps/budgets/cache/Worker wiring unchanged. No provider/market HTTP or WS, credentials, SQL/D1, Cloudflare, Telegram, deployment, trade or native/provider admission.",
+  "scope": "ROOT offline integration of the released BingX signed-source header and ANA absolute-zone-strength selection plus final publication validation of absolute size. Ensure the final validator rejects relative and below-large absolute magnitude even if selection is bypassed. Run focused offline affected tests only. Keep modelIntensity relative/unqualified, absolute magnitude null, publication false, provider admission/caps/budgets/cache/Worker wiring unchanged. No provider/market HTTP or WS, credentials, SQL/D1, Cloudflare, Telegram, deployment, trade or native/provider admission.",
   "branch": "leases/report2-root-bingx-absolute-map-integration-20261230-1798626584390",
   "all4_sha256": {
     "AGENTS.md": "a2156f9b877c21ec70a36712f31f48efbd4f45f9499adb927b357939468f5f5c",
@@ -60,5 +60,9 @@
   "Cloudflare": 0,
   "Telegram": 0,
   "deployment": 0,
-  "trade": 0
+  "trade": 0,
+  "scope_revision": {
+    "at": 1798627059028,
+    "reason": "ANA peer review found the final publication validator did not recheck absolute-size qualification; this closes a bypass within the existing zone-strength integration."
+  }
 }
