@@ -1,0 +1,118 @@
+{
+  "schema": "SOURCE_FUTURE_LIQUIDATION_MAP_DOCS_REVIEW_20261230_V1",
+  "reviewed_utc": "2026-12-30",
+  "status": "DOCUMENTARY_ONLY; NO PROVIDER DATA OR API CALLS",
+  "authority": {
+    "main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
+    "scope": "SOURCE-owned handoff only"
+  },
+  "decision": "NO_CANDIDATE_IS_CURRENTLY_PROVEN_TO_MEET_ALL_OF: future price-level map; exact small BingX USDT-perp coverage; standard ongoing Free access; sufficient absolute size semantics for the project's large-zone threshold; and project-use rights.",
+  "ranked_candidates": [
+    {
+      "rank": 1,
+      "name": "BingX native signed liquidation levels",
+      "fit": "closest exact-venue candidate, but not a qualified large-zone source",
+      "route": "GET /openApi/swap/v1/liquidation/levels",
+      "documented_data": "per-price model levels; source currentPrice, updateTime, refreshSeconds, points; intensityUnit=modelIntensity",
+      "access": "Read-permission API key/signature; not a keyless public Free route. Existing project policy does not admit this path; the adapter is an offline proposal only.",
+      "coverage": "Exact BingX symbol is the intended route key, but actual symbol support and retained candidate coverage were not established in this documentary pass.",
+      "freshness": "provider updateTime and refreshSeconds fields; neither creates a project admission or a guarantee for every symbol.",
+      "units": "modelIntensity has no proven USD/USDT amount or lower-bound meaning; cannot certify >=100k zone.",
+      "rights": "project/API-use rights and a suitable existing key are not established here."
+    },
+    {
+      "rank": 2,
+      "name": "CoinGlass Pair Liquidation Map / Heatmap",
+      "fit": "strongest documented per-pair projected model, unavailable on a standard Free plan",
+      "route": "GET https://open-api-v4.coinglass.com/api/futures/liquidation/map; requires CG-API-KEY header, exchange and exact pair symbol",
+      "fields": "price-keyed levels; each row carries price, model-scaled liquidation intensity, leverage tier and intensity-tier label; optional last_price is the latest model input price.",
+      "access": "Professional or Enterprise only. Official plan page lists Professional at $879/month; API plans page gives 1,200 requests/min for Professional and says personal plans are personal-use, commercial use requires Enterprise.",
+      "coverage": "per exchange/pair; docs direct clients to a supported-exchange/pairs endpoint. No actual current small-token list or exact BingX-pair match was fetched.",
+      "freshness": "endpoint marked real-time; response exposes last_price but reviewed schema does not establish a per-snapshot event clock/TTL.",
+      "units": "intensity scale is determined by the model, not an absolute USD notional.",
+      "rights": "API Terms prohibit sharing/distributing API or derived data to third parties without prior written consent. Telegram derived-output permission therefore is not established."
+    },
+    {
+      "rank": 3,
+      "name": "CoinAnk / Coinank Plan4 liquidation map and heatmap",
+      "fit": "some small-symbol examples exist, but paid and no documented BingX venue in map options",
+      "routes": [
+        "GET https://open-api.coinank.com/api/liqMap/getLiqMap",
+        "GET https://open-api.coinank.com/api/liqMap/getLiqHeatMap"
+      ],
+      "fields": "map/heatmap are calculated from market data and varied leverage. Heatmap schema has tickSize, chartInterval, start, liqHeatMap.data (string[][]), chartTimeArray (integer[]), priceArray (integer[]) and maxLiqValue (integer); units for intensity/maxLiqValue are not specified in the reviewed schema.",
+      "access": "VIP4 required; current official OpenAPI pricing page lists Plan4 at $588/month. New-user 7-day free trial is temporary, not ongoing Free. API key required.",
+      "coverage": "symbol-support endpoint is VIP1 and examples include WLDUSDT, ARBUSDT, SUIUSDT and other alts. The documented map exchange values are Binance, Okex, Bybit, Aster and Hyperliquid; no BingX venue is listed. No actual support list was requested.",
+      "freshness": "chartTimeArray/start/interval are available, but a current update cadence or freshness guarantee was not found in the route docs.",
+      "rights": "Terms contain general service/IP and acceptable-use clauses but no explicit grant for API-derived internal training or Telegram redistribution; rights remain UNKNOWN."
+    },
+    {
+      "rank": 4,
+      "name": "Coinalyze",
+      "fit": "useful only for historical aggregate labels, not future zones",
+      "route": "GET https://api.coinalyze.net/v1/liquidation-history",
+      "fields": "symbol plus interval history t (interval start, Unix seconds), l (long liquidation volume), s (short liquidation volume). future-markets metadata exposes exchange/symbol/base/quote/perpetual/margin and oi_lq_vol_denominated_in (BASE_ASSET, QUOTE_ASSET, CONTRACTS). No price-level distribution or future liquidation levels.",
+      "access": "Official docs call API free, require a key generated after sign-in/sign-up, and publish 40 calls/min/key. Up to 20 symbols may be supplied, but each symbol counts as one API call; daily/monthly remaining allowance is not documented.",
+      "coverage": "Exact market coverage for the project's small BingX instruments is UNKNOWN until the supported future-markets result is actually qualified; no such response is retained.",
+      "freshness": "Historical interval starts; from/to are inclusive Unix seconds. Docs retain 1,500–2,000 intraday points and say daily history is not deleted.",
+      "rights": "Docs request citation for public use but do not grant project-specific internal-training or derived Telegram rights; rights remain UNKNOWN."
+    }
+  ],
+  "first_common_blocker": "No candidate has documentary proof of the complete combination of exact current small BingX contract coverage, usable ongoing Free entitlement, permitted project publication, and calibrated absolute liquidation size. Two vendor model APIs are paid; Coinalyze is past-volume history; BingX is signed/model-scaled and not admitted.",
+  "archived_reuse": [
+    {
+      "path": "pump-report/handoffs/sources/F606_RESEARCH_DEDUP_INDEX_V1.json",
+      "sha256": "7a2703c633585e48255f03dc23cf4831a2a570ac1127599b797f998b4f648236",
+      "use": "records CoinGlass as a paid API-plan search result; no free UI-to-API inference"
+    },
+    {
+      "path": "pump-report/handoffs/sources/F576_BOUNDED_PUBLISHED_DATA_DEDUP_V1.json",
+      "sha256": "809ad1d39217d64b73f43240d9f7675f5c17c1972f3667b30b53633ad0afcc00",
+      "use": "retained CoinAnk discovery reference; no current route admission"
+    },
+    {
+      "path": "pump-report/handoffs/sources/F622_SELECTED_FREE_ROUTES_V1.json",
+      "sha256": "52cc52b0aa6704904479e8bf7e459ada383c1b7ae14647a45c679aad7b0343b0",
+      "use": "accepted comparison found zero newly qualified BingX map routes"
+    },
+    {
+      "path": "pump-report/handoffs/sources/F701_0XARCHIVE_COINFUTY_DOCS_DELTA_20261228_V1/HANDOFF.json",
+      "sha256": "ac823c0cf0ec409c476a20c82a2c5b83948235b9cf296323c4f73e806ee8154e",
+      "use": "existing 0xArchive/Coinfuty documentary result reused, not repeated"
+    },
+    {
+      "path": "pump-report/handoffs/sources/T02_LEARN_SOURCE_20261228_V2/HANDOFF.json",
+      "sha256": "139d6d563893ce1dd1fa54a4b8596d65fc6323e86b64412853b5e0455dfadf27",
+      "use": "Coinalyze already marked NOT_CONFIGURED; historical aggregates only, no saved response/exact market map"
+    },
+    {
+      "path": "pump-report/handoffs/sources/BYBIT_ALL_LIQUIDATION_DOCS_REVIEW_20261230_V1/HANDOFF.json",
+      "sha256": "657001766cc55063af1cff5f4057608c2d6b55e1c3984bbd20b607c24c24f1df",
+      "use": "Bybit stream is realized events, not projected future zones"
+    }
+  ],
+  "official_sources": [
+    "https://docs.coinglass.com/reference/liquidation-map",
+    "https://docs.coinglass.com/reference/plans-and-permissions",
+    "https://docs.coinglass.com/reference/endpoint-overview",
+    "https://www.coinglass.com/api-terms",
+    "https://api-int.doc.coinank.com/api-394180271",
+    "https://api-int.doc.coinank.com/api-394180273",
+    "https://api-int.doc.coinank.com/api-394180274",
+    "https://coinank.com/openApi",
+    "https://coinank.com/terms",
+    "https://api.coinalyze.net/v1/doc/",
+    "https://api.coinalyze.net/v1/doc/api-spec.json"
+  ],
+  "boundary": {
+    "market_or_provider_data_calls": 0,
+    "api_calls": 0,
+    "account_or_key_creation": 0,
+    "websocket_connections": 0,
+    "tests": 0,
+    "files_changed_outside_own_handoff": false,
+    "main_mutation": false,
+    "legal_conclusion": false,
+    "admission_or_route_activation": false
+  }
+}
