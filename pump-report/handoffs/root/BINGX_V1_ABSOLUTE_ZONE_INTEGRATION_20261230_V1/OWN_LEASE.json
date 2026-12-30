@@ -47,7 +47,7 @@
     "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "692c24de206bbe41d305b6f1db930e56d9b7c121"
   },
   "fresh_24_match": true,
-  "remote_main_verified": "f6e98aa9ad24460cc141a2d720de780faa93b050",
+  "remote_main_verified": "1b57d078d5268f125bda64df2ba715308f2a38e0",
   "current_root_lease_before_acquire": "CODEX:PUMP_ROOT_BINGX_SIGNED_HEADER_20261230:1798623574606",
   "previous_root_release": {
     "path": "pump-report/handoffs/root/BINGX_SIGNED_AUTH_SOURCE_HEADER_20261230_V1/OWN_RELEASE_FULL.json",
@@ -65,8 +65,12 @@
     "at": 1798627059028,
     "reason": "ANA peer review found the final publication validator did not recheck absolute-size qualification; this closes a bypass within the existing zone-strength integration."
   },
-  "status": "RELEASED_PENDING_FINAL_FULL_READBACK",
+  "status": "RELEASED",
   "released_ts": 1798627881574,
   "release_proof": "pump-report/handoffs/root/BINGX_V1_ABSOLUTE_ZONE_INTEGRATION_20261230_V1/OWN_RELEASE_FULL.json",
-  "release_note": "Code candidate is on main and the four shared lease mirrors are released; finish exact 24-guard FULL readback before marking the proof final."
+  "release_note": "Code candidate 2c6197b is in main; final four-mirror release and 24-guard FULL readback verified at 1b57d078d5268f125bda64df2ba715308f2a38e0. No provider data or production deployment.",
+  "main_mutated": true,
+  "external_io": false,
+  "release_proof_sha256": "957f17c3ce0a793932d59afd933c0461d96312b39af3844530ad46a7588bdca7",
+  "final_named_guard_readback": "24/24 exact; 20 unchanged; all4 exact; four owned lease mirrors released and read back."
 }
