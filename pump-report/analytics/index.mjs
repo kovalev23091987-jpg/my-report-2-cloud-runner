@@ -63,13 +63,14 @@ export function renderPumpCard(result,profile=START_PROFILE){
   if(funding&&includeFunding)lines.push(funding);
   if(narrative.limitation)lines.push(narrative.limitation);
   const map=result.liquidations;
-  if(map.map_mode==='WITHOUT_MAP')lines.push('Карта ликвидаций недоступна. Области входа и выхода определены по движению цены и объёму; текущая ликвидность проверена.');
-  else{lines.push('Ликвидации сверху: '+(map.zones_up.map(z=>mapLine(z,result.analysis_ts,compact)).join('; ')||'пригодных зон нет')+'.');lines.push('Ликвидации снизу: '+(map.zones_down.map(z=>mapLine(z,result.analysis_ts,compact)).join('; ')||'пригодных зон нет')+'.');if(map.status==='PARTIAL')lines.push('Карта неполная.');lines.push('Охват карты: только полученные данные источников.');}
+  if(map?.map_mode==='WITH_MAP')for(const [heading,zones]of [['Ликвидации сверху: ',map.zones_up],['Ликвидации снизу: ',map.zones_down]]){
+    if(Array.isArray(zones)&&zones.length)lines.push(heading+zones.map(z=>mapLine(z,result.analysis_ts,compact)).join('; ')+'.');
+  }
   lines.push('Важно: '+(narrative.warning?narrative.warning+'; ':'')+'пересмотреть план при цене ниже '+px(p.invalidation.price)+'.');
   return wellFormed(lines.join('\n'));
   }
   const full=make(false);if(full.length<=4096)return full;
-  // Compact the unchanged map format, retaining every selected main reason
+  // Compact the selected map lines, retaining every selected main reason
   // and every mandatory plan, mode, growth, provenance and warning field.
   const notice='Краткая версия; полные сведения — в анализе.',card=make(true)+'\n'+notice;
   if(card.length<=4096)return card;

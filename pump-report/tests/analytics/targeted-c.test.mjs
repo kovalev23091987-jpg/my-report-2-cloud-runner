@@ -33,7 +33,7 @@ test('a bare no-hit boolean without its declared coverage basis cannot close MIS
 });
 test('card shows source as-of age, venue, model and limitations instead of refreshing age from receipt',()=>{
   const x=input();x.liquidations={status:'PARTIAL',reason:'PARTIAL',zones:[zone('OLD',125,126,{event_ts:T-45000,received_ts:T,expires_ts:T+100000,model_id:'EXTERNAL_MODEL_X',model_version:'v7',limitations:['PARTIAL_SOURCE_COVERAGE']})],coverage:null};
-  const a=analyzePump(x);assert.equal(a.ready,true);assert.match(a.card_text,/45 с назад/);assert.match(a.card_text,/МСК/);assert.match(a.card_text,/OTHER_VENUE/);assert.match(a.card_text,/EXTERNAL_MODEL_X \/ v7/);assert.match(a.card_text,/ограничения источника/);assert.match(a.card_text,/Охват карты/);
+  const a=analyzePump(x);assert.equal(a.ready,true);assert.match(a.card_text,/45 с назад/);assert.match(a.card_text,/МСК/);assert.match(a.card_text,/OTHER_VENUE/);assert.match(a.card_text,/EXTERNAL_MODEL_X \/ v7/);assert.match(a.card_text,/ограничения источника/);assert.doesNotMatch(a.card_text,/Охват карты|Карта неполная|пригодных зон нет/);
 });
 test('uncalibrated event is named without inventing a numerical probability or user profit',()=>{
   const a=analyzePump(input());assert.match(a.card_text,/\+10% за 4 часа: вероятность пока не оценена/);assert.equal(a.probability.value_pct,null);assert.doesNotMatch(a.card_text,/прибыль состав|вероятность 9[0-9]/i);

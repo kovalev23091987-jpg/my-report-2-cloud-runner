@@ -31,7 +31,7 @@ export function maximal({unicode=false,relative=true,allContext=true}={}){
 function required(a){
   assert.equal(a.ready,true,JSON.stringify(a.reasons));assert.equal(a.plan.entry_zones.length,3);assert.equal(a.liquidations.zones_up.length,3);assert.equal(a.liquidations.zones_down.length,3);
   assert.ok(a.card_text.length<=4096,'Telegram card has '+a.card_text.length+' UTF-16 units');
-  assert.match(a.card_text,/Покупка на откате/);assert.match(a.card_text,/Фиксация всей позиции/);assert.match(a.card_text,/Размер:/);assert.match(a.card_text,/пересмотреть план/);assert.match(a.card_text,/Карта неполная/);assert.match(a.card_text,/вероятность пока не оценена/);assert.equal(a.probability.value_pct,null);
+  assert.match(a.card_text,/Покупка на откате/);assert.match(a.card_text,/Фиксация всей позиции/);assert.match(a.card_text,/Размер:/);assert.match(a.card_text,/пересмотреть план/);assert.doesNotMatch(a.card_text,/Карта неполная|Охват карты|пригодных зон нет/);assert.match(a.card_text,/вероятность пока не оценена/);assert.equal(a.probability.value_pct,null);
   for(const z of [...a.plan.entry_zones,a.plan.exit_zone,...a.liquidations.zones_up,...a.liquidations.zones_down])for(const v of [z.lower,z.upper])assert.ok(a.card_text.includes(Number(v.toPrecision(10)).toString()),'missing selected price '+v);
 }
 async function save(name,a){await writeFile(new URL('../../handoffs/analytics/package-g/'+name+'.txt',import.meta.url),a.card_text+'\n');await writeFile(new URL('../../handoffs/analytics/package-g/'+name+'.json',import.meta.url),JSON.stringify({evidence:'ARTIFICIAL_PRESENTATION_ONLY',characters:a.card_text.length,analysis:a},null,2)+'\n');}
@@ -51,7 +51,7 @@ test('G06 compaction never converts an opaque or relative source unit into a mon
   const a=analyzePump(maximal({relative:false}));required(a);const map=a.card_text.split('\n').filter(s=>s.startsWith('Ликвидации')).join('\n');assert.match(map,/UNQUALIFIED_UNIT_/);assert.doesNotMatch(map,/e\+300 USDT/);
 });
 test('G07 no-map card preserves all three entries and facts without a hidden map gate',()=>{
-  const x=maximal();x.liquidations={status:'NOT_CHECKED_BUDGET',reason:'ARTIFICIAL_EXHAUSTED',zones:[],coverage:null};const a=analyzePump(x);assert.equal(a.ready,true);assert.equal(a.plan.entry_zones.length,3);assert.ok(a.card_text.length<=4096);assert.match(a.card_text,/Карта ликвидаций недоступна/);assert.equal(a.probability.value_pct,null);
+  const x=maximal();x.liquidations={status:'NOT_CHECKED_BUDGET',reason:'ARTIFICIAL_EXHAUSTED',zones:[],coverage:null};const a=analyzePump(x);assert.equal(a.ready,true);assert.equal(a.plan.entry_zones.length,3);assert.ok(a.card_text.length<=4096);assert.doesNotMatch(a.card_text,/Ликвидации сверху|Ликвидации снизу|Карта ликвидаций|Охват карты|пригодных зон нет/);assert.equal(a.probability.value_pct,null);
 });
 test('G08 compact card keeps a smaller supported position limit and observable invalidation',()=>{
   const x=maximal({relative:false});x.facts.orderbook.value={asks:[[112.1,7]],bids:[[111.9,7]]};const a=analyzePump(x);required(a);assert.equal(a.plan.position_limit_usdt,700);assert.match(a.card_text,/Размер: до 700 USDT/);assert.ok(a.card_text.includes(String(a.plan.invalidation.price)));

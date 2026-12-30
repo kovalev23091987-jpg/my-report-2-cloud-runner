@@ -65,7 +65,7 @@ test('E03 retained wave survives a five-minute retreat below thresholds and pres
 });
 test('E04 no-map budget absence remains nonblocking through core, stored text, dispatch and receipt',async()=>{
   const f=harness(),r=await f.runner.execute({mode:'AUTO',run_id:'E04'}),a=r.checked[0].analysis,id=r.checked[0].delivery.card_id,card=await f.store.get('pump:card:'+id);
-  assert.equal(a.ready,true);assert.equal(a.liquidations.map_mode,'WITHOUT_MAP');assert.equal(card.state,'SENT');assert.equal(card.text,f.sends[0].text);assert.equal(card.text_hash,f.sends[0].text_hash);assert.equal(card.receipt.message_id,'101');assert.match(card.text,/Карта ликвидаций недоступна/);
+  assert.equal(a.ready,true);assert.equal(a.liquidations.map_mode,'WITHOUT_MAP');assert.equal(card.state,'SENT');assert.equal(card.text,f.sends[0].text);assert.equal(card.text_hash,f.sends[0].text_hash);assert.equal(card.receipt.message_id,'101');assert.doesNotMatch(card.text,/Ликвидации сверху|Ликвидации снизу|Карта ликвидаций|Охват карты|пригодных зон нет/);
   const summary=await f.runner.getSummary();assert.equal(summary.publication_counts.sent,1);assert.equal(summary.cohorts[0].map_mode,'NO_MAP');
 });
 test('E05 AUTO and statistics make zero source calls outside the Moscow daytime window',async()=>{

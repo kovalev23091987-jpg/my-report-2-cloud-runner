@@ -1,0 +1,69 @@
+{
+  "schema": "ANA_BMT_EMPTY_MAP_COPY_HANDOFF_V1",
+  "scope_owner": "CODEX:OFFLINE_ANALYTICS_EMPTY_MAP_COPY_20261230:1798616070000",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "base_main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
+  "branch": "leases/report2-anomalies-bmt-empty-map-20261230-1798615808000",
+  "own_lease": {
+    "acquire_commit": "7bd6daba1957b591ba4946ca05eda65e04039323",
+    "scope_update_commit": "be9502d40cb7bebed54b5797f445036bb95c629f",
+    "acquired_ts": 1798616070000,
+    "expires_ts": 1798618770000,
+    "lease_sha256_readback": "7837b3ec35825ad599f9fb58bf429c217baebc19f91ee0c9c8770be8a12f5b3e",
+    "fresh_authority": {
+      "main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
+      "required_named_blobs": "24/24 exact",
+      "all4_equal": true,
+      "fence_active": false,
+      "root_lease_released": true
+    }
+  },
+  "changes": [
+    "Ported the prior BMT renderer filter into current main: only TRADE_SAMPLE and TRADE_PRICE_RESPONSE narrative reasons are omitted from card_text; findings, trade_context and provenance are untouched.",
+    "renderPumpCard emits a liquidation side only when map_mode is WITH_MAP and its already-selected zones_up or zones_down array is nonempty. WITHOUT_MAP even with a stale array, empty selected maps, partial status, rejected-zone reasons and coverage add no public map explanation or empty-side placeholder.",
+    "The existing selector and E2 thresholds, P0 reference, zone order, max-four limit, plan, analysis state, delivery path and other card copy are unchanged. Existing selected zones are rendered verbatim."
+  ],
+  "tests": {
+    "command_file": "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_20261230_V1/TEST_COMMAND.txt",
+    "result_file": "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_20261230_V1/TEST_RESULT.log",
+    "focused_test_file": "pump-report/tests/analytics/bmt-empty-map-copy.test.mjs",
+    "count": 2,
+    "passed": 2,
+    "failed": 0,
+    "git_diff_check": "PASS",
+    "network_or_native_io": 0
+  },
+  "diagnostic_only_compatibility_probe": {
+    "status": "NOT_ACCEPTANCE",
+    "test_count": 49,
+    "passed": 33,
+    "failed": 16,
+    "note": "Two test modules initially used the redirected output directory for reading their frozen baseline. Their baseline paths were separated and corrected after the probe. The remaining old comparison/assertion failures were not treated as acceptance or fixed; ROOT instructed not to broaden into legacy baseline repairs. This package uses only the focused 2/2 result."
+  },
+  "limits": [
+    "Local renderer change only; not merged to main or installed in production.",
+    "This renderer trusts selectZones output as the E2-qualified map list and does not add or redefine a magnitude/large-size policy.",
+    "No provider/market/SQL/D1/Cloudflare/Telegram/deploy/credential I/O."
+  ],
+  "main_changed": false,
+  "production_changed": false,
+  "contract_note": "CONTRACT_RU baseline contains an explicit no-map note, but the latest owner copy instruction supersedes that user-facing line. This change only changes card rendering; absent/unknown map facts and reasons remain in analysis.",
+  "source_file_sha256": {
+    "pump-report/analytics/index.mjs": "3f03833145de7b4355ca7ef90d0e8a0033393bf38802828bd13cc102e94f54c9",
+    "pump-report/tests/analytics/analysis.test.mjs": "0c98fb06e8dce7f2391d7b570a04e61dbe4b768c48ff7be7cb040e65be04fa3b",
+    "pump-report/tests/analytics/card-boundary.test.mjs": "e653fad935eab3bbb5f7b4a9eae273bc0ae7daf5931221373eb4397f6f7ed94f",
+    "pump-report/tests/analytics/concise-user-copy.test.mjs": "2cc9af75ac88b48a88b7268d2d6193e3a8f3e0ce8e17b5947972470100759c0b",
+    "pump-report/tests/analytics/first-qualification.test.mjs": "0fe27e1b9abf8a922afac839962478d98ec9fcff7523cebbd9331c5e55891d1c",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs": "e9d20a557f509b050ffdcf9657be91080306b92958c3896dfe58be27f19c543e",
+    "pump-report/tests/analytics/movement-details.test.mjs": "cc7ddcdab83ed5258c7441db4a21dd551d7990e0f548552174bc806c176be527",
+    "pump-report/tests/analytics/native-relative.test.mjs": "8b2660b2db0f3a76e01ed2f945dbb5f702842c7c58a437b6c8a5e3358ba57b08",
+    "pump-report/tests/analytics/owner-no-market-comparison.test.mjs": "860b5a1124fcdc2e5883b85fd3ec537c8a8671cf07dc70e50c3f6dc9c520983c",
+    "pump-report/tests/analytics/owner-presentation.test.mjs": "0a70d9fb67e7df3d686c433e8ad6edb421ba6c73c863a8a45c638506faa8d409",
+    "pump-report/tests/analytics/runtime-acceptance.test.mjs": "5ae9945a82352c81de8a0ea1128041e4563f90b237516a06da0746cd183cc3a8",
+    "pump-report/tests/analytics/targeted-c.test.mjs": "5efcb1704e092bbb8f8910e0697b0a96a6c3ca63d480f6dedbebe498ac3199eb",
+    "pump-report/tests/analytics/targeted-d.test.mjs": "e1df58cb55467493579400ec8d6f735d1a9796837ac0b2827e4da88363cca4c8",
+    "pump-report/tests/analytics/trade-price-response.test.mjs": "d3619ae27548ab8feb57ecf6459b54a484cf5fd91de685ca9df27012db32a06c",
+    "pump-report/tests/analytics/trade-quote-notional.test.mjs": "fa083ae7792d5350d71b54b5ebd91882eba51593dcfba5549889907f5ecf9728",
+    "pump-report/tests/analytics/bmt-empty-map-copy.test.mjs": "56c7c97da50d6b8a7c95733c3eed8fde38fc037329c98a9b5217220df760077a"
+  }
+}

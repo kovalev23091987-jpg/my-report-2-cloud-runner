@@ -8,7 +8,7 @@ import {analyzePump,RULES_VERSION} from '../../analytics/index.mjs';
 import {CANDLE_NATIVE_RELATIVE_UNIT,CANDLE_NATIVE_RELATIVE_KIND,CANDLE_CCXT_TIME_BASIS,candleNativeComparisonKey} from '../../contracts/index.mjs';
 import {input,fact,zone,T,MINUTE} from './fixtures.mjs';
 
-const output=new URL('../../handoffs/analytics/package-p/',import.meta.url);
+const output=new URL('../../handoffs/analytics/BMT_EMPTY_MAP_COPY_20261230_V1/test-output/concise/',import.meta.url);
 const absolute=source=>source.replace(/from\s*'([^']+)'/g,(all,p)=>p.startsWith('.')?"from '"+pathToFileURL(resolve('pump-report/analytics',p)).href+"'":all);
 const oldManual='data:text/javascript;base64,'+Buffer.from(absolute(await readFile(new URL('../../handoffs/analytics/package-p/baseline/manual-text.before.mjs',import.meta.url),'utf8'))).toString('base64');
 let oldIndex=absolute(await readFile(new URL('../../handoffs/analytics/package-p/baseline/index.before.mjs',import.meta.url),'utf8'));oldIndex=oldIndex.replace(pathToFileURL(resolve('pump-report/analytics/manual-text.mjs')).href,oldManual);
@@ -37,7 +37,7 @@ function mandatory(a){
   assert.ok(a.user_narrative.reasons.length<=2);assert.equal(a.card_text.split('\n').filter(l=>l.startsWith('Важно:')).length,1);assert.doesNotMatch(a.card_text,/поглощ|набирает|выбил|давление продаж|Размер: до|абсолютная единица|будущая цена исполнения не гарантирована|fact_id|evidence_ref/);
 }
 test('P01 calm card keeps optional trade facts internal and output identical to the no-trade core',async()=>{
-  const x=contexts(input());x.run_purpose='PRODUCTION';const frozen=structuredClone(x),a=analyzePump(x),withoutTrade=structuredClone(x);delete withoutTrade.facts.trades;const core=analyzePump(withoutTrade);mandatory(a);assert.equal(a.wave_state,'CALM_PULLBACK');assert.deepEqual(a.user_narrative.reasons.map(r=>r.code),['CALM_PULLBACK','ACTIVITY_RELATION']);assert.match(a.card_text,/Активность текущего окна ниже исходного импульса/);assert.match(a.card_text,/Карта ликвидаций недоступна/);
+  const x=contexts(input());x.run_purpose='PRODUCTION';const frozen=structuredClone(x),a=analyzePump(x),withoutTrade=structuredClone(x);delete withoutTrade.facts.trades;const core=analyzePump(withoutTrade);mandatory(a);assert.equal(a.wave_state,'CALM_PULLBACK');assert.deepEqual(a.user_narrative.reasons.map(r=>r.code),['CALM_PULLBACK','ACTIVITY_RELATION']);assert.match(a.card_text,/Активность текущего окна ниже исходного импульса/);assert.doesNotMatch(a.card_text,/Ликвидации сверху|Ликвидации снизу|Карта ликвидаций|Карта неполная|Охват карты|пригодных зон нет/);
   assert.deepEqual(a.plan,core.plan);assert.equal(a.card_text,core.card_text);for(const code of ['TRADE_SAMPLE','OI_SNAPSHOT','FUNDING_SNAPSHOT'])assert.ok(a.findings.some(f=>f.code===code));assert.ok(!a.findings.some(f=>f.code==='RELATIVE_RETURN'));assert.ok(a.trade_context);assert.ok(a.optional_context.open_interest);assert.doesNotMatch(a.card_text,/Открытый интерес|Фандинг|В полученной выборке|Только выборка, не весь рынок|покупки \d|продажи \d|За одинаковое закрытое окно/);assert.deepEqual(x,frozen);await save('calm',a);
 });
 test('P02 a real calm-after-weakening path with activity above impulse never claims a volume decrease',async()=>{
