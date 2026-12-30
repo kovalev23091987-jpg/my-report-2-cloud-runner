@@ -8,7 +8,7 @@ test('12%/15m produces a standalone long pullback card without map, OI or trade 
   const x=input(),before=JSON.stringify(x),a=analyzePump(x);
   assert.equal(a.ready,true,JSON.stringify(a.reasons));assert.equal(a.status,'READY');assert.equal(a.automatic_eligible,true);assert.equal(a.current_threshold_passed,true);
   assert.equal(a.wave_state,'CALM_PULLBACK');assert.equal(a.probability.value_pct,null);assert.equal(a.liquidations.map_mode,'WITHOUT_MAP');
-  assert.match(a.card_text,/Карта ликвидаций недоступна/);assert.doesNotMatch(a.card_text,/поглощ|набирает|точно|100%/i);
+  assert.doesNotMatch(a.card_text,/Ликвидации сверху|Ликвидации снизу|Карта ликвидаций|Карта неполная|Охват карты|пригодных зон нет/);assert.doesNotMatch(a.card_text,/поглощ|набирает|точно|100%/i);
   assert.ok(a.plan.entry_zones.every(z=>z.lower>0&&z.upper<a.reference_price&&z.lower>a.plan.invalidation.price));assert.ok(a.plan.exit_zone.lower>a.reference_price);
   assert.ok(a.plan.entry_zones.length<=3);assert.equal(JSON.stringify(x),before);assert.deepEqual(analyzePump(x),a);
 });

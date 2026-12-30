@@ -12,7 +12,7 @@ import {CANDLE_NATIVE_RELATIVE_UNIT,CANDLE_NATIVE_RELATIVE_KIND,CANDLE_CCXT_TIME
 import {recordPurpose,productionRecord,ACCEPTANCE_240} from '../../contracts/run-purpose.mjs';
 import {input,fact,zone,path,T,MINUTE} from './fixtures.mjs';
 
-const dir=new URL('../../handoffs/analytics/package-l/',import.meta.url);
+const dir=new URL('../../handoffs/analytics/BMT_EMPTY_MAP_COPY_20261230_V1/test-output/owner-presentation/',import.meta.url);
 async function save(name,a){await writeFile(new URL(name+'.txt',dir),a.card_text??a.manual_text);await writeFile(new URL(name+'.json',dir),JSON.stringify({evidence:'ARTIFICIAL_ONLY',analysis:a},null,2)+'\n');}
 function native(x){
   const f=x.facts.candles,key=candleNativeComparisonKey(x.instrument,MINUTE);f.unit=CANDLE_NATIVE_RELATIVE_UNIT;f.status='INCOMPLETE';
@@ -41,7 +41,7 @@ function required(a){
 }
 test('L01 AUTO shows the confirmed past crossing separately from the unestimated future +10/4h event',async()=>{
   const x=input();x.run_purpose='PRODUCTION';const before=structuredClone(x),a=analyzePump(x);required(a);assert.equal(a.rules_version,RULES_VERSION);assert.notEqual(RULES_VERSION,'pump-analytics-v2-growth24h-20261025');
-  assert.equal(a.growth_proof.status,'CURRENT');assert.equal(a.growth_proof.threshold_pct,10);assert.match(a.card_text,/Подтверждённый рост: \+12% за 15 мин \(порог \+10%\)/);assert.match(a.card_text,/окно .*МСК; факт ARTIFICIAL:candles/);assert.match(a.card_text,/Карта ликвидаций недоступна/);assert.doesNotMatch(a.card_text,/ТЕСТ/);assert.ok(a.plan.position_limit_usdt>0);assert.deepEqual(x,before);await save('auto-current',a);
+  assert.equal(a.growth_proof.status,'CURRENT');assert.equal(a.growth_proof.threshold_pct,10);assert.match(a.card_text,/Подтверждённый рост: \+12% за 15 мин \(порог \+10%\)/);assert.match(a.card_text,/окно .*МСК; факт ARTIFICIAL:candles/);assert.doesNotMatch(a.card_text,/Карта ликвидаций недоступна|Охват карты|пригодных зон нет/);assert.doesNotMatch(a.card_text,/ТЕСТ/);assert.ok(a.plan.position_limit_usdt>0);assert.deepEqual(x,before);await save('auto-current',a);
 });
 test('L02 a manual acceptance review below the auto growth threshold is labelled MANUAL and TEST without inventing a crossing',async()=>{
   const x=input();x.mode='MANUAL';x.run_purpose='ACCEPTANCE_TEST';for(const r of x.facts.candles.value)for(const k of ['open','high','low','close'])r[k]+=100;x.facts.candles.value[111].high=232;x.facts.price.value=212;
@@ -59,7 +59,7 @@ test('L04 a PARTLY plan below minimum 10% becomes a plain manual refusal without
 });
 test('L05 complete six-zone, three-entry native/Unicode/opaque cards retain TEST, historical growth evidence and future-event labels under4096',async()=>{
   const lengths=[];
-  for(const options of [{unicode:true,opaque:false},{unicode:false,opaque:true}]){const {x,first}=maximum(options),a=analyzePump(x);required(a);assert.equal(a.plan.entry_zones.length,3);assert.equal(a.liquidations.zones_up.length,3);assert.equal(a.liquidations.zones_down.length,3);assert.equal(a.growth_proof.status,'RETAINED');assert.deepEqual(a.growth_proof.fact_ids,first.growth_proof.fact_ids);assert.equal(a.activity.volume_basis.unit,'UNKNOWN_NATIVE_UNIT');assert.ok(a.activity.impulse.ratio>0);assert.match(a.card_text,/ТЕСТ — приёмочная проверка/);assert.match(a.card_text,/Порог был пройден ранее/);assert.match(a.card_text,/EVIDENCE_END/);assert.match(a.card_text,/Карта неполная/);assert.match(a.card_text,/МСК \(299 с назад\)/);assert.match(a.card_text,/не сумма/);
+  for(const options of [{unicode:true,opaque:false},{unicode:false,opaque:true}]){const {x,first}=maximum(options),a=analyzePump(x);required(a);assert.equal(a.plan.entry_zones.length,3);assert.equal(a.liquidations.zones_up.length,3);assert.equal(a.liquidations.zones_down.length,3);assert.equal(a.growth_proof.status,'RETAINED');assert.deepEqual(a.growth_proof.fact_ids,first.growth_proof.fact_ids);assert.equal(a.activity.volume_basis.unit,'UNKNOWN_NATIVE_UNIT');assert.ok(a.activity.impulse.ratio>0);assert.match(a.card_text,/ТЕСТ — приёмочная проверка/);assert.match(a.card_text,/Порог был пройден ранее/);assert.match(a.card_text,/EVIDENCE_END/);assert.doesNotMatch(a.card_text,/Карта неполная|Охват карты|пригодных зон нет/);assert.match(a.card_text,/МСК \(299 с назад\)/);assert.match(a.card_text,/не сумма/);
     for(const z of [...a.plan.entry_zones,a.plan.exit_zone,...a.liquidations.zones_up,...a.liquidations.zones_down])for(const v of [z.lower,z.upper])assert.ok(a.card_text.includes(Number(v.toPrecision(10)).toString()));
     lengths.push(a.card_text.length);await save(options.unicode?'maximum-unicode':'maximum-opaque',a);
   }await writeFile(new URL('maximum-lengths.json',dir),JSON.stringify({evidence:'ARTIFICIAL_ONLY',utf16_lengths:lengths},null,2)+'\n');

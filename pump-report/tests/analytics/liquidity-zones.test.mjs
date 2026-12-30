@@ -18,7 +18,7 @@ test('absent, timeout and map budget exhaustion never change a ready primary ide
 });
 test('two lower zones stay two with explicit one-sided map; nothing is fabricated',()=>{
   const x=input();x.liquidations={status:'PARTIAL',reason:'ONE_SIDED',zones:[zone('a',100,100.1),zone('b',80,80.1)],coverage:null};
-  const a=analyzePump(x);assert.equal(a.ready,true);assert.equal(a.liquidations.zones_up.length,0);assert.equal(a.liquidations.zones_down.length,2);assert.match(a.card_text,/Карта неполная/);
+  const a=analyzePump(x);assert.equal(a.ready,true);assert.equal(a.liquidations.zones_up.length,0);assert.equal(a.liquidations.zones_down.length,2);assert.match(a.card_text,/Ликвидации снизу:/);assert.doesNotMatch(a.card_text,/Ликвидации сверху:|Карта неполная|Охват карты|пригодных зон нет/);
 });
 test('same position in two provider wrappers is not double counted',()=>{
   const zones=[zone('a',100,100.1,{position_ids:['P']}),zone('b',100,100.1,{source:'SECOND_WRAPPER',position_ids:['P']})];
