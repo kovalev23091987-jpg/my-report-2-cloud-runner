@@ -38,6 +38,7 @@ export function selectZones(map, instrument, reference, normalRange, at, profile
       !['OBSERVED_POSITION','EXTERNAL_MODEL'].includes(z.basis_type)||!positive(z.lower)||!positive(z.upper)||z.upper<z.lower)reason='ZONE_NOT_QUALIFIED';
     else if(!validTime(z.event_ts)||!validTime(z.received_ts)||!validTime(z.expires_ts)||z.event_ts>z.received_ts||z.received_ts>at||z.expires_ts<at||at-z.event_ts>ttl)reason='ZONE_CLOCK_NOT_USABLE';
     else if(currency(z)!=='USDT'||z.venue!=='BINGX'&&!z.price_comparability?.evidence_ref&&!z.price_mapping_evidence_ref)reason='ZONE_PRICE_NOT_COMPARABLE_TO_BINGX_USDT';
+    else if(!['большая','огромная'].includes(magnitudeTier(z)))reason='ZONE_ABSOLUTE_MAGNITUDE_NOT_QUALIFIED';
     else if(!(z.upper<reference||z.lower>reference))reason='ZONE_OVERLAPS_REFERENCE';
     if(reason){rejected.push({zone_id:z?.zone_id??null,reason});continue;}
     const magnitude=finite(z.magnitude_value)&&z.magnitude_value>=0&&z.magnitude_unit?z.magnitude_value:null;
@@ -64,31 +65,25 @@ export function selectZones(map, instrument, reference, normalRange, at, profile
   const qualified=clusters.map(c=>{const {key,...zone}=c;return {...zone,zone_id:c.member_ids.join('+'),source_ids:unique(c.components.map(x=>x.source)),
     distance_pct:100*((c.side==='UP'?c.lower:c.upper)/reference-1),strength_label_ru:magnitudeTier(c),magnitude_semantics:c.components.length>1?'MAX_SINGLE_COMPONENT_NOT_SUMMED':'REPORTED_COMPONENT',
     expires_ts:Math.min(...c.components.map(x=>x.expires_ts)),event_ts:Math.min(...c.components.map(x=>x.event_ts))};});
-  const geometricallyQualified=[];
-  for(const side of ['UP','DOWN']){
-    const ordered=qualified.filter(z=>z.side===side).sort((a,b)=>side==='UP'?comparePrice(a.lower,b.lower)||compareId(a.zone_id,b.zone_id):comparePrice(b.upper,a.upper)||compareId(a.zone_id,b.zone_id));
-    let previous=null;
-    for(const z of ordered){
+  const choose=side=>{
+    const sorted=qualified.filter(z=>z.side===side).sort((a,b)=>compareId(a.magnitude_unit,b.magnitude_unit)||b.magnitude_value-a.magnitude_value||
+      Math.abs(a.distance_pct)-Math.abs(b.distance_pct)||comparePrice(a.lower,b.lower)||compareId(a.zone_id,b.zone_id)),chosen=[];
+    const units=new Set(sorted.map(z=>z.magnitude_unit));
+    if(sorted.length>profile.maximum_liquidation_zones_per_side&&units.size>1){
+      for(const z of sorted)rejected.push({zone_id:z.zone_id,reason:'ABSOLUTE_MAGNITUDE_UNITS_NOT_COMPARABLE_FOR_RANKING'});
+      return chosen;
+    }
+    for(const z of sorted){
       const edgePass=side==='UP'?growthAtLeast(z.lower,reference,10):declineAtLeast(z.upper,reference,10);
       if(!edgePass){rejected.push({zone_id:z.zone_id,reason:'MINIMUM_DISTANCE_BELOW_10_PERCENT_P0'});continue;}
-      const gapPass=!previous||(side==='UP'?distanceAtLeastPercent(z.lower,previous.upper,reference,10):distanceAtLeastPercent(previous.lower,z.upper,reference,10));
+      const gapPass=chosen.every(c=>side==='UP'
+        ? z.upper<c.lower?distanceAtLeastPercent(c.lower,z.upper,reference,10):z.lower>c.upper?distanceAtLeastPercent(z.lower,c.upper,reference,10):false
+        : z.upper<c.lower?distanceAtLeastPercent(c.lower,z.upper,reference,10):z.lower>c.upper?distanceAtLeastPercent(z.lower,c.upper,reference,10):false);
       if(!gapPass){rejected.push({zone_id:z.zone_id,reason:'SPACING_BELOW_10_PERCENT_P0'});continue;}
-      geometricallyQualified.push(z);previous=z;
+      if(chosen.length>=profile.maximum_liquidation_zones_per_side){rejected.push({zone_id:z.zone_id,reason:`SIDE_LIMIT_${profile.maximum_liquidation_zones_per_side}`});continue;}
+      chosen.push({...z,selection_role:units.size===1?`ABSOLUTE_STRENGTH_RANK_${chosen.length+1}`:'ABSOLUTE_QUALIFIED_ORDER_ONLY'});
     }
-  }
-  const choose=side=>{
-    const sorted=geometricallyQualified.filter(z=>z.side===side).sort((a,b)=>Math.abs(a.distance_pct)-Math.abs(b.distance_pct)||comparePrice(a.lower,b.lower)),chosen=[];
-    if(!sorted.length)return chosen;
-    chosen.push({...sorted[0],selection_role:'NEAREST'});
-    const rest=sorted.slice(1),known=rest.find(z=>finite(z.magnitude_value)&&z.magnitude_unit),comparable=known?rest.filter(z=>strengthComparable(z,known)):[];
-    const strongest=comparable.sort((a,b)=>b.magnitude_value-a.magnitude_value||Math.abs(a.distance_pct)-Math.abs(b.distance_pct))[0]??rest[0];
-    if(strongest)chosen.push({...strongest,selection_role:comparable.length?'STRONGEST_COMPARABLE_REMAINING':'NEAREST_REMAINING_STRENGTH_UNKNOWN'});
-    const distant=rest.filter(z=>!chosen.some(c=>c.zone_id===z.zone_id)).sort((a,b)=>Math.abs(b.distance_pct)-Math.abs(a.distance_pct))[0];
-    if(distant)chosen.push({...distant,selection_role:'DISTANT_CONTEXT'});
-    for(const z of rest)if(chosen.length<profile.maximum_liquidation_zones_per_side&&!chosen.some(c=>c.zone_id===z.zone_id))chosen.push({...z,selection_role:'NEAREST_REMAINING'});
-    const limited=chosen.slice(0,profile.maximum_liquidation_zones_per_side);
-    for(const z of sorted)if(!limited.some(c=>c.zone_id===z.zone_id))rejected.push({zone_id:z.zone_id,reason:`SIDE_LIMIT_${profile.maximum_liquidation_zones_per_side}`});
-    return limited;
+    return chosen;
   };
   const up=choose('UP'),down=choose('DOWN'),any=up.length+down.length>0,partial=map?.status!=='USABLE'||rejected.length>0||!up.length||!down.length;
   return {status:any?(partial?'PARTIAL':'USABLE'):(rows.length?'ABSENT':map?.status??'NOT_CHECKED'),reason:any?(partial?map?.reason??'PARTIAL_QUALIFIED_MAP':null):map?.reason??'NO_QUALIFIED_ZONES',
