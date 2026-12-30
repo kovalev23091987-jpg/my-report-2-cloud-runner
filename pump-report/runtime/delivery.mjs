@@ -13,13 +13,13 @@ export function createDelivery({store,send,recipient,clock=Date.now,revalidate,p
   // Tokens are issued only after the actual private preparation callback. They
   // cannot be supplied through JSON, reused, or transferred to another analysis.
   const preparations=new WeakMap();
-  async function preparePublication({analysis,input}){
+  async function preparePublication({analysis,input,assert_execution}){
     if(!prepare)return null;
     const wave=await store.get('pump:delivery-wave:'+analysis.instrument.instrument_id+':'+analysis.wave_id);
     const prior=wave?.primary_card_id?await store.get('pump:card:'+wave.primary_card_id):null;
     const update=prior?.state==='SENT'&&['PLAN_INVALIDATED','ENTRY_ZONE_REPLACED','EXIT_ZONE_REPLACED'].includes(analysis.update_kind);
     if(prior&&!['STALE','ERROR'].includes(prior.state)&&!update)return {skipped:true};
-    const result=await prepare({analysis,input});
+    const result=await prepare({analysis,input,assert_execution});
     if(!result||result.skipped)return result;
     if(!result.input||!result.analysis)throw new BudgetRefusal('PUBLICATION_PREPARATION_REQUIRED');
     const snapshot=structuredClone({input:result.input,analysis:result.analysis}),token=result.accepted?Object.freeze({}):null;

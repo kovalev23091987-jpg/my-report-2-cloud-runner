@@ -8,7 +8,7 @@ import {createReviewedNativeScopeRegistry} from '../registry/native-reviewed550.
 import {withReviewedFundingQuoteRegistry} from '../registry/funding-quote-profile.mjs';
 import {START_PROFILE} from '../profile/start-v1.mjs';
 import {assessPublicationMap} from '../analytics/zones.mjs';
-import {factUsable,ownerInstrumentExcluded,ownerPublicationRefusal,isBingxNativeSymbol} from '../contracts/index.mjs';
+import {emptyMap,factUsable,ownerInstrumentExcluded,ownerPublicationRefusal,isBingxNativeSymbol} from '../contracts/index.mjs';
 import {parseManualInput} from './manual-input.mjs';
 import {manualResponseText} from './manual-response.mjs';
 import {readSavedOutcome,validOutcomeAnalysisKey} from './saved-outcome.mjs';
@@ -41,7 +41,7 @@ function publicationPlanMatches(before,checked,profile){
   return Boolean(checked.ready&&move<=profile.publication_recheck_max_price_move_pct&&
     before.plan?.entry_zones?.some(a=>checked.plan?.entry_zones?.some(b=>publicationOverlap(a,b)))&&publicationOverlap(before.plan?.exit_zone,checked.plan?.exit_zone));
 }
-export async function preparePumpPublication({analysis,input,sources,clock=Date.now,profile=START_PROFILE}){
+export async function preparePumpPublication({analysis,input,sources,assert_execution=async()=>{},clock=Date.now,profile=START_PROFILE}){
   if(!analysis?.ready||ownerPublicationRefusal(analysis)||analysis.run_id!==input?.run_id||analysis.mode!==input.mode||
     JSON.stringify(analysis.instrument)!==JSON.stringify(input.instrument))throw Error('PUBLICATION_INPUT_BINDING_REQUIRED');
   if(input.mode==='AUTO'&&!automaticWindowOpen(clock()))return {accepted:false,analysis,input,reason:'PUBLICATION_WINDOW_CLOSED'};
@@ -49,7 +49,20 @@ export async function preparePumpPublication({analysis,input,sources,clock=Date.
   let next={...input,facts:{...input.facts,...fresh.facts},analysis_ts:clock(),previous_wave:analysis.next_wave??input.previous_wave};
   next.publication_preflight={version:'pump-publication-preflight-v1',known_ts:next.analysis_ts,purpose:'DELIVERY',
     price_fact_id:next.facts.price?.fact_id??null,orderbook_fact_id:next.facts.orderbook?.fact_id??null};
-  let checked=analyzePump(next,profile),map=assessPublicationMap(checked,{at:next.analysis_ts,profile});
+  let checked=analyzePump(next,profile);
+  if(!publicationPlanMatches(analysis,checked,profile))return {accepted:false,analysis:checked,input:next,reason:'PLAN_OR_PRICE_CHANGED'};
+  if(input.mode==='AUTO'&&!automaticWindowOpen(clock()))return {accepted:false,analysis:checked,input:next,reason:'PUBLICATION_WINDOW_CLOSED'};
+  if(!ownerPublicationRefusal(checked)&&checked.liquidations?.map_mode!=='WITH_MAP'&&typeof sources.getLiquidations==='function'){
+    await assert_execution();
+    const at=clock(),mandatoryUntil=Math.min(...['price','orderbook','candles'].map(key=>next.facts[key]?.expires_ts??0));
+    const deadline_ts=Math.min(at+profile.liquidation_deadline_ms,at+Math.max(0,Math.floor((mandatoryUntil-at)/2)));
+    if(deadline_ts>at){
+      try{next.liquidations=await sources.getLiquidations({instrument:analysis.instrument,run_id:analysis.run_id,reference_price:checked.reference_price,deadline_ts});}
+      catch(error){next.liquidations=emptyMap(/BUDGET|RESERVE|QUOTA/.test(error.code??'')?'NOT_CHECKED_BUDGET':'ERROR',error.code??'OPTIONAL_MAP_ERROR');}
+      next.analysis_ts=clock();checked=analyzePump(next,profile);
+    }
+  }
+  let map=assessPublicationMap(checked,{at:next.analysis_ts,profile});
   // A short/unknown remaining map lifetime must not block the independent core
   // idea or be stretched to fit transport. Save a new explicit WITHOUT_MAP original.
   if(checked.ready&&checked.liquidations?.map_mode==='WITH_MAP'&&(!map.valid||map.effective_deadline_ts-next.analysis_ts<TELEGRAM_HTTP_TIMEOUT_MS)){

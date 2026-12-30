@@ -1,0 +1,53 @@
+{
+  "schema": "PUMP_REPORT_ROOT_MAP_PREFLIGHT_TEST_RESULT_V1",
+  "recorded_utc": "2026-12-30T22:08:22Z",
+  "scope": "Offline ROOT runtime ordering fix and focused acceptance only.",
+  "main_base": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "own_lease_owner": "CODEX:PUMP_ROOT_MAP_AFTER_PREFLIGHT_20261230:1798666295000",
+  "root_test": {
+    "command": "node --test tests/runtime/optional-freshness-connected.test.mjs tests/sources/optional-deadline-broker.test.mjs",
+    "tests": 5,
+    "pass": 5,
+    "fail": 0,
+    "cases": [
+      "map follows optional enrichment and fresh publication preflight",
+      "map request is skipped when publication preflight refresh fails",
+      "map request is skipped when refreshed price changes the publication plan",
+      "publish:false leaves the candidate ready without requesting a map",
+      "source wrapper forwards one absolute optional deadline to the real broker and leaves no late paced call"
+    ]
+  },
+  "ana_independent_test": {
+    "handoff_path": "pump-report/handoffs/analytics/MAP_PREFLIGHT_RUNTIME_ACCEPTANCE_20261230_V1/HANDOFF.json",
+    "handoff_git_blob": "3cfa5a2170257c06ff4f6acb44c85a0ec5c50e79",
+    "test_path": "pump-report/tests/analytics/runtime-acceptance.test.mjs",
+    "test_sha256": "acf4ba720fb1c85a235c89289669c10cba2e2531bd25dbb60e04f807df4c3eb0",
+    "command": "node --test --test-name-pattern='E08 publish:false|E11 successful manual preflight' pump-report/tests/analytics/runtime-acceptance.test.mjs",
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "context": "Ran against this exact local ROOT runtime overlay; ANA changed only its owned test file and did not change production runtime or main."
+  },
+  "syntax_checks": {
+    "node_check_runner": "PASS",
+    "node_check_delivery": "PASS",
+    "node_check_worker": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "non_acceptance_observations": [
+    "Unfiltered legacy E08 lifecycle test still fails its getSummary cohorts SENT assertion.",
+    "Unfiltered legacy E11 lifecycle test still fails summary.independent_waves (actual 0, expected 2). These assertions were not changed and are not covered by the focused passing pattern; baseline versus overlay remains to be determined.",
+    "An earlier exploratory broad analytics/runtime-acceptance run while its harness was temporarily modified reported 3 passed and 11 failed. That run was not an acceptance result; the harness was restored, and only the named focused cases above are reported as passing."
+  ],
+  "external_io": {
+    "provider_http_or_ws": 0,
+    "market_http_or_ws": 0,
+    "sql_or_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "production_changed": false,
+  "live_map_or_telegram_receipt": false
+}

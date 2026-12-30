@@ -167,15 +167,10 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
     if(analysis.ready){
       failure_stage='OPTIONAL_ENRICHMENT';
       await assert_execution();
-      // One absolute deadline for all supplemental work. Retain half of the
-      // shortest mandatory fact's remaining life for saving and the existing
-      // publication recheck. Original fact clocks and HTTP reserves stay intact.
+      // Optional context shares one deadline; the liquidation map is requested
+      // later, only after the refreshed publication plan passes preflight.
       const at=clock(),mandatoryUntil=Math.min(...['price','orderbook','candles'].map(key=>input.facts[key]?.expires_ts??0));
       const deadline_ts=Math.min(at+profile.liquidation_deadline_ms,at+Math.max(0,Math.floor((mandatoryUntil-at)/2)));
-      // Future liquidation information has the owner's first priority within
-      // the supplemental budget; its absence is still not a core refusal.
-      try{input.liquidations=await sources.getLiquidations({instrument,run_id,reference_price:analysis.reference_price,deadline_ts});}
-      catch(error){input.liquidations=emptyMap(/BUDGET|RESERVE|QUOTA/.test(error.code??'')?'NOT_CHECKED_BUDGET':'ERROR',error.code??'OPTIONAL_MAP_ERROR');}
       const optional=await sources.getOptional({instrument,run_id,mode,facts:core.facts,deadline_ts,requested_kinds:['trades','funding']});
       input.facts={...input.facts,...optional.facts};
       failure_stage='ANALYTICS_FINAL';
@@ -186,7 +181,7 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
     let preparation=null;
     if(publish&&analysis.ready&&!ownerPublicationRefusal(analysis)&&(mode==='MANUAL'||analysis.automatic_eligible)&&delivery.preparePublication){
       failure_stage='PUBLICATION_PREFLIGHT';await assert_execution();
-      preparation=await delivery.preparePublication({analysis,input});
+      preparation=await delivery.preparePublication({analysis,input,assert_execution});
       if(preparation&&!preparation.skipped){analysis=preparation.analysis;input=preparation.input;}
     }
     // The immutable facts and plan must exist before publication. Derived
