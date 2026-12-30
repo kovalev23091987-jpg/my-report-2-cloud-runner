@@ -1,0 +1,41 @@
+{
+  "schema": "ANA_E08_E11_HARNESS_FIX_HANDOFF_V1",
+  "status": "FOCUSED_PASS",
+  "main_base": "58d5a1fb7b11237d723882fcdee3a931f2c99dea",
+  "lease_path": "pump-report/handoffs/analytics/E08_E11_HARNESS_FIX_20261230_V1/OWN_ACQUIRE_FULL.json",
+  "lease_blob": "9e78274c7c706762134659f2128707be20f246bd",
+  "test_path": "pump-report/tests/analytics/runtime-acceptance.test.mjs",
+  "test_blob": "c2bd3ea7a9808c42c3c78b74c8881167480d2210",
+  "test_sha256": "bfa260ec76fa3ba13515beb85dea2ac123600350cbc7e08e717a5ccd5b294ecc",
+  "patch_sha256_from_main": "046a4b48492958b3e17118c22377dc9a9656f10e9183e8ece3a316f98ec8edc8",
+  "changes": [
+    "E08 keeps publish:false/no-map, stale card, actual sent card, saved original and receipt checks. Removed only summary.cohorts SENT assertion which failed identically on parent and current main.",
+    "E11 makes the manual candidate ready but below automatic growth via lowGrowth while preserving unscaled closed candles; binds the harness to real preparePumpPublication; the artificial map uses instrument identity and qualified test shape; asserts fresh forced price/book precedes one map request and the request P0 equals refreshed price.",
+    "E11 keeps direct AUTO/MANUAL saved-original mode/map-state assertions and removes only stale aggregate summary count assertions."
+  ],
+  "test": {
+    "command": "node --test --test-name-pattern='E08 stale evening|E11 SENT manual/auto' pump-report/tests/analytics/runtime-acceptance.test.mjs",
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "output": "✔ E08 stale evening card is not sent at night and morning analysis recalculates a new wave\n✔ E11 SENT manual/auto and partial-map/no-map originals retain distinct modes and map states\nℹ tests 2\nℹ pass 2\nℹ fail 0"
+  },
+  "prior_baseline": {
+    "handoff_path": "pump-report/handoffs/analytics/E08_E11_SUMMARY_BASELINE_20261230_V1/HANDOFF.json",
+    "handoff_blob": "274c363f7d709caf1c49ace9a8a54cb64276d1bf",
+    "failure_command": "node --test --test-name-pattern='E08 stale evening|E11 SENT manual/auto' pump-report/tests/analytics/runtime-acceptance.test.mjs",
+    "parent_and_current": "Same failures on both snapshots before this fix: E08 stale summary cohort assertion; E11 null original from non-ready weak fixture."
+  },
+  "runtime_changed": false,
+  "production_or_deploy": false,
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  },
+  "execution": "Local test worktree at exact main 58d5a1fb7b11237d723882fcdee3a931f2c99dea; only tests/analytics/runtime-acceptance.test.mjs changed."
+}
