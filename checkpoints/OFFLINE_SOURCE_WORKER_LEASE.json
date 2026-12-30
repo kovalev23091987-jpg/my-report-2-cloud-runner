@@ -5,8 +5,8 @@
   "expires_ts": 1798669363000,
   "internal_finish_deadline_ts": 1798669063000,
   "expected_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
-  "released": false,
-  "status": "OWNED",
+  "released": true,
+  "status": "RELEASED",
   "lease_ref": "refs/heads/leases/report2-sources",
   "root_lease_status": "NO_CURRENT_OVERLAPPING_ROOT_LEASE; previously observed root lease expired 2026-12-30T15:03:52.698Z",
   "all24_FULL": true,
@@ -73,5 +73,9 @@
     "prior_source_lease": "RELEASED",
     "root_lease": "expired; separate ref, no overlap"
   },
-  "compare_and_swap": "github_update_ref expected_sha on refs/heads/leases/report2-sources, non-force fast-forward"
+  "compare_and_swap": "github_update_ref expected_sha on refs/heads/leases/report2-sources, non-force fast-forward",
+  "released_ts": 1798668306000,
+  "release_reason": "COINPRED_T02_DOCS_HOLD_HANDOFF_COMPLETE",
+  "release_record": "pump-report/handoffs/sources/COINPRED_T02_DOCS_HOLD_20261230_V1/OWN_RELEASE_FULL.json",
+  "final_main_observed": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd"
 }
