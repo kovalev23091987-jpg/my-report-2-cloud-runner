@@ -1,0 +1,53 @@
+{
+  "schema": "PUMP_REPORT_OFFLINE_TEST_RESULT_V1",
+  "scope": "ROOT BingX signed header plus absolute zone selection integration",
+  "node": "v24.21.0",
+  "base_main": "f6e98aa9ad24460cc141a2d720de780faa93b050",
+  "candidate_commit": "2c6197bba426cb7c306615d5431172980b8b57bb",
+  "commands": [
+    {
+      "command": "node --test tests/runtime/bingx-signed-request-identity.test.mjs",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node --test --test-name-pattern='direct exact-symbol request' tests/sources/bingx-liquidation-levels.test.mjs",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node --test --test-name-pattern='only large absolute|up to four upper/lower|exact ten-percent|nearest valid zone|final publication|BingX observed positions|untraceable zone' tests/analytics/liquidity-zones.test.mjs",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "total": {
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0
+  },
+  "diff_check": "PASS",
+  "synthetic_or_offline_only": true,
+  "external_io": {
+    "bingx_api": 0,
+    "other_market": 0,
+    "provider_http_ws": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "tested_files_sha256": {
+    "pump-report/sources/bingx-liquidation-levels.mjs": "d4b3c0bd955a75b0ccd6886534b3b51ad79c8c2d30361bf82434b267966e22e9",
+    "pump-report/tests/sources/bingx-liquidation-levels.test.mjs": "175150f072c78231d673819f2cd667c075938d5a2b6bc2f01c749f24e5b4f597",
+    "pump-report/analytics/zones.mjs": "41136dad90eca94eda99c8d46819d1a7d4456dbf6d48cd8026d7524c2a7c578e",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs": "3eba74e8a45404ff3f37274395101a2f1fd37cd3ab8cba01a87c5282a92d1500",
+    "pump-report/runtime/budget.mjs": "5a0e9a8c2ba98665ca424b4d446493f0afaf04dc3e913659491346b2886e4d75",
+    "pump-report/tests/runtime/bingx-signed-request-identity.test.mjs": "83f209852727c6d5b042b55399cb2066090582db652627ca5d634aef03d76a70"
+  },
+  "conclusion": "Signed v1 source header and absolute-zone selector code pass affected offline tests. This is not a real source capture, provider admission, publication or production deployment."
+}

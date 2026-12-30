@@ -1,0 +1,130 @@
+{
+  "schema": "PUMP_REPORT_ROOT_BINGX_V1_ABSOLUTE_ZONE_INTEGRATION_V1",
+  "status": "OFFLINE_INTEGRATION_AND_AFFECTED_TESTS_PASS;LIVE_MAP_BLOCKED",
+  "owner": "CODEX:PUMP_ROOT_BINGX_ABSOLUTE_MAP_INTEGRATION_20261230:1798626584390",
+  "thread_id": "01a1de6e-a0bb-7b00-a3b5-55f45034a10b",
+  "branch": "leases/report2-root-bingx-absolute-map-integration-20261230-1798626584390",
+  "base_main": "f6e98aa9ad24460cc141a2d720de780faa93b050",
+  "code_candidate_commit": "2c6197bba426cb7c306615d5431172980b8b57bb",
+  "scope": "Integrate the released SOURCE signed-header change and ANA absolute-zone-strength change; run focused offline tests; no data/API/network/native SQL/Cloudflare/Telegram/deploy/trade.",
+  "integrated_inputs": {
+    "source": {
+      "branch": "leases/report2-sources-bingx-v1-v2-docs-delta-20261230-1798623213000",
+      "handoff_path": "pump-report/handoffs/sources/BINGX_V1_V2_AUTH_HEADER_DELTA_20261230_V1/HANDOFF.json",
+      "handoff_sha256": "f1d39d766ad345aa6c66bbc13fab1bab91cb16af1980176fa7d2d7e20fac3dc8",
+      "source_commit": "8a77f2a09a296c2823ef84c82b6a7be7ff45921d",
+      "test_commit": "8426a5bd"
+    },
+    "analytics": {
+      "code_commit": "607fdbdec2047cf20b2be88458a1b249bba057b4",
+      "handoff_commit": "21feb43224adfffb3f39617cb7b798e1851a02cf",
+      "handoff_path": "pump-report/handoffs/analytics/ABSOLUTE_ZONE_STRENGTH_20261230_V1/HANDOFF.json",
+      "handoff_sha256": "fb6fd92dee950848ecf51d6690d997af2435460c87e6f60694a521488ce820a8",
+      "release_path": "pump-report/handoffs/analytics/ABSOLUTE_ZONE_STRENGTH_20261230_V1/OWN_RELEASE_FULL.json",
+      "release_sha256": "a78d87e9ee6c45eb1ffa8940029501c8ef8f7f37579be5b630480d15ae76605e",
+      "tests": "7/7 pass"
+    }
+  },
+  "source_facts": {
+    "v1_endpoint": "GET /openApi/swap/v1/liquidation/levels",
+    "v1_units": "modelIntensity, relative; absolute USD size unknown/null",
+    "v1_support_endpoint": "GET /openApi/swap/v1/quote/chartSymbols",
+    "v2_endpoint": "GET /openApi/swap/v2/quote/liquidationMap",
+    "v2_schema_and_amount_unit": "NOT_FOUND_IN_REVIEWED_OFFICIAL_API_REFERENCE",
+    "coverage": "BingX official launch notice says gradual support across mainstream perpetual pairs; small-symbol support unknown",
+    "access": "Signed API/read key required for v1; project key availability and cost are unknown",
+    "rights": "Telegram redistribution and derived map use unresolved; current agreement should be reviewed and written permission obtained if needed",
+    "history": "V2 launch notice says latest snapshot only; no v2 historical query",
+    "request_cost": "Current v1 adapter is one direct request per exact candidate, without a chartSymbols preflight; no request made"
+  },
+  "integration": {
+    "source_header": "X-BX-APIKEY plus exact X-SOURCE-KEY: BX-AI-SKILL; broker now validates pair, test 8/8",
+    "absolute_zone_selector": "Only qualified absolute USD/USDT/USDC amounts >=100000; descending strength within comparable unit; up to four each side; existing P0 edge/gap >=10% preserved",
+    "relative_intensity": "still unqualified; no conversion to USD; no map from BingX v1 points",
+    "wiring": "adapter remains unconnected to provider-policy and normal getLiquidations; provider route not admitted",
+    "publication": false,
+    "production_deploy": false,
+    "final_publication_validator": "Now rechecks large absolute magnitude for the zone and each lineage component; rejects relative or <100000 amount even if selectZones is bypassed."
+  },
+  "verification": {
+    "schema": "PUMP_REPORT_OFFLINE_TEST_RESULT_V1",
+    "scope": "ROOT BingX signed header plus absolute zone selection integration",
+    "node": "v24.21.0",
+    "base_main": "f6e98aa9ad24460cc141a2d720de780faa93b050",
+    "candidate_commit": "2c6197bba426cb7c306615d5431172980b8b57bb",
+    "commands": [
+      {
+        "command": "node --test tests/runtime/bingx-signed-request-identity.test.mjs",
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "command": "node --test --test-name-pattern='direct exact-symbol request' tests/sources/bingx-liquidation-levels.test.mjs",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "command": "node --test --test-name-pattern='only large absolute|up to four upper/lower|exact ten-percent|nearest valid zone|final publication|BingX observed positions|untraceable zone' tests/analytics/liquidity-zones.test.mjs",
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      }
+    ],
+    "total": {
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0
+    },
+    "diff_check": "PASS",
+    "synthetic_or_offline_only": true,
+    "external_io": {
+      "bingx_api": 0,
+      "other_market": 0,
+      "provider_http_ws": 0,
+      "sql_d1": 0,
+      "cloudflare": 0,
+      "telegram": 0,
+      "deploy": 0,
+      "trade": 0
+    },
+    "tested_files_sha256": {
+      "pump-report/sources/bingx-liquidation-levels.mjs": "d4b3c0bd955a75b0ccd6886534b3b51ad79c8c2d30361bf82434b267966e22e9",
+      "pump-report/tests/sources/bingx-liquidation-levels.test.mjs": "175150f072c78231d673819f2cd667c075938d5a2b6bc2f01c749f24e5b4f597",
+      "pump-report/analytics/zones.mjs": "41136dad90eca94eda99c8d46819d1a7d4456dbf6d48cd8026d7524c2a7c578e",
+      "pump-report/tests/analytics/liquidity-zones.test.mjs": "3eba74e8a45404ff3f37274395101a2f1fd37cd3ab8cba01a87c5282a92d1500",
+      "pump-report/runtime/budget.mjs": "5a0e9a8c2ba98665ca424b4d446493f0afaf04dc3e913659491346b2886e4d75",
+      "pump-report/tests/runtime/bingx-signed-request-identity.test.mjs": "83f209852727c6d5b042b55399cb2066090582db652627ca5d634aef03d76a70"
+    },
+    "conclusion": "Signed v1 source header and absolute-zone selector code pass affected offline tests. This is not a real source capture, provider admission, publication or production deployment."
+  },
+  "files_sha256": {
+    "pump-report/sources/bingx-liquidation-levels.mjs": "d4b3c0bd955a75b0ccd6886534b3b51ad79c8c2d30361bf82434b267966e22e9",
+    "pump-report/tests/sources/bingx-liquidation-levels.test.mjs": "175150f072c78231d673819f2cd667c075938d5a2b6bc2f01c749f24e5b4f597",
+    "pump-report/analytics/zones.mjs": "41136dad90eca94eda99c8d46819d1a7d4456dbf6d48cd8026d7524c2a7c578e",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs": "3eba74e8a45404ff3f37274395101a2f1fd37cd3ab8cba01a87c5282a92d1500",
+    "pump-report/runtime/budget.mjs": "5a0e9a8c2ba98665ca424b4d446493f0afaf04dc3e913659491346b2886e4d75",
+    "pump-report/tests/runtime/bingx-signed-request-identity.test.mjs": "83f209852727c6d5b042b55399cb2066090582db652627ca5d634aef03d76a70"
+  },
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "next_gate": "Access and written-use permission, exact v2 schema/units and current provider+whole-budget admission are needed before any data call. Then one admitted real final candidate can establish actual support and preserve original source data.",
+  "peer_review": {
+    "analytics": "ANA independently identified the final publication-validator size bypass. ROOT closed it in the shared check() for parent zones and every lineage component, with synthetic assertions for relative and below-threshold cases. ANA confirmed the bypass is closed; ANA did not rerun tests or modify files.",
+    "sources": "SOURCE delivered the signed-source header change and focused mock test; ROOT integrated both. SOURCE scope is released; no provider data was requested."
+  },
+  "release": {
+    "status": "MAIN_CODE_INTEGRATED; MIRROR_RELEASE_FULL_READBACK_PENDING",
+    "code_commit": "2c6197bba426cb7c306615d5431172980b8b57bb",
+    "proof_path": "pump-report/handoffs/root/BINGX_V1_ABSOLUTE_ZONE_INTEGRATION_20261230_V1/OWN_RELEASE_FULL.json",
+    "io": "provider/data/sql/cloudflare/telegram/deploy/trade=0"
+  }
+}
