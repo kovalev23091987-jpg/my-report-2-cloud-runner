@@ -52,7 +52,7 @@ export async function buildBingxSignedReadRequest({kind, symbol, timestamp, apiK
   return {
     method: 'GET',
     url: `${HOST}${path}?${query}&signature=${signature}`,
-    headers: {'X-BX-APIKEY': apiKey},
+    headers: {'X-BX-APIKEY': apiKey, 'X-SOURCE-KEY': 'BX-AI-SKILL'},
     // Keep this stable identity free of the API key, secret, and one-time signature.
     cache_key: `BINGX_MODEL_LEVELS_V1:${kind}:${symbol}`,
     signing: {algorithm: 'HMAC-SHA256', timestamp_ms: timestamp,
