@@ -1,0 +1,157 @@
+{
+  "schema": "SOURCE_DECISION_FIRST_SEEN_SEAM_HANDOFF_V1",
+  "status": "ROOT_INTEGRATION_REQUIRED_NO_SOURCE_RUNTIME_PATCH",
+  "evidence_class": "DEVELOPMENT_ONLY",
+  "recorded_utc": "2026-12-30T14:07:51Z",
+  "reviewed_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "source_lease": {
+    "owner": "CODEX:SOURCE_DECISION_FIRST_SEEN_SEAM_20261230:1798639384265",
+    "lease_ref": "refs/heads/leases/report2-sources",
+    "expected_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+    "acquisition_commit": "c4c542fe3f6ae45cf6622fabee7006be5871e1eb",
+    "expires_ts": 1798641184265,
+    "root_lease_separate_and_active": {
+      "ref": "refs/heads/leases/report2-root-outcome-research-version-20261230-1798637269054",
+      "owner": "CODEX:PUMP_ROOT_OUTCOME_RESEARCH_VERSION_T04_REPAIR_20261230:1798637323029",
+      "expires_ts": 1798640023029
+    }
+  },
+  "accepted_prior_evidence": {
+    "path": "pump-report/handoffs/sources/T02_DIRECT_LEVELS_RECONCILIATION_20261229_V1/HANDOFF.json",
+    "sha256": "2d346a5e235c279557e984800073d83452a58987db65cdf0a2763767b6e47ec1",
+    "relevant_result": {
+      "first_available_proven": 0,
+      "old_rows_retrofit": "PROHIBITED_BY_TASK; no event_ts/received_ts backfill"
+    }
+  },
+  "findings": [
+    {
+      "path": "pump-report/sources/index.mjs",
+      "sha256": "516fc3c63b0046433ae8a6b3e17d07e3e9b1638ecda9589568021dead406954c",
+      "lines": "113-127",
+      "fact": "normalized facts retain source event_ts, broker received_ts, expires_ts and receipt evidence_ref. fact_id is derived from source version + exact instrument_id + kind + receipt_id. This is source observation provenance, not the time the fact entered one analysis input."
+    },
+    {
+      "path": "pump-report/runtime/runner.mjs",
+      "sha256": "dd3be8d0852e951332d3b3be8e6d80889d83f779f198589305b38d1d45bb8f23",
+      "lines": "157-166",
+      "fact": "getOverview/getDayGrowth/getCore complete before initial input construction. Initial input facts are merged at line 164, then analyzePump is called at line 166. analysis_ts is currently sampled before the facts spread; it is not a safe first-seen substitute unless ROOT moves/samples the cutoff after assembly."
+    },
+    {
+      "path": "pump-report/runtime/runner.mjs",
+      "sha256": "dd3be8d0852e951332d3b3be8e6d80889d83f779f198589305b38d1d45bb8f23",
+      "lines": "177-182",
+      "fact": "optional facts are inserted at line 180 before the final analysis at line 182. Capture only newly inserted exact fact IDs at that merge; preserve the first stamp for a repeated ID."
+    },
+    {
+      "path": "pump-report/runtime/runner.mjs",
+      "sha256": "dd3be8d0852e951332d3b3be8e6d80889d83f779f198589305b38d1d45bb8f23",
+      "lines": "187-201",
+      "fact": "the final non-skipped preparation result replaces runner analysis/input at lines 189-190; the canonical original is saved at 195 and then passed to journal/index paths. This is the final durable input boundary."
+    },
+    {
+      "path": "pump-report/runtime/worker.mjs",
+      "sha256": "d58d73d976503e95149c35a668f305560483d26a701083ad07219fc1ee146a6a",
+      "lines": "44-61",
+      "fact": "preparePumpPublication obtains DELIVERY price/book facts, merges them at line 49 and re-analyzes at 52/59. The helper must preserve prior records and stamp only new exact fact IDs after this merge, before analysis."
+    },
+    {
+      "path": "pump-report/runtime/worker.mjs",
+      "sha256": "d58d73d976503e95149c35a668f305560483d26a701083ad07219fc1ee146a6a",
+      "lines": "63-75",
+      "fact": "revalidatePumpCard may build ephemeral fresh facts for a transport check, but does not save a replacement original. Do not stamp or persist decision availability on this revalidation-only path."
+    },
+    {
+      "path": "pump-report/runtime/runner.mjs",
+      "sha256": "dd3be8d0852e951332d3b3be8e6d80889d83f779f198589305b38d1d45bb8f23",
+      "lines": "111-115,195",
+      "fact": "saveAnalysisOriginal stores analysis and input together at pump:analysis:<hash(analysis)> using store.atomic. It currently returns only the key. Existing input conflict is checked only when retained_features is enabled; on a same-key replay without that option, the old row is retained but the new in-memory input continues downstream."
+    },
+    {
+      "path": "pump-report/runtime/store.mjs",
+      "sha256": "80334d1f2b6bc664ed5b75a9d9ed1e2ec56522ff1bdd2638a8cb6c82efa327e8",
+      "lines": "7-18,118-141",
+      "fact": "MemoryStore structured-clones whole values; D1Store persists the same whole row through JSON.stringify in set/atomic. An input sidecar fits the existing original row and adds no SQL operation if returned from the existing atomic callback; it does increase serialized bytes."
+    },
+    {
+      "path": "pump-report/contracts/index.mjs",
+      "sha256": "3e354d19bef8d860bccbe97991100a4b5d45a933f8316195c9193a2845418b8d",
+      "lines": "1,54-64,72-83",
+      "fact": "INPUT_SCHEMA remains PUMP_REPORT_INPUT_V1. assertInput validates required top-level fields and each fact.instrument_id but defines no decision-first-seen field. Keep provenance separate from normalized fact fields and add a versioned optional sidecar contract under ROOT ownership."
+    },
+    {
+      "path": "pump-report/runtime/outcome-journal.mjs",
+      "sha256": "46fbc923cc2aa2271df83dde54b77dc2f96fcc1c3fd9d5333408d87411bfc2e3",
+      "lines": "53-62",
+      "fact": "the journal summary computes features_known_ts from source received_ts and stores a compact origin; it does not copy the full input. Do not reinterpret that field as decision_first_seen_ms. A future learner must join the immutable original input by analysis_id/source_input_key."
+    }
+  ],
+  "recommended_contract": {
+    "container": "saved analysis input top-level decision_fact_availability",
+    "schema": "PUMP_DECISION_FACT_AVAILABILITY_V1",
+    "semantics": "decision_first_seen_ms is the local clock sample immediately after this exact run input receives a normalized fact and before analyzePump consumes it. It is not provider first_available_ms, source event time, receipt time, journal time or publication time.",
+    "binding": "one sidecar per immutable input; bind run_id + instrument.instrument_id + exact facts[kind].fact_id. Join a learner row by exact analysis original plus fact_id. Never key by symbol alone.",
+    "record_shape": {
+      "fact_id": "exact normalized ID",
+      "kind": "exact facts key/kind",
+      "decision_first_seen_ms": "positive safe integer or null",
+      "status": "RECORDED or UNKNOWN",
+      "reason": "required only for UNKNOWN",
+      "stage": "INITIAL_INPUT, OPTIONAL_MERGE or PUBLICATION_PREFLIGHT"
+    },
+    "clock_rules": [
+      "Sample only after the fact merge and immediately before the analysis using that input.",
+      "Require a valid local clock and decision_first_seen_ms <= that input analysis_ts. If valid source event_ts or received_ts is later than the sampled decision time, mark the decision timestamp UNKNOWN for that fact; keep all source clocks unchanged.",
+      "Keep source event_ts and received_ts byte-for-byte unchanged. Never fall back to either, saved_ts, later journal recorded_ts or a replay-time clock.",
+      "A missing/unreliable local clock stores null + UNKNOWN with a reason; do not infer first availability."
+    ],
+    "idempotency_rules": [
+      "same run_id + instrument_id + fact_id: first recorded timestamp wins across later optional/preflight repeats and replay.",
+      "different fact_id: separate record even when kind is the same.",
+      "same fact_id under a different run or instrument: separate binding; reject a mismatched instrument in the input.",
+      "same composite ID with conflicting fact identity/evidence is a conflict/UNKNOWN, never a retimestamp.",
+      "Old T-02 originals remain untouched; new decision_first_seen_ms is not a backfilled first_available_ms."
+    ],
+    "boundedness": "One small sidecar record per exact fact in the final saved input; do not copy fact values/raw responses. Check the existing original value_json size envelope because this increases bytes even though it adds no request or SQL statement."
+  },
+  "root_owned_change_seam": [
+    {
+      "file": "pump-report/runtime/runner.mjs",
+      "change": "Introduce a pure ROOT-owned capture helper or equivalent. Build initial facts, sample/validate the post-assembly clock, attach the sidecar before line 166; call the helper for newly merged optional facts before line 182; leave all source clocks unchanged."
+    },
+    {
+      "file": "pump-report/runtime/worker.mjs",
+      "change": "Call the same helper after fresh price/book merge at line 49 and before analyzePump. Keep prior first-seen values. Do not use the helper in revalidatePumpCard line 70 because those facts are ephemeral and do not replace the saved original."
+    },
+    {
+      "file": "pump-report/runtime/runner.mjs",
+      "change": "Make saveAnalysisOriginal preserve first-writer provenance on exact same-analysis replay and return the canonical persisted input from the existing atomic callback; pass that canonical input to subsequent journal/index/delivery consumers. On non-provenance input conflicts, fail closed. No extra store.get is required."
+    },
+    {
+      "file": "pump-report/contracts/index.mjs",
+      "change": "Define/validate the optional versioned sidecar, exact run/instrument/fact binding and RECORDED/UNKNOWN shape. Do not mutate event_ts/received_ts or relabel the old T-02 field."
+    }
+  ],
+  "focused_offline_tests_for_root": [
+    "Initial input records exact fact ID at the post-merge fake-clock value; event_ts, received_ts, evidence_ref and normalized fact JSON remain unchanged; analyzer output is unchanged by the sidecar.",
+    "Same exact fact ID reintroduced at a later optional/preflight merge keeps the first timestamp; a distinct fact ID gets its own later timestamp.",
+    "Same fact_id across different run_id values is independent; a fact whose instrument_id differs from input.instrument.instrument_id is rejected/UNKNOWN and cannot borrow another stamp.",
+    "Missing/non-safe/future or source-order-conflicting decision clock yields null + UNKNOWN; event_ts/received_ts are not used as fallback.",
+    "Same analysis-key replay keeps the timestamp in the saved original and downstream readers receive that canonical saved input; conflicting non-provenance facts fail closed.",
+    "Publication preflight may stamp a new refreshed fact; revalidate-only fetch does not mutate the immutable original.",
+    "MemoryStore and JSON serialization round-trip preserve the small sidecar; no additional provider calls and no additional D1 statement. Check byte cap on the actual original envelope before acceptance."
+  ],
+  "verification": {
+    "static_callers_and_serialization_review": "PASS on listed pinned main blobs",
+    "source_patch": "NOT_APPLIED; all required insertion/persistence files are ROOT-owned by pump-report/AGENTS.md",
+    "tests_run": 0,
+    "tests_status": "NOT_RUN: there is no SOURCE-owned changed code; proposed focused tests are listed for ROOT integration",
+    "provider_or_market_io": 0,
+    "sql_d1": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "main_mutation": false,
+    "old_t02_rewrite": false
+  },
+  "acceptance_boundary": "This handoff records a future decision-input clock contract only. It does not create first_available_ms, prove earlier provider availability, add training labels, or authorize production activation."
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "SOURCE_OWN_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL_READBACK_VERIFIED_AFTER_PUSH",
+  "owner": "CODEX:SOURCE_DECISION_FIRST_SEEN_SEAM_20261230:1798639384265",
+  "scope": "SOURCE-only offline review and one durable handoff under pump-report/handoffs/sources/DECISION_FIRST_SEEN_SEAM_20261230_V1. No source/runtime/worker/contracts/schema/policy changes; no tests because the insertion and immutable-original seam are ROOT-owned; no provider/market HTTP, SQL/D1, credentials, Telegram, deployment, or main mutation.",
+  "lease_ref": "refs/heads/leases/report2-sources",
+  "acquisition_commit": "c4c542fe3f6ae45cf6622fabee7006be5871e1eb",
+  "expected_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "release_reason": "SOURCE_STATIC_SEAM_HANDOFF_COMPLETE; runtime_and_test_files_are_ROOT_owned",
+  "artifact_sha256": {
+    "pump-report/handoffs/sources/DECISION_FIRST_SEEN_SEAM_20261230_V1/HANDOFF.json": "e6eda0bab609cc51964ad93c8b4e3d3b729beefdb347d59d7b6ae0b369f1bd7c"
+  },
+  "verification": {
+    "all24_git_blobs": "24/24 PASS",
+    "all24_sha256": "24/24 PASS",
+    "all4_sha256": "4/4 PASS",
+    "handoff_json": "PASS",
+    "pinned_main_file_hashes": "11/11 PASS",
+    "tests_run": 0,
+    "provider_http": 0,
+    "market_http": 0,
+    "sql_d1": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "main_mutation": false,
+    "runtime_changes": 0,
+    "readback_method": "Fetch the final SOURCE lease ref from origin; compare complete checkpoint and HANDOFF/OWN_RELEASE_FULL bytes and SHA-256."
+  }
+}
