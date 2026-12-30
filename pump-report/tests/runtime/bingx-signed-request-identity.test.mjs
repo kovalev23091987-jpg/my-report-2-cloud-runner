@@ -5,6 +5,7 @@ import {MemoryStore} from '../../runtime/store.mjs';
 
 const now=Date.parse('2026-12-29T08:10:00Z');
 const apiKey='ARTIFICIAL_BINGX_API_KEY_42';
+const sourceKey='BX-AI-SKILL';
 const signature='a'.repeat(64);
 const symbol='CFG-USDT';
 const timestamp=String(now);
@@ -21,7 +22,7 @@ function fixture({allowed_paths=paths,fetch_impl=async()=>Response.json({code:0,
     admission:{provider_policy_version:policy.version,expires_ts:now+60000},protected_reserves:{http_by_provider:{BINGX:0},delivery_http:0,outcomes_http:0}});
   const broker=createRequestBroker({budget,store,clock:()=>now,fetch_impl});
   const request={provider:'BINGX',family:'LIQUIDATIONS',purpose:'CORE',candidate_id:'BINGX:USDT_M:102382:CFG-USDT',cache_key:cacheKey,
-    url:urlFor(),method:'GET',headers:{'X-BX-APIKEY':apiKey},timeout_ms:10000,ttl_ms:0,estimated_cost:{http:1}};
+    url:urlFor(),method:'GET',headers:{'X-BX-APIKEY':apiKey,'X-SOURCE-KEY':sourceKey},timeout_ms:10000,ttl_ms:0,estimated_cost:{http:1}};
   return {store,budget,broker,request};
 }
 
@@ -32,6 +33,7 @@ test('signed BingX read sends the signature only on wire and persists no credent
   assert.equal(calls.length,1);
   assert.equal(calls[0].url,request.url);
   assert.equal(calls[0].options.headers['X-BX-APIKEY'],apiKey);
+  assert.equal(calls[0].options.headers['X-SOURCE-KEY'],sourceKey);
   assert.equal(result.data.data.value,1);
   assert.equal(budget.summary().total,1);
   const persisted=JSON.stringify([...store.rows.entries()]);
@@ -57,6 +59,19 @@ test('signed read refuses persistent TTL before reserve or HTTP',async()=>{
   const {budget,broker,request}=fixture({fetch_impl:async url=>{calls.push(url);return Response.json({code:0});}});
   await assert.rejects(broker.requestSignedRead({...request,ttl_ms:1000}),{code:'SIGNED_BINGX_PERSISTENT_CACHE_REFUSED'});
   assert.equal(calls.length,0);
+  assert.equal(budget.summary().total,0);
+});
+
+test('signed read requires the exact documented source header before reserve or HTTP',async()=>{
+  let calls=0;
+  const {budget,broker,request}=fixture({fetch_impl:async()=>{calls++;return Response.json({code:0});}});
+  for(const headers of [
+    {'X-BX-APIKEY':apiKey},
+    {'X-BX-APIKEY':apiKey,'X-SOURCE-KEY':'OTHER'},
+    {'X-BX-APIKEY':apiKey,'X-SOURCE-KEY':sourceKey,'X-EXTRA':'unexpected'},
+    {'X-BX-APIKEY':apiKey,'X-SOURCE-KEY':sourceKey,'x-source-key':sourceKey}
+  ]) await assert.rejects(broker.requestSignedRead({...request,headers}),{code:'SIGNED_BINGX_SOURCE_KEY_HEADER_REQUIRED'});
+  assert.equal(calls,0);
   assert.equal(budget.summary().total,0);
 });
 
@@ -104,6 +119,6 @@ test('signed network failure hides URL and API key while retaining charged unkno
 test('signed reads do not share in-flight results across credential scopes',async()=>{
   let calls=0;
   const {broker,request}=fixture({fetch_impl:async()=>{calls++;await new Promise(resolve=>setTimeout(resolve,5));return Response.json({code:0,data:{call:calls}});}});
-  await Promise.all([broker.requestSignedRead(request),broker.requestSignedRead({...request,headers:{'X-BX-APIKEY':'ARTIFICIAL_OTHER_KEY_17'}})]);
+  await Promise.all([broker.requestSignedRead(request),broker.requestSignedRead({...request,headers:{'X-BX-APIKEY':'ARTIFICIAL_OTHER_KEY_17','X-SOURCE-KEY':sourceKey}})]);
   assert.equal(calls,2);
 });

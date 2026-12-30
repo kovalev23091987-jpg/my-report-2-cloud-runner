@@ -27,7 +27,9 @@ function signedBingxReadIdentity(input) {
   if(target.search.slice(1)!==`${canonical}&signature=${signature[0]}`)throw new BudgetRefusal('SIGNED_BINGX_QUERY_CANONICAL_REQUIRED');
   if(ttl_ms!==0)throw new BudgetRefusal('SIGNED_BINGX_PERSISTENT_CACHE_REFUSED');
   const headerEntries=Object.entries(headers??{}),apiKeyEntries=headerEntries.filter(([name])=>name.toLowerCase()==='x-bx-apikey');
-  if(headerEntries.length!==1||apiKeyEntries.length!==1||typeof apiKeyEntries[0][1]!=='string'||apiKeyEntries[0][1].length<1||apiKeyEntries[0][1].length>512||/[\r\n]/.test(apiKeyEntries[0][1]))throw new BudgetRefusal('SIGNED_BINGX_API_KEY_HEADER_REQUIRED');
+  if(apiKeyEntries.length!==1||typeof apiKeyEntries[0][1]!=='string'||apiKeyEntries[0][1].length<1||apiKeyEntries[0][1].length>512||/[\r\n]/.test(apiKeyEntries[0][1]))throw new BudgetRefusal('SIGNED_BINGX_API_KEY_HEADER_REQUIRED');
+  const sourceKeyEntries=headerEntries.filter(([name])=>name.toLowerCase()==='x-source-key');
+  if(headerEntries.length!==2||sourceKeyEntries.length!==1||sourceKeyEntries[0][1]!=='BX-AI-SKILL')throw new BudgetRefusal('SIGNED_BINGX_SOURCE_KEY_HEADER_REQUIRED');
   if(typeof cache_key!=='string'||cache_key.length<1||cache_key.length>240||!/^[A-Za-z0-9._:-]+$/.test(cache_key)||cache_key.includes(signature[0])||cache_key.includes(apiKeyEntries[0][1]))throw new BudgetRefusal('SIGNED_BINGX_STABLE_CACHE_ID_REQUIRED');
   target.searchParams.delete('signature');
   return target.toString();

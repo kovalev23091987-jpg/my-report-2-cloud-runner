@@ -1,0 +1,43 @@
+{
+  "schema": "PUMP_ROOT_SIGNED_BINGX_SOURCE_HEADER_HANDOFF_V1",
+  "status": "ROOT_OFFLINE_BROKER_FIX_TESTED_PENDING_FULL_RELEASE",
+  "owner": "CODEX:PUMP_ROOT_BINGX_SIGNED_HEADER_20261230:1798623574606",
+  "thread_id": "01a1de6e-a0bb-7b00-a3b5-55f45034a10b",
+  "branch": "leases/report2-root-bingx-signed-header-20261230-1798623574606",
+  "expected_main": "711438829faee2c594a3b1b23649793510c8ed5a",
+  "scope": "Require the documented X-BX-APIKEY and exact X-SOURCE-KEY: BX-AI-SKILL headers for signed BingX GETs. Preserve provider route policy, budgets, caps, admissions, Worker wiring and publication state.",
+  "official_auth_reference": "https://github.com/BingX-API/api-ai-skills/blob/main/skills/references/authentication.md",
+  "official_requirement": "Authenticated requests require X-BX-APIKEY and X-SOURCE-KEY: BX-AI-SKILL.",
+  "files_changed": [
+    "pump-report/runtime/budget.mjs",
+    "pump-report/tests/runtime/bingx-signed-request-identity.test.mjs",
+    "pump-report/handoffs/root/BINGX_SIGNED_AUTH_SOURCE_HEADER_20261230_V1/TEST_RESULT.json",
+    "pump-report/handoffs/root/BINGX_SIGNED_AUTH_SOURCE_HEADER_20261230_V1/README_RU.md",
+    "pump-report/handoffs/root/BINGX_SIGNED_AUTH_SOURCE_HEADER_20261230_V1/HANDOFF.json"
+  ],
+  "focused_test": {
+    "path": "pump-report/handoffs/root/BINGX_SIGNED_AUTH_SOURCE_HEADER_20261230_V1/TEST_RESULT.json",
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "offline_mock_only": true
+  },
+  "limits": {
+    "source_adapter_updated_by_root": false,
+    "provider_route_policy_changed": false,
+    "fresh_provider_admission": false,
+    "fresh_whole_budget_admission": false,
+    "api_key_or_secret_confirmed": false,
+    "distribution_rights_confirmed": false,
+    "actual_provider_map_response": false,
+    "actual_telegram_map_or_ack": false,
+    "worker_wiring": false,
+    "provider_http_or_ws": 0,
+    "market_http_or_ws": 0,
+    "sql_or_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  }
+}
