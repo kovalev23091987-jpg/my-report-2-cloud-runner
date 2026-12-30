@@ -1,0 +1,17 @@
+{
+  "schema": "ANA_OWN_RELEASE_FULL_V1",
+  "owner": "CODEX:ANA_E08_E11_SUMMARY_BASELINE:1798669200000",
+  "expected_main": "58d5a1fb7b11237d723882fcdee3a931f2c99dea",
+  "branch": "leases/report2-ana-e08-e11-summary-baseline-20261230-1798669200000",
+  "lease_path": "pump-report/handoffs/analytics/E08_E11_SUMMARY_BASELINE_20261230_V1/OWN_ACQUIRE_FULL.json",
+  "lease_blob": "99e456da4f22420a04c0fc4a2982517991f30b0e",
+  "handoff_path": "pump-report/handoffs/analytics/E08_E11_SUMMARY_BASELINE_20261230_V1/HANDOFF.json",
+  "handoff_blob": "274c363f7d709caf1c49ace9a8a54cb64276d1bf",
+  "head_before_release": "fe68f17d5d59512bb754662a1a6fac495f161336",
+  "test_file_blob_both": "576215706d217f68ebae218d7ed221127e9314ea",
+  "exact_test_command": "node --test --test-name-pattern='E08 stale evening|E11 SENT manual/auto' pump-report/tests/analytics/runtime-acceptance.test.mjs",
+  "result": "Both exact snapshots reproduce the same 2 legacy failures; no ROOT regression.",
+  "writes": "Only analytics handoff metadata; no source/runtime/test edit.",
+  "external_io": "provider/market/sql_d1/cloudflare/telegram/deploy/trading=0",
+  "closed": true
+}
