@@ -33,7 +33,8 @@
     "a0f4929f4008f8c3104700ce7e18356de561a15f",
     "562b80a64fdf8524232c62689009d1a621b063de",
     "483770641f8ddfcdbfa2fcc1fecfc9df6b96b489",
-    "b555f9925fb10d985109c2ae2611ee1057b3de5d"
+    "b555f9925fb10d985109c2ae2611ee1057b3de5d",
+    "62ddd50de3757b0cf45f54659ac208687fa8bca3"
   ],
   "other_chat_results": {
     "sources": {
@@ -79,6 +80,42 @@
     "bybit_scope": "Realized liquidation-order events only; not future zones. Reported field p is bankruptcy price; units and cross-venue transfer are unresolved.",
     "no_free_source_finding_scope": "The reviewed candidates and saved project corpus only; not a universal proof that no other source exists."
   },
+  "new_documentary_candidates_found_after_archive_check": {
+    "edge_or_not": {
+      "status": "KEEP_FOR_OFFLINE_QUALIFICATION; NOT_ADMITTED",
+      "endpoint": "https://edgeornot.com/api/liqmap/{coin}",
+      "documented_scope": "20 tickers; estimated levels from OI, price and leverage assumptions; USD measures; approximately 5-minute rebuild; 120-second endpoint cache.",
+      "limits": "No published rate quota; excessive traffic may be limited. The API ex parameter does not list BingX, and all-source composition is undocumented. Exact payload schema/body clock and BingX contract mapping remain unknown.",
+      "rights": "Provider declares CC BY 4.0 including commercial use with attribution/link; this does not establish our provider/whole budget admission.",
+      "validation": "Provider's own 105-event larger-cluster-first test was 55.2%, p=0.165; result undecided and does not establish forecast edge.",
+      "data_io": 0,
+      "source_review_handoff": "pump-report/handoffs/sources/SOURCE_FUTURE_LIQUIDATION_MAP_DOCS_REVIEW_20261230_V1/HANDOFF.json",
+      "source_review_sha256": "9e976f9cc92031d890aaf819fbdad7ee23a263b1790a712d75bdd9cc9691969c",
+      "analytics_review": "External modeled input may be compared diagnostically, but USD estimate is not proof of actual position mass or our large-zone threshold; no tick-level performance evidence."
+    },
+    "blockmetric": {
+      "status": "KEEP_FOR_PRIVATE_MODEL_RESEARCH; EXCLUDE_FROM_OUR_TELEGRAM_ON_FREE",
+      "endpoint_docs": "https://blockmetric.io/docs/api/liqmap-coin?coin=CTR",
+      "finding": "Provider documents USD values and mark/update timestamps for tracked Hyperliquid positions; Free permits private model training but prohibits publishing derived datasets/signals to our Telegram. Keyless is a temporary 25/day trial; Free key has a 1,000/day ceiling. No account or API request was made.",
+      "data_io": 0
+    },
+    "archive_dedup": {
+      "searched_terms": ["edgeornot", "edge or not", "blockmetric", "hyperdash", "blocklens", "hyperperps", "hunterkiller"],
+      "roots": ["pump-report/handoffs", "checkpoints"],
+      "prior_duplicate": "HyperPerps was already in F606 and remains excluded from reuse because of delay and missing qualification; do not retry.",
+      "scope_limit": "Addressed visible local corpus only; not a universal search claim."
+    },
+    "source_role_review": {
+      "thread_id": "01a1de6d-dd8b-7b91-8205-11de43940d91",
+      "turn_id": "01a2c630-f073-7f01-99a8-27688868aa39",
+      "status": "COMPLETE; SOURCE_HANDOFF_SHA_VERIFIED"
+    },
+    "analytics_role_review": {
+      "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+      "turn_id": "01a2c630-f0eb-7c62-a362-5f6affd5b1c5",
+      "status": "COMPLETE; MODEL_IS_EXTERNAL_FEATURE_ONLY; USD_MASS_NOT_QUALIFIED"
+    }
+  },
   "io_and_deployment": {
     "provider_http_or_ws": 0,
     "market_http_or_ws": 0,
@@ -88,6 +125,6 @@
     "deploy": 0,
     "trade": 0
   },
-  "files_changed_vs_main": "36 files before this handoff; report after handoff commit will include release artifacts and final status mirror updates.",
+  "files_changed_vs_main": "45 files after documentary candidate update; release status records may add files.",
   "production_status": "NO PRODUCTION OR WORKER CHANGE"
 }
