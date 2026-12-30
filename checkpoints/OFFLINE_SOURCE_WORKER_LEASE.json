@@ -5,8 +5,8 @@
   "expires_ts": 1798636317621,
   "internal_finish_deadline_ts": 1798636017621,
   "expected_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
-  "released": false,
-  "status": "OWNED",
+  "released": true,
+  "status": "RELEASED",
   "lease_ref": "refs/heads/leases/report2-sources",
   "root_lease_status": "RELEASED",
   "all24_FULL": true,
@@ -65,5 +65,23 @@
   },
   "scope": "SOURCE-only static documentary receipt of the official BingX OpenAPI 3.0.0 JSON and one offline check for v2 liquidationMap absence plus v1 liquidation/levels modelIntensity. Save only under pump-report/handoffs/sources/BINGX_V2_OPENAPI_STATUS_20261230_V1. No provider/market/data calls, credentials, accounts, terms acceptance, source/runtime/registry/policy or main changes.",
   "release": null,
-  "full_readback": false
+  "full_readback": true,
+  "released_ts": 1798634081263,
+  "release_main_observed": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "release_reason": "OFFICIAL_OPENAPI_STATIC_FETCH_FAILED_TLS_HANDSHAKE_NO_BYTES",
+  "artifact_sha256": {
+    "pump-report/handoffs/sources/BINGX_V2_OPENAPI_STATUS_20261230_V1/HANDOFF.json": "ab8a7c92868ba5123d10b8af347695afecfb08a25d2d085e61931772cb13ba61",
+    "pump-report/handoffs/sources/BINGX_V2_OPENAPI_STATUS_20261230_V1/OWN_RELEASE_FULL.json": "2a7eb730ce600a692fa61c9b590dc1c9daf765eeee81d6f75be131e88e634f1f"
+  },
+  "verification": {
+    "official_static_openapi_get_attempts": 1,
+    "provider_data_calls": 0,
+    "market_calls": 0,
+    "credentials_or_accounts": 0,
+    "openapi_bytes_saved": 0,
+    "offline_check": "NOT_RUN_NO_DOCUMENT_BYTES",
+    "main_mutation": false,
+    "artifact_full_readback": true,
+    "sha256_verified": true
+  }
 }
