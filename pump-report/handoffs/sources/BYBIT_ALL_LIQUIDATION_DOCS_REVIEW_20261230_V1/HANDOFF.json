@@ -1,0 +1,57 @@
+{
+  "schema": "BYBIT_ALL_LIQUIDATION_DOCS_REVIEW_V1",
+  "reviewed_utc": "2026-12-30",
+  "status": "DOCUMENTARY_ONLY; NO CONNECTION OR MARKET IO",
+  "authority": {
+    "main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
+    "scope": "SOURCE-owned handoff only"
+  },
+  "findings": [
+    {
+      "claim": "Bybit public linear/inverse WebSocket docs define topic allLiquidation.{symbol}; update cadence is 500 ms.",
+      "source": "https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation"
+    },
+    {
+      "claim": "The public connection/topic does not require authentication. The documented message fields include s (symbol), S (position side), v (executed liquidation size), p (bankruptcy price), T (update timestamp), and ts (system-generated timestamp). Buy denotes a liquidated long position; p is bankruptcy price, not a documented liquidation trigger price. The generic v field does not establish one common base/quote unit across contract categories.",
+      "source": "https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation"
+    },
+    {
+      "claim": "The cited stream documentation describes a real-time public topic; it does not establish historical retention or a historical query endpoint.",
+      "source": "https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation"
+    },
+    {
+      "claim": "Public/no-auth transport is not evidence of project rights for internal training or customer-facing Telegram output. Reviewed API Terms contain use and redistribution/commercial restrictions; applicability to this project's internal training and transformed Telegram content remains unresolved. No legal conclusion is made.",
+      "source": "https://www.bybit.com/common-static/compliance/legal/BYBIT/df1923006718fbba8ba70d7d762b9866.pdf",
+      "sections": [
+        "5.1",
+        "6.7",
+        "6.9",
+        "9.1"
+      ]
+    },
+    {
+      "claim": "The retained SOURCE archive has no exact adapter/topic match for allLiquidation, liquidation-orders, or forceOrder@arr in the scoped source handoff scan. Existing provider status says BYBIT is NOT_CONNECTED_CONTEXT; this is archive status, not proof the venue lacks the stream.",
+      "archive_refs": [
+        {
+          "path": "pump-report/handoffs/sources/SOURCE_PROVIDER_REAL_STATUS_V1.json",
+          "sha256": "d6f12e156e51b2dd9e0c46a5f5bfc6288ed50ca6d56c572fc6bc6eae25bddae0"
+        },
+        {
+          "path": "pump-report/handoffs/sources/F589_PROVIDER_ROUTE_FINDINGS_V1.json",
+          "sha256": "51ecd12bc7af8b1f3f3609d5e64ba9f361c963fa8e9370c1f0faf774aaf372c9"
+        }
+      ]
+    }
+  ],
+  "boundary": {
+    "provider_calls": 0,
+    "websocket_connections": 0,
+    "account_or_key": 0,
+    "code_or_policy_changes": 0,
+    "tests": 0,
+    "worker_admission": false,
+    "rights_status": "UNKNOWN",
+    "historical_retention": "NOT_ESTABLISHED_BY_REVIEWED_STREAM_DOCS",
+    "per_contract_v_unit": "UNKNOWN"
+  }
+}
