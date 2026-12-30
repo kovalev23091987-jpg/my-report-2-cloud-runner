@@ -1,12 +1,12 @@
 {
   "schema": "REPORT2_OFFLINE_SOURCE_WORKER_LEASE_V1",
-  "owner": "CODEX:SOURCE_T02_DIRECT_LEVELS_RECONCILIATION_20261229:1798578205000",
-  "acquired_ts": 1798578205000,
-  "expires_ts": 1798580005000,
-  "internal_finish_deadline_ts": 1798579705000,
+  "owner": "CODEX:SOURCE_BYBIT_ALL_LIQUIDATION_DOCS_20261230:1798619354383",
+  "acquired_ts": 1798619354383,
+  "expires_ts": 1798621154383,
+  "internal_finish_deadline_ts": 1798620854383,
   "expected_main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
-  "released": true,
-  "status": "RELEASED",
+  "released": false,
+  "status": "OWNED",
   "lease_ref": "refs/heads/leases/report2-sources",
   "root_lease_status": "RELEASED",
   "all24_FULL": true,
@@ -63,25 +63,7 @@
     "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json": "35217ee322920fe7d134bf4b1b6e049beeea4ef53897b41bc333f48d7231276b",
     "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "9c4d91e32c9ffe75aeac4e027d283d7010566881b3308a23f39ec36552ccaa2b"
   },
-  "scope": "SOURCE-only offline reconciliation of accepted T-02 training evidence, exact per-row fields, CYS/POWER join, and compatibility boundary with the new direct BingX model-levels source. No provider/data calls, credentials, SQL/D1, Cloudflare, Telegram, deployment, code/runtime/policy edits, or main mutation. Read only saved accepted local proofs; add one compact handoff delta if no new evidence.",
+  "scope": "SOURCE-only durable handoff of the already-read official Bybit public allLiquidation documentation and retained project archive facts. Write only pump-report/handoffs/sources/BYBIT_ALL_LIQUIDATION_DOCS_REVIEW_20261230_V1/HANDOFF.json. No provider/API/WebSocket/data calls, credentials, tests, runtime/registry/policy changes, main mutation, or publication claims.",
   "release": null,
-  "full_readback": true,
-  "released_ts": 1798578526000,
-  "release_main_observed": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
-  "release_reason": "T02_DIRECT_LEVELS_RECONCILIATION_COMPLETE",
-  "remote_source_branch": "refs/heads/work/report2-source-bingx-direct-levels-20261229",
-  "remote_source_commit": "d47261263288848d680cd635204409dcd6f3533e",
-  "artifact_sha256": {
-    "pump-report/sources/bingx-liquidation-levels.mjs": "2f9bc0aeeb6cd4a20af64e9536b2c61af39ca756b2a4fd2464e91e73b55f6115",
-    "pump-report/tests/sources/bingx-liquidation-levels.test.mjs": "40533f2beeed4af0a8f80cd818dd728b1c465b490823bbab3f06ff6a23180b56",
-    "pump-report/handoffs/sources/T02_DIRECT_LEVELS_RECONCILIATION_20261229_V1/HANDOFF.json": "2d346a5e235c279557e984800073d83452a58987db65cdf0a2763767b6e47ec1"
-  },
-  "verification": {
-    "direct_adapter_test": "5 passed, 0 failed; synthetic offline",
-    "T02_old_test": "not rerun; accepted prior result referenced",
-    "provider_calls": 0,
-    "sql": 0,
-    "telegram": 0,
-    "main_mutation": false
-  }
+  "full_readback": false
 }
