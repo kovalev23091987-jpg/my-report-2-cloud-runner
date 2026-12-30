@@ -1,0 +1,48 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_RELEASE_FULL_V1",
+  "at": "2026-12-30T14:30:55.047Z",
+  "owner": "CODEX:OFFLINE_ANALYTICS_LEARN_DECISION_FIRST_SEEN_20261230:1798640268000",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "branch": "leases/report2-anomalies-learning-decision-first-seen-20261230-1798640061000",
+  "source_commit": "fd203b87829c63c9180444f27200c189587e8ae3",
+  "release_commit": "fd203b87829c63c9180444f27200c189587e8ae3",
+  "expected_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "remote_main_at_release": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "allowed_scope_files_unchanged_on_main_since_base": true,
+  "acquire_commit": "71e55a5fb83e370f064ecf1fb6c00ab7e50b7d69",
+  "acquire_lease_git_blob_sha1": "3049bcb609983dac18dc260cc28622f76be3192e",
+  "acquired_ts": 1798640268000,
+  "released_ts": 1798641055047,
+  "expires_ts": 1798645668000,
+  "timely_release": true,
+  "FULL_before_expiry": true,
+  "pre_release_fresh_guard": {
+    "main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+    "fresh_24_named_blobs_match": true,
+    "all4_equal": true,
+    "fence_active": false,
+    "root_lease_released": true
+  },
+  "lease_state_sha256": "586672b4614e8357dd347610925339b24209256186c4aca7a35aeb4e63decf04",
+  "code_files_sha256": {
+    "pump-report/analytics/learning-window-diagnostic.mjs": "d44067833155d8c50cca40458f973d8f52d886d9399231d487fad221e4c176cc",
+    "pump-report/tests/analytics/learning-window-diagnostic.test.mjs": "e742b85e90da01536ecb5f550541553c9357cf4ef5d2ce303862f6519887da6a",
+    "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/POINT_IN_TIME_GATE.json": "d9783403011eda9bde61b3ded99513043f9ae315894920356078f869d20907e6",
+    "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/TEST_RESULT.json": "21d1b23f38d87922a6320cc660c68ef26c3a62233441af0541be36493f0a80bf"
+  },
+  "test": {
+    "command": "node --test pump-report/tests/analytics/learning-window-diagnostic.test.mjs",
+    "result": "7/7 PASS; exit 0"
+  },
+  "exact_bytes_match": true,
+  "actual_ref_match": true,
+  "provider_http": 0,
+  "market_io": 0,
+  "d1_sql": 0,
+  "cloudflare_io": 0,
+  "telegram": 0,
+  "deploy": 0,
+  "trade": 0,
+  "administrative_finalization_only": true,
+  "release_scope": "Own ANA branch only; no main promotion. Lease and release receipt are administrative control records."
+}

@@ -17,7 +17,12 @@
     "all4_equal_at_acquire": true,
     "fresh_24_blobs_match_at_acquire": true,
     "fence_active_at_acquire": false,
-    "full_readback_at_acquire": true
+    "full_readback_at_acquire": true,
+    "status": "RELEASED",
+    "released_ts": 1798641055047,
+    "release_commit": "fd203b87829c63c9180444f27200c189587e8ae3",
+    "release_receipt_sha256": "3374fe1d73c02bbb6af2afbba6de8a283cd940dd5c63ff76f3b4444b5a0eed21",
+    "state_sha256": "586672b4614e8357dd347610925339b24209256186c4aca7a35aeb4e63decf04"
   },
   "scope": [
     "pump-report/analytics/learning-window-diagnostic.mjs",
@@ -28,7 +33,8 @@
     "pump-report/analytics/learning-window-diagnostic.mjs": "d44067833155d8c50cca40458f973d8f52d886d9399231d487fad221e4c176cc",
     "pump-report/tests/analytics/learning-window-diagnostic.test.mjs": "e742b85e90da01536ecb5f550541553c9357cf4ef5d2ce303862f6519887da6a",
     "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/POINT_IN_TIME_GATE.json": "c6edf0dea969f0337265421a28ba53686596f41e3040e219a51c86baac0cecfd",
-    "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/TEST_RESULT.json": "bd0312129b52d75fe306ab65c3d534dd9a7ed8e5b847de628fcfaa9d30c89a0f"
+    "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/TEST_RESULT.json": "bd0312129b52d75fe306ab65c3d534dd9a7ed8e5b847de628fcfaa9d30c89a0f",
+    "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/OWN_RELEASE_FULL.json": "3374fe1d73c02bbb6af2afbba6de8a283cd940dd5c63ff76f3b4444b5a0eed21"
   },
   "api": {
     "auditLearningWindows": {
@@ -94,5 +100,13 @@
     "result": "BLOCKED_FOR_REAL_TRAINING_AND_T05_SCORING; archive has 0 proven decision-first-seen clocks, 9/9 missing feature first_available, 0 OI pairs and 0 independent liquidation labels"
   },
   "next_event": "Capture one new exact original prospectively with authenticated decision-first-seen and per-feature first_available clocks at or before cutoff, then wait for the full, available 15-minute PRICE_RESPONSE window. This does not create an OI or liquidation label.",
-  "learning_status": "BLOCKED_NO_INDEPENDENT_LABELS"
+  "learning_status": "BLOCKED_NO_INDEPENDENT_LABELS",
+  "release_receipt_sha256": "3374fe1d73c02bbb6af2afbba6de8a283cd940dd5c63ff76f3b4444b5a0eed21",
+  "release": {
+    "code_commit": "fd203b87829c63c9180444f27200c189587e8ae3",
+    "branch": "leases/report2-anomalies-learning-decision-first-seen-20261230-1798640061000",
+    "released_ts": 1798641055047,
+    "lease_status": "RELEASED",
+    "full_readback_pending": true
+  }
 }
