@@ -1,0 +1,84 @@
+{
+  "schema": "OWN_BOUNDED_OFFLINE_SCOPE_V1",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "owner": "CODEX:OFFLINE_ANALYTICS_LEARN_DECISION_FIRST_SEEN_20261230:1798640268000",
+  "status": "ACTIVE",
+  "released": false,
+  "acquired_ts": 1798640268000,
+  "expires_ts": 1798645668000,
+  "working_deadline_ts": 1798645368000,
+  "FULL_release_hard_deadline_ts": 1798645668000,
+  "minimum_FULL_margin_ms": 300000,
+  "expected_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "scope": {
+    "scope": "ANALYTICS only: strengthen learning-window-diagnostic decision-first-availability admission and focused tests/handoff. Diagnostic-only mature price-response windows; no model fit/update/activation, no production/runtime changes, no OI/liquidation labels.",
+    "allowed_paths": [
+      "pump-report/analytics/learning-window-diagnostic.mjs",
+      "pump-report/tests/analytics/learning-window-diagnostic.test.mjs",
+      "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/**"
+    ],
+    "no_live_io": true,
+    "production_runtime_unchanged": true
+  },
+  "fresh_authority": {
+    "main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+    "required_24_named_blobs": {
+      "AGENTS.md": "a073956a9ca68b30207670583252f6842197f5a0",
+      "MY_REPORT_2_STARTUP_CONTRACT.md": "d6c2d62f3830fec1eab290fab177d7077ff7f02f",
+      "pump-report/AGENTS.md": "b40651e68f6e8e4827cf8664ed129a8222380dcc",
+      "pump-report/CONTRACT_RU.md": "ee07ed10ae10032674fd6953c2da8d3a0b554619",
+      "checkpoints/CLOUD_PHASE_STATE_20261004.json": "6e2a82b21c672a7a399939732b19b918a3159d6c",
+      "checkpoints/CURRENT_PROJECT_STATUS.json": "bb20fe4d3c47ada8e14b2ef3292a21b94026ad9a",
+      "checkpoints/OWNER_REVIEW_RESUME_POINT_20261010.json": "9b1f7b9f03039a79c9341699dfae89afc0e22123",
+      "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "3f16756cff09e49da3e956fc39d16a4f81160963",
+      "audit-fixes/source-optimization-20260930/execution-lock.json": "b7cfec4353c9cde30c1f836a5330d433203f9421",
+      "REPORT2_CURRENT_GENERATION.json": "e935be4ed1f4caa177af3ebee0cf55e4fc71856c",
+      "checkpoints/ACTIVE_WORKING_WINDOW_20261012.json": "d01559b212f302be54206010de6476336fb7ffe3",
+      "checkpoints/pump-report-20261025/COORDINATOR_PROGRESS.json": "5a4addf47309f16fdee16be09923b0c9b5bbe57c",
+      "checkpoints/PUMP_REPORT_OWNER_RESUME_20261025.json": "5f3793840e45606e7905094dd3f33fddf311977b",
+      "checkpoints/pump-report-20261025/PUMP_REPORT_UNIFIED_WORKING_SPEC_RU.md": "c3b2e866c59f901959dd4fd57a790c3a5f001923",
+      "checkpoints/pump-report-20261025/OWNER_UNIFIED_LAUNCH_AND_SOURCES_AMENDMENTS.json": "7500f72e1610fbe5b5ecd2db764dc5b5850d95fb",
+      "checkpoints/pump-report-20261025/OWNER_NO_MARKET_COMPARISON.json": "96f5022f74e45eefc056628aaf0d95df13426894",
+      "checkpoints/pump-report-20261025/ROOT_BUSINESS_SCHEDULE_ADMISSION.json": "148165151c01ddc699789f0e9206580d1b46bdca",
+      "checkpoints/REPORT2_OWNER_PAUSED_RESUME_HANDOFF_20261024.json": "e6a167a88084b7c2f1bc1238d1f2b8d3ad1e6f91",
+      "checkpoints/pump-report-20261025/ROOT_POST_BREACH_PREAPPROVAL_CURRENT_FULL.json": "85ce077f34e39a1f9613f85d719e412e568612fb",
+      "checkpoints/pump-report-20261025/ROOT_POST_BREACH_CONNECTED_CASE_V2.json": "cbc2cf0477452134bb6da6ec20a41f0505d9222e",
+      "checkpoints/pump-report-20261025/ROOT_POST_BREACH_QUALIFIED_ARTIFACT_V1.json": "345a12bffe74f6b15895159e7e06017022b46262",
+      "checkpoints/pump-report-20261025/ROOT_SEED_WINDOW_AUTO_ON_FULL.json": "e7028b86760e1f4c37f9e3e18a920f59bad1b6b1",
+      "checkpoints/pump-report-20261025/ROOT_SEED_WINDOW_CONNECTED_CASE_V1_REPAIR.json": "9470a8575d5fd2b260c6802e1e184b8750ca3787",
+      "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json": "5a4e71047f6e77ffde2297d0fd4b5576786b06c5"
+    },
+    "all4_equal": true,
+    "all4_basis": "Re-read the 24 named guard blobs at exact current main; the four current authority file Git blobs match ROOT OWN_RELEASE_FULL final_named_guard_git_blobs. Current main is one handoff-only commit descended from ROOT release full-readback main 1b57d078d5268f125bda64df2ba715308f2a38e0; ROOT all4 PASS; fence is inactive and owner scope is compatible.",
+    "final_all4_git_blobs": {
+      "AGENTS.md": "a073956a9ca68b30207670583252f6842197f5a0",
+      "MY_REPORT_2_STARTUP_CONTRACT.md": "d6c2d62f3830fec1eab290fab177d7077ff7f02f",
+      "pump-report/AGENTS.md": "b40651e68f6e8e4827cf8664ed129a8222380dcc",
+      "pump-report/CONTRACT_RU.md": "ee07ed10ae10032674fd6953c2da8d3a0b554619"
+    },
+    "fence_active": false,
+    "root_lease_owner": "CODEX:PUMP_ROOT_BINGX_ABSOLUTE_MAP_INTEGRATION_20261230:1798626584390",
+    "root_lease_released": true,
+    "main_owner_scope_compatible": true,
+    "verified_ts": 1798640268000,
+    "root_release": {
+      "path": "pump-report/handoffs/root/BINGX_V1_ABSOLUTE_ZONE_INTEGRATION_20261230_V1/OWN_RELEASE_FULL.json",
+      "git_blob_sha": "0246228e68ca590266b7f7c87fb9fc5dc7656905",
+      "full_readback_main": "1b57d078d5268f125bda64df2ba715308f2a38e0",
+      "all4": "PASS"
+    }
+  },
+  "inputs": {
+    "spec": "outputs/pump-audit-20261221/learning-v1/spec.md",
+    "training": "outputs/pump-audit-20261221/learning-v1/TRAINING_RU.md",
+    "evidence": "outputs/pump-audit-20261221/learning-v1/EVIDENCE_RU.md",
+    "t03_t05_handoff": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/HANDOFF.json",
+    "t03_t05_handoff_git_blob_sha": "8ae47c228c8e5f74fcc2fbd3c201560d71a473d6",
+    "t02_reconciliation": "pump-report/handoffs/sources/T02_DIRECT_LEVELS_RECONCILIATION_20261229_V1/HANDOFF.json",
+    "t02_reconciliation_git_blob_sha": "c5f4d72ed9f6c861a28db2195d6456fc267d6f9b",
+    "current_main_module_git_blob_sha": "a434ddca954b969d8454d425e8ddafa3083cd9d6",
+    "current_main_test_git_blob_sha": "77a091a30323fdc58e9e591b8807f5d2311c2dbe",
+    "inputs_read_only": true,
+    "no_old_suite_rerun": true
+  }
+}
