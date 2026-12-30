@@ -1,13 +1,13 @@
 {
   "schema": "PUMP_ROOT_BINGX_SOURCE_COPY_LEARNING_HANDOFF_V1",
-  "status": "LOCAL_INTEGRATION_TESTED_RELEASE_PENDING",
+  "status": "MAIN_INTEGRATED_OFFLINE_RELEASED_FULL",
   "owner": "CODEX:PUMP_ROOT_BINGX_SOURCE_COPY_LEARNING_20261230:1798620292483",
   "thread_id": "01a1de6e-a0bb-7b00-a3b5-55f45034a10b",
   "branch": "leases/report2-root-bingx-copy-learning-20261230-1798620292483",
   "worktree": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/report2-bingx-migration-20261024/.worktrees/root-bingx-copy-learning-1798620292483",
   "authority": {
     "expected_main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
-    "main_last_read": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
+    "main_last_read": "2df6c5345006ab43a6862a5053d74fed2f6d17fc",
     "fresh_named_guard_git_blobs": "24/24",
     "all4": "PASS",
     "fence_active": false,
@@ -15,7 +15,11 @@
     "acquired_ts": 1798620292483,
     "expires_ts": 1798623892483,
     "acquire_file": "pump-report/handoffs/root/BINGX_SOURCE_COPY_LEARNING_20261230_V1/OWN_LEASE.json",
-    "acquire_sha256": "ee812c97526d59798940070dd9938d5e3cd31af154178db2db46d5bf2e2b75c1"
+    "acquire_sha256": "ee812c97526d59798940070dd9938d5e3cd31af154178db2db46d5bf2e2b75c1",
+    "remote_main_verified": "2df6c5345006ab43a6862a5053d74fed2f6d17fc",
+    "remote_own_lease_ref_verified": "2df6c5345006ab43a6862a5053d74fed2f6d17fc",
+    "release_record_path": "pump-report/handoffs/root/BINGX_SOURCE_COPY_LEARNING_20261230_V1/OWN_RELEASE_FULL.json",
+    "release_record_sha256": "c2cd05e97e19467f716aafaa260b0ff4203835722119f676f58b606146876af4"
   },
   "implemented_on_root_branch": [
     "Copy the accepted direct BingX model-levels source integration and exact-symbol regressions.",
@@ -34,7 +38,8 @@
     "562b80a64fdf8524232c62689009d1a621b063de",
     "483770641f8ddfcdbfa2fcc1fecfc9df6b96b489",
     "b555f9925fb10d985109c2ae2611ee1057b3de5d",
-    "62ddd50de3757b0cf45f54659ac208687fa8bca3"
+    "62ddd50de3757b0cf45f54659ac208687fa8bca3",
+    "2df6c5345006ab43a6862a5053d74fed2f6d17fc"
   ],
   "other_chat_results": {
     "sources": {
@@ -100,8 +105,19 @@
       "data_io": 0
     },
     "archive_dedup": {
-      "searched_terms": ["edgeornot", "edge or not", "blockmetric", "hyperdash", "blocklens", "hyperperps", "hunterkiller"],
-      "roots": ["pump-report/handoffs", "checkpoints"],
+      "searched_terms": [
+        "edgeornot",
+        "edge or not",
+        "blockmetric",
+        "hyperdash",
+        "blocklens",
+        "hyperperps",
+        "hunterkiller"
+      ],
+      "roots": [
+        "pump-report/handoffs",
+        "checkpoints"
+      ],
       "prior_duplicate": "HyperPerps was already in F606 and remains excluded from reuse because of delay and missing qualification; do not retry.",
       "scope_limit": "Addressed visible local corpus only; not a universal search claim."
     },
@@ -126,5 +142,15 @@
     "trade": 0
   },
   "files_changed_vs_main": "45 files after documentary candidate update; release status records may add files.",
-  "production_status": "NO PRODUCTION OR WORKER CHANGE"
+  "production_status": "NO PRODUCTION OR WORKER CHANGE",
+  "files_changed_vs_base_main_before_release": 45,
+  "release": {
+    "path": "pump-report/handoffs/root/BINGX_SOURCE_COPY_LEARNING_20261230_V1/OWN_RELEASE_FULL.json",
+    "sha256": "c2cd05e97e19467f716aafaa260b0ff4203835722119f676f58b606146876af4",
+    "source_commit": "2df6c5345006ab43a6862a5053d74fed2f6d17fc",
+    "remote_main_at_release": "2df6c5345006ab43a6862a5053d74fed2f6d17fc",
+    "exact_bytes_match": true,
+    "released_ts": 1798622454107,
+    "release_utc": "2026-12-30T09:20:54.107Z"
+  }
 }
