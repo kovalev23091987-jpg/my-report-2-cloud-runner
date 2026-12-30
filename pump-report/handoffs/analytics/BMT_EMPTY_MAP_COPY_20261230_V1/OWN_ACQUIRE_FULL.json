@@ -5,8 +5,8 @@
   "expires_ts": 1798620620334,
   "internal_finish_deadline_ts": 1798620320334,
   "expected_main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
-  "status": "ACQUIRED",
-  "released": false,
+  "status": "RELEASED_FULL",
+  "released": true,
   "scope": "pump-report/tests/analytics/trade-quote-notional.test.mjs and pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_20261230_V1/** only; one offline test group in an isolated temporary copy; no runtime/provider/market/SQL/TG/deploy",
   "cas": "CREATE_ABSENT_BRANCH_SCOPED_LEASE_FILE",
   "remote_main_pointer_checked": true,
@@ -50,5 +50,17 @@
       "git_sha1": "e935be4ed1f4caa177af3ebee0cf55e4fc71856c"
     }
   ],
-  "authority_caveat": "Scope is test/handoff only and no production IO; legacy root status/window records retain historical timestamps, while the exact current main pointer and all four guard bytes were re-read at acquisition."
+  "authority_caveat": "Scope is test/handoff only and no production IO; legacy root status/window records retain historical timestamps, while the exact current main pointer and all four guard bytes were re-read at acquisition.",
+  "released_ts": 1798619344177,
+  "full_readback": {
+    "handoff_file": "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_20261230_V1/HANDOFF.json",
+    "handoff_sha256": "92012775c9f0c818e62acfa3598656877c34ca0351fb7618fac637bcee8c05b6",
+    "patch_file": "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_20261230_V1/TEST_FIX.diff",
+    "patch_sha256": "c476d772651ea33f9ce6597cfe0e2f3b3206e44662d1db389080611bab38a3e3",
+    "test_result_file": "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_20261230_V1/TEST_RESULT.log",
+    "test_result_sha256": "e58ab7f28335d2388b1c747ddc3a2627f8b56d91ea23b08bbb1b99b81424cb7d",
+    "test_status": "PASS_4_OF_4",
+    "git_diff_check": "PASS",
+    "provider_market_sql_d1_cloudflare_telegram_deploy_io": 0
+  }
 }
