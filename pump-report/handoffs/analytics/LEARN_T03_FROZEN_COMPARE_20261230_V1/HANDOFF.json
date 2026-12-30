@@ -1,0 +1,127 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_LEARN_T03_FROZEN_COMPARE_HANDOFF_V1",
+  "status": "DEVELOPMENT_ONLY_NOT_ELIGIBLE_FOR_ACTIVATION",
+  "created_utc": "2026-12-30T12:40:08Z",
+  "owner": "ANALYTICS",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-anomalies-t03-frozen-compare-20261230-1798633621000",
+  "base_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "main_rechecked_before_finalization": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "acquire_commit": "04c2bf6c39c277245f168c8b6bcf6bf968c0a210",
+  "acquire_lease": {
+    "path": "checkpoints/OFFLINE_ANOMALY_WORKER_LEASE.json",
+    "owner": "CODEX:OFFLINE_ANALYTICS_T03_FROZEN_COMPARE_20261230:1798633621000",
+    "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+    "acquired_ts": 1798633621000,
+    "expires_ts": 1798636321000,
+    "working_deadline_ts": 1798636021000,
+    "expected_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+    "fresh_24_blobs_match_at_acquire": true,
+    "all4_active_lease_state_equal": true,
+    "fence_active_at_acquire": false,
+    "root_lease_released_at_acquire": true,
+    "remote_lease_readback_blob_sha": "706a856697e5814cc26e18c3d22dbcb4cd5bf50b"
+  },
+  "scope": [
+    "pump-report/analytics/frozen-price-window-evaluator.mjs",
+    "pump-report/tests/analytics/frozen-price-window-evaluator.test.mjs",
+    "pump-report/handoffs/analytics/LEARN_T03_FROZEN_COMPARE_20261230_V1/**",
+    "checkpoints/OFFLINE_ANOMALY_WORKER_LEASE.json only for own acquire/release"
+  ],
+  "implementation": {
+    "path": "pump-report/analytics/frozen-price-window-evaluator.mjs",
+    "version": "learn-t03-frozen-price-compare-v1-20261230",
+    "entrypoints": {
+      "evaluateFrozenPriceCompare": "evaluateFrozenPriceCompare({ plan_bytes, source_inputs:[{name,bytes},...] })",
+      "derivePriceResponseWindow": "derivePriceResponseWindow(bars,index)",
+      "evaluateSyntheticPriceResponseControl": "evaluateSyntheticPriceResponseControl({ train_examples, compare_examples }) - requires ARTIFICIAL rows and always returns update/publish false"
+    },
+    "runner": "pump-report/handoffs/analytics/LEARN_T03_FROZEN_COMPARE_20261230_V1/run.mjs",
+    "no_runtime_wiring": true,
+    "no_private_raw_files_added_to_git": true
+  },
+  "files_sha256": {
+    "pump-report/analytics/frozen-price-window-evaluator.mjs": "ceaad9e62827bd0c3e2c90436c9c1369c390f55a3a1bb6af7633ace61c77634b",
+    "pump-report/tests/analytics/frozen-price-window-evaluator.test.mjs": "b895041b2ad57f2940b7043b71f7bd2b7e54f6b1cd2cbc67ae1f277f4c63e72a",
+    "pump-report/handoffs/analytics/LEARN_T03_FROZEN_COMPARE_20261230_V1/run.mjs": "23cc3329fda80bcc910dfd862169aa28469e61ad7a95424d476290ae07b4462c",
+    "pump-report/handoffs/analytics/LEARN_T03_FROZEN_COMPARE_20261230_V1/FROZEN_REPLAY.json": "9751f7054b60ecf24edc6319cfe9f70738f41cef2390beedaca098c7a1b19da5",
+    "pump-report/handoffs/analytics/LEARN_T03_FROZEN_COMPARE_20261230_V1/TEST_RESULT.json": "d6d7e37e5b360746b4175e11741c697d033118aa290a3c57329be08239ef03e2"
+  },
+  "frozen_inputs": {
+    "plan_path": "outputs/pump-audit-20261221/learning-v1/WINDOW_PLAN.json",
+    "plan_sha256": "ed3a4f8e556a337971b2838188c60df209bfd419aef925084854f80230387281",
+    "source_dir_local_only": "pump-report/.private/root-universal-check-20261221-v1/",
+    "source_sha256": {
+      "SOURCE0": "7478ffb290858535823127f80343c8e73af46ec47891aad8ee12e00ebf17e1c8",
+      "SOURCE3": "b096724fdc579c0b5d6fe46538f971a54143d630381a632d670c306bcba06149",
+      "SOURCE6": "0c89865eb07d79e8583243be51d76fe0fdb48a6391c83e9d69b98ff3ebf1a12b"
+    },
+    "source_records": 9,
+    "raw_private_bytes_in_git": false
+  },
+  "replay": {
+    "path": "pump-report/handoffs/analytics/LEARN_T03_FROZEN_COMPARE_20261230_V1/FROZEN_REPLAY.json",
+    "reproducibility_sha256": "476ff40608cffe90f8986541940dc808092c150d453471b5c57f14510b16cdaa",
+    "training_windows": 43,
+    "comparison_windows": 71,
+    "training_assets": {
+      "HANA-USDT": 15,
+      "MMT-USDT": 14,
+      "SKYAI-USDT": 14
+    },
+    "comparison_assets": {
+      "CYS-USDT": 14,
+      "EGLD-USDT": 15,
+      "POWER-USDT": 14,
+      "RESOLV-USDT": 14,
+      "USELESS-USDT": 14
+    },
+    "repeat_asset_excluded": "SKYAI-USDT",
+    "input_errors": 0,
+    "window_exclusions": 0,
+    "score_by_model": {
+      "M0": 0.60957,
+      "M1": 0.60036456,
+      "M2": 0.60896524,
+      "M3": 0.60889706
+    },
+    "M3_minus_M2": -0.00006818,
+    "M3_minus_M1": 0.0085325,
+    "comparison_assets_helped_by_volume_M3_vs_M2": 3,
+    "comparison_assets_harmed_by_volume_M3_vs_M2": 2,
+    "match_to_saved_WINDOW_RESULT": "all 24 aggregate/per-asset score cells within 1e-6; counts 43/71"
+  },
+  "interpretation_limits": {
+    "metric": "mean per-asset mean unhalved 3-class Brier; lower is better",
+    "label": "15-minute close-price response class only, not liquidation, mass, position-at-risk, trade outcome, or map",
+    "availability_clock": "first_available_ms is unproven for 9/9 archived originals; replay is retrospective, not point-in-time or causal evidence",
+    "oi_status": "NOT_CHECKED for 9/9; verified OI pairs 0",
+    "verified_liquidation_labels": 0,
+    "real_future_predictions": 0,
+    "small_comparison": "five held-out assets; descriptive only, no statistical or production-performance claim",
+    "activation": false,
+    "diagnostic_fit_performed": true,
+    "persistent_weights_saved": false,
+    "model_update_allowed": false,
+    "liquidation_model_trained": false,
+    "publishable": false
+  },
+  "tests": {
+    "path": "pump-report/handoffs/analytics/LEARN_T03_FROZEN_COMPARE_20261230_V1/TEST_RESULT.json",
+    "command": "node --test pump-report/tests/analytics/frozen-price-window-evaluator.test.mjs",
+    "result": "4/4 PASS",
+    "reused_old_test_suites": false,
+    "coverage": ["artificial positive control", "future-only perturbation", "no model update/publication", "plan hash gate", "fragment rejection"]
+  },
+  "cost": {
+    "provider_http": 0,
+    "market_io": 0,
+    "d1_sql": 0,
+    "cloudflare_io": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "release_receipt_path": "pump-report/handoffs/analytics/LEARN_T03_FROZEN_COMPARE_20261230_V1/OWN_RELEASE_FULL.json"
+}

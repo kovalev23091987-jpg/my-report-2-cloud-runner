@@ -1,0 +1,20 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_FROZEN_PRICE_COMPARE_TEST_V1",
+  "command": "node --test pump-report/tests/analytics/frozen-price-window-evaluator.test.mjs",
+  "result": "4/4 PASS",
+  "cases": [
+    "fixed frozen plan hash is checked before archived replay",
+    "artificial positive control uses the same fixed M0-M3 scorer; M1 beats M0",
+    "future-only price perturbation changes label but not cutoff features or fingerprint",
+    "short and non-contiguous feature evidence is rejected"
+  ],
+  "synthetic_only": true,
+  "historical_suite_rerun": false,
+  "provider_http": 0,
+  "market_io": 0,
+  "d1_sql": 0,
+  "cloudflare_io": 0,
+  "telegram": 0,
+  "deploy": 0,
+  "trade": 0
+}

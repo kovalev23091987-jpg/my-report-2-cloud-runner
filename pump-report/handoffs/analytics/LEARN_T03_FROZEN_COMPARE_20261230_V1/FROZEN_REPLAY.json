@@ -1,0 +1,189 @@
+{
+  "version": "learn-t03-frozen-price-compare-v1-20261230",
+  "scope": "KNOWN_SELECTED_ARCHIVES_DEVELOPMENT_ONLY",
+  "replay_kind": "RETROSPECTIVE_ARCHIVE_REPLAY",
+  "plan_id": "PUMP_DEV_PRICE_CONTEXT_20261221_V1",
+  "plan_sha256": "ed3a4f8e556a337971b2838188c60df209bfd419aef925084854f80230387281",
+  "sources": [
+    {
+      "name": "SOURCE0",
+      "sha256": "7478ffb290858535823127f80343c8e73af46ec47891aad8ee12e00ebf17e1c8",
+      "record_count": 3
+    },
+    {
+      "name": "SOURCE3",
+      "sha256": "b096724fdc579c0b5d6fe46538f971a54143d630381a632d670c306bcba06149",
+      "record_count": 3
+    },
+    {
+      "name": "SOURCE6",
+      "sha256": "0c89865eb07d79e8583243be51d76fe0fdb48a6391c83e9d69b98ff3ebf1a12b",
+      "record_count": 3
+    }
+  ],
+  "input_validation": {
+    "status": "PASS",
+    "errors": 0,
+    "rejected_records": 0,
+    "exceptions": []
+  },
+  "records": {
+    "total": 9,
+    "training_cards": 3,
+    "comparison_cards": 5,
+    "excluded_repeat_assets": [
+      "SKYAI-USDT"
+    ],
+    "train_assets": [
+      "HANA-USDT",
+      "MMT-USDT",
+      "SKYAI-USDT"
+    ],
+    "comparison_assets": [
+      "CYS-USDT",
+      "EGLD-USDT",
+      "POWER-USDT",
+      "RESOLV-USDT",
+      "USELESS-USDT"
+    ],
+    "embargo_ms": 45606328
+  },
+  "windows": {
+    "train": 43,
+    "compare": 71,
+    "by_asset": {
+      "train": {
+        "HANA-USDT": 15,
+        "MMT-USDT": 14,
+        "SKYAI-USDT": 14
+      },
+      "compare": {
+        "CYS-USDT": 14,
+        "EGLD-USDT": 15,
+        "POWER-USDT": 14,
+        "RESOLV-USDT": 14,
+        "USELESS-USDT": 14
+      }
+    },
+    "class_counts": {
+      "train": {
+        "CONTINUATION": 11,
+        "MIDDLE": 22,
+        "REVERSAL": 10
+      },
+      "compare": {
+        "CONTINUATION": 22,
+        "MIDDLE": 37,
+        "REVERSAL": 12
+      }
+    },
+    "excluded_by_reason": {
+      "train": {},
+      "compare": {}
+    }
+  },
+  "metrics": {
+    "score_by_model": {
+      "M0": 0.60957,
+      "M1": 0.60036456,
+      "M2": 0.60896524,
+      "M3": 0.60889706
+    },
+    "by_asset": {
+      "CYS-USDT": {
+        "M0": 0.65016627,
+        "M1": 0.67849441,
+        "M2": 0.75115683,
+        "M3": 0.7804176
+      },
+      "EGLD-USDT": {
+        "M0": 0.70281934,
+        "M1": 0.72775022,
+        "M2": 0.69622373,
+        "M3": 0.71615956
+      },
+      "RESOLV-USDT": {
+        "M0": 0.40597816,
+        "M1": 0.34632531,
+        "M2": 0.34477704,
+        "M3": 0.33920781
+      },
+      "POWER-USDT": {
+        "M0": 0.61964276,
+        "M1": 0.65208688,
+        "M2": 0.65923315,
+        "M3": 0.62389626
+      },
+      "USELESS-USDT": {
+        "M0": 0.66924347,
+        "M1": 0.59716596,
+        "M2": 0.59343546,
+        "M3": 0.58480407
+      }
+    },
+    "comparisons": {
+      "m3_minus_m2": -0.00006818,
+      "m3_minus_m1": 0.0085325,
+      "lower_is_better": true,
+      "per_asset": {
+        "CYS-USDT": {
+          "m3_minus_m2": 0.02926077,
+          "m3_minus_m1": 0.10192318
+        },
+        "EGLD-USDT": {
+          "m3_minus_m2": 0.01993583,
+          "m3_minus_m1": -0.01159065
+        },
+        "POWER-USDT": {
+          "m3_minus_m2": -0.03533689,
+          "m3_minus_m1": -0.02819062
+        },
+        "RESOLV-USDT": {
+          "m3_minus_m2": -0.00556923,
+          "m3_minus_m1": -0.0071175
+        },
+        "USELESS-USDT": {
+          "m3_minus_m2": -0.00863139,
+          "m3_minus_m1": -0.01236189
+        }
+      },
+      "assets_helped_by_volume": 3,
+      "assets_harmed_by_volume": 2
+    }
+  },
+  "archive_facts": {
+    "first_available_ms_proven": 0,
+    "first_available_ms_unproven": 9,
+    "availability_statement": "first_available_ms is absent or not proven in the archived source; this replay is retrospective and is not a point-in-time availability claim",
+    "oi_status_counts": {
+      "NOT_CHECKED": 9
+    },
+    "funding_status_counts": {
+      "STALE": 9
+    },
+    "common_minute_total": 2743,
+    "minute_offset_cases": [
+      {
+        "ticker": "CYS-USDT",
+        "end_offset_ms": 60000,
+        "common_minutes": 304
+      },
+      {
+        "ticker": "POWER-USDT",
+        "end_offset_ms": 60000,
+        "common_minutes": 304
+      }
+    ],
+    "verified_oi_pairs": 0,
+    "verified_liquidation_labels": 0
+  },
+  "diagnostic_fit_performed": true,
+  "persistent_weights_saved": false,
+  "model_update_allowed": false,
+  "liquidation_model_trained": false,
+  "real_future_predictions": 0,
+  "publishable": false,
+  "eligible_for_activation": false,
+  "interpretation": "retrospective price-response comparison only; no causal availability, OI, liquidation, absolute-mass, trading, or production-performance claim",
+  "reproducibility_sha256": "476ff40608cffe90f8986541940dc808092c150d453471b5c57f14510b16cdaa"
+}
