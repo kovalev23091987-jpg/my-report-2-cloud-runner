@@ -4,6 +4,7 @@
   "thread_id": "01a1de6e-a0bb-7b00-a3b5-55f45034a10b",
   "acquired_ts": 1798670945000,
   "expires_ts": 1798676345000,
+  "released_ts": 1798671204000,
   "expected_main": "58d5a1fb7b11237d723882fcdee3a931f2c99dea",
   "scope": "ROOT integration of the released ANA E08/E11 test-only harness fix on exact main 58d5a1fb7b11237d723882fcdee3a931f2c99dea. Preserve runtime bytes and source/admission policy. Verify exact test file blob and ANA focused PASS evidence; add ROOT integration handoff and FULL readback; move main only with expected-SHA CAS. No provider/market HTTP or WS, credentials, SQL/D1, Cloudflare, Telegram, production deployment, trade, budget/admission changes, or broad suites.",
   "branch": "leases/report2-root-ana-e08-e11-integrate-20261230-1798670945000",
@@ -41,6 +42,16 @@
   },
   "fresh_24_match": true,
   "all4_equal": true,
-  "status": "OWNED",
-  "released": false
+  "status": "RELEASED",
+  "released": true,
+  "release_commit": "8bef58ba998ef02040040a9d2bcbe1dfe41debd8",
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  }
 }
