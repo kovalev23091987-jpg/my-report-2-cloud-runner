@@ -2,7 +2,7 @@
   "schema": "BINGX_V1_V2_LEVELS_DOCS_AUTH_HEADER_DELTA_20261230_V1",
   "status": "SOURCE_PATCH_PREPARED_OFFLINE; ROOT_BROKER_AND_PROVIDER_ADMISSION_BLOCK_PRODUCTION",
   "evidence_class": "DOCUMENTARY_AND_SYNTHETIC_OFFLINE_ONLY",
-  "scope": "Primary-document comparison of BingX v1/v2 liquidation routes plus one SOURCE-owned required-header correction and one focused mock. No BingX data/API calls, credentials, account, terms acceptance, payment, Worker/runtime/provider-policy/budget changes, D1, Telegram, deployment or new generic-provider review.",
+  "scope": "Primary-document comparison of BingX v1/v2 liquidation routes plus a SOURCE-owned required-header correction and one focused mock. No BingX data/API calls, credentials, account, terms acceptance, payment, Worker/runtime/provider-policy/budget changes, D1, Telegram, deployment or new generic-provider review.",
   "authority": {
     "base_main": "711438829faee2c594a3b1b23649793510c8ed5a",
     "branch": "leases/report2-sources-bingx-v1-v2-docs-delta-20261230-1798623213000",
@@ -112,11 +112,13 @@
   },
   "source_owned_delta": {
     "source_path": "pump-report/sources/bingx-liquidation-levels.mjs",
-    "previous_main_blob_sha1": "5a45eae210c7347112951494a7c9d31564fb1f30",
-    "new_branch_blob_sha1": "3c3652c00be1e18bf1a9ac744ec2af36f8fdfded",
-    "new_sha256": "d4b3c0bd955a75b0ccd6886534b3b51ad79c8c2d30361bf82434b267966e22e9",
+    "source_previous_main_blob_sha1": "51f7011c8b0dc05b34fbee2c27827d5e4702bdc0",
+    "source_branch_blob_sha1": "a3281ea7b4d76eeab3b81aac674668ef14c43530",
+    "source_sha256": "d4b3c0bd955a75b0ccd6886534b3b51ad79c8c2d30361bf82434b267966e22e9",
     "diff": "Adds X-SOURCE-KEY: BX-AI-SKILL beside X-BX-APIKEY in the signed request builder; signing query and response semantics unchanged.",
     "test_path": "pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+    "test_previous_main_blob_sha1": "5a45eae210c7347112951494a7c9d31564fb1f30",
+    "test_branch_blob_sha1": "3c3652c00be1e18bf1a9ac744ec2af36f8fdfded",
     "test_sha256": "175150f072c78231d673819f2cd667c075938d5a2b6bc2f01c749f24e5b4f597",
     "test": "node --test --test-name-pattern='direct exact-symbol request' tests/sources/bingx-liquidation-levels.test.mjs; 1 pass, 0 fail; exact branch bytes copied to isolated /tmp; mock only; zero network."
   },
