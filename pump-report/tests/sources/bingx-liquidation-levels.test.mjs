@@ -44,6 +44,7 @@ test('direct exact-symbol request: one dispatch, no preflight, same-run coalesci
   const b=await adapter.read({instrument,run_id:RUN,deadline_ts:T+5000});
   assert.equal(calls.length,1); assert.equal(a.candidate_receipt.receipt_id,b.candidate_receipt.receipt_id);
   assert.equal(calls[0].headers['X-BX-APIKEY'],KEY);
+  assert.equal(calls[0].headers['X-SOURCE-KEY'],'BX-AI-SKILL');
   assert.equal(calls[0].cache_key.includes(KEY),false); assert.equal(calls[0].cache_key.includes(SECRET),false);
   assert.equal(calls[0].cache_key.includes(new URL(calls[0].url).searchParams.get('signature')),false);
   assert.equal(a.status,'CAPTURED_UNQUALIFIED'); assert.equal(a.reason,'MODEL_INTENSITY_NOT_ABSOLUTE_USD_SIZE');
