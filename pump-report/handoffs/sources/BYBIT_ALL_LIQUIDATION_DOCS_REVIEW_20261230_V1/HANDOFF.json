@@ -53,5 +53,28 @@
     "rights_status": "UNKNOWN",
     "historical_retention": "NOT_ESTABLISHED_BY_REVIEWED_STREAM_DOCS",
     "per_contract_v_unit": "UNKNOWN"
+  },
+  "transport": {
+    "public_websocket_endpoints": [
+      {
+        "product": "linear",
+        "url": "wss://stream.bybit.com/v5/public/linear"
+      },
+      {
+        "product": "inverse",
+        "url": "wss://stream.bybit.com/v5/public/inverse"
+      }
+    ],
+    "topic": "allLiquidation.{symbol}",
+    "subscription_shape": "{\"op\":\"subscribe\",\"args\":[\"allLiquidation.<symbol>\"]}",
+    "auth": "public topic; authentication not required by the cited connection documentation",
+    "caveat": "regional endpoint/availability and project reachability are not established by this documentation-only handoff"
+  },
+  "official_connection_source": {
+    "url": "https://bybit-exchange.github.io/docs/v5/ws/connect",
+    "supports": [
+      "linear/inverse public WebSocket endpoints",
+      "public-topic authentication semantics"
+    ]
   }
 }
