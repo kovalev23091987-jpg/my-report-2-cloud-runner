@@ -8,11 +8,10 @@ const apiKey='ARTIFICIAL_BINGX_API_KEY_42';
 const signature='a'.repeat(64);
 const symbol='CFG-USDT';
 const timestamp=String(now);
-const chartPath='/openApi/swap/v1/quote/chartSymbols';
 const levelsPath='/openApi/swap/v1/liquidation/levels';
-const urlFor=(path=chartPath,sig=signature)=>`https://open-api.bingx.com${path}?symbol=${symbol}&timestamp=${timestamp}&signature=${sig}`;
-const cacheKey=`BINGX_MODEL_LEVELS_V1:chart_symbols:${symbol}:BINGX:USDT_M:102382`;
-const paths=[chartPath,levelsPath];
+const urlFor=(path=levelsPath,sig=signature)=>`https://open-api.bingx.com${path}?symbol=${symbol}&timestamp=${timestamp}&signature=${sig}`;
+const cacheKey=`BINGX_MODEL_LEVELS_V1:liquidation_levels:${symbol}:ARTIFICIAL_SIGNED_READ:BINGX:USDT_M:102382:CFG-USDT`;
+const paths=[levelsPath];
 
 function fixture({allowed_paths=paths,fetch_impl=async()=>Response.json({code:0,data:{ok:true}})}={}) {
   const store=new MemoryStore();
@@ -47,7 +46,7 @@ test('signed request refuses invalid scope before budget reserve or HTTP',async(
   const calls=[];
   const {budget,broker,request}=fixture({fetch_impl:async url=>{calls.push(url);return Response.json({code:0});}});
   await assert.rejects(broker.requestSignedRead({...request,url:'https://open-api.bingx.com/openApi/swap/v1/quote/other?symbol=CFG-USDT&timestamp=1798531800000&signature='+signature}),{code:'SIGNED_BINGX_ROUTE_NOT_ALLOWLISTED'});
-  await assert.rejects(broker.requestSignedRead({...request,url:urlFor(chartPath,'bad')}),{code:'SIGNED_BINGX_QUERY_REQUIRED'});
+  await assert.rejects(broker.requestSignedRead({...request,url:urlFor(levelsPath,'bad')}),{code:'SIGNED_BINGX_QUERY_REQUIRED'});
   await assert.rejects(broker.request({...request}),{code:'SIGNED_BINGX_READ_API_REQUIRED'});
   assert.equal(calls.length,0);
   assert.equal(budget.summary().total,0);
