@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 
-export const LEARNING_WINDOW_DIAGNOSTIC_VERSION='pump-learning-window-diagnostic-v1-20261229';
+export const LEARNING_WINDOW_DIAGNOSTIC_VERSION='pump-learning-window-diagnostic-v2-20261230';
 export const MINUTE_MS=60_000;
 export const FEATURE_MINUTES=75;
 export const TARGET_MINUTES=15;
@@ -42,6 +42,15 @@ function clockIssues(s,cutoff,asOf,kind){
   else if(kind==='FEATURE'&&s.first_available_ms>cutoff)out.push('FEATURE_NOT_AVAILABLE_AT_CUTOFF');
   return out;
 }
+function decisionFirstSeenIssues(w,cutoff,asOf){
+  const d=w?.decision_first_seen;
+  if(!d||typeof d!=='object'||d.schema!=='decision-first-seen-v1'||!time(d.first_seen_ms)||!text(d.evidence_ref))return ['DECISION_FIRST_SEEN_UNPROVEN'];
+  if(d.original_ref!==w.original_ref||d.analysis_key!==w.analysis_key||d.analysis_sha256!==w.analysis_sha256)return ['DECISION_FIRST_SEEN_BINDING_MISMATCH'];
+  const out=[];
+  if(d.first_seen_ms>cutoff)out.push('DECISION_FIRST_SEEN_AFTER_CUTOFF');
+  if(d.first_seen_ms>asOf)out.push('DECISION_FIRST_SEEN_AFTER_AS_OF');
+  return out;
+}
 function median(xs){const a=[...xs].sort((x,y)=>x-y),m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2;}
 function priceResponse(feature,target){
   const ranges=[];for(let i=0;i<60;i+=5){const g=feature.slice(i,i+5);ranges.push(Math.max(...g.map(x=>x.high))-Math.min(...g.map(x=>x.low)));}
@@ -75,6 +84,7 @@ export function auditLearningWindows(rows,{as_of_ms,split_ms=null}={}){
     const id=w?.identity??{},feature=w?.feature??{},target=w?.target??{},cutoff=w?.cutoff_ms;
     if(!text(w?.original_ref)||!text(w?.analysis_key)||!(/^[a-f0-9]{64}$/.test(w?.analysis_sha256??'')))issues.push('ORIGINAL_BINDING_UNQUALIFIED');
     if(!['OBSERVED','ARTIFICIAL'].includes(w?.evidence_class))issues.push('NON_OBSERVED_ORIGIN');
+    issues.push(...decisionFirstSeenIssues(w,cutoff,as_of_ms));
     issues.push(...clockIssues(feature,cutoff,as_of_ms,'FEATURE'),...clockIssues(target,cutoff,as_of_ms,'TARGET'));
     const fs=feature.minutes,ts=target.minutes;
     if(!Array.isArray(fs)||fs.length!==FEATURE_MINUTES)issues.push('FEATURE_FRAGMENT');
@@ -84,12 +94,12 @@ export function auditLearningWindows(rows,{as_of_ms,split_ms=null}={}){
     if(t.length===TARGET_MINUTES)for(let i=0;i<TARGET_MINUTES;i++)if(!barValid(t[i],cutoff+i*MINUTE_MS,id)){issues.push('TARGET_MINUTE_GAP_OR_CONFLICT');break;}
     if(time(target?.event_ts)&&target.event_ts!==cutoff+TARGET_MINUTES*MINUTE_MS)issues.push('TARGET_END_MISMATCH');
     const oi=classifyOiSnapshot(w?.oi,id,cutoff,as_of_ms);
-    const unsafe=['WINDOW_IDENTITY_OR_CUTOFF_INVALID','ORIGINAL_BINDING_UNQUALIFIED','NON_OBSERVED_ORIGIN','FEATURE_CLOCK_INVALID','FEATURE_AFTER_CUTOFF','FEATURE_NOT_AVAILABLE_AT_CUTOFF','FEATURE_STALE_AT_CUTOFF','TARGET_CLOCK_INVALID','TARGET_NOT_AFTER_CUTOFF','TARGET_RECEIVED_AFTER_AS_OF','TARGET_FIRST_AVAILABLE_AFTER_AS_OF','TARGET_END_MISMATCH','FEATURE_FRAGMENT','TARGET_FRAGMENT','FEATURE_MINUTE_GAP_OR_CONFLICT','TARGET_MINUTE_GAP_OR_CONFLICT'];
-    const result= f.length===FEATURE_MINUTES&&t.length===TARGET_MINUTES&&!issues.some(x=>unsafe.includes(x)) ? priceResponse(f,t) : {label:null,reason:'WINDOW_INCOMPLETE'};
+    const result= f.length===FEATURE_MINUTES&&t.length===TARGET_MINUTES&&!issues.length ? priceResponse(f,t) : {label:null,reason:'WINDOW_INCOMPLETE'};
     if(result.reason)issues.push(result.reason);
     const featureFingerprint= f.length===FEATURE_MINUTES?hash({identity:identityOf(id),cutoff_ms:cutoff,minutes:f.map(b=>[b.open_ts,b.close_ts,b.open,b.high,b.low,b.close])}):null;
     return {index,key:windowKey(w),identity:identityOf(id),wave_id:w?.wave_id??null,cutoff_ms:cutoff??null,feature_fingerprint:featureFingerprint,
       label:result.label??null,label_kind:result.label?(w.evidence_class==='ARTIFICIAL'?'ARTIFICIAL_PRICE_RESPONSE_NOT_LIQUIDATION':'PRICE_RESPONSE_NOT_LIQUIDATION'):null, r0:result.r0??null, aligned_move:result.aligned_move??null,
+      decision_first_seen_ms:time(w?.decision_first_seen?.first_seen_ms)?w.decision_first_seen.first_seen_ms:null,
       label_known_ms:time(target?.first_available_ms)?target.first_available_ms:null,oi,issues:[...new Set(issues)],evidence_class:w?.evidence_class??null};
   });
   const byKey=new Map();for(const r of prepared){const xs=byKey.get(r.key)??[];xs.push(r);byKey.set(r.key,xs);}
@@ -104,13 +114,14 @@ export function auditLearningWindows(rows,{as_of_ms,split_ms=null}={}){
   let sharedMinuteConflicts=0;for(const xs of minuteOwners.values())if(new Set(xs.map(x=>x.value)).size>1){sharedMinuteConflicts++;for(const x of xs)x.r.issues.push('SHARED_MINUTE_CONFLICT');}
   const targetOwners=new Map();for(const r of prepared){if(r.issues.includes('EXACT_DUPLICATE_REPLAY'))continue;const w=rows[r.index];for(const b of w.target?.minutes??[]){const k=JSON.stringify([identityKey(r.identity),b.open_ts]);const xs=targetOwners.get(k)??[];xs.push(r);targetOwners.set(k,xs);}}
   let overlapMinutes=0;for(const xs of targetOwners.values())if(new Set(xs.map(x=>x.index)).size>1){overlapMinutes++;for(const x of xs)x.issues.push('OVERLAPPING_TARGET_WINDOWS');}
-  const clockQualified=prepared.filter(x=>x.label!==null&&!x.issues.length&&x.label_known_ms!==null&&x.label_known_ms<=as_of_ms&&time(split_ms)&&x.cutoff_ms<split_ms&&x.label_known_ms<=split_ms);
+  const clockReady=prepared.filter(x=>x.label!==null&&!x.issues.length&&x.label_known_ms!==null&&x.label_known_ms<=as_of_ms&&time(split_ms)&&x.cutoff_ms<split_ms&&x.label_known_ms<=split_ms);
+  const clockQualified=clockReady.filter(x=>x.evidence_class==='OBSERVED'),syntheticControls=clockReady.filter(x=>x.evidence_class==='ARTIFICIAL');
   const uniqueWaves=new Set(clockQualified.map(x=>JSON.stringify([x.identity.asset_id,x.wave_id]))).size;
   const oiCounts={UNKNOWN:0,VERIFIED_ZERO:0,VERIFIED_VALUE:0};for(const x of prepared)oiCounts[x.oi.state]++;
   return {version:LEARNING_WINDOW_DIAGNOSTIC_VERSION,as_of_ms,split_ms,input_windows:rows.length,duplicate_replays:duplicates,conflicting_window_keys:conflicts,
     contract_switch_groups:contractSwitches,shared_minute_conflict_keys:sharedMinuteConflicts,overlap_target_minute_keys:overlapMinutes,
-    windows:prepared.map(x=>({...x,issues:[...new Set(x.issues)],clock_qualified_price_response:clockQualified.includes(x)})),
-    clock_qualified_price_response_windows:clockQualified.length,clock_qualified_wave_groups:uniqueWaves,issue_counts:countIssues(prepared),oi_counts:oiCounts,
+    windows:prepared.map(x=>({...x,issues:[...new Set(x.issues)],clock_qualified_price_response:clockQualified.includes(x),synthetic_control_price_response:syntheticControls.includes(x)})),
+    clock_qualified_price_response_windows:clockQualified.length,synthetic_control_price_response_windows:syntheticControls.length,clock_qualified_wave_groups:uniqueWaves,issue_counts:countIssues(prepared),oi_counts:oiCounts,
     t05:{status:'INCONCLUSIVE',reason:'NO_FROZEN_INDEPENDENT_MODEL_COMPARISON',separate_from_shadow_register:true},
     external_provenance_authenticated:false,model_fit_performed:false,model_update_allowed:false,liquidation_labels:0,publishable:false};
 }

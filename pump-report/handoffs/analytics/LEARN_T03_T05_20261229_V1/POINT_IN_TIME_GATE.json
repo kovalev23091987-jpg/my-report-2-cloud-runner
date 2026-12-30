@@ -1,0 +1,73 @@
+{
+  "schema": "LEARN_T03_T05_POINT_IN_TIME_GATE_V1",
+  "status": "BLOCKED_FOR_REAL_TRAINING_AND_T05_SCORING",
+  "scope": "offline diagnostic only; no fit, update, prediction, activation, or publication",
+  "inputs": {
+    "learning_spec": {
+      "path": "outputs/pump-audit-20261221/learning-v1/spec.md",
+      "sha256": "9e7df64113ad4a1a06d92cda1d193716c0119da7ab6ebb872f474785a6b06052"
+    },
+    "accepted_analytics_handoff": {
+      "path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/HANDOFF.json",
+      "prior_sha256": "94491b0b1c788c326254164c8420544d435c30d2497a817f5db940bfa5dd1125"
+    },
+    "frozen_replay": {
+      "path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/FROZEN_REPLAY.json",
+      "sha256": "f7f2a3a90639f43caff7d5d3a375248fb89ef59798d875091dbfe69ce8169742"
+    },
+    "source_reconciliation": {
+      "path": "pump-report/handoffs/sources/T02_DIRECT_LEVELS_RECONCILIATION_20261229_V1/HANDOFF.json",
+      "sha256": "2d346a5e235c279557e984800073d83452a58987db65cdf0a2763767b6e47ec1"
+    }
+  },
+  "archive_facts": {
+    "signals": 9,
+    "common_minute_matches": 2743,
+    "records_without_proven_feature_first_available": 9,
+    "records_with_proven_decision_first_seen": 0,
+    "oi_states": {
+      "UNKNOWN": 9,
+      "VERIFIED_ZERO": 0,
+      "VERIFIED_VALUE": 0
+    },
+    "independent_position_size_or_concentration_labels": 0,
+    "verified_liquidation_labels": 0,
+    "real_future_predictions": 0,
+    "training_or_blind_score_rows": 0,
+    "t05": "INCONCLUSIVE"
+  },
+  "admission_rule": {
+    "unit": "instrument_id + wave_id + cutoff_ms UTC",
+    "features": "75 complete closed UTC minute bars; each source has event/received/expiry clocks and proven first_available_ms <= cutoff_ms; cutoff is the feature window end",
+    "decision": "decision_first_seen must bind schema, first_seen_ms, evidence_ref, original_ref, analysis_key, and analysis_sha256 to the exact row; first_seen_ms <= cutoff_ms",
+    "outcome": "15 complete closed UTC minute bars from cutoff_ms through cutoff_ms + 900000; received and first_available clocks must be <= as_of_ms; mature only after complete target is available",
+    "split": "cutoff_ms < split_ms and label-known time <= split_ms; exact duplicates count once; conflict, overlap, contract switch, future/late, or missing clocks exclude",
+    "classification": "PRICE_RESPONSE only; never position-at-risk, OI change, forced liquidation, liquidation mass, or map label",
+    "missing_or_partial": "UNKNOWN/excluded, not a negative event or zero"
+  },
+  "implementation": {
+    "entrypoint": "auditLearningWindows(rows, { as_of_ms, split_ms })",
+    "new_gate": "decision_first_seen is required and bound to the exact original ref, analysis key, and SHA; post-cutoff and mismatched evidence are excluded",
+    "mature_label": "not emitted if any original/window/feature/target issue exists, including missing/invalid first_available clocks",
+    "synthetic": "ARTIFICIAL price-response controls are counted separately and cannot increment clock_qualified_price_response_windows",
+    "authentication_limit": "evidence_ref and caller fields are shape/binding checks only; external_provenance_authenticated remains false; no real source proof is created by this module",
+    "version": "pump-learning-window-diagnostic-v2-20261230",
+    "observed_count": "clock_qualified_price_response_windows counts only OBSERVED-class rows; ARTIFICIAL controls have a separate count."
+  },
+  "test": {
+    "command": "node --test pump-report/tests/analytics/learning-window-diagnostic.test.mjs",
+    "result": "7/7 PASS",
+    "new_case": "exact cutoff equality, missing/late/mismatched decision first-seen, missing feature first_available, missing target first_available; no label/admission on any failure",
+    "synthetic_control": "separate from observed clock-qualified count"
+  },
+  "next_event": "Capture one new exact original prospectively with authenticated decision-first-seen and per-feature first_available clocks at or before cutoff, then wait for the full, available 15-minute price-response window. This can only evaluate PRICE_RESPONSE; a separately admitted independent OI/liquidation source and complete coverage are still required for those labels.",
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  }
+}

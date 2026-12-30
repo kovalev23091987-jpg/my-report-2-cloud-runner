@@ -1,19 +1,17 @@
 {
-  "schema": "LEARN_T03_T05_AFFECTED_TEST_RESULT_V1",
+  "schema": "LEARN_T03_T05_POINT_IN_TIME_TEST_RESULT_V1",
   "command": "node --test pump-report/tests/analytics/learning-window-diagnostic.test.mjs",
-  "exit_code": 0,
-  "tests": 6,
-  "passed": 6,
-  "failed": 0,
-  "covered": [
-    "future-only perturbation cannot alter the feature fingerprint",
-    "same-key replay deduplication and conflict quarantine",
-    "shared-minute conflict, overlapping targets, and contract switch within an asset-wave",
-    "feature/target fragments, stale source, and future received/available clocks",
-    "NOT_CHECKED vs evidenced zero, with estimates rejected as OI facts",
-    "frozen snapshot minute alignment and preservation of missing first-availability/OI"
+  "result": "7/7 PASS; exit 0",
+  "cases": [
+    "future perturbation leaves feature fingerprint unchanged",
+    "exact replay/conflict quarantine",
+    "shared minutes, overlap, and contract switch",
+    "fragment/stale/future target rejection",
+    "decision first-seen and availability gate",
+    "OI UNKNOWN versus evidenced zero",
+    "frozen signal missing clocks remain non-causal"
   ],
-  "synthetic_fixtures": true,
-  "model_fit_performed": false,
-  "production_io": 0
+  "new_regression": "unbound, post-cutoff, or cross-bound decision first-seen plus missing feature/target first_available produce no label and zero eligible windows; artificial positive controls are kept separate from observed clock-qualified rows",
+  "network_provider_sql_d1_cloudflare_telegram_deploy_trade": 0,
+  "diagnostic_version": "pump-learning-window-diagnostic-v2-20261230"
 }

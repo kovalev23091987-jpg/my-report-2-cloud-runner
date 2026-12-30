@@ -14,7 +14,9 @@ function windowRow({wave='W1',cutoff=C,contract='AAA',evidence='ARTIFICIAL'}={})
   for(let n=0;n<75;n++)featureMinutes.push(bar(cutoff-(75-n)*MINUTE_MS,100+n*0.02));
   const p=featureMinutes.at(-1).close;
   for(let n=0;n<15;n++)targetMinutes.push(bar(cutoff+n*MINUTE_MS,p+(n+1)*2/15));
-  return {original_ref:`ARTIFICIAL_ORIGINAL:${wave}:${cutoff}`,analysis_key:`pump:analysis:${wave}:${cutoff}`,analysis_sha256:'a'.repeat(64),evidence_class:evidence,
+  const originalRef=`ARTIFICIAL_ORIGINAL:${wave}:${cutoff}`,analysisKey=`pump:analysis:${wave}:${cutoff}`,analysisSha='a'.repeat(64);
+  return {original_ref:originalRef,analysis_key:analysisKey,analysis_sha256:analysisSha,evidence_class:evidence,
+    decision_first_seen:{schema:'decision-first-seen-v1',first_seen_ms:cutoff,evidence_ref:`ARTIFICIAL_DECISION_CLOCK:${wave}:${cutoff}`,original_ref:originalRef,analysis_key:analysisKey,analysis_sha256:analysisSha},
     identity:i,wave_id:wave,cutoff_ms:cutoff,
     feature:{event_ts:cutoff,received_ts:cutoff,first_available_ms:cutoff,expires_ts:cutoff+MINUTE_MS,minutes:featureMinutes},
     target:{event_ts:cutoff+15*MINUTE_MS,received_ts:cutoff+16*MINUTE_MS,first_available_ms:cutoff+16*MINUTE_MS+500,expires_ts:cutoff+30*MINUTE_MS,minutes:targetMinutes},
@@ -28,7 +30,9 @@ test('complete future minutes derive only a price-response label; changing futur
   assert.equal(base.label,'CONTINUATION',JSON.stringify(base));assert.equal(base.label_kind,'ARTIFICIAL_PRICE_RESPONSE_NOT_LIQUIDATION');
   const altered=structuredClone(w),last=altered.target.minutes.at(-1);last.close=altered.feature.minutes.at(-1).close-2;last.open=last.close-0.02;last.high=last.close+0.4;last.low=last.close-0.4;
   const after=audit([altered]).windows[0];assert.equal(after.feature_fingerprint,base.feature_fingerprint);assert.equal(after.label,'REVERSAL');
-  assert.equal(before.clock_qualified_price_response_windows,1);assert.equal(audit([w],AS_OF,C+15*MINUTE_MS).clock_qualified_price_response_windows,0);
+  assert.equal(before.clock_qualified_price_response_windows,0);assert.equal(before.synthetic_control_price_response_windows,1);
+  assert.equal(before.windows[0].clock_qualified_price_response,false);assert.equal(before.windows[0].synthetic_control_price_response,true);
+  assert.equal(audit([w],AS_OF,C+15*MINUTE_MS).synthetic_control_price_response_windows,0);
   assert.equal(before.model_fit_performed,false);assert.equal(before.model_update_allowed,false);assert.equal(before.publishable,false);
 });
 
@@ -51,6 +55,24 @@ test('fragments, expired features and future replies cannot yield eligible label
   const stale=windowRow();stale.feature.expires_ts=C;assert.ok(audit([stale]).windows[0].issues.includes('FEATURE_STALE_AT_CUTOFF'));
   const future=windowRow();future.target.received_ts=AS_OF+1;future.target.first_available_ms=AS_OF+2;
   const q=audit([future]);assert.ok(q.windows[0].issues.includes('TARGET_RECEIVED_AFTER_AS_OF'));assert.ok(q.windows[0].issues.includes('TARGET_FIRST_AVAILABLE_AFTER_AS_OF'));assert.equal(q.windows[0].label,null);
+});
+
+test('only an exact bound decision first-seen and proven feature/target availability admit a mature price response',()=>{
+  const accepted=windowRow();assert.equal(audit([accepted]).windows[0].label,'CONTINUATION');
+  const missing=windowRow();delete missing.decision_first_seen;
+  const late=windowRow();late.decision_first_seen.first_seen_ms=C+1;
+  const foreign=windowRow();foreign.decision_first_seen.analysis_sha256='b'.repeat(64);
+  const noFeatureAvailability=windowRow();delete noFeatureAvailability.feature.first_available_ms;
+  const noOutcomeAvailability=windowRow();delete noOutcomeAvailability.target.first_available_ms;
+  const q=audit([missing,late,foreign,noFeatureAvailability,noOutcomeAvailability]);
+  assert.deepEqual(q.windows.map(x=>x.label),[null,null,null,null,null]);
+  assert.ok(q.windows[0].issues.includes('DECISION_FIRST_SEEN_UNPROVEN'));
+  assert.ok(q.windows[1].issues.includes('DECISION_FIRST_SEEN_AFTER_CUTOFF'));
+  assert.ok(q.windows[2].issues.includes('DECISION_FIRST_SEEN_BINDING_MISMATCH'));
+  assert.ok(q.windows[3].issues.includes('FEATURE_FIRST_AVAILABLE_UNPROVEN'));
+  assert.ok(q.windows[4].issues.includes('TARGET_FIRST_AVAILABLE_UNPROVEN'));
+  assert.equal(q.clock_qualified_price_response_windows,0);
+  assert.equal(q.model_fit_performed,false);assert.equal(q.model_update_allowed,false);assert.equal(q.publishable,false);
 });
 
 test('NOT_CHECKED OI is UNKNOWN; only clocked observed zero with unit proof remains verified zero',()=>{

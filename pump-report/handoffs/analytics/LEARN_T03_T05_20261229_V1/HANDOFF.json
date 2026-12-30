@@ -1,23 +1,23 @@
 {
   "schema": "PUMP_REPORT_ANALYTICS_LEARN_T03_T05_HANDOFF_V1",
   "status": "LOCAL_DIAGNOSTIC_ONLY",
-  "created_utc": "2026-12-29T21:36:23Z",
+  "created_utc": "2026-12-30T14:25:03Z",
   "owner": "ANALYTICS",
   "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
-  "base_main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
-  "branch": "leases/report2-anomalies-learning-t03-t05-20261229-1798578629132",
-  "acquire_commit": "27c6de504f1ffa4f29df717f7315b8602ff2ae9d",
+  "base_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "branch": "leases/report2-anomalies-learning-decision-first-seen-20261230-1798640061000",
+  "acquire_commit": "71e55a5fb83e370f064ecf1fb6c00ab7e50b7d69",
   "lease": {
     "path": "checkpoints/OFFLINE_ANOMALY_WORKER_LEASE.json",
-    "sha256": "3d835c372a2a338330c378540412643c903687a9b2ae8a45e283e6a1ce18a2d5",
-    "owner": "CODEX:OFFLINE_ANALYTICS_LEARN_T03_T05_20261229:1798578629132",
-    "acquired_ts": 1798578629132,
-    "expires_ts": 1798581329132,
-    "expected_main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
+    "git_blob_sha1": "3049bcb609983dac18dc260cc28622f76be3192e",
+    "owner": "CODEX:OFFLINE_ANALYTICS_LEARN_DECISION_FIRST_SEEN_20261230:1798640268000",
+    "acquired_ts": 1798640268000,
+    "expires_ts": 1798645668000,
+    "expected_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
     "all4_equal_at_acquire": true,
     "fresh_24_blobs_match_at_acquire": true,
     "fence_active_at_acquire": false,
-    "root_lease_released_at_acquire": true
+    "full_readback_at_acquire": true
   },
   "scope": [
     "pump-report/analytics/learning-window-diagnostic.mjs",
@@ -25,8 +25,10 @@
     "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/**"
   ],
   "files": {
-    "pump-report/analytics/learning-window-diagnostic.mjs": "7ee47b9c96e3225ba24a7a179baa1428b5118265802f09699d411821155fd899",
-    "pump-report/tests/analytics/learning-window-diagnostic.test.mjs": "0c0eec2b9d86683c7e2713e6d8919ea6ff71be85b97518e0e2d0b99ac30a1ffb"
+    "pump-report/analytics/learning-window-diagnostic.mjs": "d44067833155d8c50cca40458f973d8f52d886d9399231d487fad221e4c176cc",
+    "pump-report/tests/analytics/learning-window-diagnostic.test.mjs": "e742b85e90da01536ecb5f550541553c9357cf4ef5d2ce303862f6519887da6a",
+    "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/POINT_IN_TIME_GATE.json": "c6edf0dea969f0337265421a28ba53686596f41e3040e219a51c86baac0cecfd",
+    "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/TEST_RESULT.json": "bd0312129b52d75fe306ab65c3d534dd9a7ed8e5b847de628fcfaa9d30c89a0f"
   },
   "api": {
     "auditLearningWindows": {
@@ -34,9 +36,13 @@
       "row_unit": "instrument_id + wave_id + cutoff_ms UTC",
       "feature": "75 complete closed UTC minute bars ending exactly at cutoff_ms",
       "target": "15 complete closed UTC minute bars beginning at cutoff_ms and ending at cutoff_ms + 900000",
-      "clock_fields": ["event_ts", "received_ts", "first_available_ms", "expires_ts"],
+      "clock_fields": [
+        "feature/target event_ts, received_ts, first_available_ms, expires_ts; decision_first_seen { schema, first_seen_ms, evidence_ref, original_ref, analysis_key, analysis_sha256 }"
+      ],
       "oi": "status/value/unit/evidence_ref/unit_evidence_ref/identity/clocks; NOT_CHECKED, missing, late, estimated, or unqualified remains UNKNOWN",
-      "result": "development PRICE_RESPONSE label only; no liquidation label, model fit, model update, or publication"
+      "result": "Only mature, fully clock-qualified PRICE_RESPONSE rows; artificial controls counted separately; no liquidation label, model fit, model update, or publication.",
+      "decision_first_seen_gate": "Required, exact-row bound, first_seen_ms <= cutoff_ms; field/reference shape is not authenticated source proof.",
+      "version": "pump-learning-window-diagnostic-v2-20261230"
     },
     "auditFrozenSignalBundle": {
       "signature": "auditFrozenSignalBundle(parsed_value_json_records, { as_of_ms })",
@@ -45,9 +51,9 @@
   },
   "test": {
     "path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/TEST_RESULT.json",
-    "sha256": "a16c23527cdb7e1404bec7d3a10d50cad66bece6c859f79b6e42a19e0aee01d0",
+    "sha256": "21d1b23f38d87922a6320cc660c68ef26c3a62233441af0541be36493f0a80bf",
     "command": "node --test pump-report/tests/analytics/learning-window-diagnostic.test.mjs",
-    "result": "6/6 PASS"
+    "result": "7/7 PASS"
   },
   "frozen_replay": {
     "path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/FROZEN_REPLAY.json",
@@ -59,15 +65,17 @@
     "state": "PROSPECTIVE_DIAGNOSTIC_FROZEN_NOT_EVALUATED",
     "frozen_at_utc": "2026-12-29T21:36:23Z",
     "comparison_unit": "unique instrument_id + wave_id; window key adds cutoff_ms",
-    "include": "only new exact originals with point-in-time feature clocks and a complete later 15-minute target; retain UNKNOWN and skipped rows in coverage",
-    "exclude": "prior 2026-12-19/20 development rows, all existing SHADOW_REGISTER keys, duplicate/conflicting or overlapping target windows, missing/late/future provenance",
+    "include": "only new exact originals with decision_first_seen bound to the exact original/analysis key/SHA and first_seen_ms <= cutoff_ms; all feature sources must have proven first_available_ms <= cutoff_ms; require a complete later 15-minute target and preserve UNKNOWN/skips in coverage",
+    "exclude": "prior 2026-12-19/20 development rows, all existing SHADOW_REGISTER keys, missing/unproved first-seen or first-availability, duplicate/conflicting/overlapping windows, contract switches, and late/future provenance",
     "model_predictions": 0,
     "decision": "INCONCLUSIVE; this package has no real-time prediction cohort to score"
   },
   "limitations": [
-    "No trainer or predictor was added because the frozen archive has no proven first_available clocks, no qualified OI pairs, no independent mass labels, and no precommitted real future predictions.",
+    "The saved archive has no accepted decision_first_seen proof and no proven first_available_ms for its price features; no saved row is admissible for training or T05 scoring.",
+    "Synthetic positive controls are explicitly separated from observed clock-qualified rows and cannot contribute to observed counts.",
     "PRICE_RESPONSE is only a close-price movement class. It is not a position-at-risk, liquidation event, liquidation size, or future map label.",
     "Caller-supplied evidence fields and digest shape are not native provenance authentication; external_provenance_authenticated remains false.",
+    "OI is UNKNOWN for all 9 saved signals; there are 0 independent mass/liquidation labels. No trainer/predictor or production integration was added.",
     "The module is not integrated into a Worker, queue, SHADOW_REGISTER, profile, or publication path."
   ],
   "cost": {
@@ -79,5 +87,12 @@
     "deploy": 0,
     "trade": 0
   },
-  "release_receipt_path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/OWN_RELEASE_FULL.json"
+  "release_receipt_path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/OWN_RELEASE_FULL.json",
+  "point_in_time_gate": {
+    "path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/POINT_IN_TIME_GATE.json",
+    "sha256": "d9783403011eda9bde61b3ded99513043f9ae315894920356078f869d20907e6",
+    "result": "BLOCKED_FOR_REAL_TRAINING_AND_T05_SCORING; archive has 0 proven decision-first-seen clocks, 9/9 missing feature first_available, 0 OI pairs and 0 independent liquidation labels"
+  },
+  "next_event": "Capture one new exact original prospectively with authenticated decision-first-seen and per-feature first_available clocks at or before cutoff, then wait for the full, available 15-minute PRICE_RESPONSE window. This does not create an OI or liquidation label.",
+  "learning_status": "BLOCKED_NO_INDEPENDENT_LABELS"
 }
