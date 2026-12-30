@@ -1,0 +1,53 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_ACQUIRE_FULL_V1",
+  "owner": "CODEX:ANA_ABSOLUTE_ZONE_STRENGTH:1798624634000",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "branch": "leases/report2-anomalies-absolute-zone-rank-20261230-1798624509000",
+  "expected_main": "711438829faee2c594a3b1b23649793510c8ed5a",
+  "acquired_ts": 1798624634000,
+  "expires_ts": 1798627334000,
+  "scope": "Offline analytics-only correction: rank already qualified absolute large/very-large liquidation zones by descending reported magnitude with deterministic tie-break before applying existing side, clock, instrument, P0 edge >=10%, spacing >=10%, and max-four gates. Relative intensity and unknown/non-large absolute magnitude stay unqualified. No threshold, budget, source, map text, publication, profile, runtime, or main changes.",
+  "allowed_paths": [
+    "pump-report/analytics/zones.mjs",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs",
+    "pump-report/handoffs/analytics/ABSOLUTE_ZONE_STRENGTH_20261230_V1/**"
+  ],
+  "fresh_authority": {
+    "source_main": "711438829faee2c594a3b1b23649793510c8ed5a",
+    "exact_main_ref_readback": true,
+    "guard_git_blobs": {
+      "pump-report/AGENTS.md": "b40651e68f6e8e4827cf8664ed129a8222380dcc",
+      "checkpoints/CURRENT_PROJECT_STATUS.json": "323824c6b624a48c8a90dedd4c8053fa805304b3",
+      "checkpoints/OWNER_REVIEW_RESUME_POINT_20261010.json": "415ff96a78e978aa6e0bf01173fc5923a0110042",
+      "checkpoints/ACTIVE_WORKING_WINDOW_20261012.json": "d01559b212f302be54206010de6476336fb7ffe3",
+      "checkpoints/CLOUD_PHASE_STATE_20261004.json": "464024f1527e6efde4a6429c582f02ef0e7fc782",
+      "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "145361baca8e8952c902583d02320b803491aff1",
+      "audit-fixes/source-optimization-20260930/execution-lock.json": "b7cfec4353c9cde30c1f836a5330d433203f9421",
+      "REPORT2_CURRENT_GENERATION.json": "e935be4ed1f4caa177af3ebee0cf55e4fc71856c"
+    },
+    "four_current_control_docs_all_read_at_same_main": [
+      "checkpoints/CURRENT_PROJECT_STATUS.json",
+      "checkpoints/OWNER_REVIEW_RESUME_POINT_20261010.json",
+      "checkpoints/ACTIVE_WORKING_WINDOW_20261012.json",
+      "checkpoints/CLOUD_PHASE_STATE_20261004.json"
+    ],
+    "generation_latest_only": true,
+    "legacy_fence_active": false,
+    "active_root_lease": {
+      "owner": "CODEX:PUMP_ROOT_BINGX_SIGNED_HEADER_20261230:1798623574606",
+      "expires_ts": 1798625374606,
+      "expected_main": "711438829faee2c594a3b1b23649793510c8ed5a",
+      "scope": "ROOT broker auth-header contract only; paths do not overlap ANA files"
+    },
+    "main_not_modified": true
+  },
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "d1_sql": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  }
+}
