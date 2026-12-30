@@ -1,0 +1,47 @@
+{
+  "schema": "ANA_BMT_EMPTY_MAP_COPY_HANDOFF_V1",
+  "scope_owner": "CODEX:ANALYTICS:BMT_EMPTY_MAP_COPY_20261230:1798618820334",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "scope_branch": "leases/report2-analytics-bmt-empty-map-copy-20261230-1798618820000",
+  "scope_base_main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
+  "target_candidate": {
+    "branch": "leases/report2-anomalies-bmt-empty-map-20261230-1798615808000",
+    "commit": "1849a1205f89b59e133dcab9137e4a811c130960",
+    "source_test_sha256_before": "fa083ae7792d5350d71b54b5ebd91882eba51593dcfba5549889907f5ecf9728"
+  },
+  "change": {
+    "files": [
+      "pump-report/tests/analytics/trade-quote-notional.test.mjs"
+    ],
+    "diff": "TEST_FIX.diff",
+    "sha256": "c476d772651ea33f9ce6597cfe0e2f3b3206e44662d1db389080611bab38a3e3",
+    "final_test_file_sha256": "ad62eda8e32b48e8585e00e82d2a7ea346e50b774484f2812c38a38114600ee2",
+    "details": [
+      "The no-map expectation in T04 was already corrected in the target candidate to reject all map/empty/partial coverage copy; this patch preserves it.",
+      "save() creates the requested test-output/trade-quote-notional directory recursively before writing T01–T04 output files.",
+      "T04's old sameCore helper compared current v8 analytics against a v4 frozen baseline and failed on rules_version; T04 now compares a.plan/reference_price/ready with a same-run clone lacking trades, and confirms trade evidence remains in findings while absent from user copy. No runtime logic changed."
+    ]
+  },
+  "test": {
+    "command": "node --test pump-report/tests/analytics/trade-quote-notional.test.mjs",
+    "result": "PASS",
+    "tests": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "git_diff_check": "PASS",
+    "result_file": "TEST_RESULT.log",
+    "result_sha256": "e58ab7f28335d2388b1c747ddc3a2627f8b56d91ea23b08bbb1b99b81424cb7d",
+    "execution_root": "/private/tmp/ana-bmt-empty-map-copy-20261230",
+    "all_fixtures_artificial": true,
+    "provider_market_sql_d1_cloudflare_telegram_deploy_io": 0
+  },
+  "limits": [
+    "Test-only patch intended for the ROOT candidate commit above, not main.",
+    "No runtime, source, archived handoff, or policy files changed.",
+    "Only the requested one-file focused test group was run; this is not a production acceptance."
+  ],
+  "main_changed": false,
+  "production_changed": false,
+  "release_readback_pending": true
+}
