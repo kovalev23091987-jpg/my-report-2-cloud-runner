@@ -1,0 +1,28 @@
+{
+  "schema": "ANA_E08_E11_BASELINE_V1",
+  "status": "SAME_FAILURES_ON_PARENT_AND_CURRENT_ROOT_MAIN",
+  "parent": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "current_root": "58d5a1fb7b11237d723882fcdee3a931f2c99dea",
+  "lease": "OWN_ACQUIRE_FULL.json#99e456da4f22420a04c0fc4a2982517991f30b0e",
+  "test": "pump-report/tests/analytics/runtime-acceptance.test.mjs",
+  "test_blob_both": "576215706d217f68ebae218d7ed221127e9314ea",
+  "command": "node --test --test-name-pattern='E08 stale evening|E11 SENT manual/auto' pump-report/tests/analytics/runtime-acceptance.test.mjs",
+  "results": {
+    "parent": "0/2 pass. E08 fails summary.cohorts SENT assertion at line 92; E11 throws TypeError reading origin of null at line 113.",
+    "current": "0/2 pass. Same two failures at same assertions/lines."
+  },
+  "evidence": {
+    "outcome_journal_blob_both": "0906825108540bd522bb4c1b2cb8f58e717ab1c6",
+    "analytics_index_blob_both": "6116d246b9a85ba79ddb668c75873d0ec6834b77",
+    "runner_parent": "0d79f6e577a95fdc527022dbeccc66828877c7a5",
+    "runner_current": "d585b7ab5b17862d1e3876eabebd3eb6065f0af8",
+    "root_delta": "Only relocates optional getLiquidations after successful publication preflight; summary/outcome modules are byte-identical across the two commits."
+  },
+  "diagnosis": [
+    "E08 summary failure predates ROOT change. Test already checks sends/card/original; minimal test-only correction is remove the redundant summary cohort assertion or initialize the summary index/catch-up explicitly if summary behavior is the subject.",
+    "E11 predates ROOT change and fails before map assertions: weak:[1] scales down the candle path and the manual analysis is not ready (INDEPENDENT_PULLBACK_PLAN_NOT_JUSTIFIED), so no original exists. Minimal fixture correction: ready-but-not-auto lowGrowth without OHLC scaling, then attach real preparePumpPublication and assert fresh core before one map call."
+  ],
+  "focused_map_proof": "Prior scoped ANA focused test on identical ROOT runtime bytes passed 2/2 (E08 publish:false, E11 successful manual preflight); see MAP_PREFLIGHT_RUNTIME_ACCEPTANCE_20261230_V1/HANDOFF.json blob 3cfa5a2170257c06ff4f6acb44c85a0ec5c50e79.",
+  "changes": "No test or runtime source edited in this baseline task; only handoff.",
+  "io": "local tests only; provider/market/SQL/D1/CF/TG/deploy/trading=0"
+}
