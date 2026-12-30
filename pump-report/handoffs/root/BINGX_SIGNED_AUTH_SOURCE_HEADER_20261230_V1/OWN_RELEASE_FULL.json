@@ -1,0 +1,41 @@
+{
+  "schema": "PUMP_REPORT_ROOT_OFFLINE_BOUNDED_RELEASE_FULL_V1",
+  "at": "2026-12-30T09:55:38.205Z",
+  "owner": "CODEX:PUMP_ROOT_BINGX_SIGNED_HEADER_20261230:1798623574606",
+  "thread_id": "01a1de6e-a0bb-7b00-a3b5-55f45034a10b",
+  "branch": "leases/report2-root-bingx-signed-header-20261230-1798623574606",
+  "source_commit": "b6ddc7e401bccd47ce8c3bab7cf256055695f975",
+  "expected_main": "711438829faee2c594a3b1b23649793510c8ed5a",
+  "remote_main_at_code_release": "b6ddc7e401bccd47ce8c3bab7cf256055695f975",
+  "remote_own_lease_ref_at_code_release": "b6ddc7e401bccd47ce8c3bab7cf256055695f975",
+  "exact_bytes_match": true,
+  "actual_ref_match": true,
+  "acquire_commit": "0437be95",
+  "acquired_ts": 1798623574606,
+  "released_ts": 1798624538205,
+  "expires_ts": 1798625374606,
+  "timely_release": true,
+  "FULL_before_expiry": true,
+  "all4": "PASS",
+  "fresh_named_guard_git_blobs": "24/24",
+  "scope": "Offline correction of the signed BingX broker auth-header contract to require documented X-BX-APIKEY plus exact X-SOURCE-KEY: BX-AI-SKILL; no route, budget, admission, Worker or publication change.",
+  "changed_file_sha256": {
+    "pump-report/runtime/budget.mjs": "5a0e9a8c2ba98665ca424b4d446493f0afaf04dc3e913659491346b2886e4d75",
+    "pump-report/tests/runtime/bingx-signed-request-identity.test.mjs": "83f209852727c6d5b042b55399cb2066090582db652627ca5d634aef03d76a70",
+    "pump-report/handoffs/root/BINGX_SIGNED_AUTH_SOURCE_HEADER_20261230_V1/TEST_RESULT.json": "eed273d62fe9f8f062ce5a0a8d5e2297ec8c79aa2d4f5d1cdec2d6f1607322d0",
+    "pump-report/handoffs/root/BINGX_SIGNED_AUTH_SOURCE_HEADER_20261230_V1/README_RU.md": "0da7035d35b0489fe5daf2b5cc9c122aef694155d2f5a8f32c56ddea1441c989",
+    "pump-report/handoffs/root/BINGX_SIGNED_AUTH_SOURCE_HEADER_20261230_V1/HANDOFF.json": "0e3c0d6493590491da3656079ecf5e2512a736f7ff3a391fc14edd5880aa4f9e"
+  },
+  "focused_test_group": "node --test pump-report/tests/runtime/bingx-signed-request-identity.test.mjs: 8/8 PASS; synthetic offline mock only; git diff --check PASS.",
+  "external_io": {
+    "provider_http_or_ws": 0,
+    "market_http_or_ws": 0,
+    "sql_or_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "administrative_finalization_only": true,
+  "note": "The broker header check is now on main. The source adapter remains unconnected; provider route policy, budgets, credentials, rights, actual source coverage and publication are unresolved."
+}
