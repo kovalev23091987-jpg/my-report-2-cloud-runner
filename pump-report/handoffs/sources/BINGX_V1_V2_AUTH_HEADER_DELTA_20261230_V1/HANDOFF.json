@@ -1,0 +1,142 @@
+{
+  "schema": "BINGX_V1_V2_LEVELS_DOCS_AUTH_HEADER_DELTA_20261230_V1",
+  "status": "SOURCE_PATCH_PREPARED_OFFLINE; ROOT_BROKER_AND_PROVIDER_ADMISSION_BLOCK_PRODUCTION",
+  "evidence_class": "DOCUMENTARY_AND_SYNTHETIC_OFFLINE_ONLY",
+  "scope": "Primary-document comparison of BingX v1/v2 liquidation routes plus one SOURCE-owned required-header correction and one focused mock. No BingX data/API calls, credentials, account, terms acceptance, payment, Worker/runtime/provider-policy/budget changes, D1, Telegram, deployment or new generic-provider review.",
+  "authority": {
+    "base_main": "711438829faee2c594a3b1b23649793510c8ed5a",
+    "branch": "leases/report2-sources-bingx-v1-v2-docs-delta-20261230-1798623213000",
+    "own_lease": {
+      "owner": "CODEX:SOURCE_BINGX_V1_V2_AUTH_DOC_REVIEW_20261230",
+      "acquired_ts": 1798623213000,
+      "expires_ts": 1798625913000,
+      "path": "pump-report/handoffs/sources/BINGX_V1_V2_AUTH_HEADER_DELTA_20261230_V1/OWN_LEASE.json"
+    },
+    "current_authority_blob_shas": {
+      "pump-report/AGENTS.md": "b40651e68f6e8e4827cf8664ed129a8222380dcc",
+      "checkpoints/CURRENT_PROJECT_STATUS.json": "6ce14b6c41fa2d462db3f8cc87f3fc281a9cd580",
+      "checkpoints/CLOUD_PHASE_STATE_20261004.json": "a03c8374e6c17da3aa0e393eb1f652222759d4e2",
+      "checkpoints/ACTIVE_WORKING_WINDOW_20261012.json": "d01559b212f302be54206010de6476336fb7ffe3",
+      "audit-fixes/source-optimization-20260930/execution-lock.json": "b7cfec4353c9cde30c1f836a5330d433203f9421",
+      "REPORT2_CURRENT_GENERATION.json": "e935be4ed1f4caa177af3ebee0cf55e4fc71856c",
+      "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "02488f0f7fad48092fd3bbb238ef93a25766450a"
+    }
+  },
+  "official_sources": [
+    {
+      "title": "BingX API AI Skills — Swap account API reference, current main",
+      "url": "https://github.com/BingX-API/api-ai-skills/blob/d229a152b2cddb603298419674784ffda42ececf/skills/swap-account/api-reference.md",
+      "git_blob_sha1": "d229a152b2cddb603298419674784ffda42ececf",
+      "checked_utc": "2026-12-30",
+      "sections": "§9 chartSymbols; §13 liquidation levels; §14 liquidation statistics"
+    },
+    {
+      "title": "BingX API AI Skills — authentication reference, current main",
+      "url": "https://github.com/BingX-API/api-ai-skills/blob/main/skills/references/authentication.md",
+      "git_blob_sha1": "87b783c5fe239abe095b6f7b37464d5c156521e0",
+      "checked_utc": "2026-12-30",
+      "sections": "§Overview and §Mandatory Client Code; signed endpoint headers"
+    },
+    {
+      "title": "BingX Liquidation Map and Trading Data launch announcement",
+      "url": "https://bingxservice.zendesk.com/hc/en-001/articles/18417651640079-BingX-Launches-Liquidation-Map-and-Trading-Data-with-Full-Support-on-App-Web-and-API",
+      "published_or_updated": "2026-11-30",
+      "checked_utc": "2026-12-30"
+    },
+    {
+      "title": "BingX Customer Agreement",
+      "url": "https://bingx.com/en/support/articles/360033286474/",
+      "sections": "§6.1 and §6.2"
+    }
+  ],
+  "findings": {
+    "v1": {
+      "chart_support_route": {
+        "path": "GET /openApi/swap/v1/quote/chartSymbols",
+        "auth": "HMAC-SHA256; API Key permission Read",
+        "documented_rate": "2 requests/second per UID",
+        "query": "symbol optional; omit/empty for all supported pairs",
+        "response": "array of symbol + chartSupport flags, including liquidationLevels and liquidationStatistics; unknown/unsupported symbol returns []",
+        "limit": "This is the documented V1 chart-support list. No fetched rows exist in this review, so current support for any project small symbol is UNKNOWN."
+      },
+      "liquidation_levels": {
+        "path": "GET /openApi/swap/v1/liquidation/levels",
+        "auth": "HMAC-SHA256; API Key permission Read",
+        "documented_rate": "2 requests/second per UID",
+        "request": "exact symbol required",
+        "fields": "symbol, updateTime (ms), refreshSeconds (suggested seconds), currentPrice (decimal string), intensityUnit=modelIntensity, price-sorted points {price,currentIntensity,cumulativeLong,cumulativeShort}",
+        "semantics": "model intensity, not raw USD liquidation volume; currentPrice is the source reference value and does not by itself establish the report's P0 contract",
+        "schema_limit": "No absolute size/volume unit or max level-distance/range is specified in this reference.",
+        "call_cost": "The current adapter makes one direct levels dispatch per unique exact candidate; it does not call chartSymbols first. The docs describe chartSymbols for support discovery but do not state a mandatory preflight for levels."
+      },
+      "liquidation_statistics": {
+        "path": "GET /openApi/swap/v1/liquidation/statistics",
+        "auth": "HMAC-SHA256; API Key permission Read",
+        "documented_rate": "2 requests/second per UID",
+        "intervals": "1h, 4h, 12h, 1d, 1w, 1M, 3M, 1y",
+        "fields": "symbol, interval, updateTime, refreshSeconds, startTime, endTime, optional pointInterval, overview[{interval,longLiquidation,shortLiquidation,totalLiquidation}], chronological points[{time,longLiquidation,shortLiquidation,price}]",
+        "limit": "Historical aggregate statistics are documented for requested interval views. The schema does not define the numeric unit of liquidation fields, exact retention, max point count or per-event size/trigger; `1y` is an interval option, not a separately stated retention guarantee.",
+        "role": "May describe historical aggregate activity, but cannot calibrate modelIntensity or prove an individual forced-liquidation event/price/size from the documented fields."
+      }
+    },
+    "v2": {
+      "endpoints": [
+        "GET /openApi/swap/v2/quote/liquidationMap",
+        "GET /openApi/swap/v2/quote/liquidationHeatmap",
+        "GET /openApi/swap/v2/quote/liquidationStats",
+        "GET /openApi/swap/v2/quote/marketOpenInterest",
+        "GET /openApi/swap/v2/quote/topTraderLongShortRatio"
+      ],
+      "official_launch_note": "signature verification required; announced rate 1 request/second; only latest snapshot, no historical queries; perpetual futures only; coverage described as gradual across mainstream pairs.",
+      "semantics": "Map/heatmap are estimated potential liquidation volumes based on positions/leverage. The note describes liquidationStats as occurred long/short amounts over time windows, but only latest snapshot is returned.",
+      "schema_gap": "The launch announcement does not provide exact JSON fields, amount units, point limits, or a V2 support-list route; do not reuse V1 `modelIntensity`, V1 chartSymbols flags, V1 units or V1 history schema as V2 proof."
+    },
+    "auth_and_rights": {
+      "signed_header": "The official authentication reference states authenticated endpoints need X-BX-APIKEY, X-SOURCE-KEY: BX-AI-SKILL, HMAC signature and timestamp. Since V1 levels is explicitly Read-authenticated, this source header applies under that reference.",
+      "free_or_fee": "No reviewed official source states the V1/V2 analytics endpoints are permanently free or gives a price. Read permission and a rate limit do not prove current key access, no-fee entitlement or remaining quota.",
+      "project_credentials": "No project key/access check was made; availability and IP allowlist compatibility are UNKNOWN.",
+      "telegram_rights": "Customer Agreement §6.1 describes personal/internal use; §6.2 requires prior written consent for commercial data uses and restricts derivative works, transmission/publication/exploitation. No project-specific written permission for transformed Telegram output was found; publication rights remain UNRESOLVED. This is a document-status report, not a legal conclusion."
+    },
+    "archive_delta": {
+      "duplicate_scope": "Prior model-level and provider reviews remain in F606/F576/F622/F701; this pass did not repeat candidate searches. New delta is exact V1/V2 separation plus authenticated source-header requirement and broker mismatch.",
+      "existing_adapter": "Current main already has sources/bingx-liquidation-levels.mjs. Its earlier accepted version was a direct V1 signed levels request, strict exact instrument identity, preserves source updateTime/refreshSeconds/currentPrice/points, returns modelIntensity and absolute amount null, publishable=false.",
+      "current_main_wiring": "sources/index.mjs does not instantiate the adapter; provider-policy does not admit /openApi/swap/v1/liquidation/levels or /quote/chartSymbols. Runtime signed route allowlist includes the paths, but that is not provider admission.",
+      "current_broker_blocker": "runtime/budget.mjs signedBingxReadIdentity currently requires exactly one header, X-BX-APIKEY. With the documented second X-SOURCE-KEY header, it throws SIGNED_BINGX_API_KEY_HEADER_REQUIRED before dispatch. Root owns that broker; unchanged here.",
+      "support_and_qualification": "No authentic response/support row, small-symbol support check, API key, independent size calibration or liquidation label is present in reviewed evidence. Do not mark supported/unsupported or large based on the synthetic test."
+    },
+    "cost_and_status": {
+      "exchange_rate_ceilings_are_not_project_remaining": "V1 levels and chartSymbols each document 2/s per UID; V2 announcement says 1/s. These are endpoint throttle limits, not the project's remaining quota.",
+      "per_candidate_estimate": "If separately admitted, the current direct V1 levels adapter requests one HTTP per unique exact candidate; a chartSymbols call would be additional only if ROOT deliberately adds a support preflight. No HTTP was made.",
+      "large_zone_claim": "Neither present adapter output nor these docs prove an absolute >=100000 USD/USDT zone. V1 `modelIntensity` must remain relative/unqualified; V2 exact quantity schema remains undocumented here."
+    }
+  },
+  "source_owned_delta": {
+    "source_path": "pump-report/sources/bingx-liquidation-levels.mjs",
+    "previous_main_blob_sha1": "5a45eae210c7347112951494a7c9d31564fb1f30",
+    "new_branch_blob_sha1": "3c3652c00be1e18bf1a9ac744ec2af36f8fdfded",
+    "new_sha256": "d4b3c0bd955a75b0ccd6886534b3b51ad79c8c2d30361bf82434b267966e22e9",
+    "diff": "Adds X-SOURCE-KEY: BX-AI-SKILL beside X-BX-APIKEY in the signed request builder; signing query and response semantics unchanged.",
+    "test_path": "pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+    "test_sha256": "175150f072c78231d673819f2cd667c075938d5a2b6bc2f01c749f24e5b4f597",
+    "test": "node --test --test-name-pattern='direct exact-symbol request' tests/sources/bingx-liquidation-levels.test.mjs; 1 pass, 0 fail; exact branch bytes copied to isolated /tmp; mock only; zero network."
+  },
+  "minimum_root_gate": {
+    "broker": "Allow exactly X-BX-APIKEY plus constant X-SOURCE-KEY: BX-AI-SKILL for this signed BingX read path while retaining strict host/path/query, no secret logging and no cache key leakage. Current validator rejects the pair before dispatch.",
+    "admission": "Separate fresh provider/whole admission for exact V1 levels route, and explicit source wiring if desired. Neither test nor provider route-table capability constitutes admission.",
+    "later_evidence": "Only after owner-approved access and all gates: obtain exact-symbol support or a fail-closed one-call levels reply, keep modelIntensity relative; rights and any independent absolute-size/calibration evidence remain separate gates."
+  },
+  "provider_search": "No generic candidates were added in this delta. Previous accepted source matrix already covers the named and recent model routes; no non-duplicate candidate was needed to identify the current primary-document and signed-broker blockers. This does not claim that no other provider exists.",
+  "references": {
+    "pump-report/handoffs/sources/T02_DIRECT_LEVELS_RECONCILIATION_20261229_V1/HANDOFF.json": "c5f4d72ed9f6c861a28db2195d6456fc267d6f9b",
+    "pump-report/handoffs/sources/F606_RESEARCH_DEDUP_INDEX_V1.json": "7a2703c633585e48255f03dc23cf4831a2a570ac1127599b797f998b4f648236",
+    "pump-report/handoffs/sources/F576_BOUNDED_PUBLISHED_DATA_DEDUP_V1.json": "809ad1d39217d64b73f43240d9f7675f5c17c1972f3667b30b53633ad0afcc00",
+    "pump-report/handoffs/sources/F622_SELECTED_FREE_ROUTES_V1.json": "52cc52b0aa6704904479e8bf7e459ada383c1b7ae14647a45c679aad7b0343b0",
+    "pump-report/handoffs/sources/F701_0XARCHIVE_COINFUTY_DOCS_DELTA_20261228_V1/HANDOFF.json": "ac823c0cf0ec409c476a20c82a2c5b83948235b9cf296323c4f73e806ee8154e",
+    "main/sources/bingx-liquidation-levels.mjs": "51f7011c8b0dc05b34fbee2c27827d5e4702bdc0",
+    "main/runtime/budget.mjs": "62295620ae8606fe34ddd437580fc92c95ee6335",
+    "main/runtime/provider-policy.mjs": "7270572633e57245c4b18ece98b7750172b919e2",
+    "main/sources/index.mjs": "46321e517136d72619d0f502e9eeaf6d04934949",
+    "main/runtime/production-policy.mjs": "5d3cbfb40b4519b6c73bcbabee17e2f0e04a18d9"
+  },
+  "release": "See sibling OWN_RELEASE_FULL.json."
+}
