@@ -5,32 +5,33 @@ import {createFact,emptyMap} from '../../contracts/index.mjs';
 import {analyzePump,evaluateOutcome} from '../../analytics/index.mjs';
 import {createPumpRunner} from '../../runtime/runner.mjs';
 import {createDelivery} from '../../runtime/delivery.mjs';
+import {preparePumpPublication} from '../../runtime/worker.mjs';
 import {MemoryStore} from '../../runtime/store.mjs';
 import {createUnifiedBudget} from '../../runtime/budget.mjs';
 import {START_PROFILE} from '../../profile/start-v1.mjs';
 
 const DAY=Date.parse('2026-10-25T09:00:00Z'); // Entirely artificial; 12:00 Moscow.
-function harness({count=1,start=DAY,weak=[],map=[],unknown=false,dayGrowth=25}={}){
+function harness({count=1,start=DAY,weak=[],lowGrowth=[],map=[],unknown=false,dayGrowth=25}={}){
   let now=start;const store=new MemoryStore(),calls=[],sends=[],models=new Map();
   const instruments=Array.from({length:count},(_,i)=>({...template,instrument_id:'ARTIFICIAL:E:I'+i,asset_id:'ARTIFICIAL:E:A'+i,native_symbol:'COIN'+i+'-USDT',base:'COIN'+i}));
   function reset(at=now){for(const [i,instrument] of instruments.entries()){
     const scale=weak.includes(i)?0.4:1,raw=fixture(),price=v=>100+(v-100)*scale;
     const rows=raw.facts.candles.value.map(r=>({...r,open_ts:r.open_ts+at-T,close_ts:r.close_ts+at-T,open:price(r.open),high:price(r.high),low:price(r.low),close:price(r.close)}));
-    models.set(instrument.instrument_id,{rows,price:rows.at(-1).close,dayGrowth:weak.includes(i)?5:dayGrowth});}}
+    models.set(instrument.instrument_id,{rows,price:rows.at(-1).close,dayGrowth:lowGrowth.includes(i)||weak.includes(i)?5:dayGrowth});}}
   reset();
   const fact=(ins,kind,value,unit,event_ts=now)=>createFact({fact_id:'ARTIFICIAL:E:'+ins.instrument_id+':'+kind+':'+now,instrument_id:ins.instrument_id,kind,value,unit,event_ts,received_ts:now,
     expires_ts:now+(kind==='orderbook'?15000:kind==='price'||kind==='ticker_24h'?30000:90000),source:'ARTIFICIAL_E_FIXTURE',primary_provider:'ARTIFICIAL_E_FIXTURE',venue:'BINGX',status:'USABLE',origin:'OBSERVED',evidence_ref:'ARTIFICIAL_NOT_NATIVE'});
   const sources={
     async getCatalog(){calls.push({kind:'catalog',at:now});return {instruments,unqualified:[],coverage:{status:'COMPLETE',evidence:'ARTIFICIAL'}};},
     async getOverview({instruments:requested}){calls.push({kind:'overview',at:now});return {coverage:{status:'COMPLETE'},observations:requested.map(ins=>{const m=models.get(ins.instrument_id);return {instrument:ins,reported_change_pct:m.dayGrowth,facts:{price:fact(ins,'price',m.price,'USDT_PER_BASE'),ticker_24h:fact(ins,'ticker_24h',{open:m.price/(1+m.dayGrowth/100),last:m.price},'USDT_ROLLING_24H')}};})};},
-    async getCore({instrument:ins}){calls.push({kind:'core',instrument:ins.instrument_id,at:now});const m=models.get(ins.instrument_id);return {facts:{price:fact(ins,'price',m.price,'USDT_PER_BASE'),
+    async getCore({instrument:ins,force_refresh=false}){const m=models.get(ins.instrument_id);if(force_refresh)m.price+=0.1;calls.push({kind:'core',instrument:ins.instrument_id,force_refresh,price:m.price,at:now});return {facts:{price:fact(ins,'price',m.price,'USDT_PER_BASE'),
       candles:fact(ins,'candles',structuredClone(m.rows),'OHLC_USDT_VOLUME_BASE',m.rows.at(-1).close_ts),orderbook:fact(ins,'orderbook',{asks:[[m.price+0.1,1000],[m.price+0.2,1000]],bids:[[m.price-0.1,1000],[m.price-0.2,1000]]},'USDT_PRICE_BASE_QUANTITY')},coverage:{status:'COMPLETE',facts:{}}};},
     async getOptional(){calls.push({kind:'optional',at:now});return {facts:{}};},
-    async getLiquidations({instrument:ins}){calls.push({kind:'map',at:now});const i=instruments.indexOf(ins);return map.includes(i)?{status:'PARTIAL',zones:[zone('ARTIFICIAL_E_MAP',125,126,{asset_id:ins.asset_id,event_ts:now,received_ts:now,expires_ts:now+120000})],coverage:{scope:'ARTIFICIAL'}}:emptyMap('NOT_CHECKED_BUDGET','ARTIFICIAL_MAP_BUDGET_EXHAUSTED');},
+    async getLiquidations({instrument:ins,reference_price}){calls.push({kind:'map',instrument:ins.instrument_id,reference_price,at:now});const i=instruments.findIndex(candidate=>candidate.instrument_id===ins.instrument_id);return map.includes(i)?{status:'PARTIAL',zones:[zone('ARTIFICIAL_E_MAP',125,126,{asset_id:ins.asset_id,venue:'BINGX',market_id:ins.native_symbol,price_comparability:null,basis_type:'EXTERNAL_MODEL',model_id:'ARTIFICIAL_E_MODEL',model_version:'1',price_currency:'USDT',magnitude_value:100000,magnitude_unit:'USDT',event_ts:now,received_ts:now,expires_ts:now+120000})],coverage:{scope:'ARTIFICIAL'}}:emptyMap('NOT_CHECKED_BUDGET','ARTIFICIAL_MAP_BUDGET_EXHAUSTED');},
     async getOutcomeHistory(){calls.push({kind:'outcome_history',at:now});return {facts:{candles:{value:[]}}};}
   };
   const budget=createUnifiedBudget({store,run_id:'ARTIFICIAL_E_BUDGET',mode:'AUTO',clock:()=>now,policies:{},protected_reserves:{http_by_provider:{},delivery_http:0,outcomes_http:0},admission:null});
-  const delivery=createDelivery({store,recipient:'ARTIFICIAL_E_CHAT',clock:()=>now,revalidate:async card=>({valid:Boolean(await store.get(card.analysis.source_input_key))}),send:async payload=>{
+  const delivery=createDelivery({store,recipient:'ARTIFICIAL_E_CHAT',clock:()=>now,prepare:context=>preparePumpPublication({...context,sources,clock:()=>now}),revalidate:async card=>({valid:Boolean(await store.get(card.analysis.source_input_key))}),send:async payload=>{
     sends.push({...payload,at:now});if(unknown)throw Error('ARTIFICIAL_ACK_LOST');return {ok:true,status:200,body:{ok:true,result:{message_id:100+sends.length,chat:{id:'ARTIFICIAL_E_CHAT'}}}};}});
   const runner=createPumpRunner({store,sources,analyzePump,evaluateOutcome,budget,delivery,clock:()=>now});
   function advance(minutes,price=112){const previous=now;now+=minutes*MINUTE;for(const model of models.values()){
@@ -91,6 +92,10 @@ test('E08 stale evening card is not sent at night and morning analysis recalcula
   assert.equal(b.ready,true);assert.equal(b.analysis_ts,morning);assert.notEqual(b.wave_id,a.wave_id);assert.notEqual(result.checked[0].delivery.card_id,old.card_id);assert.equal(f.sends.length,1);assert.equal((await f.store.get('pump:card:'+old.card_id)).state,'STALE');
   const signal=await f.store.get(signalKey(b));assert.equal(signal.origin.t0,morning);assert.equal(signal.origin.reference_price,b.reference_price);assert.ok((await f.runner.getSummary()).cohorts.some(c=>c.mode==='AUTO'&&c.publication==='SENT'));
 });
+test('E08 publish:false returns the core candidate without a liquidation-map call',async()=>{
+  const f=harness(),result=await f.runner.checkInstrument(f.instruments[0],{run_id:'E08_PUBLISH_FALSE',mode:'AUTO',publish:false});
+  assert.equal(result.analysis.ready,true);assert.equal(f.calls.filter(c=>c.kind==='map').length,0);
+});
 test('E09 REQUIREMENT possible-send UNKNOWN must register the immutable original for separate outcome tracking',async()=>{
   const f=harness({unknown:true}),r=await f.runner.execute({mode:'AUTO',run_id:'E09'}),a=r.checked[0].analysis,signal=await f.store.get(signalKey(a));
   assert.ok(signal,'ROOT_DEFECT_1: UNKNOWN card has no original signal; possible-send waves must not disappear from statistics');assert.equal(signal.t0,a.analysis_ts);assert.equal(signal.reference_price,a.reference_price);assert.ok((await f.store.get('pump:outcomes-pending')).includes(signalKey(a)));
@@ -106,8 +111,16 @@ test('E10 REQUIREMENT a terminal never-sent wave must register first READY as a 
   assert.equal(summary.independent_waves,1);assert.deepEqual(summary.publication_counts,{sent:0,unsent:1,unknown:0});assert.equal(summary.cohorts[0].map_mode,'NO_MAP');assert.equal(signal.publication.state,'UNSENT');
   assert.equal(journal.frozen_anchor.selection.kind,'FIRST_READY');assert.equal(journal.frozen_anchor.origin.t0,a.analysis_ts);assert.equal(journal.frozen_anchor.origin.reference_price,a.reference_price);assert.equal(journal.frozen_anchor.immutable,true);
 });
+test('E11 successful manual preflight requests one map after the forced fresh price/book',async()=>{
+  const f=harness({lowGrowth:[0],map:[0]}),result=await f.runner.execute({mode:'MANUAL',symbol:'COIN0',request_id:'E11_PREFLIGHT',run_id:'E11_PREFLIGHT'}),manual=result.manual[0].result;
+  const instrument=f.instruments[0].instrument_id,forced=f.calls.find(c=>c.kind==='core'&&c.instrument===instrument&&c.force_refresh),mapCall=f.calls.find(c=>c.kind==='map'&&c.instrument===instrument);
+  assert.equal(manual.delivery.state,'SENT');assert.equal(manual.analysis.liquidations.map_mode,'WITH_MAP');
+  assert.ok(forced,'manual publication must force-refresh core price/book');assert.ok(mapCall,'successful preflight must reach the optional map');
+  assert.ok(f.calls.indexOf(forced)<f.calls.indexOf(mapCall));assert.equal(f.calls.filter(c=>c.kind==='map'&&c.instrument===instrument).length,1);
+  assert.equal(mapCall.reference_price,forced.price);
+});
 test('E11 SENT manual/auto and partial-map/no-map originals retain distinct modes and map states',async()=>{
-  const f=harness({count:2,weak:[1],map:[1]}),auto=await f.runner.execute({mode:'AUTO',run_id:'E11_AUTO'});assert.equal(auto.checked.length,1);
+  const f=harness({count:2,lowGrowth:[1],map:[1]}),auto=await f.runner.execute({mode:'AUTO',run_id:'E11_AUTO'});assert.equal(auto.checked.length,1);
   const manual=await f.runner.execute({mode:'MANUAL',symbol:'COIN1',request_id:'E11_MANUAL',run_id:'E11_MANUAL'});
   const a=await f.store.get(signalKey(auto.checked[0].analysis)),m=await f.store.get(signalKey(manual.manual_result.analysis));
   assert.equal(a.origin.mode,'AUTO');assert.equal(a.origin.map_mode,'NO_MAP');assert.equal(m.origin.mode,'MANUAL');assert.equal(m.origin.map_mode,'PARTIAL_MAP');
