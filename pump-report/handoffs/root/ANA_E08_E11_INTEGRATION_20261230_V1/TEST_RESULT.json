@@ -1,0 +1,25 @@
+{
+  "schema": "ROOT_ANA_E08_E11_TEST_RESULT_V1",
+  "analytics_existing_result": "2/2 PASS",
+  "command": "node --test --test-name-pattern='E08 stale evening|E11 SENT manual/auto' pump-report/tests/analytics/runtime-acceptance.test.mjs",
+  "test_blob": "c2bd3ea7a9808c42c3c78b74c8881167480d2210",
+  "test_sha256": "bfa260ec76fa3ba13515beb85dea2ac123600350cbc7e08e717a5ccd5b294ecc",
+  "patch_sha256": "046a4b48492958b3e17118c22377dc9a9656f10e9183e8ece3a316f98ec8edc8",
+  "runtime_blobs": {
+    "pump-report/runtime/runner.mjs": "d585b7ab5b17862d1e3876eabebd3eb6065f0af8",
+    "pump-report/runtime/delivery.mjs": "b3cc2579d3fb395eff56a9a7cf65beb218781a78",
+    "pump-report/runtime/worker.mjs": "ef460a5fa676807efaf82df915d3d2e21cc2071d"
+  },
+  "verification_basis": "Exact ANALYTICS handoff plus live GitHub blob readback at root main base 58d5a1fb7b11237d723882fcdee3a931f2c99dea.",
+  "root_rerun": false,
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "production_deployed": false
+}

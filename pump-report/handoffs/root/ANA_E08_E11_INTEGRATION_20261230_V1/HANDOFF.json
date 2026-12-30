@@ -1,0 +1,49 @@
+{
+  "schema": "ROOT_ANA_E08_E11_INTEGRATION_V1",
+  "status": "TEST_ONLY_INTEGRATED_NO_PRODUCTION_DEPLOY",
+  "main_base": "58d5a1fb7b11237d723882fcdee3a931f2c99dea",
+  "root_acquire_commit": "3729a5da1a151be32867f145ca2c23ddfd7e81a8",
+  "analytics_source": {
+    "branch": "leases/report2-ana-e08-e11-harness-fix-20261230-1798669800000",
+    "head": "8899ab1e0f32b900bfed8e8b0af578245ef48ca6",
+    "handoff_path": "pump-report/handoffs/analytics/E08_E11_HARNESS_FIX_20261230_V1/HANDOFF.json",
+    "handoff_blob": "8888519716d0d50a1e0216a62da0a2cbcd9175d2",
+    "release_blob": "d0a45de1161aa0d2f20bcb6138af5c3faf4d2f22"
+  },
+  "integrated": {
+    "path": "pump-report/tests/analytics/runtime-acceptance.test.mjs",
+    "blob": "c2bd3ea7a9808c42c3c78b74c8881167480d2210",
+    "sha256": "bfa260ec76fa3ba13515beb85dea2ac123600350cbc7e08e717a5ccd5b294ecc",
+    "patch_sha256": "046a4b48492958b3e17118c22377dc9a9656f10e9183e8ece3a316f98ec8edc8"
+  },
+  "verified_runtime_blobs": {
+    "pump-report/runtime/runner.mjs": "d585b7ab5b17862d1e3876eabebd3eb6065f0af8",
+    "pump-report/runtime/delivery.mjs": "b3cc2579d3fb395eff56a9a7cf65beb218781a78",
+    "pump-report/runtime/worker.mjs": "ef460a5fa676807efaf82df915d3d2e21cc2071d"
+  },
+  "focused_test": {
+    "command": "node --test --test-name-pattern='E08 stale evening|E11 SENT manual/auto' pump-report/tests/analytics/runtime-acceptance.test.mjs",
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "executed_by": "ANALYTICS on exact main base 58d5 and exact verified runtime bytes above",
+    "new_test_run_by_root": false
+  },
+  "changes": [
+    "E08 keeps publication, stale-card, original and receipt assertions; removes only a duplicate stale summary.cohorts assertion shown to fail on parent and current main.",
+    "E11 uses a ready manual candidate and the real preparePumpPublication; it checks one map call only after forced fresh price/book with refreshed P0.",
+    "No runtime, source, budget, admission, card-policy, or provider code changed in this integration."
+  ],
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "production_deployed": false,
+  "live_liquidation_map_confirmed": false,
+  "limitation": "This test integration strengthens offline regression coverage only. It does not provide a qualified source or prove a real delivered liquidation map."
+}
