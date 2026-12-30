@@ -1,12 +1,12 @@
 {
   "schema": "REPORT2_OFFLINE_SOURCE_WORKER_LEASE_V1",
-  "owner": "CODEX:SOURCE_BYBIT_ALL_LIQUIDATION_DOCS_ENDPOINT_20261230:1798619620347",
-  "acquired_ts": 1798619620347,
-  "expires_ts": 1798620520347,
-  "internal_finish_deadline_ts": 1798620340347,
+  "owner": "CODEX:SOURCE_FREE_FUTURE_LIQ_MAP_REVIEW_20261230:1798620364639",
+  "acquired_ts": 1798620364639,
+  "expires_ts": 1798622164639,
+  "internal_finish_deadline_ts": 1798621864639,
   "expected_main": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
-  "released": true,
-  "status": "RELEASED",
+  "released": false,
+  "status": "OWNED",
   "lease_ref": "refs/heads/leases/report2-sources",
   "root_lease_status": "RELEASED",
   "all24_FULL": true,
@@ -63,25 +63,7 @@
     "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json": "35217ee322920fe7d134bf4b1b6e049beeea4ef53897b41bc333f48d7231276b",
     "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "9c4d91e32c9ffe75aeac4e027d283d7010566881b3308a23f39ec36552ccaa2b"
   },
-  "scope": "SOURCE-only amendment to the same Bybit documentary handoff: add the exact documented public WebSocket endpoint URLs. Modify only pump-report/handoffs/sources/BYBIT_ALL_LIQUIDATION_DOCS_REVIEW_20261230_V1/HANDOFF.json. No provider/data calls, credentials, tests, policy/runtime changes, or main mutation.",
+  "scope": "SOURCE-only documentary comparison of retained future-liquidation-map candidates. Write one compact handoff only under pump-report/handoffs/sources/**. No provider/API/data calls, credentials, accounts, subscriptions, tests, code/runtime/registry/policy changes, main mutation, or payment.",
   "release": null,
-  "full_readback": true,
-  "released_ts": 1798619845035,
-  "release_main_observed": "4d791a83f63c08ce5d5e903bf3b3390f25d04f1a",
-  "release_reason": "BYBIT_ALL_LIQUIDATION_DOCUMENTARY_HANDOFF_COMPLETE_WITH_ENDPOINTS",
-  "remote_source_branch": "refs/heads/work/report2-source-bybit-all-liquidation-docs-20261230-1798619386413",
-  "remote_source_commit": "67f326da5b9b6f359a908618d3b634e1136f744c",
-  "artifact_sha256": {
-    "pump-report/handoffs/sources/BYBIT_ALL_LIQUIDATION_DOCS_REVIEW_20261230_V1/HANDOFF.json": "657001766cc55063af1cff5f4057608c2d6b55e1c3984bbd20b607c24c24f1df"
-  },
-  "verification": {
-    "provider_calls": 0,
-    "websocket_connections": 0,
-    "account_or_key": 0,
-    "tests": 0,
-    "production_claims": false,
-    "artifact_full_readback": true,
-    "sha256_verified": true,
-    "main_mutation": false
-  }
+  "full_readback": false
 }
