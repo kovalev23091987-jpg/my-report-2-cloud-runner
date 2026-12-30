@@ -1,0 +1,34 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OWN_RELEASE_FULL_V1",
+  "owner": "CODEX:ANA_MAP_PREFLIGHT_RUNTIME_ACCEPTANCE:1798668000000",
+  "lease_path": "pump-report/handoffs/analytics/MAP_PREFLIGHT_RUNTIME_ACCEPTANCE_20261230_V1/OWN_ACQUIRE_FULL.json",
+  "lease_blob": "d98ce3573fe2eccc9434f403edf46233787576b5",
+  "expected_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "branch": "leases/report2-ana-map-preflight-acceptance-20261230-1798668000000",
+  "head_before_release": "d62e68524a7a73a95a77e857f50ca1ebde78f3a9",
+  "handoff_path": "pump-report/handoffs/analytics/MAP_PREFLIGHT_RUNTIME_ACCEPTANCE_20261230_V1/HANDOFF.json",
+  "handoff_blob": "3cfa5a2170257c06ff4f6acb44c85a0ec5c50e79",
+  "test_path": "pump-report/tests/analytics/runtime-acceptance.test.mjs",
+  "test_blob": "061f32b0d68997cd6289a47d555963a6dd0c2356",
+  "test_sha256": "acf4ba720fb1c85a235c89289669c10cba2e2531bd25dbb60e04f807df4c3eb0",
+  "test_command": "node --test --test-name-pattern='E08 publish:false|E11 successful manual preflight' pump-report/tests/analytics/runtime-acceptance.test.mjs",
+  "test_result": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0
+  },
+  "released_ts": "2026-12-30T22:04:00Z",
+  "scope_closed": true,
+  "runtime_changed": false,
+  "external_io": {
+    "market": 0,
+    "provider": 0,
+    "network_data": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  },
+  "release_readback_required": true
+}
