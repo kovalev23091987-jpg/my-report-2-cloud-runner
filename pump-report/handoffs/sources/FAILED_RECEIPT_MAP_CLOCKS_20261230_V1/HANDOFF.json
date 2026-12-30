@@ -1,0 +1,77 @@
+{
+  "schema": "SOURCE_FAILED_RECEIPT_MAP_CLOCKS_HANDOFF_V1",
+  "status": "SOURCE_PATCH_AND_FOCUSED_OFFLINE_TEST_PASS",
+  "evidence_class": "DEVELOPMENT_ONLY",
+  "reviewed_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "lease": {
+    "owner": "CODEX:SOURCE_FAILED_RECEIPT_MAP_CLOCKS_20261230:1798642008947",
+    "lease_ref": "refs/heads/leases/report2-sources",
+    "acquisition_commit": "32264cb01610153d29b7f54e1899e61843baa0cc",
+    "expected_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+    "expires_ts": 1798643808947
+  },
+  "changes": [
+    {
+      "path": "pump-report/sources/index.mjs",
+      "sha256": "efd15358b07b1d69a06d97d6200d1bdeae251d670e59db2c5a31ba938b5eca6c",
+      "lines": "129-138",
+      "result": "failed facts include the exact broker receipt in fact_id when present, matching the successful fact ID identity shape; no-receipt failures retain the prior deterministic reason-based ID and null evidence_ref."
+    },
+    {
+      "path": "pump-report/sources/liquidations.mjs",
+      "sha256": "a195564baa9dfa852f0de60ceec496de67778a50531ba63730ab6af4d8e32320",
+      "lines": "10-29",
+      "result": "Swole ABSENT and STALE responses carry source event_ts from payload.as_of (or null), broker received_ts, computed expires_ts only when source time and valid model_map TTL exist, and receipt evidence_ref at the result and coverage levels. Future source clocks fail closed; no receipt/clock fallback is invented."
+    },
+    {
+      "path": "pump-report/tests/sources/failed-receipt-and-swole-map-provenance.test.mjs",
+      "sha256": "bd9a0796321b106f25aa9cbe5832d76bd603730d279fdb0ecc9192632d2fcfe7",
+      "lines": "1-75",
+      "result": "focused synthetic-only offline group covers two different failed receipts, deterministic missing-receipt behavior, Swole ABSENT with/without source time, STALE, and future-clock refusal."
+    }
+  ],
+  "existing_hyperliquid_orderly_review": [
+    {
+      "path": "pump-report/sources/hyperliquid-observed-positions.mjs",
+      "sha256": "e6315d844a183fecdc78bda293a248b19796d8ebd4a88a10b1ce3448dacf8c58",
+      "lines": "49-64,93-117,139-163",
+      "result": "successful account response uses payload.time as event_ts and original broker received_ts/receipt; missing source time stays null and blocks usability. No receipt-to-event fallback. No source change."
+    },
+    {
+      "path": "pump-report/tests/sources/hyperliquid-observed-positions.test.mjs",
+      "sha256": "86b63d08ed551d51943827aa0d7ef7e526272199b519f9bd1df3d6cc8af9e059",
+      "lines": "44-59,87-92",
+      "result": "existing assertions retain native event/receipt clocks and stale/no-clock outcomes."
+    },
+    {
+      "path": "pump-report/sources/orderly-observed-positions.mjs",
+      "sha256": "f1561182bda5cc6303305da97bba760f0ba456560ac82f741fe09ae2fe60bde7",
+      "lines": "56-85,89-136,151-165",
+      "result": "payload.ts remains source_response_ts; event_ts and generation_event_ts remain null; response received_ts and evidence_ref are retained separately; missing fields are not backfilled."
+    },
+    {
+      "path": "pump-report/tests/sources/orderly-aggregate-connected.test.mjs",
+      "sha256": "cc3676dd2bdd75202ba1c5685644b4d1d3aed66d2c389698dccaa6c5600118fd",
+      "lines": "76-89,111-118",
+      "result": "existing assertions require event_ts/generation_event_ts/expires_ts null where unsupported and keep source response/receipt clocks separate."
+    }
+  ],
+  "verification": {
+    "command": "node --test pump-report/tests/sources/failed-receipt-and-swole-map-provenance.test.mjs",
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "diff_check": "PASS",
+    "provider_http": 0,
+    "market_http": 0,
+    "sql_d1": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "main_mutation": false
+  },
+  "limits": [
+    "Synthetic fixtures validate code behavior only, not provider support, production admission or map contents.",
+    "Failed facts still use the existing local absent() received_ts; this patch only changes receipt-backed fact identity and does not reinterpret error.received_ts as source event time.",
+    "ROOT runtime/worker/sidecar and production routing or permissions are untouched."
+  ]
+}
