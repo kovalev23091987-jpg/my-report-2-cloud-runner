@@ -78,8 +78,8 @@ function exactRows(body, symbol) {
   return parsed.error ? parsed : {...parsed, matches: parsed.rows.filter(row => row.symbol === symbol)};
 }
 
-const httpFailureCode = status => status === 403 ? 'BINGX_HTTP_PERMISSION_DENIED'
-  : status === 429 ? 'BINGX_HTTP_RATE_LIMITED' : 'BINGX_HTTP_NON_200';
+const httpFailureCode = status => status === 403 ? 'BINGX_HTTP_403_FORBIDDEN'
+  : status === 429 ? 'BINGX_HTTP_429_RATE_LIMITED' : 'BINGX_HTTP_NON_200';
 
 function receipt(response) {
   if (!object(response)) return null;
