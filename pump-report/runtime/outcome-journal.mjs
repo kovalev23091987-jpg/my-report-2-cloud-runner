@@ -4,6 +4,8 @@ import {textHash} from './delivery.mjs';
 import {recordPurpose,productionRecord} from '../contracts/run-purpose.mjs';
 import {createSummaryRecordIndex} from './summary-index.mjs';
 import {createWorkIndex} from './work-index.mjs';
+import {createOutcomeEvidenceStore} from './outcome-evidence-store.mjs';
+import {summaryRecordClockProofKey} from './saved-statistics-audit.mjs';
 
 const waveKey=a=>'pump:journal:'+a.instrument.instrument_id+':'+a.wave_id;
 const signalKey=a=>'pump:signal:'+a.instrument.instrument_id+':'+a.wave_id;
@@ -16,8 +18,10 @@ export function createOutcomeWorkIndex({store}){
     return ['HIT','MISS'].includes(outcome?.status)&&evidence?.origin?.signal_id===signal.signal_id&&equal(evidence.origin,signal.origin)&&equal(evidence.outcome,outcome);
   }});
 }
-export function createOutcomeJournal({store,profile,clock=Date.now,evidence_class='UNCLASSIFIED',retained_features=null,continuation_bounds=null}){
+export function createOutcomeJournal({store,profile,clock=Date.now,evidence_class='UNCLASSIFIED',retained_features=null,continuation_bounds=null,research_evidence_enabled=false}){
   if(typeof store.atomicPair!=='function')throw Error('ATOMIC_WAVE_AND_SUMMARY_STORE_REQUIRED');
+  if(typeof research_evidence_enabled!=='boolean')throw Error('RESEARCH_EVIDENCE_FLAG_INVALID');
+  const researchEvidence=research_evidence_enabled?createOutcomeEvidenceStore({store}):null;
   // The old all-purpose aggregate stays intact as historical evidence. This
   // derived production view replays the same append-only index in bounded pages.
   const sourceIndex=createSummaryRecordIndex({store});
@@ -107,8 +111,50 @@ export function createOutcomeJournal({store,profile,clock=Date.now,evidence_clas
     if(!signal?.origin)return;
     if(!(await sourceIndex.initialize()).ready)throw Error('SUMMARY_INDEX_MIGRATING');
     const payload={origin:signal.origin,publication:signal.publication,outcome:outcome??null},hash=await textHash(JSON.stringify(payload)),key='pump:summary-record:'+hash;
-    await store.atomic(key,current=>({state:current??{record_id:key,recorded_ts:clock(),...payload},result:true}));
+    let persistedRecord,clockProof=null;
+    if(researchEvidence){
+      const writtenAt=clock(),clockKey=summaryRecordClockProofKey(key);
+      const committed=await store.atomicPair([key,clockKey],([current,proof])=>{
+        const state=current??{record_id:key,recorded_ts:writtenAt,...payload};
+        if(state.record_id!==key||JSON.stringify({origin:state.origin,publication:state.publication,outcome:state.outcome??null})!==JSON.stringify(payload))
+          throw Error('SUMMARY_RECORD_ID_CONFLICT');
+        if(proof){
+          const expectedKeys=(proof.state==='PENDING'?['schema','record_id','recorded_ts','payload_sha256','state']:
+            ['schema','record_id','recorded_ts','payload_sha256','state','available_by_ts','basis']).sort().join('|');
+          if(Object.keys(proof).sort().join('|')!==expectedKeys||proof.schema!=='PUMP_SUMMARY_RECORD_CLOCK_PROOF_V1'||proof.record_id!==key||
+            proof.recorded_ts!==state.recorded_ts||proof.payload_sha256!==hash||!['PENDING','COMPLETE'].includes(proof.state)||
+            proof.state==='COMPLETE'&&(proof.basis!=='POST_COMMIT_CLOCK_SAMPLE'||!Number.isSafeInteger(proof.available_by_ts)||proof.available_by_ts<state.recorded_ts))
+            throw Error('SUMMARY_RECORD_CLOCK_PROOF_CONFLICT');
+        }
+        if(!current&&proof)throw Error('SUMMARY_RECORD_CLOCK_PROOF_ORPHANED');
+        const nextProof=current?proof:{schema:'PUMP_SUMMARY_RECORD_CLOCK_PROOF_V1',record_id:key,recorded_ts:state.recorded_ts,
+          payload_sha256:hash,state:'PENDING'};
+        return {states:[state,nextProof],result:{record:state,clock_proof:nextProof}};
+      });
+      persistedRecord=committed.record;clockProof=committed.clock_proof;
+      if(clockProof?.state==='PENDING')clockProof=await store.atomic(clockKey,current=>{
+        if(!current||current.schema!=='PUMP_SUMMARY_RECORD_CLOCK_PROOF_V1'||current.record_id!==key||
+          current.recorded_ts!==persistedRecord.recorded_ts||current.payload_sha256!==hash)
+          throw Error('SUMMARY_RECORD_CLOCK_PROOF_CONFLICT');
+        if(current.state==='COMPLETE'){
+          if(current.basis!=='POST_COMMIT_CLOCK_SAMPLE'||!Number.isSafeInteger(current.available_by_ts)||current.available_by_ts<current.recorded_ts)
+            throw Error('SUMMARY_RECORD_CLOCK_PROOF_CONFLICT');
+          return {state:current,result:current};
+        }
+        if(current.state!=='PENDING')throw Error('SUMMARY_RECORD_CLOCK_PROOF_CONFLICT');
+        const complete={...current,state:'COMPLETE',available_by_ts:clock(),basis:'POST_COMMIT_CLOCK_SAMPLE'};
+        return {state:complete,result:complete};
+      });
+    }else{
+      persistedRecord=await store.atomic(key,current=>{
+        const state=current??{record_id:key,recorded_ts:clock(),...payload};
+        return {state,result:state};
+      });
+    }
     await sourceIndex.append(key);
+    // The opt-in diagnostic store receives the exact object committed by this
+    // journal call. It does not reread or copy a saved raw snapshot.
+    if(researchEvidence)await researchEvidence.observeJournalRecord(persistedRecord,{as_of_ts:clock(),clock_proof:clockProof});
     if(defer_heavy)return key;
     if(retained_features){const projected=await retained_features.record(signal,await store.get(key));if(projected?.status!=='SAVED'){const code=projected?.status==='DEFERRED_NATIVE_PROJECTION'?'DEFERRED_NATIVE_PROJECTION':'RETAINED_PROJECTION_NOT_SAVED';throw Object.assign(Error(code),{code,projection:projected});}}
     await catchUp({max_records:continuation_bounds?.fold_records??4,maturity_limit:0});
@@ -144,5 +190,22 @@ export function createOutcomeJournal({store,profile,clock=Date.now,evidence_clas
     result.status_text_ru=result.status==='CURRENT'?'Независимых волн: '+result.independent_waves+'. Зрелых: '+result.mature_waves+'; HIT '+m.hit+', MISS '+m.miss+', UNKNOWN '+m.unknown+'. Ещё не завершены: '+result.pending_waves+'. Процент успешности и вероятность пока не оценены.':'Сводка обновляется; текущие счётчики неполны. Процент успешности и вероятность пока не оценены.';
     await store.set('pump:summary-latest',result);return result;
   }
-  return {remember,publication,sync,syncTerminal,record,summary,catchUp};
+  const captureResearchEvidenceBatch=(record_ids,options)=>{
+    if(!researchEvidence)throw Error('RESEARCH_EVIDENCE_NOT_ENABLED');
+    return researchEvidence.observeBatch(record_ids,options);
+  };
+  const prepareResearchVersion=(options)=>{
+    if(!researchEvidence)throw Error('RESEARCH_EVIDENCE_NOT_ENABLED');
+    return researchEvidence.prepareNextVersion(options);
+  };
+  const commitResearchVersion=version=>{
+    if(!researchEvidence)throw Error('RESEARCH_EVIDENCE_NOT_ENABLED');
+    return researchEvidence.commitNextVersion(version);
+  };
+  const rollbackResearchVersion=options=>{
+    if(!researchEvidence)throw Error('RESEARCH_EVIDENCE_NOT_ENABLED');
+    return researchEvidence.rollbackTo(options);
+  };
+  return {remember,publication,sync,syncTerminal,record,summary,catchUp,captureResearchEvidenceBatch,prepareResearchVersion,
+    commitResearchVersion,rollbackResearchVersion,readResearchVersionHead:()=>researchEvidence?.readHead()??null};
 }

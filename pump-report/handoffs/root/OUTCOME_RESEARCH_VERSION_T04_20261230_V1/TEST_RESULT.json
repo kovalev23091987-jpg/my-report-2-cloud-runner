@@ -1,0 +1,46 @@
+{
+  "schema": "PUMP_T04_OUTCOME_EVIDENCE_TEST_RESULT_V1",
+  "status": "PASS_LOCAL_ONLY",
+  "node": "v24.21.0",
+  "command": "node --test pump-report/tests/runtime/outcome-evidence-store.test.mjs pump-report/tests/runtime/outcome-journal.test.mjs pump-report/tests/runtime/saved-statistics-audit-connected.test.mjs",
+  "tests": 15,
+  "passed": 15,
+  "failed": 0,
+  "duration_ms": 283.269083,
+  "additional_checks": {
+    "node_check_outcome_evidence_store": "PASS",
+    "node_check_outcome_journal": "PASS",
+    "node_check_saved_statistics_audit": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "covered": [
+    "two append-only evidence batches and exact replay",
+    "same-signal conflict quarantine",
+    "as-of cutoff for record availability and maturity",
+    "interruption before active-head CAS and deterministic resume",
+    "one accepted head and immutable version replay",
+    "safe rollback to an ancestor while retaining history",
+    "default-off journal integration",
+    "tampered candidate rejection",
+    "524288-byte per-record and 2000000-byte batch caps with explicit resume cursor",
+    "existing bounded saved-statistics audit cases"
+  ],
+  "synthetic_fixture_only": true,
+  "real_production_outcomes_added": 0,
+  "real_oi_labels_added": 0,
+  "real_liquidation_labels_added": 0,
+  "model_fit_performed": false,
+  "model_update_allowed": false,
+  "publishable": false,
+  "resource_scope": {
+    "store": "MemoryStore local simulator",
+    "market_http_or_ws": 0,
+    "sql_or_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0,
+    "native_usage_delta": null,
+    "native_d1_cost_proven": false
+  }
+}

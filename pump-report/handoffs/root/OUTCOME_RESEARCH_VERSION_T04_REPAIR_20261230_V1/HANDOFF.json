@@ -1,0 +1,56 @@
+{
+  "schema": "PUMP_T04_OUTCOME_EVIDENCE_HANDOFF_V1",
+  "status": "LOCAL_TESTED_STATIC_REVIEW_PASS_RELEASE_PENDING",
+  "owner": "CODEX:PUMP_ROOT_OUTCOME_RESEARCH_VERSION_T04_REPAIR_20261230:1798637323029",
+  "thread_id": "01a1de6e-a0bb-7b00-a3b5-55f45034a10b",
+  "branch": "leases/report2-root-outcome-research-version-20261230-1798637269054",
+  "worktree": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/report2-bingx-migration-20261024/.worktrees/root-bingx-copy-learning-1798620292483",
+  "expected_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "scope": "Offline T-04 only. Default-off append-only research outcome capture and bounded immutable versions. No model fit or liquidation labels from price response. No Worker wiring, source-policy, budget, publication, trade, or deployment changes.",
+  "changed_files_sha256": {
+    "pump-report/runtime/outcome-evidence-store.mjs": "3645fd9a6015094971de5df62620e526df4cd152dd85dcf90d3652396e05d1e1",
+    "pump-report/runtime/outcome-journal.mjs": "d6c2287db098cef1830d0f0468e8c2e4dea02f9f5e5b556714b9c42b6774987d",
+    "pump-report/runtime/saved-statistics-audit.mjs": "7ad1abd4e67434dd6a89952a69e7afa8f2ec9ff6db62fddc85ed957e248a7283",
+    "pump-report/tests/runtime/outcome-evidence-store.test.mjs": "31b9c51c052b82bdb0d216167a7f21766ed96bec03f1a595f95d93af9e1e6fb9",
+    "pump-report/tests/runtime/outcome-journal.test.mjs": "66b32b5ad7b65c22af910c31a3ce10a5561ca62ec912f34433933c0593264e32",
+    "pump-report/handoffs/root/OUTCOME_RESEARCH_VERSION_T04_REPAIR_20261230_V1/README_RU.md": "5cb2a28d7b2a7819f94ab7e394ca2336ee7eef43e9138a94beb36d826ddb1df8",
+    "pump-report/handoffs/root/OUTCOME_RESEARCH_VERSION_T04_REPAIR_20261230_V1/TEST_RESULT.json": "57ef962045f70a8121c21f7cafc76278a5841ef550115b2076c8fd5e370ed4e0",
+    "pump-report/handoffs/root/OUTCOME_RESEARCH_VERSION_T04_20261230_V1/README_RU.md": "3697ed43040358a52c8dbf753a8bd1dbafa02cc95912455440302d305b1256a4",
+    "pump-report/handoffs/root/OUTCOME_RESEARCH_VERSION_T04_20261230_V1/TEST_RESULT.json": "8e0cd4785b72598d5b78884b1ff4d33c6def483ca124469b6283a0abca98df39"
+  },
+  "focused_tests": {
+    "command": "node --test pump-report/tests/runtime/outcome-evidence-store.test.mjs pump-report/tests/runtime/outcome-journal.test.mjs pump-report/tests/runtime/saved-statistics-audit-connected.test.mjs",
+    "result": "23/23 PASS",
+    "node": "v24.21.0",
+    "checks": "node --check for three runtime files and git diff --check PASS",
+    "test_result_path": "pump-report/handoffs/root/OUTCOME_RESEARCH_VERSION_T04_REPAIR_20261230_V1/TEST_RESULT.json"
+  },
+  "analytics_review": {
+    "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+    "status": "STATIC_REVIEW_PASS",
+    "result": "Exact SHA, post-commit availability upper bound, pending recovery, concurrent replay, legacy exclusion, and SQL byte caps checked.",
+    "residual_limit": "A privileged direct rewrite of both source row and companion proof before capture is not cryptographically authenticated."
+  },
+  "semantics": {
+    "label": "PRICE_PLUS_10_PERCENT_WITHIN_4H only",
+    "price_response_is_liquidation_label": false,
+    "real_oi_labels_added": 0,
+    "real_liquidation_labels_added": 0,
+    "model_fit_performed": false,
+    "model_update_allowed": false,
+    "publishable": false,
+    "first_availability": "post-commit upper bound for newly research-enabled journal records; legacy rows without marker remain excluded; individual feature availability remains unknown"
+  },
+  "resource_scope": {
+    "market_http_or_ws": 0,
+    "sql_or_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0,
+    "native_usage_delta": null,
+    "native_d1_cost_proven": false
+  },
+  "production_status": "NO_WORKER_WIRING_OR_DEPLOYMENT; RESEARCH_FLAG_DEFAULTS_OFF",
+  "next_step": "Finish this bounded branch with FULL release readback, then proceed to the next unresolved training/label and source-availability seam under a new bounded scope."
+}

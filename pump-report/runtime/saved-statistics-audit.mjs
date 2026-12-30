@@ -5,9 +5,15 @@ import {CAPSULE_READER_SET} from '../analytics/capsule-version-reader.mjs';
 import {validTime} from '../contracts/index.mjs';
 
 const PLAN_SCHEMA='PUMP_PRECOMMITTED_COHORT_SPLIT_PLAN_V1',PLAN_PREFIX='pump:cohort-split-plan:v1:';
+const SUMMARY_CLOCK_PREFIX='pump:summary-record-clock:v1:';
 const digest=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 const bytes=value=>new TextEncoder().encode(JSON.stringify(value)).byteLength;
 const fail=code=>{throw Object.assign(Error(code),{code});};
+
+export function summaryRecordClockProofKey(record_id){
+  if(typeof record_id!=='string'||!/^pump:summary-record:[a-f0-9]{64}$/.test(record_id))fail('SUMMARY_RECORD_ID_REQUIRED');
+  return SUMMARY_CLOCK_PREFIX+record_id.slice(-64);
+}
 
 // A prospective operator preparation seam. A caller still needs its own actual
 // native admission; the saved timestamp is the server clock, never user input.
@@ -20,16 +26,36 @@ export async function saveProspectiveAuditPlan({store,split_ts,clock=Date.now}){
   return plan;
 }
 
-export async function readAuditPoint({store,key,max_bytes}){
-  if(typeof key!=='string'||key.length>512||!Number.isSafeInteger(max_bytes)||max_bytes<1||max_bytes>524288)fail('BOUNDED_AUDIT_POINT_REQUIRED');
+export async function readAuditPoint({store,key,max_bytes,max_total_bytes=max_bytes,with_meta=false,with_clock_proof=false}){
+  if(typeof key!=='string'||key.length>512||!Number.isSafeInteger(max_bytes)||max_bytes<1||max_bytes>524288||
+    !Number.isSafeInteger(max_total_bytes)||max_total_bytes<1||max_total_bytes>2000000||typeof with_meta!=='boolean'||typeof with_clock_proof!=='boolean')fail('BOUNDED_AUDIT_POINT_REQUIRED');
   if(typeof store.query==='function'){
-    // Limit the returned JSON in SQL, before parsing or hydrating large originals.
-    const r=await store.query('SELECT length(CAST(value_json AS BLOB)) AS bytes,CASE WHEN length(CAST(value_json AS BLOB))<=?2 THEN value_json ELSE NULL END AS value_json FROM pump_report_state_v1 WHERE state_key=?1 LIMIT 1',[key,max_bytes]);
+    // Both source and companion stay inside the existing byte envelope.
+    const clockKey=with_clock_proof?summaryRecordClockProofKey(key):null;
+    const sql=with_clock_proof
+      ? 'SELECT length(CAST(source.value_json AS BLOB)) AS bytes,COALESCE((SELECT length(CAST(clock.value_json AS BLOB)) FROM pump_report_state_v1 clock WHERE clock.state_key=?4 LIMIT 1),0) AS clock_proof_bytes,CASE WHEN length(CAST(source.value_json AS BLOB))<=?2 AND length(CAST(source.value_json AS BLOB))+COALESCE((SELECT length(CAST(clock.value_json AS BLOB)) FROM pump_report_state_v1 clock WHERE clock.state_key=?4 LIMIT 1),0)<=?2 AND length(CAST(source.value_json AS BLOB))+COALESCE((SELECT length(CAST(clock.value_json AS BLOB)) FROM pump_report_state_v1 clock WHERE clock.state_key=?4 LIMIT 1),0)<=?3 THEN source.value_json ELSE NULL END AS value_json,CASE WHEN COALESCE((SELECT length(CAST(clock.value_json AS BLOB)) FROM pump_report_state_v1 clock WHERE clock.state_key=?4 LIMIT 1),0)<=4096 AND length(CAST(source.value_json AS BLOB))+COALESCE((SELECT length(CAST(clock.value_json AS BLOB)) FROM pump_report_state_v1 clock WHERE clock.state_key=?4 LIMIT 1),0)<=?2 AND length(CAST(source.value_json AS BLOB))+COALESCE((SELECT length(CAST(clock.value_json AS BLOB)) FROM pump_report_state_v1 clock WHERE clock.state_key=?4 LIMIT 1),0)<=?3 THEN (SELECT clock.value_json FROM pump_report_state_v1 clock WHERE clock.state_key=?4 LIMIT 1) ELSE NULL END AS clock_proof_json FROM pump_report_state_v1 source WHERE source.state_key=?1 LIMIT 1'
+      : 'SELECT length(CAST(value_json AS BLOB)) AS bytes,CASE WHEN length(CAST(value_json AS BLOB))<=?2 AND length(CAST(value_json AS BLOB))<=?3 THEN value_json ELSE NULL END AS value_json FROM pump_report_state_v1 WHERE state_key=?1 LIMIT 1';
+    const args=with_clock_proof?[key,max_bytes,max_total_bytes,clockKey]:[key,max_bytes,max_total_bytes];
+    const r=await store.query(sql,args);
     const row=r.results?.[0];if(!row)return null;
-    if(!Number.isSafeInteger(row.bytes)||row.bytes>max_bytes||typeof row.value_json!=='string')fail('AUDIT_POINT_BYTES_EXCEEDED');
-    return JSON.parse(row.value_json);
+    if(!Number.isSafeInteger(row.bytes))fail('AUDIT_POINT_BYTES_UNKNOWN');
+    if(row.bytes>max_bytes)fail('AUDIT_POINT_BYTES_EXCEEDED');
+    const clockProofBytes=with_clock_proof?row.clock_proof_bytes:0;
+    if(with_clock_proof&&(!Number.isSafeInteger(clockProofBytes)||clockProofBytes>4096))fail('AUDIT_POINT_CLOCK_PROOF_BYTES_INVALID');
+    if(with_clock_proof&&row.bytes+clockProofBytes>max_bytes)fail('AUDIT_POINT_BYTES_EXCEEDED');
+    if(row.bytes+clockProofBytes>max_total_bytes)fail('AUDIT_POINT_PAGE_BYTES_EXCEEDED');
+    if(typeof row.value_json!=='string')fail('AUDIT_POINT_READBACK_INVALID');
+    const value=JSON.parse(row.value_json),clock_proof=with_clock_proof&&typeof row.clock_proof_json==='string'?JSON.parse(row.clock_proof_json):null;
+    return with_meta?{value,bytes:row.bytes,clock_proof_bytes:clockProofBytes,clock_proof}:value;
   }
-  const value=await store.get(key);if(bytes(value)>max_bytes)fail('AUDIT_POINT_BYTES_EXCEEDED');return value;
+  const value=await store.get(key);if(value===null)return null;const length=bytes(value);
+  if(length>max_bytes)fail('AUDIT_POINT_BYTES_EXCEEDED');
+  const clock_proof=with_clock_proof?await store.get(summaryRecordClockProofKey(key)):null;
+  const clockProofBytes=clock_proof===null?0:bytes(clock_proof);
+  if(clockProofBytes>4096)fail('AUDIT_POINT_CLOCK_PROOF_BYTES_INVALID');
+  if(with_clock_proof&&length+clockProofBytes>max_bytes)fail('AUDIT_POINT_BYTES_EXCEEDED');
+  if(length+clockProofBytes>max_total_bytes)fail('AUDIT_POINT_PAGE_BYTES_EXCEEDED');
+  return with_meta?{value,bytes:length,clock_proof_bytes:clockProofBytes,clock_proof}:value;
 }
 
 export function createSavedStatisticsAudit({store,clock=Date.now}){
