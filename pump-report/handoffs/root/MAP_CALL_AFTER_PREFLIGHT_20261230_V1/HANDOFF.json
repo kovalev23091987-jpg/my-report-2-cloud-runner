@@ -1,7 +1,7 @@
 {
   "schema": "PUMP_REPORT_ROOT_MAP_CALL_AFTER_PREFLIGHT_HANDOFF_V1",
-  "status": "LOCAL_RUNTIME_FIX_REVIEWED_FOCUSED_PASS_NOT_LIVE",
-  "recorded_utc": "2026-12-30T22:08:22Z",
+  "status": "OFFLINE_FIX_RELEASED_ON_MAIN_NOT_PRODUCTION",
+  "recorded_utc": "2026-12-30T22:14:40Z",
   "main_base": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
   "own_lease": {
     "path": "pump-report/handoffs/root/MAP_CALL_AFTER_PREFLIGHT_20261230_V1/OWN_LEASE.json",
@@ -54,5 +54,15 @@
     "trade": 0,
     "local_offline_tests": 7
   },
-  "next_step": "Release this offline ROOT patch under the still-valid own CAS/FULL, without deploying Worker; then give ANA a new scoped task to baseline and diagnose the two legacy lifecycle assertions, and give SOURCE a new scoped no-send issuer-question draft for Coinpred units, rights, recurring Free access, and exact market mapping."
+  "next_step": "Baseline the two legacy E08/E11 lifecycle summary failures on clean main versus the ROOT overlay; keep all new provider/API calls and production deployment blocked until separately admitted.",
+  "root_release": {
+    "code_candidate_commit": "af01ecf75cc018de9e2b2d50d2c44a796c21b783",
+    "release_commit": "5fcceb96be96a07e5fd1c7b6f5aad949a9ea8fe5",
+    "main_full_readback": "5fcceb96be96a07e5fd1c7b6f5aad949a9ea8fe5",
+    "own_lease_status": "RELEASED",
+    "own_release_full_path": "pump-report/handoffs/root/MAP_CALL_AFTER_PREFLIGHT_20261230_V1/OWN_RELEASE_FULL.json",
+    "all4": "PASS",
+    "fresh_guards": "24/24 exact",
+    "production_deployed": false
+  }
 }
