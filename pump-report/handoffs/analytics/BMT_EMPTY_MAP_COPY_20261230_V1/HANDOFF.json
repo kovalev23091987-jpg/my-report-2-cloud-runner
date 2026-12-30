@@ -38,7 +38,8 @@
     "test_count": 49,
     "passed": 33,
     "failed": 16,
-    "note": "Two test modules initially used the redirected output directory for reading their frozen baseline. Their baseline paths were separated and corrected after the probe. The remaining old comparison/assertion failures were not treated as acceptance or fixed; ROOT instructed not to broaden into legacy baseline repairs. This package uses only the focused 2/2 result."
+    "note": "Two test modules initially used the redirected output directory for reading their frozen baseline. Their baseline paths were separated and corrected after the probe. The remaining old comparison/assertion failures were not treated as acceptance or fixed; ROOT instructed not to broaden into legacy baseline repairs. This package uses only the focused 2/2 result.",
+    "command": "node --test pump-report/tests/analytics/bmt-empty-map-copy.test.mjs pump-report/tests/analytics/concise-user-copy.test.mjs pump-report/tests/analytics/owner-no-market-comparison.test.mjs pump-report/tests/analytics/trade-price-response.test.mjs pump-report/tests/analytics/trade-quote-notional.test.mjs pump-report/tests/analytics/targeted-d.test.mjs"
   },
   "limits": [
     "Local renderer change only; not merged to main or installed in production.",
@@ -65,5 +66,12 @@
     "pump-report/tests/analytics/trade-price-response.test.mjs": "d3619ae27548ab8feb57ecf6459b54a484cf5fd91de685ca9df27012db32a06c",
     "pump-report/tests/analytics/trade-quote-notional.test.mjs": "fa083ae7792d5350d71b54b5ebd91882eba51593dcfba5549889907f5ecf9728",
     "pump-report/tests/analytics/bmt-empty-map-copy.test.mjs": "56c7c97da50d6b8a7c95733c3eed8fde38fc037329c98a9b5217220df760077a"
+  },
+  "implementation_commit": "1849a1205f89b59e133dcab9137e4a811c130960",
+  "implementation_remote_readback": {
+    "ref": "leases/report2-anomalies-bmt-empty-map-20261230-1798615808000",
+    "commit": "1849a1205f89b59e133dcab9137e4a811c130960",
+    "verified": true,
+    "method": "git fetch origin exact ref; SHA-256 compared every changed source/test/handoff byte"
   }
 }
