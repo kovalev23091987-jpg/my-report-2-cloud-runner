@@ -1,0 +1,23 @@
+{
+  "schema": "ANA_OWN_RELEASE_FULL_V1",
+  "owner": "CODEX:ANA_E08_E11_HARNESS_FIX:1798669800000",
+  "expected_main": "58d5a1fb7b11237d723882fcdee3a931f2c99dea",
+  "branch": "leases/report2-ana-e08-e11-harness-fix-20261230-1798669800000",
+  "lease_path": "pump-report/handoffs/analytics/E08_E11_HARNESS_FIX_20261230_V1/OWN_ACQUIRE_FULL.json",
+  "lease_blob": "9e78274c7c706762134659f2128707be20f246bd",
+  "handoff_path": "pump-report/handoffs/analytics/E08_E11_HARNESS_FIX_20261230_V1/HANDOFF.json",
+  "handoff_blob": "8888519716d0d50a1e0216a62da0a2cbcd9175d2",
+  "test_path": "pump-report/tests/analytics/runtime-acceptance.test.mjs",
+  "test_blob": "c2bd3ea7a9808c42c3c78b74c8881167480d2210",
+  "test_sha256": "bfa260ec76fa3ba13515beb85dea2ac123600350cbc7e08e717a5ccd5b294ecc",
+  "patch_sha256": "046a4b48492958b3e17118c22377dc9a9656f10e9183e8ece3a316f98ec8edc8",
+  "command": "node --test --test-name-pattern='E08 stale evening|E11 SENT manual/auto' pump-report/tests/analytics/runtime-acceptance.test.mjs",
+  "result": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0
+  },
+  "runtime_changed": false,
+  "external_io": "provider/market/sql_d1/cloudflare/telegram/deploy/trading=0",
+  "scope_closed": true
+}
