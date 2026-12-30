@@ -1,0 +1,61 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_MAP_PREFLIGHT_TEST_HANDOFF_V1",
+  "status": "LOCAL_FOCUSED_TESTS_PASS",
+  "main_base": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "branch_head_after_test": "1f09e6c26c20e1420621b313e67144eac157a97a",
+  "own_lease": "pump-report/handoffs/analytics/MAP_PREFLIGHT_RUNTIME_ACCEPTANCE_20261230_V1/OWN_ACQUIRE_FULL.json",
+  "own_lease_blob": "d98ce3573fe2eccc9434f403edf46233787576b5",
+  "files": [
+    {
+      "path": "pump-report/tests/analytics/runtime-acceptance.test.mjs",
+      "sha256": "acf4ba720fb1c85a235c89289669c10cba2e2531bd25dbb60e04f807df4c3eb0",
+      "git_blob": "061f32b0d68997cd6289a47d555963a6dd0c2356",
+      "patch_sha256_from_main": "5dba2130f3353bd4f98d7fd2da05800716f192f6aee00da317a4b1f1a2100929"
+    }
+  ],
+  "changes": [
+    "Test harness now calls the real preparePumpPublication from worker and marks getCore(force_refresh) calls.",
+    "E08 publish:false focused case asserts zero liquidation map calls.",
+    "E11 manual preflight focused case asserts forced fresh core price/book before exactly one map request, with map reference_price equal to refreshed price.",
+    "Artificial map identity now matches the tested instrument; the fixture selector uses instrument_id because publication preflight may pass a cloned instrument object."
+  ],
+  "test": {
+    "command": "node --test --test-name-pattern='E08 publish:false|E11 successful manual preflight' pump-report/tests/analytics/runtime-acceptance.test.mjs",
+    "status": "PASS",
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "output": "✔ E08 publish:false returns the core candidate without a liquidation-map call\n✔ E11 successful manual preflight requests one map after the forced fresh price/book\nℹ tests 2\nℹ pass 2\nℹ fail 0"
+  },
+  "execution_context": {
+    "worktree": "/private/tmp/pump-root-map-after-preflight-20261230",
+    "root_overlay_head": "2bff23bc09521703f37c94d37e9e6ad33e291dce",
+    "runtime_files_used_only_for_test": [
+      "pump-report/runtime/runner.mjs",
+      "pump-report/runtime/worker.mjs",
+      "pump-report/runtime/delivery.mjs"
+    ],
+    "runtime_sha256": {
+      "runner": "4711f69a750b136331c095776b3563c439e0118871659bffe541abfe1b71a54b",
+      "worker": "17d9e23f4518757cb4189dc366d99afe2aed9a3a4726d8ff3f4be2cfff2c38f4",
+      "delivery": "6b4d30cd8c9d82d4e9b9ffaef9a31a4044808dab49825dcfd97e3ab46cd80b2c"
+    },
+    "production_or_main_claim": false
+  },
+  "separate_known_failures": [
+    "Unfiltered E08 lifecycle test still fails its legacy getSummary cohorts SENT assertion.",
+    "Unfiltered legacy E11 lifecycle test still fails summary.independent_waves (actual 0, expected 2).",
+    "These summary/run_purpose assertions were not edited; they are outside the selected focused pattern."
+  ],
+  "io": {
+    "market": 0,
+    "provider": 0,
+    "network_data": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trading": 0
+  },
+  "limits": "This is an analytics-owned test-only branch. The focused result was run against the local ROOT runtime overlay, not production/main. No runtime source was committed by this branch."
+}
