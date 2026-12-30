@@ -105,7 +105,7 @@ test('HTTP/API/malformed and empty, missing or duplicate exact-symbol failures s
     assert.equal(calls.length,1); assert.equal(result.publishable,false); assert.equal(result.absolute_magnitude_value,null);
     assert.notEqual(result.reason,'UNSUPPORTED_CONFIRMED');
   }
-  for(const [status,reason] of [[403,'BINGX_HTTP_PERMISSION_DENIED'],[429,'BINGX_HTTP_RATE_LIMITED'],
+  for(const [status,reason] of [[403,'BINGX_HTTP_403_FORBIDDEN'],[429,'BINGX_HTTP_429_RATE_LIMITED'],
     [500,'BINGX_HTTP_NON_200']]){
     const failed=setup(async()=>response(body,status));
     const result=await failed.adapter.read({instrument,run_id:RUN,deadline_ts:T+5000});
