@@ -6,6 +6,12 @@ export {automaticWindowOpen} from '../contracts/index.mjs';
 export {textHash} from './text-hash.mjs';
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const positiveMessageId=id=>Number.isSafeInteger(Number(id))&&Number(id)>0&&/^[1-9][0-9]*$/.test(String(id));
+const validMapDecision=value=>value?.schema==='PUMP_PUBLICATION_MAP_RECHECK_V1'&&Number.isSafeInteger(value.checked_ts)&&value.checked_ts>=0&&
+  (value.reference_price===null||Number.isFinite(value.reference_price)&&value.reference_price>0)&&['INCLUDED','EXCLUDED'].includes(value.status)&&
+  (value.reason===null||typeof value.reason==='string'&&/^[A-Z0-9_:.-]{1,128}$/.test(value.reason))&&
+  (value.effective_deadline_ts===null||Number.isSafeInteger(value.effective_deadline_ts)&&value.effective_deadline_ts>=0)&&
+  ['map_response_record_ids','card_zone_record_ids','checked_zone_record_ids'].every((key,index)=>Array.isArray(value[key])&&value[key].length<=[16,8,8][index]&&
+    new Set(value[key]).size===value[key].length&&value[key].every(id=>typeof id==='string'&&id.length<=768));
 
 export function createDelivery({store,send,recipient,clock=Date.now,revalidate,prepare=null,claim_ms=30000}){
   if(!store?.atomic||!send||!recipient||!revalidate)throw Error('DELIVERY_CONTEXT_REQUIRED');
@@ -91,7 +97,9 @@ export function createDelivery({store,send,recipient,clock=Date.now,revalidate,p
         if(!same(a,prepared.analysis)||source_input_key!=='pump:analysis:'+await textHash(JSON.stringify(prepared.analysis)))throw new BudgetRefusal('PUBLICATION_PREPARATION_ORIGINAL_CONFLICT');}
       fresh=await revalidate(card,{...(prepared?{prepared_input:prepared.input}:{}),native_stage});
     }catch{await finishRequired(card,{state:'ERROR',reason:'RECHECK_FAILED_BEFORE_SEND'});return {state:'ERROR',card_id};}
-    if(!fresh?.valid){await finishRequired(card,{state:'STALE',reason:fresh?.reason??'SCENARIO_RECHECK_FAILED'});return {state:'STALE',card_id};}
+    if(!fresh?.valid){const changes={state:'STALE',reason:fresh?.reason??'SCENARIO_RECHECK_FAILED'};
+      if(validMapDecision(fresh?.map_decision))changes.recheck_evidence={schema:'PUMP_PUBLICATION_RECHECK_EVIDENCE_V1',map_decision:fresh.map_decision};
+      await finishRequired(card,changes);return {state:'STALE',card_id};}
     if(await textHash(card.text)!==card.text_hash){await finishRequired(card,{state:'ERROR',reason:'SAVED_TEXT_HASH_MISMATCH'});throw new BudgetRefusal('SAVED_TEXT_HASH_MISMATCH');}
     if(card.expires_ts<=clock()||card.mode==='AUTO'&&!automaticWindowOpen(clock())){await finishRequired(card,{state:'STALE',reason:'PUBLICATION_WINDOW_CLOSED'});return {state:'STALE',card_id};}
     let reply;

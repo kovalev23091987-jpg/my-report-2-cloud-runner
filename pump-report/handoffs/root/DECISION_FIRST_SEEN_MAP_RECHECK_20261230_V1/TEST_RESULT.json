@@ -1,0 +1,36 @@
+{
+  "schema": "PUMP_ROOT_DECISION_FIRST_SEEN_MAP_TEST_RESULT_V1",
+  "status": "LOCAL_FOCUSED_PASS_ROUTE_DATA_HOLD",
+  "recorded_at_utc": "2026-12-30T16:06:47Z",
+  "node": "v24.21.0",
+  "command": "node --test pump-report/tests/runtime/decision-fact-availability.test.mjs pump-report/tests/runtime/runner.test.mjs pump-report/tests/runtime/publication-recheck.test.mjs pump-report/tests/runtime/owner-publication.test.mjs pump-report/tests/sources/failed-receipt-and-swole-map-provenance.test.mjs",
+  "result": {
+    "tests": 38,
+    "passed": 38,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "checks": {
+    "git_diff_check": "PASS",
+    "route_empty_mock": "NO_PROVIDER_REQUEST",
+    "marginpad_documentation_review": "STATIC_ONLY_CANDIDATE_NOT_ADMITTED",
+    "external_provider_http": 0,
+    "market_http": 0,
+    "sql_or_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "coverage": {
+    "receipt_parent_clock_conflict_propagates_unknown_to_zone": "PASS",
+    "map_expiring_before_telegram_timeout_is_suppressed": "PASS",
+    "map_with_exactly_telegram_timeout_remaining_is_retained": "PASS",
+    "publication_omission_stays_frozen_through_recheck": "PASS",
+    "ordinary_without_map_passes_real_worker_recheck_and_local_send_stub": "PASS",
+    "fresh_p0_map_recheck": "PASS",
+    "empty_route_returns_not_checked_without_http": "PASS"
+  },
+  "limitation": "Synthetic/local tests verify code paths only. No configured verified source routes exist in the selected 550-instrument registry, no current source map has been received, and no production installation or Telegram delivery is established."
+}

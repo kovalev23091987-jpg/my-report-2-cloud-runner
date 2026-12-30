@@ -1,0 +1,67 @@
+{
+  "schema": "PUMP_ROOT_DECISION_FIRST_SEEN_MAP_HANDOFF_V1",
+  "status": "LOCAL_FOCUSED_PASS_STATIC_REVIEW_PASS",
+  "owner": "CODEX:PUMP_ROOT_DECISION_FIRST_SEEN_MAP_RECHECK_20261230:1798644051746",
+  "thread_id": "01a1de6e-a0bb-7b00-a3b5-55f45034a10b",
+  "branch": "leases/report2-root-decision-first-seen-map-20261230-1798643883956",
+  "worktree": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/report2-bingx-migration-20261024/.worktrees/root-decision-first-seen-map-1798643883956",
+  "expected_main": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "parent_commit": "0d229d65e5223bb64f425677080d563b72547955",
+  "scope": "Offline ROOT integration of decision-first-seen, receipt-clock and map publication recheck seams. No provider or market IO, SQL/D1, Cloudflare, Telegram, deployment, trade, provider admission or budget mutation.",
+  "changed_files_sha256": {
+    "pump-report/contracts/index.mjs": "1536c9aa49e6fdd178c3d7e9a1690a290d6058dfa3d7108fabbf877203248d1c",
+    "pump-report/runtime/delivery.mjs": "3593dd05e53b6d56e27e2d713da90112ea68ccb6f35f4894c593f2bd132a681c",
+    "pump-report/runtime/runner.mjs": "7231d005f89f4721760d7aa4ccf2d214611a5ada32c89639eaabf43d6550b739",
+    "pump-report/runtime/worker.mjs": "f4e3e8acf1dec4e4b9442e858a9d4c685315316aaa549faecde926c01c1fce72",
+    "pump-report/sources/index.mjs": "55d2d0900fc70d7bd6176e9afdd0bb4ede92c1b787bd84eb94ac765d8074dd84",
+    "pump-report/sources/liquidations.mjs": "a195564baa9dfa852f0de60ceec496de67778a50531ba63730ab6af4d8e32320",
+    "pump-report/tests/runtime/runner.test.mjs": "83486647e99177cd44f41388a7342121387ceb7795025bdab28417d9a791bca4",
+    "pump-report/runtime/analysis-original.mjs": "5475a61106c1da4fa085767ba04f01a4d242ee5843a5b480f1f89d6c47aef8fc",
+    "pump-report/runtime/decision-fact-availability.mjs": "33ea432bbe86fc82c119deedc2e859d8b4bb5157226ff8d6b0081a5900727c32",
+    "pump-report/tests/runtime/decision-fact-availability.test.mjs": "ca5894951163c7b666dcaa6c9bbc94977c3949adfb72f3d869dd265f4e7a508d",
+    "pump-report/tests/sources/failed-receipt-and-swole-map-provenance.test.mjs": "e3a9fc90c86af19e89ddf7485efe35b0379aec69419ddd4a097045a948d1b07f",
+    "pump-report/handoffs/root/DECISION_FIRST_SEEN_MAP_RECHECK_20261230_V1/README_RU.md": "41c6d59ae82b7c427ea8cd1f802a00a00000f853e8e21cdf4d880f20fd2907b4",
+    "pump-report/handoffs/root/DECISION_FIRST_SEEN_MAP_RECHECK_20261230_V1/TEST_RESULT.json": "32c1882d248c01a3500d41db3b8af81eae470db7e526233e8e3530ad1b017f6f",
+    "pump-report/handoffs/root/DECISION_FIRST_SEEN_MAP_RECHECK_20261230_V1/MARGINPAD_STATIC_CANDIDATE.json": "b2e0e10a478ede4a2e34669cb1bdd280b44df14c929c51827216e246b8f5c2ae"
+  },
+  "focused_tests": {
+    "command": "node --test pump-report/tests/runtime/decision-fact-availability.test.mjs pump-report/tests/runtime/runner.test.mjs pump-report/tests/runtime/publication-recheck.test.mjs pump-report/tests/runtime/owner-publication.test.mjs pump-report/tests/sources/failed-receipt-and-swole-map-provenance.test.mjs",
+    "result": "38/38 PASS",
+    "node": "v24.21.0",
+    "checks": "git diff --check PASS; test-only local stubs; no external calls",
+    "specific_edges": [
+      "receipt-parent clock conflict propagates UNKNOWN",
+      "map with exactly 15000 ms left is kept through preflight",
+      "short-lived map is suppressed before send",
+      "preflight omission remains frozen across later recheck",
+      "ordinary card without a map passes actual worker recheck and local send stub",
+      "empty route returns NOT_CHECKED without provider request"
+    ]
+  },
+  "peer_review": {
+    "analytics_thread": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+    "analytics_status": "STATIC_PASS",
+    "analytics_result": "New exact-timeout and omission-roundtrip cases cover previous gaps; no-map test calls actual revalidatePumpCard and uses an explicit synthetic send stub, not Telegram.",
+    "sources_thread": "01a1de6d-dd8b-7b91-8205-11de43940d91",
+    "sources_status": "STATIC_PASS",
+    "sources_result": "MarginPad point clusters do not meet current zone contract; route adapter absent; identity, price basis, units, bounded freshness, interval width, scale evidence and separate admission remain required."
+  },
+  "map_route_state": {
+    "registry_instruments": 550,
+    "verified_routes": 0,
+    "meaning": "NOT_CHECKED / NO_VERIFIED_LIQUIDATION_ROUTE, not UNSUPPORTED",
+    "source_baseline": "pump-report/handoffs/sources/F562_FUTURE_LIQUIDATION_COVERAGE_550_V1.json",
+    "marginpad": "ARCHIVED_CANDIDATE_ONLY; documentation reviewed; no API request, route, admission, or Telegram use"
+  },
+  "external_io": {
+    "provider_http": 0,
+    "market_http": 0,
+    "sql_or_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "production_status": "LOCAL_ONLY_NOT_INSTALLED_NOT_DEPLOYED; no live Telegram delivery established",
+  "next_step": "This package is offline-only. A live map route still requires exact source identity, BingX price basis, point-to-zone rule, magnitude semantics, bounded freshness, rights and current provider budget admission."
+}

@@ -5,6 +5,10 @@ export {POST_BREACH_WAVE_VERSION,waveLifetimeValid} from './wave-lifetime.mjs';
 export const TZ_SHA256 = '0674adf8bef087f63ddac8214b8e650ae14410f33970ed4f869c5ab2564975cc';
 export const FACT_STATUSES = Object.freeze(['USABLE', 'INCOMPLETE', 'ABSENT', 'STALE', 'ERROR', 'NOT_CHECKED']);
 export const MAP_STATUSES = Object.freeze(['USABLE', 'PARTIAL', 'ABSENT', 'STALE', 'ERROR', 'NOT_CHECKED', 'NOT_CHECKED_BUDGET', 'TIMEOUT']);
+export const DECISION_FACT_AVAILABILITY_SCHEMA='PUMP_DECISION_FACT_AVAILABILITY_V1';
+export const DECISION_FACT_AVAILABILITY_STAGES=Object.freeze(['INITIAL_INPUT','OPTIONAL_MERGE','PUBLICATION_PREFLIGHT']);
+export const DECISION_FACT_AVAILABILITY_RECORD_TYPES=Object.freeze(['SOURCE_FACT','LIQUIDATION_MAP_RESPONSE','LIQUIDATION_ZONE']);
+export const PUBLICATION_MAP_OMISSION_SCHEMA='PUMP_PUBLICATION_MAP_OMISSION_V1';
 export const finite = value => typeof value === 'number' && Number.isFinite(value);
 export const positive = value => finite(value) && value > 0;
 export const validTime = value => Number.isSafeInteger(value) && value > 0;
@@ -74,11 +78,57 @@ export function assertInput(input) {
   assertInstrument(input.instrument);
   if (!input.facts || typeof input.facts !== 'object') throw Error('FACTS_REQUIRED');
   if (input.liquidations && !MAP_STATUSES.includes(input.liquidations.status)) throw Error('INVALID_MAP_STATUS');
+  assertPublicationMapOmission(input);
   for (const [kind, fact] of Object.entries(input.facts)) {
     // This supplementary dataset is validated by its plan-only consumer; a
     // rejected history never weakens or blocks the mandatory CORE facts.
     if (kind === 'price_structure') continue;
     if (fact != null && fact.instrument_id !== input.instrument.instrument_id) throw Error('CROSS_INSTRUMENT_FACT');
   }
+  assertDecisionFactAvailability(input);
   return input;
+}
+
+export function assertPublicationMapOmission(input) {
+  const value=input?.publication_map_omission;
+  if(value===undefined)return true;
+  const fail=()=>{throw Error('INVALID_PUBLICATION_MAP_OMISSION');};
+  const ids=(list,prefix,max)=>Array.isArray(list)&&list.length<=max&&new Set(list).size===list.length&&list.every(id=>typeof id==='string'&&id.startsWith(prefix)&&id.length<=768);
+  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join('|')!==
+    'decision_ts|effective_deadline_ts|map_response_record_ids|omitted_zone_record_ids|reason|reference_price|schema|selected_zone_count|source_map_sha256'||
+    value.schema!==PUBLICATION_MAP_OMISSION_SCHEMA||typeof value.reason!=='string'||!/^[A-Z0-9_:.-]{1,128}$/.test(value.reason)||
+    !validTime(value.decision_ts)||value.decision_ts>input.analysis_ts||!positive(value.reference_price)||
+    value.effective_deadline_ts!==null&&!validTime(value.effective_deadline_ts)||
+    !/^[a-f0-9]{64}$/.test(value.source_map_sha256)||input.liquidations?.status!=='NOT_CHECKED'||input.liquidations?.reason!==value.reason||
+    !Array.isArray(input.liquidations?.zones)||input.liquidations.zones.length!==0||
+    !Number.isSafeInteger(value.selected_zone_count)||value.selected_zone_count<1||value.selected_zone_count>16||
+    !ids(value.map_response_record_ids,'receipt:',16)||!ids(value.omitted_zone_record_ids,'zone:',16)||
+    value.omitted_zone_record_ids.some(id=>!/^zone:[a-f0-9]{64}$/.test(id)))fail();
+  return true;
+}
+
+export function assertDecisionFactAvailability(input) {
+  const value=input?.decision_fact_availability;
+  if(value===undefined)return true;
+  const fail=()=>{throw Error('INVALID_DECISION_FACT_AVAILABILITY');};
+  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).sort().join('|')!=='instrument_id|records|run_id|schema'||
+    value.schema!==DECISION_FACT_AVAILABILITY_SCHEMA||value.run_id!==input.run_id||value.instrument_id!==input.instrument.instrument_id||
+    !Array.isArray(value.records)||value.records.length>128)fail();
+  const seen=new Set();
+  for(const record of value.records){
+    if(!record||typeof record!=='object'||Array.isArray(record)||
+      Object.keys(record).sort().join('|')!=='decision_first_seen_ms|kind|parent_record_ids|reason|record_id|record_type|source_binding_sha256|stage|status'||
+      !DECISION_FACT_AVAILABILITY_RECORD_TYPES.includes(record.record_type)||typeof record.record_id!=='string'||!record.record_id||record.record_id.length>768||
+      typeof record.kind!=='string'||!record.kind||record.kind.length>128||
+      !Array.isArray(record.parent_record_ids)||record.parent_record_ids.length>16||record.parent_record_ids.some(id=>typeof id!=='string'||!id||id.length>768)||
+      !/^[a-f0-9]{64}$/.test(record.source_binding_sha256)||!DECISION_FACT_AVAILABILITY_STAGES.includes(record.stage)||
+      seen.has(`${record.record_type}\u0000${record.record_id}`))fail();
+    seen.add(`${record.record_type}\u0000${record.record_id}`);
+    if(record.status==='RECORDED'){
+      if(!validTime(record.decision_first_seen_ms)||record.decision_first_seen_ms>input.analysis_ts||record.reason!==null)fail();
+    }else if(record.status==='UNKNOWN'){
+      if(record.decision_first_seen_ms!==null||typeof record.reason!=='string'||!record.reason||record.reason.length>128)fail();
+    }else fail();
+  }
+  return true;
 }

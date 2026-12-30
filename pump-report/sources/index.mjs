@@ -130,8 +130,12 @@ export function createPumpSources({broker, identityRegistry, clock = Date.now, p
     instrument_id: entry.instrument.instrument_id, kind, received_ts: now(), source: 'BINGX_OFFICIAL_PUBLIC_API', primary_provider: 'BINGX',
     asset_id: entry.instrument.asset_id, market_type: 'PERPETUAL', quote: 'USDT', settle: 'USDT',
     status, reason, coverage: {checked: status !== 'NOT_CHECKED'}, evidence_ref: null});
-  const failed = (entry, kind, error) => { const code = safeCode(error); return {...absent(entry, kind, code, BUDGET_ERROR.test(code) ? 'NOT_CHECKED' : 'ERROR'),
-    evidence_ref: text(error?.receipt_id) ? error.receipt_id : null}; };
+  const failed = (entry, kind, error) => {
+    const code = safeCode(error), receipt = text(error?.receipt_id) ? error.receipt_id : null;
+    return {...absent(entry, kind, code, BUDGET_ERROR.test(code) ? 'NOT_CHECKED' : 'ERROR'),
+      ...(receipt ? {fact_id: `${SOURCE_VERSION}:${entry.instrument.instrument_id}:${kind}:${receipt}`} : {}),
+      evidence_ref: receipt};
+  };
   const reusablePrice = (value, entry) => object(value) && factUsable(value, now()) && value.kind === 'price'
     && value.instrument_id === entry.instrument.instrument_id && value.unit === 'USDT_PER_BASE'
     && typeof value.value === 'number' && positive(value.value) !== null && value.venue === 'BINGX'

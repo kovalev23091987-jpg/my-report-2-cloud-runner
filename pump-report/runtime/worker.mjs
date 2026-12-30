@@ -8,7 +8,8 @@ import {createReviewedNativeScopeRegistry} from '../registry/native-reviewed550.
 import {withReviewedFundingQuoteRegistry} from '../registry/funding-quote-profile.mjs';
 import {START_PROFILE} from '../profile/start-v1.mjs';
 import {assessPublicationMap} from '../analytics/zones.mjs';
-import {factUsable,ownerInstrumentExcluded,ownerPublicationRefusal,isBingxNativeSymbol} from '../contracts/index.mjs';
+import {factUsable,ownerInstrumentExcluded,ownerPublicationRefusal,isBingxNativeSymbol,PUBLICATION_MAP_OMISSION_SCHEMA} from '../contracts/index.mjs';
+import {liquidationMapAvailabilityObservations,stampDecisionFactAvailability} from './decision-fact-availability.mjs';
 import {parseManualInput} from './manual-input.mjs';
 import {manualResponseText} from './manual-response.mjs';
 import {readSavedOutcome,validOutcomeAnalysisKey} from './saved-outcome.mjs';
@@ -41,21 +42,53 @@ function publicationPlanMatches(before,checked,profile){
   return Boolean(checked.ready&&move<=profile.publication_recheck_max_price_move_pct&&
     before.plan?.entry_zones?.some(a=>checked.plan?.entry_zones?.some(b=>publicationOverlap(a,b)))&&publicationOverlap(before.plan?.exit_zone,checked.plan?.exit_zone));
 }
+const selectedMapZones=analysis=>[...(analysis?.liquidations?.zones_up??[]),...(analysis?.liquidations?.zones_down??[])];
+function mapSelection(analysis){
+  const map=analysis?.liquidations;
+  return JSON.stringify({mode:map?.map_mode??'UNKNOWN',zones_up:(map?.zones_up??[]).map(({distance_pct,...zone})=>zone),
+    zones_down:(map?.zones_down??[]).map(({distance_pct,...zone})=>zone)});
+}
+const mapResponseRecordIds=input=>(input?.decision_fact_availability?.records??[])
+  .filter(row=>row.record_type==='LIQUIDATION_MAP_RESPONSE'&&row.record_id.startsWith('receipt:')).map(row=>row.record_id).sort();
+async function selectedZoneRecordIds(analysis){
+  return [...new Set(await Promise.all(selectedMapZones(analysis).map(zone=>textHash(String(zone.zone_id)).then(hash=>'zone:'+hash))))].sort();
+}
+async function publicationMapDecision(input,cardAnalysis,checked,{at,status,reason,effective_deadline_ts=null}={}){
+  return {schema:'PUMP_PUBLICATION_MAP_RECHECK_V1',checked_ts:at,reference_price:checked?.reference_price??null,status,
+    reason:reason??null,effective_deadline_ts,map_response_record_ids:mapResponseRecordIds(input),
+    card_zone_record_ids:await selectedZoneRecordIds(cardAnalysis),checked_zone_record_ids:await selectedZoneRecordIds(checked)};
+}
 export async function preparePumpPublication({analysis,input,sources,clock=Date.now,profile=START_PROFILE}){
   if(!analysis?.ready||ownerPublicationRefusal(analysis)||analysis.run_id!==input?.run_id||analysis.mode!==input.mode||
     JSON.stringify(analysis.instrument)!==JSON.stringify(input.instrument))throw Error('PUBLICATION_INPUT_BINDING_REQUIRED');
   if(input.mode==='AUTO'&&!automaticWindowOpen(clock()))return {accepted:false,analysis,input,reason:'PUBLICATION_WINDOW_CLOSED'};
   const fresh=await sources.getCore({instrument:analysis.instrument,run_id:analysis.run_id,mode:analysis.mode,purpose:'DELIVERY',force_refresh:true,only_facts:['price','orderbook']});
-  let next={...input,facts:{...input.facts,...fresh.facts},analysis_ts:clock(),previous_wave:analysis.next_wave??input.previous_wave};
+  let next={...input,facts:{...input.facts,...fresh.facts},previous_wave:analysis.next_wave??input.previous_wave};
+  next=await stampDecisionFactAvailability(next,{facts_to_stamp:fresh.facts,stage:'PUBLICATION_PREFLIGHT',clock});
   next.publication_preflight={version:'pump-publication-preflight-v1',known_ts:next.analysis_ts,purpose:'DELIVERY',
     price_fact_id:next.facts.price?.fact_id??null,orderbook_fact_id:next.facts.orderbook?.fact_id??null};
-  let checked=analyzePump(next,profile),map=assessPublicationMap(checked,{at:next.analysis_ts,profile});
-  // A short/unknown remaining map lifetime must not block the independent core
-  // idea or be stretched to fit transport. Save a new explicit WITHOUT_MAP original.
-  if(checked.ready&&checked.liquidations?.map_mode==='WITH_MAP'&&(!map.valid||map.effective_deadline_ts-next.analysis_ts<TELEGRAM_HTTP_TIMEOUT_MS)){
-    next.publication_map_omission={reason:!map.valid?map.reason:'MAP_VALIDITY_TOO_SHORT_FOR_PUBLICATION',
-      effective_deadline_ts:map.effective_deadline_ts,selected_zone_count:checked.liquidations.qualified_zone_count};
+  let checked=analyzePump(next,profile);
+  next=await stampDecisionFactAvailability(next,{facts_to_stamp:{},observations_to_stamp:await liquidationMapAvailabilityObservations(next,{analysis:checked}),
+    stage:'PUBLICATION_PREFLIGHT',clock});
+  checked=analyzePump(next,profile);
+  const map=assessPublicationMap(checked,{at:next.analysis_ts,profile}),hadMap=selectedMapZones(analysis).length>0,hasMap=selectedMapZones(checked).length>0;
+  const mapTooShort=hasMap&&(!map.valid||map.effective_deadline_ts-next.analysis_ts<TELEGRAM_HTTP_TIMEOUT_MS);
+  const mapLost=hadMap&&!hasMap;
+  // Keep the original response for audit, but freeze the omission in the new
+  // immutable input so later rechecks cannot silently restore a different card.
+  if(checked.ready&&(mapTooShort||mapLost)){
+    const omittedZones=[...new Map([...selectedMapZones(analysis),...selectedMapZones(checked)].map(zone=>[zone.zone_id,zone])).values()],
+      omittedIds=await selectedZoneRecordIds({...analysis,liquidations:{zones_up:omittedZones.filter(zone=>zone.distance_pct>=0),zones_down:omittedZones.filter(zone=>zone.distance_pct<0)}}),
+      sourceMapSha256=await textHash(JSON.stringify(next.liquidations));
+    next.publication_map_omission={schema:PUBLICATION_MAP_OMISSION_SCHEMA,
+      reason:mapTooShort?(!map.valid?map.reason:'MAP_VALIDITY_TOO_SHORT_FOR_PUBLICATION'):
+        checked.liquidations?.rejected_zones?.[0]?.reason??checked.liquidations?.reason??'NO_CURRENT_QUALIFIED_ZONES',
+      decision_ts:next.analysis_ts,reference_price:checked.reference_price,effective_deadline_ts:map.valid?map.effective_deadline_ts:null,
+      selected_zone_count:Math.max(1,omittedZones.length),source_map_sha256:sourceMapSha256,
+      map_response_record_ids:mapResponseRecordIds(next),omitted_zone_record_ids:omittedIds};
     next.liquidations={...next.liquidations,status:'NOT_CHECKED',reason:next.publication_map_omission.reason,zones:[]};
+    next=await stampDecisionFactAvailability(next,{facts_to_stamp:{},observations_to_stamp:[],
+      stage:'PUBLICATION_PREFLIGHT',clock});
     checked=analyzePump(next,profile);
   }
   return {accepted:publicationPlanMatches(analysis,checked,profile),analysis:checked,input:next,reason:'PLAN_OR_PRICE_CHANGED'};
@@ -71,9 +104,18 @@ export async function revalidatePumpCard({card,store,sources,clock=Date.now,prof
   const facts={...saved.input.facts,...fresh.facts};if(!['price','orderbook'].every(key=>factUsable(facts[key],clock())))return {valid:false,reason:'MANDATORY_FACT_RECHECK_FAILED'};
   // The same engine qualifies the retained candle tail, including an honest
   // INCOMPLETE older path. Fresh price/book alone never make candles usable.
-  const checked=analyzePump({...saved.input,facts,analysis_ts:clock(),previous_wave:card.analysis.next_wave??saved.input.previous_wave},profile);
-  const map=assessPublicationMap(card.analysis,{at:clock(),profile});
-  return {valid:publicationPlanMatches(card.analysis,checked,profile)&&map.valid,reason:map.valid?'PLAN_OR_PRICE_CHANGED':map.reason};
+  const checkedAt=clock(),checked=analyzePump({...saved.input,facts,analysis_ts:checkedAt,previous_wave:card.analysis.next_wave??saved.input.previous_wave},profile);
+  const selectionChanged=mapSelection(card.analysis)!==mapSelection(checked),map=assessPublicationMap(checked,{at:checkedAt,profile}),
+    mapTooShort=map.valid&&selectedMapZones(checked).length>0&&Number.isSafeInteger(map.effective_deadline_ts)&&
+      map.effective_deadline_ts-checkedAt<TELEGRAM_HTTP_TIMEOUT_MS;
+  if(selectionChanged||!map.valid||mapTooShort){
+    const reason=selectionChanged?'PUBLICATION_MAP_SELECTION_CHANGED':mapTooShort?'MAP_VALIDITY_TOO_SHORT_FOR_PUBLICATION':map.reason;
+    const map_decision=await publicationMapDecision(saved.input,card.analysis,checked,{at:checkedAt,
+      status:map.valid&&!mapTooShort&&selectedMapZones(checked).length?'INCLUDED':'EXCLUDED',
+      reason,effective_deadline_ts:map.effective_deadline_ts});
+    return {valid:false,reason,map_decision};
+  }
+  return {valid:publicationPlanMatches(card.analysis,checked,profile),reason:'PLAN_OR_PRICE_CHANGED'};
 }
 
 const captureFailure=code=>Object.assign(Error(code),{code});

@@ -10,15 +10,21 @@ export function verifiedSwoleRoute(route, instrument) {
 export function normalizeSwoleMap(payload, {route, instrument, received_ts, now, profile, receipt_id}) {
   if (!verifiedSwoleRoute(route, instrument)) fail('LIQUIDATION_ASSET_MAPPING_UNQUALIFIED');
   if (!object(payload) || payload.coin !== route.symbol) fail('SWOLE_EXACT_ASSET_MODEL_REQUIRED');
-  if (payload.has_data === false) return {status: 'ABSENT', reason: 'SOURCE_REPORTS_NO_MAP', zones: [],
-    checked_sources: ['SWOLECHARTS'], coverage: {scope: route.coverage ?? null, support_permanently_absent: false}};
+  const event_ts = timestamp(payload.as_of), receipt_ts = timestamp(received_ts);
+  const ttl = profile?.freshness_ms?.model_map;
+  const expires_ts = event_ts !== null && Number.isSafeInteger(ttl) && ttl > 0 ? event_ts + ttl : null;
+  const evidence_ref = text(receipt_id) ? receipt_id : null;
+  if (event_ts !== null && (receipt_ts === null || event_ts > receipt_ts || event_ts > now)) fail('LIQUIDATION_SOURCE_CLOCK_FUTURE');
+  const source_provenance = {event_ts, received_ts: receipt_ts, expires_ts, evidence_ref};
+  if (payload.has_data === false) return {...source_provenance, status: 'ABSENT', reason: 'SOURCE_REPORTS_NO_MAP', zones: [],
+    checked_sources: ['SWOLECHARTS'], coverage: {scope: route.coverage ?? null, support_permanently_absent: false,
+      source_ts: event_ts, received_ts: receipt_ts, expires_ts, evidence_ref}};
   if (payload.estimated !== true || !text(payload.model_version)) fail('SWOLE_EXACT_ASSET_MODEL_REQUIRED');
-  const event_ts = timestamp(payload.as_of);
   if (event_ts === null) fail('LIQUIDATION_SOURCE_CLOCK_MISSING');
-  if (event_ts > received_ts || event_ts > now) fail('LIQUIDATION_SOURCE_CLOCK_FUTURE');
-  const expires_ts = event_ts + profile.freshness_ms.model_map;
-  if (expires_ts < now) return {status: 'STALE', reason: 'LIQUIDATION_MODEL_STALE', zones: [],
-    checked_sources: ['SWOLECHARTS'], coverage: {source_ts: event_ts, scope: route.coverage ?? null}};
+  if (expires_ts === null) fail('LIQUIDATION_MODEL_FRESHNESS_PROFILE_REQUIRED');
+  if (expires_ts < now) return {...source_provenance, status: 'STALE', reason: 'LIQUIDATION_MODEL_STALE', zones: [],
+    checked_sources: ['SWOLECHARTS'], coverage: {source_ts: event_ts, received_ts: receipt_ts, expires_ts, evidence_ref,
+      scope: route.coverage ?? null}};
   if (payload.has_data !== true || !object(payload.levels)) fail('SWOLE_MAP_SHAPE_REQUIRED');
   const mapping = route.price_mapping;
   const mapping_event_ts = timestamp(mapping?.event_ts), mapping_expires_ts = timestamp(mapping?.expires_ts);

@@ -6,6 +6,8 @@ import {parseManualInput} from './manual-input.mjs';
 import {createOutcomeJournal,createOutcomeWorkIndex} from './outcome-journal.mjs';
 import {createWorkIndex} from './work-index.mjs';
 import {productionRecord} from '../contracts/run-purpose.mjs';
+import {liquidationMapAvailabilityObservations,stampDecisionFactAvailability} from './decision-fact-availability.mjs';
+import {persistCanonicalAnalysisOriginal} from './analysis-original.mjs';
 import {candidatePriority,analysisQueueEvidence,queueWaveMetadata,queueWaveState,queueWatchActive} from './candidate-priority.mjs';
 import {captureDecision} from './candidate-diagnostics.mjs';
 import {PRODUCTION_PLAN} from './production-policy.mjs';
@@ -108,11 +110,6 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
     if(diagnostics){if(diagnostics.candidate_selection.length<4)diagnostics.candidate_selection.push(captureDecision(candidates,picked,now,profile));else diagnostics.candidate_selection_truncated=true;}
     return picked?catalog.instruments.find(i=>i.instrument_id===picked.instrument_id):null;
   }
-  async function saveAnalysisOriginal(analysis,input){
-    const fingerprint=await textHash(JSON.stringify(analysis)),key='pump:analysis:'+fingerprint;
-    await store.atomic(key,current=>{if(retained_features&&current&&(JSON.stringify(current.analysis)!==JSON.stringify(analysis)||JSON.stringify(current.input)!==JSON.stringify(input)))throw Error('IMMUTABLE_ANALYSIS_INPUT_CONFLICT');return {state:current??{analysis,input,saved_ts:clock(),...(retained_features?{implementation_sha256:retained_features.implementation_sha256,evidence_class:retained_features.evidence_class}:{})},result:true};});
-    return key;
-  }
   async function indexAnalysis(analysis,input,key,{native_ticket=null}={}){
     if(native_tail&&!native_ticket&&analysis.ready)throw new BudgetRefusal('DEFERRED_NATIVE_REQUIRED_INDEX');
     const db=native_ticket?native_tail.requiredStore(native_ticket):store;
@@ -161,7 +158,9 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
     const day=typeof sources.getDayGrowth==='function'?await sources.getDayGrowth({instrument,run_id,mode}):null;
     failure_stage='SOURCE_CORE';
     const core=await sources.getCore({instrument,run_id,mode,existing_facts:overviewFacts}),previous_wave=await store.get('pump:wave:'+instrumentKey(instrument));
-    let input={schema_version:INPUT_SCHEMA,run_id,mode,run_purpose,analysis_ts:clock(),instrument,facts:{...overviewFacts,...core.facts,...(day?.facts??{})},liquidations:emptyMap(),previous_wave};
+    const initialFacts={...overviewFacts,...core.facts,...(day?.facts??{})};
+    let input=await stampDecisionFactAvailability({schema_version:INPUT_SCHEMA,run_id,mode,run_purpose,instrument,
+      facts:initialFacts,liquidations:emptyMap(),previous_wave},{facts_to_stamp:initialFacts,stage:'INITIAL_INPUT',clock});
     failure_stage='ANALYTICS_INITIAL';
     let analysis=analyzePump(input,profile);
     if(analysis.ready){
@@ -177,9 +176,12 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
       try{input.liquidations=await sources.getLiquidations({instrument,run_id,reference_price:analysis.reference_price,deadline_ts});}
       catch(error){input.liquidations=emptyMap(/BUDGET|RESERVE|QUOTA/.test(error.code??'')?'NOT_CHECKED_BUDGET':'ERROR',error.code??'OPTIONAL_MAP_ERROR');}
       const optional=await sources.getOptional({instrument,run_id,mode,facts:core.facts,deadline_ts,requested_kinds:['trades','funding']});
-      input.facts={...input.facts,...optional.facts};
+      input={...input,facts:{...input.facts,...optional.facts}};
       failure_stage='ANALYTICS_FINAL';
-      input.analysis_ts=clock();analysis=analyzePump(input,profile);
+      analysis=analyzePump(input,profile);
+      input=await stampDecisionFactAvailability(input,{facts_to_stamp:optional.facts,
+        observations_to_stamp:await liquidationMapAvailabilityObservations(input,{analysis}),stage:'OPTIONAL_MERGE',clock});
+      analysis=analyzePump(input,profile);
     }
     // Spend the existing DELIVERY price/book refresh before freezing the final
     // original. The one-use preparation is bound to that exact stored input.
@@ -192,7 +194,8 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
     // The immutable facts and plan must exist before publication. Derived
     // features, journal and candidate bookkeeping must not spend their TTL.
     failure_stage='SAVE_ORIGINAL';
-    const analysis_key=await saveAnalysisOriginal(analysis,input);let delivered=null,card_id=null,bookkeeping_error=null;
+    const savedOriginal=await persistCanonicalAnalysisOriginal({store,analysis,input,clock,retained_features});let analysis_key=savedOriginal.key,delivered=null,card_id=null,bookkeeping_error=null;
+    analysis=savedOriginal.analysis;input=savedOriginal.input;
     // The anchor's actual recorded_ts must precede the publication event.
     // Persist only its row now; derived work-index operations follow dispatch.
     failure_stage='JOURNAL_ANCHOR';
