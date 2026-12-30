@@ -29,9 +29,14 @@ test('bounded merge cannot chain across a broad range or combine incompatible so
   const q=selectZones({status:'USABLE',zones},instrument,1,0.05,T,p);
   assert.ok(q.qualified_zone_count>=3);assert.ok(q.zones_up.every(z=>z.upper-z.lower<=2));assert.ok(q.zones_up.some(z=>z.model_version==='2'));
 });
-test('relative intensity retains its scale and other venue without manufactured USD',()=>{
-  const x=input();x.liquidations={status:'USABLE',zones:[zone('a',125,126,{magnitude_value:7,magnitude_unit:'RELATIVE_INTENSITY',relative_scale:{scale_id:'ARTIFICIAL_SCALE'}})],coverage:null};
-  const a=analyzePump(x);assert.equal(a.ready,true);assert.match(a.card_text,/относительная шкала/);assert.match(a.card_text,/OTHER_VENUE/);assert.doesNotMatch(a.card_text,/7 USD/);assert.equal(a.probability.value_pct,null);
+test('only large absolute amounts qualify; relative and unknown magnitude stay out of the map',()=>{
+  for(const [id,value,unit,expected]of [['below',99999,'USDT',false],['large',100000,'USDT',true],['very-large',1000000,'USD',true],['unknown',null,null,false],['relative',7,'RELATIVE_INTENSITY',false]]){
+    const q=selectZones({status:'USABLE',zones:[zone(id,120,121,{magnitude_value:value,magnitude_unit:unit,relative_scale:unit==='RELATIVE_INTENSITY'?{scale_id:'ARTIFICIAL_SCALE'}:null})]},instrument,100,1,T,p);
+    assert.equal(q.zones_up.some(z=>z.zone_id===id),expected,id);
+    if(!expected)assert.ok(q.rejected_zones.some(z=>z.zone_id===id&&z.reason==='ZONE_ABSOLUTE_MAGNITUDE_NOT_QUALIFIED'),id);
+  }
+  const x=input();x.liquidations={status:'USABLE',zones:[zone('relative',125,126,{magnitude_value:7,magnitude_unit:'RELATIVE_INTENSITY',relative_scale:{scale_id:'ARTIFICIAL_SCALE'}})],coverage:null};
+  const a=analyzePump(x);assert.equal(a.ready,true);assert.equal(a.liquidations.map_mode,'WITHOUT_MAP');assert.doesNotMatch(a.card_text,/относительная шкала|OTHER_VENUE|7 USD/);assert.equal(a.probability.value_pct,null);
 });
 test('wrong asset, realized liquidation, expired or wrong-currency zones are excluded per zone',()=>{
   const zones=[zone('a',120,121,{asset_id:'OTHER'}),zone('b',120,121,{basis_type:'REALIZED'}),zone('c',120,121,{expires_ts:T-1}),zone('d',120,121,{price_currency:'USDC'})];
@@ -42,14 +47,21 @@ test('unknown cross-venue mapping cannot be used merely because ticker and curre
   assert.equal(q.map_mode,'WITHOUT_MAP');assert.ok(q.rejected_zones[0].reason.includes('NOT_COMPARABLE'));
 });
 test('up to four upper/lower zones pass while the normal plan remains unchanged',()=>{
-  const own=(id,lo,hi)=>zone(id,lo,hi,{source:'BINGX_POSITION',primary_provider:'BINGX',venue:'BINGX',market_id:'BINGX:USDT_M:1:TEST-USDT',basis_type:'OBSERVED_POSITION',model_id:null,model_version:null,price_comparability:null,position_ids:['POS-'+id]});
+  const own=(id,lo,hi,magnitude_value)=>zone(id,lo,hi,{source:'BINGX_POSITION',primary_provider:'BINGX',venue:'BINGX',market_id:'BINGX:USDT_M:1:TEST-USDT',basis_type:'OBSERVED_POSITION',model_id:null,model_version:null,price_comparability:null,position_ids:['POS-'+id],magnitude_value,magnitude_unit:'USDT'});
   const x=input();x.liquidations={status:'USABLE',zones:[
-    ...[[123.2,124],[135.2,136],[147.2,148],[159.2,160],[171.2,172]].map(([lo,hi],i)=>own('U'+i,lo,hi)),
-    ...[[100,100.8],[88,88.8],[76,76.8],[64,64.8],[52,52.8]].map(([lo,hi],i)=>own('D'+i,lo,hi))
+    ...[[123.2,124,100000],[135.2,136,250000],[147.2,148,500000],[159.2,160,400000],[171.2,172,400000]].map(([lo,hi,size],i)=>own('U'+i,lo,hi,size)),
+    ...[[100,100.8,100000],[88,88.8,250000],[76,76.8,500000],[64,64.8,400000],[52,52.8,400000]].map(([lo,hi,size],i)=>own('D'+i,lo,hi,size))
   ],coverage:null};
   const baseline=analyzePump(input()),a=analyzePump(x);assert.equal(p.maximum_liquidation_zones_per_side,4);assert.equal(a.ready,true);assert.deepEqual(a.plan,baseline.plan);
-  assert.equal(a.liquidations.zones_up.length,4);assert.equal(a.liquidations.zones_down.length,4);assert.equal(a.liquidations.zones_up[0].selection_role,'NEAREST');
+  assert.deepEqual(a.liquidations.zones_up.map(z=>z.zone_id),['U2','U3','U4','U1']);assert.deepEqual(a.liquidations.zones_down.map(z=>z.zone_id),['D2','D3','D4','D1']);
+  assert.deepEqual(a.liquidations.zones_up.map(z=>z.selection_role),['ABSOLUTE_STRENGTH_RANK_1','ABSOLUTE_STRENGTH_RANK_2','ABSOLUTE_STRENGTH_RANK_3','ABSOLUTE_STRENGTH_RANK_4']);
+  assert.deepEqual(a.liquidations.zones_up.map(z=>z.magnitude_value),[500000,400000,400000,250000]);
   assert.equal(a.liquidations.rejected_zones.filter(z=>z.reason==='SIDE_LIMIT_4').length,2);assert.equal(a.probability.value_pct,null);
+  assert.deepEqual(analyzePump(x).liquidations.zones_up.map(z=>z.zone_id),a.liquidations.zones_up.map(z=>z.zone_id));
+  const mixed=[['M0',110,111,200000,'USD'],['M1',125,126,800000,'USDT'],['M2',140,141,300000,'USD'],['M3',155,156,700000,'USDT'],['M4',170,171,600000,'USD']]
+    .map(([id,lo,hi,size,unit])=>zone(id,lo,hi,{magnitude_value:size,magnitude_unit:unit,source:'BINGX_POSITION',primary_provider:'BINGX',venue:'BINGX',market_id:'BINGX:USDT_M:1:TEST-USDT',basis_type:'OBSERVED_POSITION',model_id:null,model_version:null,price_comparability:null,position_ids:['POS-'+id]}));
+  const incomparable=selectZones({status:'USABLE',zones:mixed},instrument,100,1,T,p);
+  assert.equal(incomparable.zones_up.length,0);assert.equal(incomparable.rejected_zones.filter(z=>z.reason==='ABSOLUTE_MAGNITUDE_UNITS_NOT_COMPARABLE_FOR_RANKING').length,5);
   const publication=assessPublicationMap(a,{at:T,profile:p});assert.equal(publication.valid,true,publication.reason);
 });
 test('exact ten-percent edges and free gaps qualify on both sides without rounding',()=>{
@@ -71,7 +83,7 @@ test('exact ten-percent edges and free gaps qualify on both sides without roundi
   }
 });
 test('nearest valid zone survives an invalid closer candidate; far zones have no upper-distance cap',()=>{
-  const q=selectZones({status:'USABLE',zones:[zone('too-near',105,108),zone('near',110,115),zone('far',125,126),zone('very-far',1000,1001)]},instrument,100,1,T,p);
+  const q=selectZones({status:'USABLE',zones:[zone('too-near',105,108,{magnitude_value:500000}),zone('near',110,115),zone('far',125,126),zone('very-far',1000,1001)]},instrument,100,1,T,p);
   assert.equal(q.zones_up[0].zone_id,'near');assert.ok(q.zones_up.some(z=>z.zone_id==='far'||z.zone_id==='very-far'));
   assert.ok(q.rejected_zones.some(z=>z.zone_id==='too-near'&&z.reason==='MINIMUM_DISTANCE_BELOW_10_PERCENT_P0'));
 });
