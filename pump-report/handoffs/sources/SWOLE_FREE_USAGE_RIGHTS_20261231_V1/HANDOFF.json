@@ -1,0 +1,70 @@
+{
+  "schema": "PUMP_REPORT_SOURCE_SWOLE_FREE_USAGE_RIGHTS_V1",
+  "status": "CURRENT_PUBLIC_FREE_DOCUMENTED; PERMANENCE_QUOTA_AND_DATA_RIGHTS_HOLD",
+  "recorded_utc": "2026-12-31T21:21:00Z",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "expected_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "source_branch": "leases/report2-sources-swole-terms-usage-1798752015000",
+  "scope": "Two official static page reads only for already-reviewed GET /api/liquidation-levels/{coin}: current public/free access, key/signup, quota and data-use terms. No provider/data/API/market request, account/key action, terms acceptance, code, tests, runtime, policy, budget or main edit. Small-coin coverage not rechecked.",
+  "official_static_reads": [
+    {
+      "url": "https://swolecharts.com/developers",
+      "title": "Free Funding Rate, Open Interest & Liquidation API",
+      "retrieved_utc": "2026-12-31; Web reader reports Crawled today",
+      "visible_page_as_of": "21:16 UTC",
+      "facts": {
+        "access": "The page describes its JSON endpoints as free, with no signup and an optional key; top summary says 50 endpoints / 13 series metrics, Free, key optional.",
+        "quota": "No exact recurring/day/month allowance or route-specific limit for /api/liquidation-levels/{coin} established by the read. The page links separate API terms; their numeric rule was not opened in this two-document pass.",
+        "rights": "The page links API terms and describes attribution as part of API use on its visible summary. No explicit storage, model calibration/training or derived Telegram grant established."
+      },
+      "short_quote": "Free JSON endpoints ... no signup, key optional."
+    },
+    {
+      "url": "https://swolecharts.com/terms",
+      "title": "Terms of Use: Free Crypto Data, Provided As Is",
+      "document_last_updated": "2026-10-20",
+      "retrieved_utc": "2026-12-31; Web reader reports Crawled today",
+      "facts": {
+        "access": "Terms state the site, widgets and public API are free and need no account; using them accepts the terms.",
+        "permanence": "No perpetual-service commitment. Terms say data/features may change or stop without notice and provide no warranty.",
+        "use_limits": "Terms prohibit harmful scraping/crawling/polling and require public API use within its rate limits and API terms, including attribution.",
+        "rights": "No explicit permission found here for retaining raw snapshots, internal training/calibration, or publishing transformed output to Telegram. Owner-only versus subscriber-channel treatment is not specified."
+      },
+      "short_quote": "The site, its pages, widgets and public API are free to use, with no account needed."
+    }
+  ],
+  "decision": {
+    "permanent_free": "UNKNOWN. Current public access is documented free/no-account; the terms allow features to change or stop without notice. The two pages do not label it as a trial or guarantee recurring service.",
+    "key_or_signup": "Public access is documented without signup/account; key is optional at the Developer page level. Existing saved route plan also records key_required_by_public_docs=false for the levels route.",
+    "exact_quota": "UNKNOWN for this endpoint. Do not convert the general free statement or unrelated metered-route values into an unmetered or recurring quota.",
+    "internal_storage_training_calibration": "UNKNOWN. No explicit grant in the two current pages.",
+    "derived_telegram_output": "UNKNOWN/HOLD. Attribution is required by reference to API terms, but that alone does not establish permission for derived Telegram distribution.",
+    "raw_feed_redistribution": "Existing saved route plan records no resale/raw-feed repackaging; this does not answer internal retention or materially transformed Telegram output. It was not re-read as a third official document.",
+    "arbitrary_small_cap_coverage": "Not revisited by scope. See the accepted coverage handoff below."
+  },
+  "accepted_context": [
+    {
+      "path": "pump-report/handoffs/sources/SWOLE_BTC_ONE_PROBE_PLAN_V2.json",
+      "blob_sha": "e3aad3f523e09b3f35e42054cf2459d386e5c2b4",
+      "relevant_saved_claim": "Public docs: key optional; attribution/source link and Cache-Control; no SLA; no resale/raw-feed repackaging; values are not a route-specific continuous quota."
+    },
+    {
+      "path": "pump-report/handoffs/sources/DOCS_REGISTRY_RU.md",
+      "blob_sha": "a91e0072feccf26c6707eaaddc9df47027f25f31"
+    },
+    {
+      "path": "pump-report/handoffs/sources/SWOLE_LEVELS_SMALLCAP_COVERAGE_20261231_V1/HANDOFF.json",
+      "blob_sha": "6e3354663e184da9a4d56f6275e8f10c48c75a99",
+      "boundary": "Already concluded broad exact small-cap support is unproven; this package does not revisit it."
+    }
+  ],
+  "next_gate": "Read the linked official SwoleCharts API terms in a separately bounded documentation pass. If they do not explicitly cover retention, internal training/calibration and derived Telegram output, obtain written clarification before any data capture or publication admission.",
+  "activity_counts": {
+    "official_static_pages_read": 2,
+    "api_or_market_requests": 0,
+    "signup_or_account_actions": 0,
+    "key_actions": 0,
+    "terms_acceptance_actions": 0,
+    "code_or_tests": 0
+  }
+}
