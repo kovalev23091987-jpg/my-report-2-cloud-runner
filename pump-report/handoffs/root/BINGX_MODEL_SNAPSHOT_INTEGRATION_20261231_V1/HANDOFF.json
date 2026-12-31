@@ -1,6 +1,6 @@
 {
   "schema": "PUMP_ROOT_BINGX_MODEL_SNAPSHOT_INTEGRATION_HANDOFF_V1",
-  "status": "ROOT_OFFLINE_INTEGRATION_VERIFIED; LIVE_ROUTE_NOT_ADMITTED",
+  "status": "MAIN_INTEGRATED_OFFLINE_RELEASED_FULL; LIVE_ROUTE_NOT_ADMITTED",
   "owner": "CODEX:PUMP_ROOT_BINGX_MODEL_SNAPSHOT_INTEGRATION_20261231:1798725286000",
   "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
   "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
@@ -15,7 +15,16 @@
     "lease_expires_ts": 1798730686000,
     "acquire_full_path": "pump-report/handoffs/root/BINGX_MODEL_SNAPSHOT_INTEGRATION_20261231_V1/OWN_ACQUIRE_FULL.json",
     "acquire_full_sha256": "d80767ed8b7b4eb5faaa8782ec230cdf23beae7c71e762a98ec3543e68766369",
-    "release_full": "PENDING_FINAL_REMOTE_READBACK"
+    "release_full": {
+      "path": "pump-report/handoffs/root/BINGX_MODEL_SNAPSHOT_INTEGRATION_20261231_V1/OWN_RELEASE_FULL.json",
+      "sha256": "c59ee64802590f90ec89a72c6529cca60025bf334872e52a7176cdf412f35e14",
+      "code_release_commit": "585ae9d55005cc46f9495856f50f750a3a936985",
+      "remote_main_at_code_release": "585ae9d55005cc46f9495856f50f750a3a936985",
+      "all4": "PASS",
+      "fresh_named_guard_git_blobs": "24/24 exact",
+      "timely_release": true
+    },
+    "finalization": "Release proof and final handoff included on the scoped branch; remote main code candidate exact-ref/readback verified. Final metadata readback is verified after administrative commit."
   },
   "source_handoffs": [
     {
