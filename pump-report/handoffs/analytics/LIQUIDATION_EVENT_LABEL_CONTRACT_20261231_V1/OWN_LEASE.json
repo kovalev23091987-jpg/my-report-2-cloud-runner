@@ -1,0 +1,23 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_LEASE_V1",
+  "owner": "CODEX:OFFLINE_ANA_LIQUIDATION_EVENT_LABEL_HANDOFF_20261231:1798746636000",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "acquired_ts": 1798746636000,
+  "expires_ts": 1798748436000,
+  "expected_main": "2d1689a22349a264dafbebb764ac7b17da66e9ad",
+  "branch": "leases/report2-anomalies-liquidation-label-contract-20261231-1798746636000",
+  "status": "ACTIVE_BOUNDED",
+  "scope": "Write one compact analytics-owned handoff for independent actual liquidation event labels and causal evaluation. No analytics/runtime code, tests, SQL/D1, market/provider data, Cloudflare, Telegram, deployment, or publication changes.",
+  "allowed_paths": [
+    "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_CONTRACT_20261231_V1/**"
+  ],
+  "prohibitions": [
+    "No code or test changes.",
+    "No market/provider/network data calls, SQL/D1, Cloudflare, Telegram, deployment, trading, credentials, or data capture.",
+    "No training run, label creation from price response/OI/model output, or runtime/publication changes.",
+    "No main changes or edits outside this handoff prefix."
+  ],
+  "no_external_io": true,
+  "main_mutated": false
+}
