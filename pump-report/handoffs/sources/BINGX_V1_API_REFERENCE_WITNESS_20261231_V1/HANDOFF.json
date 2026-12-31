@@ -1,0 +1,89 @@
+{
+  "schema": "PUMP_REPORT_SOURCE_BINGX_V1_API_REFERENCE_WITNESS_V1",
+  "status": "OFFICIAL_V1_SCHEMA_PIN_VERIFIED; V2_SCHEMA_NOT_IN_THIS_REFERENCE; NO_RUNTIME_ADMISSION",
+  "recorded_utc": "2026-12-31T21:32:00Z",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "expected_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "source_branch": "leases/report2-sources-bingx-v1-reference-witness-1798752608000",
+  "scope": "Pin and summarize the exact official BingX API reference already supplied by ROOT, then compare only against accepted BingX v1/v2 handoffs. No endpoint/data call, credentials, account, terms, provider-policy/budget/runtime change, test or main update.",
+  "official_source": {
+    "url": "https://github.com/BingX-API/api-ai-skills/blob/373c1a71b7242a8df94e4e16fcdff747e14d2314/skills/swap-account/api-reference.md",
+    "repository": "BingX-API/api-ai-skills",
+    "commit": "373c1a71b7242a8df94e4e16fcdff747e14d2314",
+    "path": "skills/swap-account/api-reference.md",
+    "blob_sha": "d229a152b2cddb603298419674784ffda42ececf",
+    "commit_title": "sync: update from GitLab at 2026-12-29 09:34:10",
+    "byte_readback": "Full 862-line file; exact blob matched; exact string /openApi/swap/v2/quote/liquidationMap absent."
+  },
+  "documented_v1": {
+    "chart_symbols": {
+      "section": 9,
+      "request": "GET /openApi/swap/v1/quote/chartSymbols",
+      "auth": "HMAC-SHA256 signed; API Key permission Read",
+      "rate": "2 requests/second per UID",
+      "symbol": "Optional uppercase pair such as BTC-USDT; omit or pass empty to request all supported pairs.",
+      "response": "Array of chart support objects with symbol and per-endpoint flags. chartSupport.liquidationLevels is boolean. Unsupported/unknown exact pair returns []."
+    },
+    "levels": {
+      "section": 13,
+      "request": "GET /openApi/swap/v1/liquidation/levels",
+      "auth": "API Key permission Read",
+      "rate": "2 requests/second per UID",
+      "required_parameter": "symbol, uppercase pair such as BTC-USDT",
+      "response_fields": {
+        "symbol": "pair symbol",
+        "updateTime": "data publication timestamp, milliseconds",
+        "refreshSeconds": "suggested client refresh interval; example 300, not a freshness guarantee",
+        "currentPrice": "decimal string reference price",
+        "intensityUnit": "always modelIntensity",
+        "points": "ascending by price; each point has price, currentIntensity, cumulativeLong, cumulativeShort"
+      },
+      "side_field_semantics": {
+        "cumulativeLong": "value below currentPrice; '0' at currentPrice; null above it",
+        "cumulativeShort": "value above currentPrice; '0' at currentPrice; null below it"
+      },
+      "boundaries": "No documented USD conversion, absolute size, calibrated large-zone threshold, historic as-of query or point-level event timestamp. updateTime is publication time. Side semantics do not turn intensity into money."
+    },
+    "candidate_preflight": "One global chartSymbols call (symbol omitted) documents the full supported-pair listing for that response; exact candidate support can be joined by the exact uppercase BingX symbol and chartSupport.liquidationLevels. It gives no response clock/cache TTL, so it does not establish reuse across future runs. A supported candidate still needs its own levels call."
+  },
+  "project_comparison": {
+    "semantic_status": "V1 endpoint and modelIntensity were already documented in accepted project packets. This is a new exact official commit/blob pin in current main and adds the explicit cumulativeLong/Short price-side semantics; no new model amount or absolute-size qualification.",
+    "prior_handoffs": [
+      {
+        "path": "pump-report/handoffs/root/BINGX_MODEL_LEVELS_SOURCE_MAIN_INTEGRATION_20261229_V1/HANDOFF.json",
+        "blob_sha": "67129c62a5727905c1e2a87605cbe84292ab95f3"
+      },
+      {
+        "path": "pump-report/handoffs/root/BINGX_V1_ABSOLUTE_ZONE_INTEGRATION_20261230_V1/HANDOFF.json",
+        "blob_sha": "691aaf5fca957ca1db7d673d677b1d0092c0380c"
+      },
+      {
+        "path": "pump-report/handoffs/sources/T02_DIRECT_LEVELS_RECONCILIATION_20261229_V1/HANDOFF.json",
+        "blob_sha": "c5f4d72ed9f6c861a28db2195d6456fc267d6f9b"
+      },
+      {
+        "path": "pump-report/handoffs/sources/BINGX_MODEL_LIQUIDATION_LEVELS_20261229_V1/GLOBAL_CHART_SYMBOLS_RUN_SCOPE_V2.json",
+        "blob_sha": "5bad8ee10ea125bbdcb5c909090d537d868eaf55"
+      },
+      {
+        "path": "pump-report/handoffs/root/BINGX_MODEL_SNAPSHOT_INTEGRATION_20261231_V1/HANDOFF.json",
+        "blob_sha": "5ab5a062a056936c98ad870dbc6824bf00f86820"
+      }
+    ],
+    "v2": "The pinned official reference has no liquidationMap route. Accepted V1 absolute-zone handoff already records the separate product announcement and the missing V2 wire schema. This does not prove that the announced route does not exist."
+  },
+  "call_and_access_boundary": {
+    "documented_api_rule": "Read permission and 2/s per UID are documented for both v1 endpoints.",
+    "project_status": "The accepted ROOT handoff records these paths are not admitted by current provider policy; the signed credentials/key presence and publication rights remain unproven. No call was made.",
+    "request_cost_if_enabled": "For a run with S candidates confirmed supported, a no-symbol capability call plus one levels call per supported candidate is 1+S. The current accepted main integration says the levels adapter itself is direct one request per exact candidate without chartSymbols preflight; these are distinct paths. Neither is currently a project admission.",
+    "coverage_boundary": "Docs define the support-check contract, not which candidate symbols the live response will contain."
+  },
+  "next_gate": "Keep the route disabled. ROOT must establish credential binding, provider/whole-budget admission and exact-symbol coverage before any read. The new doc pin does not change modelIntensity's non-absolute status or the V2 HOLD.",
+  "activity_counts": {
+    "official_static_files_read": 1,
+    "provider_or_market_requests": 0,
+    "credentials_or_account_actions": 0,
+    "tests": 0,
+    "runtime_or_policy_changes": 0
+  }
+}
