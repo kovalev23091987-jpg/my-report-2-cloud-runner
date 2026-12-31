@@ -1,0 +1,78 @@
+{
+  "schema": "BINGX_MODEL_SNAPSHOT_CAPSULE_HANDOFF_V1",
+  "status": "READY_FOR_OWN_RELEASE_FULL",
+  "owner": "CODEX:OFFLINE_ANALYTICS_BINGX_MODEL_SNAPSHOT_CAPSULE_20261231:1798723391000",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-anomalies-bingx-snapshot-capsule-20261231-1798723391000",
+  "base_main": "d80714371230750f1768972b9d414c319b245eaa",
+  "local_head_before_changes": "4d5debb1986354e41254238865863ec637c5c4e1",
+  "acquire_full_path": "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_CAPSULE_20261231_V1/OWN_ACQUIRE_FULL.json",
+  "acquire_full_sha256": "5fdc1b38ab357f27c8383aa3187eacd3decfe782068a995492cbbf6593d67fbb",
+  "lease": {
+    "acquired_ts": 1798723391000,
+    "expires_ts": 1798726991000,
+    "all4": "4/4",
+    "required_24_match": "24/24",
+    "execution_lock_active": false,
+    "cloud_phase_fence": null,
+    "old_authority_pointer": "preserved_as_historical_not_reused"
+  },
+  "scope": {
+    "allowed_paths": [
+      "pump-report/analytics/feature-capsule.mjs",
+      "pump-report/tests/analytics/feature-capsule.test.mjs",
+      "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_CAPSULE_20261231_V1/**"
+    ],
+    "input_and_public_card_unchanged": true,
+    "storage_writer_unchanged": true,
+    "provider_route_or_admission_added": false,
+    "global_caps_changed": false,
+    "production_runtime_changed": false
+  },
+  "implementation": {
+    "api": "prepareFeatureCapsule({analysis,input,...,bingx_model_snapshot})",
+    "reader": "readFeatureCapsule returns the validated model_level_snapshot projection",
+    "fields": [
+      "exact BingX V1 schema/venue/instrument/symbol and EXTERNAL_MODEL identity",
+      "modelIntensity unit, publishable=false, absolute magnitude null",
+      "current price, updateTime/refresh clocks, complete string-valued points and exact selected parsed JSON row",
+      "original receipt id/request/receive/http/body/cache fields",
+      "source snapshot digest, capsule digest, analysis_key, analysis SHA, original input SHA"
+    ],
+    "semantics": "model input only; a future price touch is not a liquidation-event label; cumulativeLong/Short remain provider model fields",
+    "caps": {
+      "model_snapshot_bytes": 524288,
+      "existing_feature_capsule_bytes": 65536,
+      "behavior": "whole-row CAPTURE_OMITTED_CAP with points/raw_parsed_json null; preserve candidate processing",
+      "global_storage_caps_524288_and_2000000_changed": false
+    },
+    "integration_seam": "Current retained-capsules caller does not pass bingx_model_snapshot. ROOT must pass an independently admitted source result to this optional ANA builder argument; this package does not wire or enable that route."
+  },
+  "source_files_sha256": {
+    "pump-report/analytics/feature-capsule.mjs": "010cd7325bb8cbd2ef78dbd80901ac74882bfa27dd0f386d0e4a229d6b55805c",
+    "pump-report/tests/analytics/feature-capsule.test.mjs": "d92bd0462608a40e2f042b9587cc790955d0c53a5d5a7834be37665bd62cbab0"
+  },
+  "code_diff_sha256": "18c176c5d5596e1a29eb9403fefae67368535c18e662663033811d1f48910b25",
+  "focused_test": {
+    "name": "V09 BingX model-level snapshot preserves exact parsed points and receipt, rejects bad binding, and omits over-cap rows whole",
+    "command": "node --test --test-name-pattern='V09 BingX model-level snapshot preserves exact parsed points and receipt, rejects bad binding, and omits over-cap rows whole' pump-report/tests/analytics/feature-capsule.test.mjs",
+    "result": "1/1 PASS, 0 failures, 0 skipped, exit 0"
+  },
+  "handoff_metadata_validation": {
+    "command": "jq -e '(.status == \"READY_FOR_OWN_RELEASE_FULL\") and ((.scope.allowed_paths | length) == 3)' pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_CAPSULE_20261231_V1/HANDOFF.json",
+    "result": "PASS; exit 0; output true"
+  },
+  "git_diff_check": "PASS; no output",
+  "external_io": {
+    "market_or_provider": 0,
+    "http": 0,
+    "sql_or_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0
+  },
+  "synthetic_only": true,
+  "train_or_label_created": false,
+  "release_boundary": "OWN_RELEASE_FULL is recorded separately after scoped branch readback; no main promotion or production enablement is implied."
+}
