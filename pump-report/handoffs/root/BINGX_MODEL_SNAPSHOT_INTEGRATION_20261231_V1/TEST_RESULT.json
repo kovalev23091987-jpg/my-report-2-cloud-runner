@@ -1,0 +1,59 @@
+{
+  "schema": "PUMP_ROOT_BINGX_MODEL_SNAPSHOT_TEST_RESULT_V1",
+  "recorded_utc": "2026-12-31T14:39:00Z",
+  "base_main": "d80714371230750f1768972b9d414c319b245eaa",
+  "results": [
+    {
+      "command": "node --test pump-report/tests/runtime/bingx-model-level-snapshot-bridge.test.mjs",
+      "passed": 4,
+      "failed": 0,
+      "result": "PASS",
+      "cases": [
+        "model response remains private and outside zones/map coverage",
+        "invalid source clock is omitted from learning without blocking signal",
+        "incomplete HTTP receipt does not claim response_received",
+        "receipt after final signal timestamp is omitted without blocking signal"
+      ]
+    },
+    {
+      "command": "node --test pump-report/tests/sources/bingx-liquidation-levels-index.test.mjs pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+      "passed": 8,
+      "failed": 0,
+      "result": "PASS",
+      "scope": "Exact source binding, one dispatch/coalescing, credentials guard, malformed/error handling, clocks and unqualified model-only semantics"
+    },
+    {
+      "command": "node --test --test-name-pattern='V09 BingX model-level snapshot preserves exact parsed points and receipt, rejects bad binding, and omits over-cap rows whole' pump-report/tests/analytics/feature-capsule.test.mjs",
+      "passed": 1,
+      "failed": 0,
+      "result": "PASS",
+      "scope": "Exact decimal projection, receipt/original binding, 512 KiB and 64 KiB caps, prepare-time and reader-time future-of-decision receipt rejection"
+    },
+    {
+      "command": "node --test pump-report/tests/runtime/production-worker-artifact-connected.test.mjs",
+      "passed": 1,
+      "failed": 0,
+      "result": "PASS",
+      "scope": "Compiled Worker artifact through existing synthetic fetch and in-memory database fixture; temporary symlink to exact retained legacy worker was removed after the test"
+    }
+  ],
+  "total": {
+    "passed": 14,
+    "failed": 0
+  },
+  "static_checks": {
+    "node_check_changed_runtime_and_test_modules": "PASS",
+    "git_diff_check": "PASS",
+    "implementation_pin_rebuilt_from_local_bundle": "PASS; 84 modules; pin SHA-256 942250f2b5cecc60133c59624810b78427379bdfade757a8c75ade73c93fcf04"
+  },
+  "io": {
+    "market_or_provider": 0,
+    "sql_or_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "synthetic_only": true,
+  "broad_legacy_suites_replayed": false
+}

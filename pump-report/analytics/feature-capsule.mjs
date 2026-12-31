@@ -214,7 +214,123 @@ function assertSeedWindowView(capsule,f){
     throw Error('V3_CURRENT_SEED_WINDOW_MISMATCH');
 }
 
-export async function prepareFeatureCapsule({analysis,input,analysis_key,implementation_sha256,projection_writer_implementation_sha256=implementation_sha256,recorded_ts,evidence_class='UNCLASSIFIED'}={}){
+const MODEL_LEVEL_SNAPSHOT_MAX_BYTES=524288;
+const MODEL_LEVEL_RAW_BASIS='BROKER_PARSED_JSON_PAYLOAD; EXACT_WIRE_BYTES_NOT_EXPOSED_BY_CURRENT_BROKER';
+const jsonBytes=value=>new TextEncoder().encode(JSON.stringify(value)).byteLength;
+const positiveDecimalText=value=>typeof value==='string'&&/^\d+(?:\.\d+)?$/.test(value)&&/[1-9]/.test(value);
+const nonnegativeDecimalText=value=>typeof value==='string'&&/^\d+(?:\.\d+)?$/.test(value);
+const plainObject=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+const modelSnapshotError=code=>{throw Error(code);};
+function compareDecimalText(left,right){
+  if(!nonnegativeDecimalText(left)||!nonnegativeDecimalText(right))return null;
+  const parts=value=>{let [whole,fraction='']=value.split('.');whole=whole.replace(/^0+(?=\d)/,'');fraction=fraction.replace(/0+$/,'');return {whole,fraction};};
+  const a=parts(left),b=parts(right);
+  if(a.whole.length!==b.whole.length)return a.whole.length<b.whole.length?-1:1;
+  if(a.whole!==b.whole)return a.whole<b.whole?-1:1;
+  const width=Math.max(a.fraction.length,b.fraction.length),af=a.fraction.padEnd(width,'0'),bf=b.fraction.padEnd(width,'0');
+  return af===bf?0:af<bf?-1:1;
+}
+function validBingxModelPoint(point,currentPrice){
+  if(!plainObject(point)||Object.keys(point).sort().join(',')!=='cumulativeLong,cumulativeShort,currentIntensity,price'||
+    !positiveDecimalText(point.price)||!nonnegativeDecimalText(point.currentIntensity))return false;
+  const relation=compareDecimalText(point.price,currentPrice);
+  if(relation===null)return false;
+  if(relation<0)return nonnegativeDecimalText(point.cumulativeLong)&&point.cumulativeShort===null;
+  if(relation>0)return point.cumulativeLong===null&&nonnegativeDecimalText(point.cumulativeShort);
+  return point.cumulativeLong==='0'&&point.cumulativeShort==='0';
+}
+
+async function prepareBingxModelLevelSnapshot({source,input,analysis,analysis_key,input_sha256,recorded_ts}){
+  if(source===null||source===undefined)return null;
+  const receipt=source.candidate_receipt,clock=source.source_clock,points=source.points,instrument=input.instrument;
+  const rawPayload=source.raw?.liquidation_levels;
+  const rawRows=Array.isArray(rawPayload)?rawPayload:plainObject(rawPayload)?[rawPayload]:[];
+  const matchingRawRows=rawRows.filter(row=>row?.symbol===source.symbol);
+  const rawRow=matchingRawRows.length===1?matchingRawRows[0]:null;
+  if(source.schema!=='BINGX_MODEL_LIQUIDATION_LEVELS_CAPTURE_V1'||source.status!=='CAPTURED_UNQUALIFIED'||source.venue!=='BINGX'||source.basis_type!=='EXTERNAL_MODEL'||
+    source.model_intensity_unit!=='modelIntensity'||source.publishable!==false||
+    source.absolute_magnitude_value!==null||source.absolute_magnitude_unit!==null||
+    source.instrument_id!==instrument.instrument_id||source.instrument_id!==analysis.instrument.instrument_id||
+    source.asset_id!==instrument.asset_id||source.symbol!==instrument.native_symbol||
+    source.raw_basis!==MODEL_LEVEL_RAW_BASIS||!rawRow||rawRow.intensityUnit!=='modelIntensity'||
+    rawRow.currentPrice!==source.source_current_price||rawRow.updateTime!==clock?.update_time_raw||
+    rawRow.refreshSeconds!==clock?.refresh_seconds_raw||!Array.isArray(rawRow.points)||stable(rawRow.points)!==stable(points)||
+    !plainObject(receipt)||typeof receipt.receipt_id!=='string'||!receipt.receipt_id||
+    !validTime(receipt.request_started_ts)||!validTime(receipt.received_ts)||receipt.request_started_ts>receipt.received_ts||
+    receipt.http_status!==200||!(receipt.body_bytes===null||Number.isSafeInteger(receipt.body_bytes)&&receipt.body_bytes>=0)||
+    typeof receipt.cache_hit!=='boolean'||!validTime(analysis.analysis_ts)||receipt.received_ts>analysis.analysis_ts||
+    !validTime(recorded_ts)||receipt.received_ts>recorded_ts||
+    !plainObject(clock)||clock.received_ts!==receipt.received_ts||!validTime(clock.update_time_ms)||
+    clock.update_time_ms>receipt.received_ts||clock.update_time_raw===null||clock.update_time_raw===undefined||
+    clock.refresh_seconds_raw===null||clock.refresh_seconds_raw===undefined||
+    !Number.isFinite(Number(clock.refresh_seconds_raw))||Number(clock.refresh_seconds_raw)<=0||
+    !Number.isSafeInteger(clock.refresh_window_ms)||clock.refresh_window_ms<=0||
+    clock.refresh_window_ms!==Number(clock.refresh_seconds_raw)*1000||
+    clock.age_ms_at_receive!==receipt.received_ts-clock.update_time_ms||
+    clock.inside_source_refresh_window!==(clock.age_ms_at_receive<=clock.refresh_window_ms)||
+    !positiveDecimalText(source.source_current_price)||!Array.isArray(points)||
+    points.some(point=>!validBingxModelPoint(point,source.source_current_price)))
+    modelSnapshotError('BINGX_MODEL_LEVEL_SNAPSHOT_QUALIFICATION_REQUIRED');
+  const body={
+    schema:'BINGX_MODEL_LEVEL_SNAPSHOT_PROJECTION_V1',status:'CAPTURED',source:'BINGX',
+    basis_type:'EXTERNAL_MODEL',unit:'modelIntensity',
+    semantic_class:'MODEL_INPUT_ONLY;PRICE_TOUCH_IS_NOT_LIQUIDATION_EVENT',
+    analysis_key,analysis_sha256:await capsuleDigest(analysis),input_sha256,
+    instrument_id:instrument.instrument_id,asset_id:instrument.asset_id,symbol:instrument.native_symbol,
+    capture_ts:receipt.received_ts,current_price:source.source_current_price,
+    source_clock:clone(clock),receipt:clone(receipt),point_count:points.length,points:clone(points),
+    raw_parsed_json:clone(rawRow),publishable:false,absolute_magnitude_value:null,absolute_magnitude_unit:null,raw_basis:MODEL_LEVEL_RAW_BASIS
+  };
+  return {...body,source_snapshot_sha256:await capsuleDigest(body)};
+}
+
+async function validateBingxModelLevelSnapshot(snapshot,capsule){
+  if(!plainObject(snapshot)||snapshot.schema!=='BINGX_MODEL_LEVEL_SNAPSHOT_PROJECTION_V1'||
+    !['CAPTURED','CAPTURE_OMITTED_CAP'].includes(snapshot.status)||snapshot.source!=='BINGX'||
+    snapshot.basis_type!=='EXTERNAL_MODEL'||snapshot.unit!=='modelIntensity'||
+    snapshot.semantic_class!=='MODEL_INPUT_ONLY;PRICE_TOUCH_IS_NOT_LIQUIDATION_EVENT'||
+    snapshot.analysis_key!==capsule.analysis_key||snapshot.analysis_sha256!==capsule.analysis_sha256||
+    snapshot.input_sha256!==capsule.input_sha256||snapshot.instrument_id!==capsule.origin.instrument_id||
+    snapshot.asset_id!==capsule.origin.asset_id||snapshot.symbol!==capsule.instrument.native_symbol||
+    !validTime(snapshot.capture_ts)||!positiveDecimalText(snapshot.current_price)||
+    !plainObject(snapshot.source_clock)||!plainObject(snapshot.receipt)||
+    snapshot.capture_ts!==snapshot.receipt.received_ts||snapshot.source_clock.received_ts!==snapshot.receipt.received_ts||
+    !text(snapshot.receipt.receipt_id)||!validTime(snapshot.receipt.request_started_ts)||snapshot.receipt.request_started_ts>snapshot.receipt.received_ts||
+    snapshot.receipt.http_status!==200||!(snapshot.receipt.body_bytes===null||Number.isSafeInteger(snapshot.receipt.body_bytes)&&snapshot.receipt.body_bytes>=0)||
+    typeof snapshot.receipt.cache_hit!=='boolean'||!validTime(snapshot.source_clock.update_time_ms)||
+    snapshot.source_clock.update_time_ms>snapshot.receipt.received_ts||snapshot.source_clock.update_time_raw===null||snapshot.source_clock.update_time_raw===undefined||
+    snapshot.receipt.received_ts>capsule.origin.t0||snapshot.receipt.received_ts>capsule.recorded_ts||snapshot.source_clock.refresh_seconds_raw===null||
+    snapshot.source_clock.refresh_seconds_raw===undefined||!Number.isFinite(Number(snapshot.source_clock.refresh_seconds_raw))||
+    Number(snapshot.source_clock.refresh_seconds_raw)<=0||snapshot.source_clock.refresh_window_ms!==Number(snapshot.source_clock.refresh_seconds_raw)*1000||
+    snapshot.source_clock.age_ms_at_receive!==snapshot.receipt.received_ts-snapshot.source_clock.update_time_ms||
+    snapshot.source_clock.inside_source_refresh_window!==(snapshot.source_clock.age_ms_at_receive<=snapshot.source_clock.refresh_window_ms)||
+    !digest(snapshot.source_snapshot_sha256)||snapshot.publishable!==false||
+    snapshot.absolute_magnitude_value!==null||snapshot.absolute_magnitude_unit!==null||
+    snapshot.raw_basis!==MODEL_LEVEL_RAW_BASIS)
+    modelSnapshotError('FEATURE_MODEL_LEVEL_SNAPSHOT_BINDING_INVALID');
+  if(snapshot.status==='CAPTURE_OMITTED_CAP'){
+    if(snapshot.points!==null||snapshot.raw_parsed_json!==null||!Number.isSafeInteger(snapshot.point_count)||snapshot.point_count<0||
+      !['MODEL_SNAPSHOT_BYTE_CAP','FEATURE_CAPSULE_BYTE_CAP'].includes(snapshot.reason)||
+      !Number.isSafeInteger(snapshot.projected_bytes)||snapshot.projected_bytes<1||
+      !Number.isSafeInteger(snapshot.cap_bytes)||snapshot.cap_bytes<1)
+      modelSnapshotError('FEATURE_MODEL_LEVEL_CAP_OMISSION_INVALID');
+    return;
+  }
+  if(snapshot.points===null||!Array.isArray(snapshot.points)||
+    snapshot.point_count!==snapshot.points.length||snapshot.points.some(point=>!validBingxModelPoint(point,snapshot.current_price))||
+    !(plainObject(snapshot.raw_parsed_json)||Array.isArray(snapshot.raw_parsed_json)))
+    modelSnapshotError('FEATURE_MODEL_LEVEL_POINTS_INVALID');
+  const rawRows=Array.isArray(snapshot.raw_parsed_json)?snapshot.raw_parsed_json:[snapshot.raw_parsed_json];
+  const rawMatches=rawRows.filter(row=>row?.symbol===snapshot.symbol);
+  if(rawMatches.length!==1||rawMatches[0].intensityUnit!=='modelIntensity'||
+    rawMatches[0].currentPrice!==snapshot.current_price||rawMatches[0].updateTime!==snapshot.source_clock.update_time_raw||
+    rawMatches[0].refreshSeconds!==snapshot.source_clock.refresh_seconds_raw||stable(rawMatches[0].points)!==stable(snapshot.points))
+    modelSnapshotError('FEATURE_MODEL_LEVEL_RAW_PROJECTION_MISMATCH');
+  const {source_snapshot_sha256,...body}=snapshot;
+  if(await capsuleDigest(body)!==source_snapshot_sha256)modelSnapshotError('FEATURE_MODEL_LEVEL_SOURCE_DIGEST_MISMATCH');
+}
+
+export async function prepareFeatureCapsule({analysis,input,analysis_key,implementation_sha256,projection_writer_implementation_sha256=implementation_sha256,recorded_ts,evidence_class='UNCLASSIFIED',bingx_model_snapshot=null}={}){
   assertInput(input);
   if(!digest(projection_writer_implementation_sha256))throw Error('PROJECTION_WRITER_PIN_REQUIRED');
   if(!analysis?.ready||!text(analysis.wave_id)||!positive(analysis.reference_price)||!validTime(analysis.analysis_ts)||!validTime(recorded_ts)||recorded_ts<analysis.analysis_ts||!digest(implementation_sha256))throw Error('CAPSULE_READY_ORIGINAL_AND_IMPLEMENTATION_REQUIRED');
@@ -229,7 +345,8 @@ export async function prepareFeatureCapsule({analysis,input,analysis_key,impleme
   if(!text(analysis.rules_version)||!text(analysis.profile_version)||!analysis.plan)throw Error('CAPSULE_ORIGINAL_RULES_AND_PLAN_REQUIRED');
   const origin={instrument_id:analysis.instrument.instrument_id,asset_id:analysis.instrument.asset_id,wave_id:analysis.wave_id,signal_id:signalKey(analysis),t0:analysis.analysis_ts,
     reference_price:analysis.reference_price,rules_version:analysis.rules_version,profile_version:analysis.profile_version,mode:analysis.mode,map_mode:mapMode(analysis),evidence_class,run_purpose:input.run_purpose??analysis.run_purpose??'UNCLASSIFIED',ready:true};
-  const capsule=bounded({schema:FEATURE_CAPSULE_VERSION,projection_revision:FEATURE_PROJECTION_REVISION,seed_binding_policy:SEED_BINDING_POLICY,projection_writer_implementation_sha256,analysis_key,analysis_sha256,input_sha256:await capsuleDigest(input),implementation_sha256,
+  const input_sha256=await capsuleDigest(input);
+  const base={schema:FEATURE_CAPSULE_VERSION,projection_revision:FEATURE_PROJECTION_REVISION,seed_binding_policy:SEED_BINDING_POLICY,projection_writer_implementation_sha256,analysis_key,analysis_sha256,input_sha256,implementation_sha256,
     recorded_ts,origin,contract_version:analysis.contract_version,analysis_schema_version:analysis.schema_version,
     instrument:pick(analysis.instrument,['instrument_id','asset_id','native_symbol','venue','market_type','base','quote','settle','classification_status','identity_evidence_ref']),
     original_plan_sha256:await capsuleDigest(analysis.plan),plan:planProjection(analysis.plan),features,
@@ -238,7 +355,23 @@ export async function prepareFeatureCapsule({analysis,input,analysis_key,impleme
     map_sources:[...(analysis.liquidations?.zones_up??[]),...(analysis.liquidations?.zones_down??[])].map(z=>({...pick(z,['zone_id','source','primary_provider','venue','basis_type','model_id','model_version','lower','upper','magnitude_value','magnitude_unit','event_ts','received_ts','expires_ts','evidence_ref']),relative_scale:pick(z.relative_scale,['scale_id','model_version'])})),
     probability:{value_pct:null,reason:analysis.probability?.reason??'NOT_CALIBRATED'},
     audit_compatibility:'EXPLICIT_V3_READER_WITH_LEGACY_V2_UNVERIFIED_VIEW',external_provenance_authenticated:false,
-    retention:{automatic_delete:false,approved_delete_ttl_ms:null,originals_required:true,reference_closure_established:false}});
+    retention:{automatic_delete:false,approved_delete_ttl_ms:null,originals_required:true,reference_closure_established:false}};
+  bounded(base);
+  let capsule=base;
+  const snapshot=await prepareBingxModelLevelSnapshot({source:bingx_model_snapshot,input,analysis,analysis_key,input_sha256,recorded_ts});
+  if(snapshot){
+    const projected_bytes=jsonBytes(snapshot);
+    if(projected_bytes>MODEL_LEVEL_SNAPSHOT_MAX_BYTES){
+      capsule={...base,model_level_snapshot:{...snapshot,status:'CAPTURE_OMITTED_CAP',reason:'MODEL_SNAPSHOT_BYTE_CAP',projected_bytes,cap_bytes:MODEL_LEVEL_SNAPSHOT_MAX_BYTES,points:null,raw_parsed_json:null}};
+    }else{
+      const withSnapshot={...base,model_level_snapshot:snapshot};
+      const capsule_bytes=jsonBytes(withSnapshot);
+      capsule=capsule_bytes<=CAPSULE_BOUNDS.bytes?withSnapshot:
+        {...base,model_level_snapshot:{...snapshot,status:'CAPTURE_OMITTED_CAP',reason:'FEATURE_CAPSULE_BYTE_CAP',
+          projected_bytes:capsule_bytes,cap_bytes:CAPSULE_BOUNDS.bytes,points:null,raw_parsed_json:null}};
+    }
+  }
+  capsule=bounded(capsule);
   return {key:featureCapsuleKey(analysis_sha256),sha256:await capsuleDigest(capsule),capsule};
 }
 export async function readFeatureCapsule({capsule,sha256}={}){
@@ -253,8 +386,10 @@ export async function readFeatureCapsule({capsule,sha256}={}){
     names.add(f.name);assertSeedWindowView(capsule,f);
     if(f.value!==null&&(f.bound!==true||!validTime(f.known_ts)||f.known_ts>capsule.origin.t0||!validTime(f.source_event_ts)||!validTime(f.received_ts)||f.source_event_ts>f.received_ts||f.received_ts>f.known_ts||!f.source_fact_ids?.length||f.source_fact_ids.some(x=>!text(x))||!f.evidence_refs?.length||f.evidence_refs.some(x=>!text(x))))throw Error('FEATURE_CAPSULE_FUTURE_OR_UNBOUND_VALUE');
   }
+  if(capsule.model_level_snapshot!==undefined)await validateBingxModelLevelSnapshot(capsule.model_level_snapshot,capsule);
   return clone({schema:capsule.schema,projection_revision:capsule.projection_revision,seed_binding_policy:capsule.seed_binding_policy,projection_writer_implementation_sha256:capsule.projection_writer_implementation_sha256,origin:capsule.origin,features:capsule.features,implementation_sha256:capsule.implementation_sha256,
-    analysis_sha256:capsule.analysis_sha256,plan:capsule.plan,trade_sample:capsule.trade_sample,probability:capsule.probability,external_provenance_authenticated:false});
+    analysis_sha256:capsule.analysis_sha256,plan:capsule.plan,trade_sample:capsule.trade_sample,probability:capsule.probability,
+    ...(capsule.model_level_snapshot?{model_level_snapshot:capsule.model_level_snapshot}:{}),external_provenance_authenticated:false});
 }
 export async function prepareOutcomeCapsule({feature_capsule,feature_sha256,outcome=null,publication=null,recorded_ts,summary_record_id=null}={}){
   if(feature_capsule?.schema===legacyV2.FEATURE_CAPSULE_VERSION)return legacyV2.prepareOutcomeCapsule({feature_capsule,feature_sha256,outcome,publication,recorded_ts,summary_record_id});

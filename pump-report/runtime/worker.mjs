@@ -34,6 +34,44 @@ export const PUMP_VERSION='pump-report-v1.10-native-source-evidence-admission';
 export const TELEGRAM_DIAGNOSTIC_TEXT='Памп-отчёт: проверка доставки.\n\nЭто техническое сообщение, без торгового сигнала. Основной отчёт ещё проходит проверку данных.';
 const json=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
 const replyCode=error=>/^[A-Z0-9_:.-]{1,160}$/.test(error?.code??'')?error.code:'PUMP_RUNTIME_ERROR';
+const BINGX_MODEL_LEVELS_SCHEMA='BINGX_MODEL_LIQUIDATION_LEVELS_CAPTURE_V1';
+
+function modelLevelCaptureProjection(value,instrument){
+  if(value?.schema!==BINGX_MODEL_LEVELS_SCHEMA)return null;
+  const receipt=value.candidate_receipt??null,sourceClock=value.source_clock??null;
+  const responseReceived=typeof receipt?.receipt_id==='string'&&receipt.receipt_id.length>0&&
+    Number.isSafeInteger(receipt.request_started_ts)&&Number.isSafeInteger(receipt.received_ts)&&receipt.request_started_ts<=receipt.received_ts&&
+    Number.isInteger(receipt.http_status)&&receipt.http_status>=100&&receipt.http_status<=599;
+  const rawPayload=value.raw?.liquidation_levels;
+  const rawRows=Array.isArray(rawPayload)?rawPayload:rawPayload&&typeof rawPayload==='object'?[rawPayload]:[];
+  const matches=rawRows.filter(row=>row?.symbol===value.symbol);
+  const bound=value.status==='CAPTURED_UNQUALIFIED'&&value.venue==='BINGX'&&value.basis_type==='EXTERNAL_MODEL'&&
+    value.model_intensity_unit==='modelIntensity'&&value.publishable===false&&value.absolute_magnitude_value===null&&
+    value.absolute_magnitude_unit===null&&value.instrument_id===instrument?.instrument_id&&value.asset_id===instrument?.asset_id&&
+    value.symbol===instrument?.native_symbol&&matches.length===1;
+  const source=bound?{
+    schema:value.schema,status:value.status,reason:value.reason??null,instrument_id:value.instrument_id,asset_id:value.asset_id,
+    symbol:value.symbol,venue:value.venue,basis_type:value.basis_type,model_intensity_unit:value.model_intensity_unit,
+    source_current_price:value.source_current_price,absolute_magnitude_value:value.absolute_magnitude_value,
+    absolute_magnitude_unit:value.absolute_magnitude_unit,publishable:value.publishable,
+    candidate_receipt:structuredClone(receipt),source_clock:structuredClone(sourceClock),
+    points:structuredClone(Array.isArray(value.points)?value.points:[]),point_count:value.point_count??null,
+    raw:{liquidation_levels:structuredClone(matches[0])},raw_basis:value.raw_basis
+  }:null;
+  return {source,capture:{schema:'PUMP_BINGX_MODEL_LEVEL_CAPTURE_V1',state:source?'CAPTURED_UNQUALIFIED':'NOT_RETAINED',
+    reason:source?value.reason??null:'BINGX_MODEL_LEVEL_BINDING_UNQUALIFIED',instrument_id:instrument?.instrument_id??null,
+    asset_id:instrument?.asset_id??null,symbol:instrument?.native_symbol??null,
+    receipt_id:typeof receipt?.receipt_id==='string'?receipt.receipt_id:null,
+    request_started_ts:Number.isSafeInteger(receipt?.request_started_ts)?receipt.request_started_ts:null,
+    received_ts:Number.isSafeInteger(receipt?.received_ts)?receipt.received_ts:null,
+    http_status:Number.isInteger(receipt?.http_status)?receipt.http_status:null,
+    response_received:responseReceived,
+    source_update_time_ms:Number.isSafeInteger(sourceClock?.update_time_ms)?sourceClock.update_time_ms:null,
+    refresh_window_ms:Number.isSafeInteger(sourceClock?.refresh_window_ms)?sourceClock.refresh_window_ms:null,
+    inside_source_refresh_window:typeof sourceClock?.inside_source_refresh_window==='boolean'?sourceClock.inside_source_refresh_window:null,
+    point_count:Number.isSafeInteger(value.point_count)&&value.point_count>=0?value.point_count:null,
+    unit:'modelIntensity',publishable:false,absolute_magnitude_value:null,absolute_magnitude_unit:null}};
+}
 
 const publicationOverlap=(a,b)=>a&&b&&a.lower<=b.upper&&b.lower<=a.upper;
 function publicationPlanMatches(before,checked,profile){
@@ -53,7 +91,7 @@ export async function preparePumpPublication({analysis,input,sources,assert_exec
   let next={...input,facts:{...input.facts,...fresh.facts},analysis_ts:clock(),previous_wave:analysis.next_wave??input.previous_wave};
   next.publication_preflight={version:'pump-publication-preflight-v1',known_ts:next.analysis_ts,purpose:'DELIVERY',
     price_fact_id:next.facts.price?.fact_id??null,orderbook_fact_id:next.facts.orderbook?.fact_id??null};
-  let checked=analyzePump(next,profile);
+  let checked=analyzePump(next,profile),model_level_snapshot=null,model_level_snapshot_capture=null;
   if(!publicationPlanMatches(analysis,checked,profile)){
     markLiquidationMapNotRequested(next,'PUBLICATION_PLAN_CHANGED','PLAN_RECHECK');
     return {accepted:false,analysis:checked,input:next,reason:'PLAN_OR_PRICE_CHANGED'};
@@ -75,9 +113,19 @@ export async function preparePumpPublication({analysis,input,sources,assert_exec
     const deadline_ts=Math.min(at+profile.liquidation_deadline_ms,at+Math.max(0,Math.floor((mandatoryUntil-at)/2)));
     if(deadline_ts>at){
       try{
-        next.liquidations=await sources.getLiquidations({instrument:analysis.instrument,run_id:analysis.run_id,reference_price:checked.reference_price,deadline_ts});
-        next.liquidation_map_diagnostic={state:'GETTER_RETURNED',stage:'PUBLICATION_PREFLIGHT',reason:next.liquidations?.reason??null,
-          response_checked:next.liquidations?.coverage?.response_checked===true,evidence_ref:next.liquidations?.coverage?.evidence_ref??null};
+        const liquidationResult=await sources.getLiquidations({instrument:analysis.instrument,run_id:analysis.run_id,reference_price:checked.reference_price,deadline_ts});
+        const modelCapture=modelLevelCaptureProjection(liquidationResult,analysis.instrument);
+        if(modelCapture){
+          model_level_snapshot=modelCapture.source;
+          model_level_snapshot_capture=modelCapture.capture;
+          next.liquidations=emptyMap('NOT_CHECKED','BINGX_MODEL_LEVELS_ARE_NOT_QUALIFIED_ZONES');
+          next.liquidation_map_diagnostic={state:'GETTER_RETURNED',stage:'PUBLICATION_PREFLIGHT',reason:modelCapture.capture.reason??'BINGX_MODEL_LEVELS_ARE_NOT_QUALIFIED_ZONES',
+            response_checked:false,evidence_ref:modelCapture.capture.response_received?modelCapture.capture.receipt_id:null};
+        }else{
+          next.liquidations=liquidationResult;
+          next.liquidation_map_diagnostic={state:'GETTER_RETURNED',stage:'PUBLICATION_PREFLIGHT',reason:next.liquidations?.reason??null,
+            response_checked:next.liquidations?.coverage?.response_checked===true,evidence_ref:next.liquidations?.coverage?.evidence_ref??null};
+        }
       }catch(error){
         const reason=error.code??'OPTIONAL_MAP_ERROR';
         const status=/DEADLINE|TIMEOUT/.test(reason)?'TIMEOUT':/BUDGET|RESERVE|QUOTA/.test(reason)?'NOT_CHECKED_BUDGET':'ERROR';
@@ -114,7 +162,8 @@ export async function preparePumpPublication({analysis,input,sources,assert_exec
       response_checked:next.liquidations?.coverage?.response_checked===true,evidence_ref:next.liquidations?.coverage?.evidence_ref??null};
     checked=analyzePump(next,profile);
   }
-  return {accepted:publicationPlanMatches(analysis,checked,profile),analysis:checked,input:next,reason:'PLAN_OR_PRICE_CHANGED'};
+  return {accepted:publicationPlanMatches(analysis,checked,profile),analysis:checked,input:next,reason:'PLAN_OR_PRICE_CHANGED',
+    ...(model_level_snapshot?{model_level_snapshot}:{}),...(model_level_snapshot_capture?{model_level_snapshot_capture}:{})};
 }
 export async function revalidatePumpCard({card,store,sources,clock=Date.now,profile=START_PROFILE,prepared_input=null}){
   const refusal=ownerPublicationRefusal(card.analysis);if(refusal)return {valid:false,reason:refusal};

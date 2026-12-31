@@ -13,8 +13,9 @@ import {PRODUCTION_PLAN} from './production-policy.mjs';
 export const candidateAdmissionQuote=(sources,instrument,run_id)=>sources.quoteCandidateRouteCost?.({instrument,run_id})??null;
 const instrumentKey=instrument=>instrument.instrument_id;
 const symbolKey=text=>String(text??'').trim().toUpperCase().replace(/\s+/g,'').replace(/(?:[-/]?USDT)$/,'');
+const MODEL_LEVEL_SNAPSHOT_ROW_MAX_BYTES=524288;
 const globalBudgetReason=result=>[...(result.analysis?.reasons??[]),result.source_coverage?.reason,...Object.values(result.source_coverage?.facts??{}).map(f=>f.reason)].some(reason=>/PROTECTED_DAY|MONTH_EXHAUSTED|RUN_HTTP|RUN_MANUAL|PROVIDER_SECOND|PROVIDER_MINUTE|PROVIDER_BACKOFF|NATIVE_SQL|AUTOMATIC_WINDOW_CLOSED/.test(typeof reason==='string'?reason:reason?.code??''));
-async function liquidationMapCoverage(input,analysis,{run_id,analysis_key}={}){
+async function liquidationMapCoverage(input,analysis,{run_id,analysis_key,model_level_snapshot_capture=null}={}){
   const map=input?.liquidations??emptyMap(),diagnostic=input?.liquidation_map_diagnostic??null;
   const zones=Array.isArray(map.zones)?map.zones:[];
   const selected=analysis?.liquidations?.qualified_zone_count;
@@ -31,6 +32,7 @@ async function liquidationMapCoverage(input,analysis,{run_id,analysis_key}={}){
     if(JSON.stringify(prior)!==JSON.stringify(row)){receipt_id_conflict=true;receipts.push(row);}
   }
   const response_checked=diagnostic?.response_checked===true||map.coverage?.response_checked===true;
+  const model_response_received=model_level_snapshot_capture?.response_received===true;
   const omission=input?.publication_map_omission??null;
   const omitted=diagnostic?.state==='OMITTED_AFTER_REQUEST'&&omission!==null;
   const outcome=omitted?'OMITTED_AFTER_REQUEST':response_checked?(zones.some(zone=>zone?.usable===true)?'USABLE_ZONES':'NO_USABLE_ZONE'):'NOT_CHECKED';
@@ -43,14 +45,15 @@ async function liquidationMapCoverage(input,analysis,{run_id,analysis_key}={}){
     status:map.status??'NOT_CHECKED',reason,
     source_map_status:omitted?omission.source_map_status??null:null,source_map_reason:omitted?omission.source_map_reason??null:null,
     request_state:diagnostic?.state??'NOT_RECORDED',stage:diagnostic?.stage??null,
-    response_received:response_checked||receipts.length>0,response_checked,
+    response_received:response_checked||receipts.length>0||model_response_received,response_checked,
     evidence_ref:diagnostic?.evidence_ref??map.coverage?.evidence_ref??receipts[0]?.receipt_id??null,
     checked_sources:Array.isArray(map.checked_sources)?map.checked_sources:[],
     receipts,receipt_id_conflict,
     source_api_code:Number.isInteger(map.source_api_code)?map.source_api_code:null,
     model_intensity_unit:map.model_intensity_unit??null,
+    model_level_snapshot:model_level_snapshot_capture?structuredClone(model_level_snapshot_capture):null,
     source_clocks:{source_ts:map.coverage?.source_ts??null,event_ts:map.coverage?.event_ts??null,
-      received_ts:map.coverage?.received_ts??receipts[0]?.received_ts??null,expires_ts:map.coverage?.expires_ts??null,
+      received_ts:map.coverage?.received_ts??receipts[0]?.received_ts??(model_response_received?model_level_snapshot_capture.received_ts:null),expires_ts:map.coverage?.expires_ts??null,
       source_update_time_ms:map.source_clock?.update_time_ms??null},
     usable_zone_count:omitted&&Number.isSafeInteger(omission.source_usable_zone_count)?omission.source_usable_zone_count:zones.filter(zone=>zone?.usable===true).length,
     selected_zone_count:omitted&&Number.isSafeInteger(omission.source_selected_zone_count)?omission.source_selected_zone_count:Number.isSafeInteger(selected)?selected:null};
@@ -149,10 +152,30 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
     if(diagnostics){if(diagnostics.candidate_selection.length<4)diagnostics.candidate_selection.push(captureDecision(candidates,picked,now,profile));else diagnostics.candidate_selection_truncated=true;}
     return picked?catalog.instruments.find(i=>i.instrument_id===picked.instrument_id):null;
   }
-  async function saveAnalysisOriginal(analysis,input){
+  async function saveAnalysisOriginal(analysis,input,{model_level_snapshot=null}={}){
     const fingerprint=await textHash(JSON.stringify(analysis)),key='pump:analysis:'+fingerprint;
-    await store.atomic(key,current=>{if(retained_features&&current&&(JSON.stringify(current.analysis)!==JSON.stringify(analysis)||JSON.stringify(current.input)!==JSON.stringify(input)))throw Error('IMMUTABLE_ANALYSIS_INPUT_CONFLICT');return {state:current??{analysis,input,saved_ts:clock(),...(retained_features?{implementation_sha256:retained_features.implementation_sha256,evidence_class:retained_features.evidence_class}:{})},result:true};});
-    return key;
+    const recorded_ts=clock(),modelBytes=model_level_snapshot?new TextEncoder().encode(JSON.stringify(model_level_snapshot)).byteLength:0;
+    const modelRecord=model_level_snapshot?modelBytes<=MODEL_LEVEL_SNAPSHOT_ROW_MAX_BYTES?
+      {schema:'PUMP_ROOT_BINGX_MODEL_LEVEL_SNAPSHOT_V1',state:'CAPTURED',recorded_ts,source:structuredClone(model_level_snapshot)}:
+      {schema:'PUMP_ROOT_BINGX_MODEL_LEVEL_SNAPSHOT_V1',state:'CAPTURE_OMITTED_CAP',recorded_ts,reason:'ROOT_ANALYSIS_ROW_BYTE_CAP',
+        projected_bytes:modelBytes,cap_bytes:MODEL_LEVEL_SNAPSHOT_ROW_MAX_BYTES,instrument_id:model_level_snapshot.instrument_id??null,
+        asset_id:model_level_snapshot.asset_id??null,symbol:model_level_snapshot.symbol??null,
+        receipt:structuredClone(model_level_snapshot.candidate_receipt??null),point_count:model_level_snapshot.point_count??null}:null;
+    const saved=await store.atomic(key,current=>{
+      if(retained_features&&current&&(JSON.stringify(current.analysis)!==JSON.stringify(analysis)||JSON.stringify(current.input)!==JSON.stringify(input)))throw Error('IMMUTABLE_ANALYSIS_INPUT_CONFLICT');
+      let state=current??{analysis,input,saved_ts:recorded_ts,...(retained_features?{implementation_sha256:retained_features.implementation_sha256,evidence_class:retained_features.evidence_class}:{})};
+      let snapshotState=modelRecord?'CAPTURED':'NOT_CAPTURED';
+      if(current?.model_level_snapshot){
+        const oldSource=current.model_level_snapshot.state==='CAPTURED'?current.model_level_snapshot.source:null;
+        const newSource=modelRecord?.state==='CAPTURED'?modelRecord.source:null;
+        snapshotState=newSource&&JSON.stringify(oldSource)===JSON.stringify(newSource)?'SAME_CAPTURE_ALREADY_RETAINED':'EXISTING_IMMUTABLE_CAPTURE_PRESERVED';
+      }else if(modelRecord){
+        state={...state,model_level_snapshot:modelRecord};
+        if(modelRecord.state==='CAPTURE_OMITTED_CAP')snapshotState='CAPTURE_OMITTED_CAP';
+      }
+      return {state,result:{key,model_level_snapshot_state:snapshotState}};
+    });
+    return saved;
   }
   async function indexAnalysis(analysis,input,key,{native_ticket=null}={}){
     if(native_tail&&!native_ticket&&analysis.ready)throw new BudgetRefusal('DEFERRED_NATIVE_REQUIRED_INDEX');
@@ -219,11 +242,12 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
     }
     // Spend the existing DELIVERY price/book refresh before freezing the final
     // original. The one-use preparation is bound to that exact stored input.
-    let preparation=null;
+    let preparation=null,model_level_snapshot=null,model_level_snapshot_capture=null;
     if(publish&&analysis.ready&&!ownerPublicationRefusal(analysis)&&(mode==='MANUAL'||analysis.automatic_eligible)&&delivery.preparePublication){
       failure_stage='PUBLICATION_PREFLIGHT';await assert_execution();
       preparation=await delivery.preparePublication({analysis,input,assert_execution});
-      if(preparation&&!preparation.skipped){analysis=preparation.analysis;input=preparation.input;}
+      if(preparation&&!preparation.skipped){analysis=preparation.analysis;input=preparation.input;
+        model_level_snapshot=preparation.model_level_snapshot??null;model_level_snapshot_capture=preparation.model_level_snapshot_capture??null;}
     }
     if(!input.liquidation_map_diagnostic&&input.liquidations?.status==='NOT_CHECKED'&&input.liquidations?.reason==='OPTIONAL_MAP_NOT_REQUESTED'){
       const refusal=ownerPublicationRefusal(analysis);
@@ -235,7 +259,9 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
     // The immutable facts and plan must exist before publication. Derived
     // features, journal and candidate bookkeeping must not spend their TTL.
     failure_stage='SAVE_ORIGINAL';
-    const analysis_key=await saveAnalysisOriginal(analysis,input);let delivered=null,card_id=null,bookkeeping_error=null;
+    const original=await saveAnalysisOriginal(analysis,input,{model_level_snapshot});
+    const analysis_key=original.key;let delivered=null,card_id=null,bookkeeping_error=null;
+    if(model_level_snapshot_capture)model_level_snapshot_capture={...model_level_snapshot_capture,retention_state:original.model_level_snapshot_state};
     // The anchor's actual recorded_ts must precede the publication event.
     // Persist only its row now; derived work-index operations follow dispatch.
     failure_stage='JOURNAL_ANCHOR';
@@ -273,7 +299,7 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
     else if(card_id&&!bookkeeping_error){try{await recordPublished(card_id,{analysis_registered:true});}catch(error){bookkeeping_error=error.code??'POST_PUBLICATION_REGISTRATION_FAILED';}}
     const source_coverage={...(core.coverage&&typeof core.coverage==='object'?core.coverage:{status:'INCOMPLETE'}),
       // One candidate row lives inside the existing pump:run write; no extra D1 operation.
-      liquidations:await liquidationMapCoverage(input,analysis,{run_id,analysis_key})};
+      liquidations:await liquidationMapCoverage(input,analysis,{run_id,analysis_key,model_level_snapshot_capture})};
     checked_result={analysis_key,analysis,delivery:delivered,source_coverage,...(bookkeeping_error?{bookkeeping_error}:{}),...(admitted?.candidate_quota?{candidate_quota:admitted.candidate_quota}:{})};
     return checked_result;
     } catch(error) {

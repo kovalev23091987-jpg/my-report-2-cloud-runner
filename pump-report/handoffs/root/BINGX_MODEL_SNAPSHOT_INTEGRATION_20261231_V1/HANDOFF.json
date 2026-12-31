@@ -1,0 +1,82 @@
+{
+  "schema": "PUMP_ROOT_BINGX_MODEL_SNAPSHOT_INTEGRATION_HANDOFF_V1",
+  "status": "ROOT_OFFLINE_INTEGRATION_VERIFIED; LIVE_ROUTE_NOT_ADMITTED",
+  "owner": "CODEX:PUMP_ROOT_BINGX_MODEL_SNAPSHOT_INTEGRATION_20261231:1798725286000",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-root-bingx-snapshot-capsule-20261231-1798725286000",
+  "worktree": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/report2-bingx-migration-20261024/.worktrees/root-bingx-snapshot-capsule-20261231-1798725286000",
+  "authority": {
+    "base_main": "d80714371230750f1768972b9d414c319b245eaa",
+    "acquire_commit": "19332d46a4ff36c7ff8f64861c9cf419ba2c404a",
+    "expected_main_was_current_at_acquire": true,
+    "fresh_named_guard_files": "24/24",
+    "all4": "4/4",
+    "lease_expires_ts": 1798730686000,
+    "acquire_full_path": "pump-report/handoffs/root/BINGX_MODEL_SNAPSHOT_INTEGRATION_20261231_V1/OWN_ACQUIRE_FULL.json",
+    "acquire_full_sha256": "d80767ed8b7b4eb5faaa8782ec230cdf23beae7c71e762a98ec3543e68766369",
+    "release_full": "PENDING_FINAL_REMOTE_READBACK"
+  },
+  "source_handoffs": [
+    {
+      "thread_id": "01a1de6d-dd8b-7b91-8205-11de43940d91",
+      "path": "pump-report/handoffs/sources/BINGX_LEVELS_INDEX_WIRING_20261231_V1/HANDOFF.md",
+      "commit": "0c435080d9569264f58f5ecdce7e19e0a89a786c",
+      "git_blob": "2e1720ddc80009920863986a049d3c14537cf835",
+      "review": "PASS; bridge receipt gate reviewed read-only"
+    },
+    {
+      "thread_id": "01a1de6d-dd8b-7b91-8205-11de43940d91",
+      "path": "pump-report/handoffs/sources/BINGX_LEVELS_RIGHTS_FREE_20261231_V1/HANDOFF.md",
+      "commit": "9e3f06a297531c9656f5172916e99b6248b28e9f",
+      "git_blob": "26a62a4a0bd68ffcbcd058366c4cdea89d57abbe",
+      "review": "Official docs only; no provider call, account, key, entitlement or rights confirmed"
+    },
+    {
+      "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+      "path": "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_CAPSULE_20261231_V1/HANDOFF.json",
+      "commit": "d3b932a904de7fd15ca4d9fa6d57dd8ce1a3eb40",
+      "sha256": "dbff66ecb33edaf5a75fdadc04bb50dbfa36ad29ed9c5392e9e1b0c304964fd5",
+      "release_proof_sha256": "61f6af442ae2f1dd7144eb629afa6d506036cbf9ddebb0e7d7b43469debfb60c",
+      "review": "PASS; synchronized future-of-decision regression reviewed read-only"
+    }
+  ],
+  "integration": {
+    "behavior": [
+      "Exact BingX USDT-M identity may produce one run-scoped direct levels request only when future caller supplies credentials; current Worker supplies none.",
+      "The response is captured as external modelIntensity input, not a zone. Normal analysis receives NOT_CHECKED with empty zones; response_checked remains false.",
+      "The raw model snapshot is attached privately to the existing pump:analysis row; no extra D1 key or SQL statement is added.",
+      "Compact coverage keeps response_received separate from response_checked and requires structurally complete HTTP receipt fields before asserting a response.",
+      "Feature capsule preserves exact decimal points, source clock and receipt privately; snapshot is rejected if its receipt arrives after analysis_ts/origin.t0. Invalid optional snapshot falls back to the ordinary capsule without blocking the base signal.",
+      "Model and capsule size caps remain 524288 and 65536 bytes. Global storage caps, retention policy, provider policy and budget are unchanged."
+    ],
+    "production_admission_or_credentials_added": false,
+    "provider_policy_changed": false,
+    "production_policy_changed": false,
+    "ordinary_card_or_liquidation_zones_changed": false,
+    "public_absolute_magnitude_claim_added": false,
+    "modelIntensity_is_not_money_or_real_liquidation_label": true
+  },
+  "files_sha256": {
+    "pump-report/sources/index.mjs": "1db18eae299b216dd011af10dc85b285de70298303c92beadd87b97790c3478f",
+    "pump-report/tests/sources/bingx-liquidation-levels-index.test.mjs": "86de4d7330101d2c68778954b2c14851263ec6879f870ea9f182a21778f0dc5c",
+    "pump-report/analytics/feature-capsule.mjs": "7230b4a2e1f74d265d91e93c91a0c439daeca89b15833469b233894e91338743",
+    "pump-report/tests/analytics/feature-capsule.test.mjs": "72d55394f8f963212c491fe12402fdd4a39222c8441065c231e533f1faaa2897",
+    "pump-report/runtime/worker.mjs": "9c1d31d1d5c9aa0cad45bb8ab5a5488c230d098af0bd4bd1a1b7a9911a5a7664",
+    "pump-report/runtime/runner.mjs": "5b0ce3870d8f79da85dd5571c2561e119a5e2406edc7dd261f2dcd62eda6ea29",
+    "pump-report/runtime/retained-capsules.mjs": "e57632b49e0c9785461f57a05284910c08a0f96ec66dc0e713867b4699aca359",
+    "pump-report/runtime/implementation-pin.mjs": "acd60d4a1ae05f64e2df96e69989c4fdd6029b0f3da64db11e172382f8597cd3",
+    "pump-report/tests/runtime/bingx-model-level-snapshot-bridge.test.mjs": "9e72d8b9eddcc50624c15d59676d8a9f314c72873829fa4289d5a03e99457bdc"
+  },
+  "test_result_path": "pump-report/handoffs/root/BINGX_MODEL_SNAPSHOT_INTEGRATION_20261231_V1/TEST_RESULT.json",
+  "external_io": {
+    "provider_or_market": 0,
+    "http": 0,
+    "sql_or_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "next_gate": "Do not enable a live route until the owner-provided/read-only BingX key path, continuing free entitlement, written rights for automated reads/retention/transforms/actual Telegram audience, exact symbol support, and independent ROOT provider+whole-budget admission are all established. Even then modelIntensity is not an absolute monetary liquidation size and cannot by itself qualify a large zone."
+}
