@@ -79,5 +79,62 @@
     "No blanket guarantee that all active USDT-M symbols support liquidation levels.",
     "No legal conclusion about whether an owner-only private Telegram card is covered by the Agreement.",
     "No live support, API credential, market response, current quota, or actual project route admission was checked."
-  ]
+  ],
+  "dated_doc_evidence": [
+    {
+      "source": "Pinned official BingX API reference",
+      "url": "https://github.com/BingX-API/api-ai-skills/blob/373c1a71b7242a8df94e4e16fcdff747e14d2314/skills/swap-account/api-reference.md",
+      "revision": "373c1a71b7242a8df94e4e16fcdff747e14d2314",
+      "blob_sha": "d229a152b2cddb603298419674784ffda42ececf",
+      "doc_date": "revision pin; no separate publication date asserted",
+      "short_exact_identifiers": [
+        "GET /openApi/swap/v1/quote/chartSymbols",
+        "chartSupport.liquidationLevels",
+        "GET /openApi/swap/v1/liquidation/levels",
+        "intensityUnit=modelIntensity"
+      ],
+      "interpretation": "Signed Read/HMAC levels request; 2/s per UID; exact-symbol support flag exists. modelIntensity is not an absolute USD/USDT amount and by itself is not a quantified liquidation zone."
+    },
+    {
+      "source": "Official BingX API FAQ",
+      "url": "https://developers.bingx.com/api-docs?id=sign-faq&view=docs",
+      "page_updated": "2026-12-21",
+      "short_exact_quotes": [
+        "Read permission",
+        "2 requests/second per UID",
+        "trading permission is not required"
+      ],
+      "interpretation": "Read-only key scope is sufficient; this does not establish price/free entitlement."
+    },
+    {
+      "source": "Official BingX API Key creation guide",
+      "url": "https://developers.bingx.com/api-docs?id=apikey-create&view=docs",
+      "checked": "2026-12-31",
+      "publication_date": "not stated in retained evidence",
+      "exact_claim": "Private endpoints require API Key and Secret; create/manage in User Center/API Management.",
+      "interpretation": "Requires account and credentials. No endpoint-specific plan price or perpetual Free guarantee is stated."
+    },
+    {
+      "source": "Official BingX User Agreement",
+      "url": "https://bingx.com/en/support/articles/360033286474-user-agreement",
+      "latest_update": "2026-12-28 (UTC+8)",
+      "short_exact_quotes": [
+        "personal, internal use only",
+        "prior written consent"
+      ],
+      "sections": [
+        "5.1",
+        "6.1",
+        "6.2"
+      ],
+      "interpretation": "Section 6.2 names storage, transmission, broadcast/publication and derivative/exploitation restrictions absent prior written consent. Whether this wording applies to an owner-only private Telegram derived card is unresolved."
+    }
+  ],
+  "explicit_decision": {
+    "access": "ACCOUNT_AND_SIGNED_READ_KEY_REQUIRED; NO_PAID_PLAN_REQUIREMENT_DOCUMENTED; FREE_ENTITLEMENT_NOT_EXPLICIT",
+    "rights": "HOLD; written Company consent needed for the proposed automated read, storage/transformation and private Telegram use; private-channel applicability unresolved.",
+    "coverage": "NO_ALL_ACTIVE_USDT_M_GUARANTEE_DOCUMENTED; exact per-symbol support flag is the only documented check; no support call was made.",
+    "source_output_boundary": "A response containing modelIntensity price points is a relative model signal only; it is not absolute mass and cannot alone support a monetary/large-zone claim."
+  },
+  "evidence_hash_policy": "The official API reference is pinned by Git commit and blob SHA. Rendered FAQ, key-guide and Agreement page bytes were not retained, so this handoff gives canonical URLs plus documented update/check dates and does not invent SHA-256 digests for those pages."
 }
