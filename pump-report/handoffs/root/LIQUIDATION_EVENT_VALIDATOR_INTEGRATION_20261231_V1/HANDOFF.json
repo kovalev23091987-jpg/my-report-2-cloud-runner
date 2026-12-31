@@ -1,0 +1,56 @@
+{
+  "schema": "PUMP_REPORT_ROOT_LIQUIDATION_EVENT_VALIDATOR_INTEGRATION_V1",
+  "status": "INTEGRATED_OFFLINE_DIAGNOSTIC_BRANCH_ONLY",
+  "root_owner": "ROOT",
+  "root_thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "base_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "root_branch": "leases/report2-root-integrate-event-validator-20261231-1798749200000",
+  "ana_branch": "leases/report2-anomalies-liquidation-event-validator-20261231-1798748375633",
+  "ana_release_commit": "ef3e9d40b06db859f1944199a701af9845bdb686",
+  "integration_commit": "5fea9f147fb9c93bb7cfb333d7c2b37cc13e5766",
+  "source": {
+    "path": "pump-report/analytics/liquidation-event-label-audit.mjs",
+    "sha256": "907814f6168d526065d5a74a5b1dbe08fdae6a0e5464fd014a31d1d94cc53e2b",
+    "export": "auditLiquidationEventLabels(records, {as_of_ms})"
+  },
+  "test": {
+    "path": "pump-report/tests/analytics/liquidation-event-label-audit.test.mjs",
+    "sha256": "febdf4facef0153a017932782d16804c3b6fcd7a86733ec36703a813e2660eaf",
+    "result": "5/5 passed on ANA branch; ROOT verified exact source/test SHA and did not rerun the accepted affected group."
+  },
+  "what_it_does": [
+    "Checks exact candidate, contract mapping, feature cutoff and preregistered horizon structure.",
+    "Accepts only actual executed forced-liquidation event record shapes; price touches, OI estimates and modelIntensity cannot create liquidation labels.",
+    "Allows structural NO_EVENT only after exact mapped, mature, complete, loss-free coverage of the entire registered horizon.",
+    "Censors gaps, invalid clocks/units, late features, premature coverage and conflicting event keys; exact replays count once."
+  ],
+  "hard_fences": {
+    "evidence_refs_are_authenticated": false,
+    "independent_real_liquidation_labels": 0,
+    "training_eligible": false,
+    "model_fit_or_update": false,
+    "large_zone_threshold_and_grouping": "UNRESOLVED",
+    "publication": false
+  },
+  "limitations": [
+    "The validator is a pure offline schema/consistency check; it cannot fetch or authenticate source evidence.",
+    "No admitted source or actual liquidation capture is available; saved evaluation still has zero independent liquidation labels.",
+    "No liquidation event horizon, objective large-event cutoff or adjacent price grouping rule is preregistered.",
+    "This integration does not add a future-zone provider, coverage for dynamic small BingX contracts, or any production Worker wiring."
+  ],
+  "unchanged": [
+    "analytics helper, tests and ANA handoff files are byte-identical to the accepted ANA branch.",
+    "Worker, runtime, budget, source registry, Telegram, ordinary signals and publication policy are unchanged.",
+    "The current production Worker was not redeployed; this ROOT candidate branch is not main."
+  ],
+  "external_io": {
+    "provider_market_http_ws": 0,
+    "native_sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "config_mutations": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "next_step": "Keep the validator diagnostic-only. It can evaluate one retained real row only after SOURCE supplies an admitted actual-event feed with exact dynamic mapping, units, clock and completeness evidence, and ROOT/owner preregister an independent horizon and large/grouping definition."
+}
