@@ -1,0 +1,50 @@
+{
+  "schema": "PUMP_REPORT_SOURCE_HTX_EVENT_FEED_TERMS_RIGHTS_V1",
+  "status": "HOLD_NO_READABLE_PRIMARY_REUSE_PERMISSION",
+  "recorded_utc": "2026-12-31T20:53:30Z",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "expected_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "source_branch": "leases/report2-sources-htx-terms-rights-1798750318000",
+  "scope": "Rights/conditions delta only for the already-reviewed public HTX historical liquidation-event route. No endpoint/schema re-review. One official terms-page read; no market/provider data, API, account, key, or terms acceptance.",
+  "prior_evidence": {
+    "path": "pump-report/handoffs/sources/HTX_EVENT_FEED_RIGHTS_20261231_V1/HANDOFF.json",
+    "branch": "leases/report2-sources-htx-event-feed-rights-1798747513000",
+    "blob_sha": "0518897f61b77d85e51e63527fafdc71a29fda15",
+    "result": "The prior bounded review found the official HTX terms pages opened with zero readable lines and no readable official API-specific data licence; storage, internal processing/training and Telegram reuse remained UNKNOWN.",
+    "context_only": "That handoff separately documented the route as public API classification; public access does not establish reuse rights."
+  },
+  "official_terms_read": {
+    "url": "https://www.htx.com/en-us/support/360000298561/",
+    "accessed": "2026-12-31",
+    "page_version_or_publication_date": "NOT_READABLE",
+    "result": "Official page returned zero readable lines. No clause text was available to quote or verify.",
+    "additional_official_surfaces_from_prior_review": [
+      "https://www.htx.com/en-in/support/360000298561/",
+      "https://www.htx.com/en-us/support/360000298561/",
+      "https://www.htx.com/zh-cn/support/360000298561/"
+    ],
+    "separate_api_terms": "No readable official API-specific data-use terms surfaced in the bounded review."
+  },
+  "verdicts": {
+    "raw_event_retention": "UNKNOWN; no readable primary clause expressly permits or prohibits storing raw public liquidation-event responses.",
+    "internal_processing": "UNKNOWN; no readable primary clause establishes permission for internal analytical processing.",
+    "model_training": "UNKNOWN; no readable primary clause establishes permission to retain or use events for internal model calibration/training.",
+    "derived_telegram_redistribution": "UNKNOWN; no readable clause resolves whether transformed aggregates may be sent to a closed Telegram audience. Channel audience and applicable rights remain unverified.",
+    "attribution": "UNKNOWN; no readable current terms text specifies required source attribution for stored or derived outputs.",
+    "rate_or_quota_conditions": "UNKNOWN from the unreadable terms surface. Do not infer request quota or re-use rights from the endpoint's public access classification.",
+    "legal_conclusion": "NONE; this packet reports only what the reviewed official text did and did not expose."
+  },
+  "decision": {
+    "event_label_use": "HOLD for persistent raw retention, model training and derived Telegram output until readable official terms or written HTX permission covers each use.",
+    "next_gate": "Obtain readable current official terms or issuer permission naming raw event retention, internal model calibration/training, derived aggregate Telegram output, attribution, and any rate/quota conditions. No event capture before separate source and budget admission."
+  },
+  "no_io": {
+    "provider_or_market_api": 0,
+    "credentials_or_accounts": 0,
+    "terms_acceptance": 0,
+    "sql": 0,
+    "telegram": 0,
+    "cloudflare_or_deploy": 0,
+    "tests": 0
+  }
+}
