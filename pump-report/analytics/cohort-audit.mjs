@@ -164,7 +164,10 @@ async function inspectCapsuleRecord(row,evidence){
     issues.push(...capsuleAnchorIssues(evidence.anchor_meta,fc,row));
     const valueFeatures=view.features.filter(x=>x.value!==null);
     if(valueFeatures.some(x=>x.known_ts>row.origin.t0))issues.push('FUTURE_FEATURE_LEAKAGE');
-    return {issues:[...new Set(issues)],feature:{...fc,features:view.features,seed_binding_policy:view.seed_binding_policy??fc.seed_binding_policy??'LEGACY_SOURCE_WINDOW_UNVERIFIED'},feature_schema_version:fc.schema,feature_generation:fc.schema+'|'+(fc.projection_revision??'legacy'),feature_identity:stable([fc.analysis_sha256,fc.input_sha256,fc.original_plan_sha256,fc.implementation_sha256]),feature_sha256:f.sha256,label:oc.label,scenario:oc.scenario,publication:oc.publication,
+    const inspectedFeature={...fc,features:view.features,seed_binding_policy:view.seed_binding_policy??fc.seed_binding_policy??'LEGACY_SOURCE_WINDOW_UNVERIFIED'};
+    if(view.model_level_snapshot===undefined)delete inspectedFeature.model_level_snapshot;
+    else inspectedFeature.model_level_snapshot=view.model_level_snapshot;
+    return {issues:[...new Set(issues)],feature:inspectedFeature,feature_schema_version:fc.schema,feature_generation:fc.schema+'|'+(fc.projection_revision??'legacy'),feature_identity:stable([fc.analysis_sha256,fc.input_sha256,fc.original_plan_sha256,fc.implementation_sha256]),feature_sha256:f.sha256,label:oc.label,scenario:oc.scenario,publication:oc.publication,
       label_sha256:oc.original_outcome_sha256,outcome_capsule_sha256:o.sha256,meta:evidence.anchor_meta??{},forecast:evidence.forecast??null,
       forecast_readback:evidence.forecast_readback??null,training_manifest:evidence.training_manifest??null,
       protected_refs:[fc.analysis_key,f.key,o.key,link.protected_refs.key,oc.outcome_key,row.record_id]};
@@ -227,6 +230,7 @@ async function auditCapsuleCohort(records,{as_of_ts,split_plan,resolve_evidence}
     const blockers=await calibrationBlockers(valid[0]?.inspected??{},origin,split),unique=[...new Set(issues)];
     const cohort_key=JSON.stringify([origin.mode,pub,origin.map_mode,origin.rules_version,origin.profile_version,origin.evidence_class,feature?.implementation_sha256??null,feature?.schema??null,feature?.projection_revision??null,feature?.seed_binding_policy??'LEGACY_SOURCE_WINDOW_UNVERIFIED',forecast?.model_version??null]);
     const w={wave_key,cohort_key,asset_id:origin.asset_id,origin_t0:origin.t0,reference_price:origin.reference_price,deadline_ts:deadline,partition,
+      model_level_snapshot:feature?.model_level_snapshot?structuredClone(feature.model_level_snapshot):null,
       first_resolved_recorded_ts:labelKnown,first_resolved_record_id:firstLabel?.row.record_id??null,first_resolved_label_sha256:firstLabel?.inspected.label_sha256??null,
       first_resolved_label:firstLabel?structuredClone(firstLabel.inspected.label):null,first_resolved_scenario:firstLabel?structuredClone(firstLabel.inspected.scenario):null,
       feature_sha256:valid[0]?.inspected.feature_sha256??null,implementation_sha256:feature?.implementation_sha256??null,

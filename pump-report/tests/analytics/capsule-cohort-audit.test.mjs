@@ -5,6 +5,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {auditCohortSample,FEATURE_SCHEMA_VERSION} from '../../analytics/cohort-audit.mjs';
 import {FEATURE_CAPSULE_VERSION,prepareFeatureCapsule,prepareOutcomeCapsule,capsuleDigest} from '../../analytics/feature-capsule.mjs';
+import {projectionPointerKey,readFeatureForAudit,rebuildFeatureForAudit,versionedSummaryLink} from '../../analytics/capsule-version-reader.mjs';
 import {analyzePump} from '../../analytics/index.mjs';
 import {evaluateOutcome} from '../../analytics/outcome.mjs';
 import {input,T,MINUTE} from './fixtures.mjs';
@@ -26,6 +27,29 @@ async function base(id='TRAIN',at=T){
   const origin_anchor={analysis_id:analysis_key,analysis_sha256:feature.capsule.analysis_sha256,origin:feature.capsule.origin,immutable:true,selection:{kind:'FIRST_POSSIBLE_OR_CONFIRMED_SEND',selected_ts:at+2000,recorded_ts:at+2000,publication_event_id:'ARTIFICIAL_SEND_'+id}};
   return {feature,signal,saved_analysis,anchor_meta:{origin_anchor},publication:{state:'SENT',message_id:'777',receipt_ref:'pump:card:ARTIFICIAL_W_'+id+'#receipt'}};
 }
+function modelSnapshotSource(b){
+  const analysis=b.saved_analysis.analysis,received_ts=analysis.analysis_ts-1000,update_time_ms=received_ts-1000;
+  const currentPrice=String(analysis.reference_price),points=[
+    {price:'110',currentIntensity:'7.25',cumulativeLong:'10',cumulativeShort:null},
+    {price:currentPrice,currentIntensity:'1',cumulativeLong:'0',cumulativeShort:'0'},
+    {price:'120',currentIntensity:'18.5',cumulativeLong:null,cumulativeShort:'8.5'}
+  ];
+  const receipt={receipt_id:'ARTIFICIAL_BINGX_MODEL_READBACK',request_started_ts:received_ts-100,received_ts,http_status:200,body_bytes:420,cache_hit:false};
+  const raw={symbol:b.saved_analysis.input.instrument.native_symbol,currentPrice,updateTime:update_time_ms,refreshSeconds:60,intensityUnit:'modelIntensity',points:structuredClone(points)};
+  return {schema:'BINGX_MODEL_LIQUIDATION_LEVELS_CAPTURE_V1',status:'CAPTURED_UNQUALIFIED',reason:'MODEL_INTENSITY_NOT_ABSOLUTE_USD_SIZE',
+    instrument_id:analysis.instrument.instrument_id,asset_id:analysis.instrument.asset_id,symbol:analysis.instrument.native_symbol,venue:'BINGX',basis_type:'EXTERNAL_MODEL',
+    model_intensity_unit:'modelIntensity',source_current_price:currentPrice,absolute_magnitude_value:null,absolute_magnitude_unit:null,publishable:false,
+    candidate_receipt:receipt,source_clock:{update_time_raw:update_time_ms,update_time_ms,received_ts,age_ms_at_receive:received_ts-update_time_ms,
+      refresh_seconds_raw:60,refresh_window_ms:60000,inside_source_refresh_window:true},points,point_count:points.length,receipts:[receipt],
+    raw:{liquidation_levels:raw},raw_basis:'BROKER_PARSED_JSON_PAYLOAD; EXACT_WIRE_BYTES_NOT_EXPOSED_BY_CURRENT_BROKER'};
+}
+async function baseWithModelSnapshot(id='MODEL'){
+  const b=await base(id),source=modelSnapshotSource(b),recorded_ts=b.saved_analysis.saved_ts;
+  b.feature=await prepareFeatureCapsule({analysis:b.saved_analysis.analysis,input:b.saved_analysis.input,analysis_key:b.feature.capsule.analysis_key,
+    implementation_sha256:b.saved_analysis.implementation_sha256,recorded_ts,evidence_class:b.saved_analysis.evidence_class,bingx_model_snapshot:source});
+  b.saved_analysis.model_level_snapshot={state:'CAPTURED',recorded_ts,source};
+  return b;
+}
 function label(b,{complete=false,miss=false}={}){
   const t=b.signal.t0,p=b.signal.reference_price;
   return evaluateOutcome({signal:b.signal,as_of_ts:t+4*H,price_points:miss?[]:[{event_ts:t+MINUTE,price:p*1.11}],
@@ -38,6 +62,14 @@ async function revision(b,{outcome=label(b),recorded_ts=b.signal.t0+4*H+1000}={}
   const link={schema:'pump-summary-capsule-link-v2-20261025',summary_record_id:row.record_id,analysis_key:b.feature.capsule.analysis_key,feature_key:b.feature.key,feature_sha256:b.feature.sha256,outcome_key:outcomeCapsule.key,outcome_sha256:outcomeCapsule.sha256,protected_refs:{key:'pump:protected-refs:ARTIFICIAL_W',sha256:'c'.repeat(64)},originals_required:true,global_reference_closure:false};
   const evidence={feature:structuredClone(b.feature),outcome:outcomeCapsule,link,saved_analysis:structuredClone(b.saved_analysis),anchor_meta:structuredClone(b.anchor_meta)};
   return {row,evidence};
+}
+async function versionedRevision(b){
+  const r=await revision(b),fc=b.feature.capsule;
+  r.evidence.link=versionedSummaryLink(r.evidence.feature,r.evidence.outcome,r.row,r.evidence.link.protected_refs);
+  const pointerKey=projectionPointerKey(fc);
+  r.evidence.projection_pointer={key:pointerKey,pointer:{schema:'pump-feature-pointer-v3-seed-window-20261030',projection_revision:fc.projection_revision,
+    analysis_key:fc.analysis_key,feature_key:b.feature.key,feature_sha256:b.feature.sha256}};
+  return r;
 }
 async function run(pairs,extra={}){
   const registry=new Map(pairs.map(x=>[x.row.record_id,x.evidence]));let reads=0;
@@ -125,4 +157,35 @@ test('W09 bounded resolver refuses oversized hydrated originals instead of retur
   await assert.rejects(auditCohortSample([r.row],{...opts,resolve_evidence:async()=>({...r.evidence,oversized_original:'X'.repeat(2000001)})}),/AUDIT_EVIDENCE_BOUND_EXCEEDED/);
   const normal=(await run([r])).result;assert.ok(normal.hydrated_evidence_bytes>0&&normal.hydrated_evidence_bytes<=2000000);assert.equal(normal.invalid_records,0);assert.equal(normal.waves[0].structurally_usable,true);
   await save('hydrated-evidence-bound.json',{result:'PASS_ONLY_NEW_W09',normal_hydrated_bytes:normal.hydrated_evidence_bytes,hard_limit_bytes:2000000,oversized_audit_returned:false,delete_allowed:false});
+});
+
+test('W10 BingX model snapshot survives versioned audit readback as a separate non-label field',async()=>{
+  const b=await baseWithModelSnapshot(),r=await versionedRevision(b),fc=b.feature.capsule;
+  const rebuilt=await rebuildFeatureForAudit(r.evidence.saved_analysis,fc),view=await readFeatureForAudit(r.evidence.feature,r.evidence.projection_pointer);
+  assert.deepEqual(rebuilt.capsule.model_level_snapshot,fc.model_level_snapshot);
+  assert.deepEqual(view.model_level_snapshot,fc.model_level_snapshot);
+  assert.equal(view.features.some(f=>f.name==='model_level_snapshot'),false);
+  assert.equal(view.features.find(f=>f.name==='open_interest')?.value,null);
+  const {result}=await run([r]);
+  assert.equal(result.invalid_records,0,JSON.stringify(result.invalid_record_details));
+  assert.equal(result.waves[0].structurally_usable,true,JSON.stringify(result.waves[0].issues));
+  assert.deepEqual(result.waves[0].model_level_snapshot,fc.model_level_snapshot);
+  assert.equal(result.waves[0].first_resolved_label.status,r.row.outcome.status);
+  assert.equal(Object.hasOwn(result.waves[0].first_resolved_label,'model_level_snapshot'),false);
+  assert.equal(result.publication_allowed,false);
+});
+
+test('W11 invalid optional model snapshot clock falls back to the unchanged capsule without blocking audit',async()=>{
+  const b=await base('MODEL_INVALID_CLOCK'),source=modelSnapshotSource(b),received_ts=b.saved_analysis.analysis.analysis_ts+1000;
+  source.candidate_receipt.received_ts=received_ts;source.source_clock.received_ts=received_ts;
+  source.source_clock.age_ms_at_receive=received_ts-source.source_clock.update_time_ms;
+  b.saved_analysis.model_level_snapshot={state:'CAPTURED',recorded_ts:b.saved_analysis.saved_ts,source};
+  const r=await versionedRevision(b),rebuilt=await rebuildFeatureForAudit(r.evidence.saved_analysis,b.feature.capsule);
+  assert.deepEqual(rebuilt.capsule,b.feature.capsule);
+  const {result}=await run([r]);
+  assert.equal(result.invalid_records,0,JSON.stringify(result.invalid_record_details));
+  assert.equal(result.waves[0].structurally_usable,true,JSON.stringify(result.waves[0].issues));
+  assert.equal(result.waves[0].model_level_snapshot,null);
+  assert.equal(result.waves[0].first_resolved_label.status,r.row.outcome.status);
+  assert.equal(Object.hasOwn(result.waves[0].first_resolved_label,'model_level_snapshot'),false);
 });
