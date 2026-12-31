@@ -1,0 +1,72 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL",
+  "owner": "CODEX:OFFLINE_ANA_LIQUIDATION_EVENT_VALIDATOR_20261231:1798748375633",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-anomalies-liquidation-event-validator-20261231-1798748375633",
+  "source_commit": "92c903e09f57c1ac09c2727d0a3f80f6dc349368",
+  "expected_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "remote_main_at_release": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "acquired_ts": 1798748375633,
+  "released_ts": 1798749194000,
+  "expires_ts": 1798751975633,
+  "timely_release": true,
+  "FULL_before_expiry": true,
+  "acquire_full_path": "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_VALIDATOR_20261231_V1/OWN_ACQUIRE_FULL.json",
+  "acquire_full_sha256": "a84fb6838e0ca5551066af3d58aa58c651fea3d00d1bd5205a64f544bbe5a06a",
+  "acquire_full_git_blob_sha1": "b43caf1c557416bc15b7fb4e449d03c1fe71bb9f",
+  "own_lease_path": "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_VALIDATOR_20261231_V1/OWN_LEASE.json",
+  "own_lease_sha256": "66a7feb9ec5b21100fe4f42cfa13276dcf5ca0fe5276749fc436574c622f657d",
+  "own_lease_git_blob_sha1": "3709c9b0159584906d992d7fbe3f43ec153bee6e",
+  "full_checks": {
+    "fresh_readback_24_named_files": "24/24 exact current-main Git blob matches",
+    "all4_sha256": "4/4 exact current-main SHA256 matches",
+    "execution_fence_active": false,
+    "phase_lease": "Expired historical phase lease; no active execution fence.",
+    "root_scope": "RELEASED_FULL; no additional IO in this analytics package.",
+    "main_changed_since_acquire": false,
+    "remote_branch_readback": "Exact branch bytes checked after push; all scoped files matched."
+  },
+  "allowed_scope": [
+    "pump-report/analytics/liquidation-event-label-audit.mjs",
+    "pump-report/tests/analytics/liquidation-event-label-audit.test.mjs",
+    "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_VALIDATOR_20261231_V1/**"
+  ],
+  "source_files_sha256": {
+    "pump-report/analytics/liquidation-event-label-audit.mjs": "907814f6168d526065d5a74a5b1dbe08fdae6a0e5464fd014a31d1d94cc53e2b",
+    "pump-report/tests/analytics/liquidation-event-label-audit.test.mjs": "febdf4facef0153a017932782d16804c3b6fcd7a86733ec36703a813e2660eaf"
+  },
+  "handoff_files": {
+    "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_VALIDATOR_20261231_V1/HANDOFF.json": {
+      "sha256": "1d13a637f676d0236eefadc510d58515fc4bb4b3ef5d4eace144878e060170cd",
+      "git_blob_sha1": "a90d88461b662779567e4c94f7ee5f88a8b85ade"
+    },
+    "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_VALIDATOR_20261231_V1/TEST_COMMAND.txt": {
+      "sha256": "362962b6211efe49f01b652800d8f893bf1ba46020219b10d9e5831a5b5f354f",
+      "git_blob_sha1": "dbf6be63cfcb38b7358da2bfc7d0c8f7e4462a44"
+    },
+    "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_VALIDATOR_20261231_V1/TEST_RESULT.txt": {
+      "sha256": "339e9ec3ae3efb5b3a72a60891f7f8243450aeb5fa2a80f3f606983f76ac8e5c",
+      "git_blob_sha1": "4cd047287c5ab7465db2c5259a7120a291a81543"
+    }
+  },
+  "focused_test": {
+    "command": "node --test pump-report/tests/analytics/liquidation-event-label-audit.test.mjs",
+    "pass": 5,
+    "fail": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "git_diff_check": "PASS"
+  },
+  "provider_calls": 0,
+  "market_calls": 0,
+  "sql_d1": 0,
+  "cloudflare_io": 0,
+  "telegram": 0,
+  "deployment": 0,
+  "trading_io": 0,
+  "production_runtime_changed": false,
+  "model_fit_or_update": false,
+  "publication": false
+}

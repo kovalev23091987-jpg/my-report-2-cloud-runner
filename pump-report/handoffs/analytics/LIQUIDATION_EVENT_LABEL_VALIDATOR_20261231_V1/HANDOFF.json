@@ -1,0 +1,71 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_LIQUIDATION_EVENT_LABEL_VALIDATOR_V1",
+  "status": "RELEASED_FULL",
+  "owner": "ANALYTICS",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "base_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "branch": "leases/report2-anomalies-liquidation-event-validator-20261231-1798748375633",
+  "scope": "Pure local diagnostic validator and one synthetic affected test file. No runtime, source, storage, learning fit, or publication wiring.",
+  "source": {
+    "path": "pump-report/analytics/liquidation-event-label-audit.mjs",
+    "sha256": "907814f6168d526065d5a74a5b1dbe08fdae6a0e5464fd014a31d1d94cc53e2b",
+    "export": "auditLiquidationEventLabels(records, {as_of_ms})"
+  },
+  "tests": {
+    "path": "pump-report/tests/analytics/liquidation-event-label-audit.test.mjs",
+    "sha256": "febdf4facef0153a017932782d16804c3b6fcd7a86733ec36703a813e2660eaf",
+    "command_path": "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_VALIDATOR_20261231_V1/TEST_COMMAND.txt",
+    "result_path": "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_VALIDATOR_20261231_V1/TEST_RESULT.txt",
+    "result": "5/5 passed, 0 failed; new synthetic group only"
+  },
+  "contract": {
+    "candidate_binding": [
+      "Exact final-candidate evidence ref, run_id, signal_id, wave_id, asset/instrument, analysis_key, analysis SHA, input SHA and frozen t0/P0 with price-unit evidence.",
+      "candidate_id must equal SHA256(run_id + '|' + analysis_key).",
+      "Venue mapping proof binds source, venue instrument and canonical instrument; contract type, base, quote, settlement, multiplier, price unit and their evidence are retained."
+    ],
+    "horizon": "Explicit horizon and definition digest must be evidenced as preregistered no later than t0. There is no default horizon; T03/T05's 15-minute window remains PRICE_RESPONSE only.",
+    "features": "Each feature must bind to the exact candidate instrument, preserve event/receive/first_available/expiry clocks, and be first available by t0 and still valid at t0. Missing, invalid, stale or later features make row_status CENSORED_UNKNOWN.",
+    "actual_event": "Only ACTUAL_FORCED_LIQUIDATION with exact source/venue instrument mapping, liquidated position side, execution-price semantics and evidenced price unit, positive source-executed quantity/unit or source-reported execution notional/currency/unit, stable event ID or documented dedupe key, receipt, raw payload SHA, clock semantics and event/receive/first-available clocks. Event time must be after t0 and within the frozen horizon; first_available must be no later than audit as-of.",
+    "coverage": "NO_EVENT is structurally complete only when the exact mapped coverage window spans t0 through the registered horizon, completes through that horizon, arrives after it, and proves completeness_status=SUPPORTED_COMPLETE, no loss, no truncation, zero dropped events, completed cursor and evidence/clock refs. Any gap, ambiguous mapping/clock/unit, unknown truncation, premature coverage, or conflict is CENSORED_UNKNOWN.",
+    "dedupe": "Exact replay of a stable scoped event key counts once. Same key with different record bytes is a conflict and censors the row; approximate time/price/side matching is not used.",
+    "separation": "Price touch/response, estimated OI, modelIntensity and projected levels fail the actual-event-kind gate and cannot create event labels. No price-derived or estimated negative is synthesized.",
+    "honesty_fences": "Statuses are explicitly STRUCTURAL; even a complete-shaped row does not authenticate evidence refs. Output always sets external_provenance_authenticated=false, independent_liquidation_labels=0, training_eligible=false, model_fit/update=false, publishable=false, and large_zone_label=UNRESOLVED_NO_LARGE_CUTOFF."
+  },
+  "test_coverage": [
+    "Artificial structurally complete event row remains artificial and does not become an independent label or trained model.",
+    "Feature first availability after t0 and an event at/before t0 are censored.",
+    "Wrong event instrument, candidate ID, missing contract proof, wrong price/quantity unit or unproven notional semantics are rejected.",
+    "Complete mature exact-coverage no-event vs incomplete/loss/premature/unknown-truncation coverage; model intensity, price touch and OI estimate rejected as events.",
+    "Horizon registered after t0 and event after horizon are rejected; exact duplicate dedupes once; same-ID conflict and ambiguous clock are censored."
+  ],
+  "current_evidence": {
+    "accepted_t03_t05_handoff_path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/HANDOFF.json",
+    "accepted_t03_t05_handoff_sha256": "94491b0b1c788c326254164c8420544d435c30d2497a817f5db940bfa5dd1125",
+    "meaning": "Prior evidence reports 0 independent verified liquidation labels and T05 INCONCLUSIVE. This validator's fixtures do not alter that count.",
+    "previous_contract_handoff": {
+      "path": "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_CONTRACT_20261231_V1/HANDOFF.json",
+      "sha256": "5e907ebea97486094772b0fa3c1e7610dcbad2620913b06f0d71caa93ddd7cbe",
+      "commit": "cc80aece8ebb1e42567b01b664bc35a738fb2463",
+      "note": "Durable design handoff on the prior released ANA branch; it is not claimed to be present on main."
+    }
+  },
+  "unresolved": [
+    "No admitted source or real actual-liquidation capture is available here; evidence refs cannot be authenticated by this pure helper.",
+    "No separate liquidation event horizon has been approved or preregistered for a real prospective evaluation.",
+    "No objective realized-event 'large' threshold or adjacent price grouping rule exists; this code does not create one or turn event rows into zones.",
+    "No blind evaluation or trained liquidation model exists; independent liquidation labels remain 0."
+  ],
+  "next_dependency": "SOURCE must provide an admitted actual-execution feed with documented rights, exact dynamic-symbol mapping, units, clock semantics and full loss/coverage proof. ROOT/owner must approve and preregister the event horizon and any 'large'/grouping definition before prospective scoring. Then this validator can inspect one retained real candidate/event row; it does not itself fetch, authenticate, fit or publish.",
+  "release_proof_path": "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_VALIDATOR_20261231_V1/OWN_RELEASE_FULL.json",
+  "io": {
+    "provider_http": 0,
+    "market": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0,
+    "git_remote": "Scoped lease, authority readback and branch push only."
+  }
+}
