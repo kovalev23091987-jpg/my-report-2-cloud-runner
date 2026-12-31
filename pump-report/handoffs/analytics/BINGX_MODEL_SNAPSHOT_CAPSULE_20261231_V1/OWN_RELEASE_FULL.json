@@ -1,6 +1,6 @@
 {
   "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_RELEASE_FULL_V1",
-  "at": "2026-12-31T13:54:33.000Z",
+  "at": "2026-12-31T14:02:43.000Z",
   "owner": "CODEX:OFFLINE_ANALYTICS_BINGX_MODEL_SNAPSHOT_CAPSULE_20261231:1798723391000",
   "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
   "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
@@ -14,7 +14,7 @@
   "acquire_full_sha256": "5fdc1b38ab357f27c8383aa3187eacd3decfe782068a995492cbbf6593d67fbb",
   "acquire_full_git_blob_sha1": "ad8db7790154141be024059279f6550f65b8e0ab",
   "acquired_ts": 1798723391000,
-  "released_ts": 1798725273000,
+  "released_ts": 1798725763000,
   "expires_ts": 1798726991000,
   "timely_release": true,
   "FULL_before_expiry": true,
@@ -24,10 +24,6 @@
   },
   "code_diff_sha256": "36531bb1274779b72b90347aad44f5209a842e95cdb1697a5d0a331c3aacae9e",
   "handoff_files": {
-    "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_CAPSULE_20261231_V1/HANDOFF.json": {
-      "sha256": "9611a24b117c555d4fa2b82c926b39f60a21e75c4afe72f67ead60a325a6b640",
-      "git_blob_sha1": "2a87ed3f0309f366c8752c131c74e3b16886fa4e"
-    },
     "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_CAPSULE_20261231_V1/TEST_COMMAND.txt": {
       "sha256": "9718bb364c4d08d0350f4b76f352c147403f54055cd0da5c685057d86bb565b0",
       "git_blob_sha1": "2f0abf702d91d1421f01c14a12f7e613567878e1"
@@ -36,6 +32,12 @@
       "sha256": "615d540ca7d9c2dcac640c64cd6bf230a1e12e4589225f52605f318a8a441edc",
       "git_blob_sha1": "60c38f87fe22099bef1e0c8be8d7362d8c8bfbb1"
     }
+  },
+  "handoff_status_transition": {
+    "status_at_source_commit": "READY_FOR_OWN_RELEASE_FULL",
+    "final_status": "RELEASED_FULL",
+    "final_handoff_proof_reference": "written to HANDOFF.json after this proof is read back",
+    "final_handoff_readback_required": true
   },
   "focused_test": "node --test --test-name-pattern='V09 BingX model-level snapshot preserves exact parsed points and receipt, rejects bad binding, and omits over-cap rows whole' pump-report/tests/analytics/feature-capsule.test.mjs",
   "test_result": "1/1 PASS, 0 failures, 0 skipped, exit 0; final run after official nullable cumulative-side rules (77.852833ms)",
