@@ -1,0 +1,56 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_RELEASE_FULL_V1",
+  "at": "2026-12-31T13:54:33.000Z",
+  "owner": "CODEX:OFFLINE_ANALYTICS_BINGX_MODEL_SNAPSHOT_CAPSULE_20261231:1798723391000",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-anomalies-bingx-snapshot-capsule-20261231-1798723391000",
+  "source_commit": "c89cdd431cc74085b113a173a1255c082179ddc5",
+  "expected_main": "d80714371230750f1768972b9d414c319b245eaa",
+  "remote_main_at_release": "d80714371230750f1768972b9d414c319b245eaa",
+  "allowed_scope_file_unchanged_on_main_since_base": true,
+  "main_scope_test_blob_at_release": "09a8ed160dd48253db1b6e6bc4f431b23b3a4a6b",
+  "acquire_full_path": "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_CAPSULE_20261231_V1/OWN_ACQUIRE_FULL.json",
+  "acquire_full_sha256": "5fdc1b38ab357f27c8383aa3187eacd3decfe782068a995492cbbf6593d67fbb",
+  "acquire_full_git_blob_sha1": "ad8db7790154141be024059279f6550f65b8e0ab",
+  "acquired_ts": 1798723391000,
+  "released_ts": 1798725273000,
+  "expires_ts": 1798726991000,
+  "timely_release": true,
+  "FULL_before_expiry": true,
+  "source_files_sha256": {
+    "pump-report/analytics/feature-capsule.mjs": "630f341882e346390195723e3437da14c8038c4f484b0aaa63817932ca86f295",
+    "pump-report/tests/analytics/feature-capsule.test.mjs": "7fc5d3a540a582d932b612fa902f2f66281a8d91f0e282d0d9ca8b1acb719bdc"
+  },
+  "code_diff_sha256": "36531bb1274779b72b90347aad44f5209a842e95cdb1697a5d0a331c3aacae9e",
+  "handoff_files": {
+    "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_CAPSULE_20261231_V1/HANDOFF.json": {
+      "sha256": "9611a24b117c555d4fa2b82c926b39f60a21e75c4afe72f67ead60a325a6b640",
+      "git_blob_sha1": "2a87ed3f0309f366c8752c131c74e3b16886fa4e"
+    },
+    "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_CAPSULE_20261231_V1/TEST_COMMAND.txt": {
+      "sha256": "9718bb364c4d08d0350f4b76f352c147403f54055cd0da5c685057d86bb565b0",
+      "git_blob_sha1": "2f0abf702d91d1421f01c14a12f7e613567878e1"
+    },
+    "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_CAPSULE_20261231_V1/TEST_RESULT.log": {
+      "sha256": "615d540ca7d9c2dcac640c64cd6bf230a1e12e4589225f52605f318a8a441edc",
+      "git_blob_sha1": "60c38f87fe22099bef1e0c8be8d7362d8c8bfbb1"
+    }
+  },
+  "focused_test": "node --test --test-name-pattern='V09 BingX model-level snapshot preserves exact parsed points and receipt, rejects bad binding, and omits over-cap rows whole' pump-report/tests/analytics/feature-capsule.test.mjs",
+  "test_result": "1/1 PASS, 0 failures, 0 skipped, exit 0; final run after official nullable cumulative-side rules (77.852833ms)",
+  "metadata_validation": "PASS; corrected jq path reaches implementation.point_rules; output true",
+  "git_diff_check": "PASS; no output",
+  "provider_calls": 0,
+  "market_calls": 0,
+  "http": 0,
+  "d1_sql": 0,
+  "cloudflare_io": 0,
+  "telegram": 0,
+  "deploy": 0,
+  "production_runtime_changed": false,
+  "main_changed": false,
+  "synthetic_only": true,
+  "train_or_label_created": false,
+  "release_note": "This own-scoped branch records an ANA capsule capability only; retained-capsules caller/admission wiring remains a ROOT integration seam."
+}
