@@ -1,7 +1,14 @@
 {
   "schema": "PUMP_REPORT_ROOT_LIQUIDATION_COVERAGE_DIAGNOSTIC_V2",
   "recorded_utc": "2026-12-31T09:51:06.610Z",
-  "status": "PASS_OFFLINE_DIAGNOSTIC_ONLY_PENDING_FULL_RELEASE",
+  "status": "RELEASED_TO_MAIN_OFFLINE_DIAGNOSTIC_ONLY",
+  "code_release_commit": "36ad9f388b9582faaa836884e69adfe159393cd2",
+  "code_release_readback": {
+    "main_commit": "36ad9f388b9582faaa836884e69adfe159393cd2",
+    "changed_files_exact": "22/22",
+    "fresh_named_guard_git_blobs_exact": "24/24",
+    "all4": "PASS"
+  },
   "owner": "CODEX:PUMP_ROOT_LIQUIDATION_COVERAGE_RELEASE_20261231:1798710414483",
   "thread_id": "01a1de6e-a0bb-7b00-a3b5-55f45034a10b",
   "base_main": "d10b77cad1eebdef5a2dd783a16d9450cbe1d94a",
@@ -78,7 +85,7 @@
     "training": "saved 43/71 development windows, 0 independently verified liquidation labels; no validated model claim."
   },
   "production": {
-    "main_contains_code": false,
+    "main_contains_code": true,
     "worker_deployed": false,
     "route_wired": false,
     "provider_admission": false,
