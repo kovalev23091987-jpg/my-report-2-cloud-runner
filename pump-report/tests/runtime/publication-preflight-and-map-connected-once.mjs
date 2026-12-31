@@ -7,7 +7,9 @@ import {createPumpRunner} from '../../runtime/runner.mjs';
 import {createRetainedCapsuleWriter} from '../../runtime/retained-capsules.mjs';
 import {preparePumpPublication,revalidatePumpCard} from '../../runtime/worker.mjs';
 import {sendSavedTelegram} from '../../runtime/telegram-send.mjs';
-import {selectZones,assessPublicationMap} from '../../analytics/zones.mjs';
+import {assessPublicationMap} from '../../analytics/zones.mjs';
+import {analyzePump} from '../../analytics/index.mjs';
+import {input, instrument as fixtureInstrument, zone} from '../analytics/fixtures.mjs';
 import {START_PROFILE} from '../../profile/start-v1.mjs';
 
 // The private original is read only by ROOT. No raw input is printed or copied
@@ -30,7 +32,8 @@ function setup(){
   }};
   const budget={reserve:async()=>{c.TG_reserved++;return {state:'RESERVED'};},finalize:async(r,m)=>{c.TG_finalized++;r.state=m.network_attempted===false?'CHARGED_NO_NETWORK':'CONFIRMED';}};
   const fetch_impl=async(url,args)=>{assert.ok(url.startsWith('https://api.telegram.org/botCONTROLLED/'));c.fetches++;const b=JSON.parse(args.body);c.now+=500;return {ok:true,status:200,json:async()=>({ok:true,result:{message_id:9001,chat:{id:b.chat_id},text:b.text,date:Math.floor(c.now/1000)}})};};
-  const send=async({text,recipient,card_id})=>sendSavedTelegram({budget,fetch_impl,token:'CONTROLLED',recipient,text,card:await store.get('pump:card:'+card_id),clock});
+  const send=async({text,recipient,card_id,revalidated_reference_price,revalidated_reference_price_expires_ts})=>sendSavedTelegram({budget,fetch_impl,token:'CONTROLLED',recipient,text,
+    card:await store.get('pump:card:'+card_id),clock,revalidated_reference_price,revalidated_reference_price_expires_ts});
   return {store,c,clock,sources,budget,send};
 }
 async function save(ctx,a,input){const key='pump:analysis:'+sha(JSON.stringify(a));await ctx.store.set(key,{analysis:a,input,saved_ts:ctx.clock(),implementation_sha256:original.implementation_sha256,evidence_class:'CONTROLLED_OFFLINE_FIXTURE'});return key;}
@@ -74,16 +77,20 @@ assert.equal(JSON.stringify(original),frozen);
 
 // A still-valid map at the first check expires while the durable Telegram
 // reservation awaits. The final guard must retain the charge and do zero HTTP.
-const t=1800000000000,instrument={instrument_id:'BINGX:USDT_M:CONTROLLED',asset_id:'ASSET:CONTROLLED',venue:'BINGX',market_type:'PERPETUAL',quote:'USDT',settle:'USDT'};
-const common={asset_id:instrument.asset_id,basis_type:'EXTERNAL_MODEL',source:'CONTROLLED',primary_provider:'CONTROLLED',venue:'BINGX',market_id:'CONTROLLED-USDT',evidence_ref:'CONTROLLED',price_currency:'USDT',model_id:'CONTROLLED',model_version:'1',usable:true,event_ts:t-1000,received_ts:t-500,expires_ts:t+25000,native_expires_ts:t+299000};
-const map=selectZones({status:'USABLE',zones:[{...common,zone_id:'UP',lower:110,upper:112},{...common,zone_id:'DOWN',lower:88,upper:90}]},instrument,100,1,t,START_PROFILE);
-const mapped={instrument,reference_price:100,liquidations:map};assert.equal(assessPublicationMap(mapped,{at:t,profile:START_PROFILE}).valid,true);
+const t=1800000000000,mappedInput=input();
+mappedInput.liquidations={status:'USABLE',zones:[
+  zone('UP',123.2,125,{venue:'BINGX',market_id:fixtureInstrument.instrument_id,price_comparability:null,expires_ts:t+25000}),
+  zone('DOWN',85,90,{venue:'BINGX',market_id:fixtureInstrument.instrument_id,price_comparability:null,expires_ts:t+25000})
+]};
+const mapped=analyzePump(mappedInput);assert.equal(assessPublicationMap(mapped,{at:t,profile:START_PROFILE}).valid,true);
 let now=t,http=0,charged=0,finalized=null;
 const lateBudget={reserve:async()=>{charged++;now+=26000;return {state:'RESERVED'};},finalize:async(r,m)=>{finalized=m;r.state='CHARGED_NO_NETWORK';}};
-await assert.rejects(()=>sendSavedTelegram({budget:lateBudget,fetch_impl:async()=>{http++;throw Error('SHOULD_NOT_FETCH');},token:'CONTROLLED',recipient:'CONTROLLED',text:'CONTROLLED_MAP',card:{mode:'MANUAL',card_id:'CONTROLLED',expires_ts:t+90000,analysis:mapped},clock:()=>now}),/DISPLAYED_MAP_EXPIRED_BEFORE_TELEGRAM_HTTP/);
+await assert.rejects(()=>sendSavedTelegram({budget:lateBudget,fetch_impl:async()=>{http++;throw Error('SHOULD_NOT_FETCH');},token:'CONTROLLED',recipient:'CONTROLLED',text:mapped.card_text,card:{mode:'MANUAL',card_id:'CONTROLLED',expires_ts:t+90000,analysis:mapped},clock:()=>now,
+  revalidated_reference_price:mapped.reference_price,revalidated_reference_price_expires_ts:t+30000}),/DISPLAYED_MAP_EXPIRED_BEFORE_TELEGRAM_HTTP/);
 assert.equal(http,0);assert.equal(charged,1);assert.equal(finalized.network_attempted,false);
 let transportCalls=0;
 const ackBudget={reserve:async()=>({state:'RESERVED'}),finalize:async(r)=>{r.state='CONFIRMED';}};now=t;
-const ack=await sendSavedTelegram({budget:ackBudget,fetch_impl:async()=>{transportCalls++;now=t+26000;return {ok:true,status:200,json:async()=>({ok:true,result:{message_id:9002}})};},token:'CONTROLLED',recipient:'CONTROLLED',text:'CONTROLLED_MAP',card:{mode:'MANUAL',card_id:'CONTROLLED_ACK',expires_ts:t+90000,analysis:mapped},clock:()=>now});
+const ack=await sendSavedTelegram({budget:ackBudget,fetch_impl:async()=>{transportCalls++;now=t+26000;return {ok:true,status:200,json:async()=>({ok:true,result:{message_id:9002}})};},token:'CONTROLLED',recipient:'CONTROLLED',text:mapped.card_text,card:{mode:'MANUAL',card_id:'CONTROLLED_ACK',expires_ts:t+90000,analysis:mapped},clock:()=>now,
+  revalidated_reference_price:mapped.reference_price,revalidated_reference_price_expires_ts:t+30000});
 assert.equal(transportCalls,1);assert.equal(ack.liquidation_freshness.fresh_at_HTTP_start,true);assert.equal(ack.liquidation_freshness.fresh_at_ACK,false);
 console.log(JSON.stringify({schema:'ROOT_PUBLICATION_PREFLIGHT_MAP_COUPLED_CASE_V1',status:'PASS',affected_cases:1,baseline_IDOL_STALE_339ms_reproduced:true,new_original_SENT:true,same_source_HTTP_attempts:after.c.source_http,old_source_clocks_unchanged:true,preparation_one_use_and_original_bound:true,duplicate_SENT_HTTP:0,known_SENT_preparation_HTTP:0,no_map_allowed:true,map_expires_during_reserve_HTTP:0,charged_reserve_not_refunded:true,late_ACK_not_mislabeled_fresh:true,actual_provider_HTTP:0,native_SQL:0,actual_Telegram:0,controlled_transport_calls:after.c.fetches+transportCalls}));

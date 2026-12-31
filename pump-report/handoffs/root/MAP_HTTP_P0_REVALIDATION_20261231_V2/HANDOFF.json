@@ -1,0 +1,53 @@
+{
+  "schema": "PUMP_REPORT_ROOT_MAP_HTTP_P0_REVALIDATION_HANDOFF_V2",
+  "status": "LOCAL_CODE_CANDIDATE_NOT_DEPLOYED",
+  "owner": "CODEX:PUMP_ROOT_MAP_HTTP_P0_REVALIDATION_20261231:1798759379039",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "own_branch": "leases/report2-root-map-http-p0-revalidation-20261231-1798759379039",
+  "worktree": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/report2-bingx-migration-20261024/.worktrees/root-map-http-p0-revalidation-20261231-1798759379039",
+  "lease": {
+    "acquired_ts": 1798759379039,
+    "expires_ts": 1798764779039,
+    "own_acquire_full_path": "pump-report/handoffs/root/MAP_HTTP_P0_REVALIDATION_20261231_V2/OWN_ACQUIRE_FULL.json",
+    "own_acquire_full_sha256": "9331973a2041eac64c28aca79ca97ccf36a05d1d91dad0616e143a0a742ee425",
+    "own_lease_path": "pump-report/handoffs/root/MAP_HTTP_P0_REVALIDATION_20261231_V2/OWN_LEASE.json",
+    "own_lease_sha256": "ead351ddbc3aef52149098bf7ad63c47ae2ec27e33dc3e24b6b3970c30e66644"
+  },
+  "implementation": {
+    "intent": "Check the immutable visible liquidation map against the final revalidated BingX P0 at the 10% minimum, exact printed spacing, and canonical full card text before budget reservation and immediately before Telegram HTTP. Keep a canonical mapless ordinary card eligible when no optional map is present.",
+    "changed_file_sha256": {
+      "pump-report/runtime/delivery.mjs": "acbaaf097a305356642d93a8610c25a3ecb9b4f31b1251470fff1b6ec7788e25",
+      "pump-report/runtime/telegram-send.mjs": "999defc6c2227cb26ddc2639c1c7b3496248bf8381f87603c05d01989644a8c0",
+      "pump-report/runtime/worker.mjs": "75dbc48a2a9f51dc24dc70249832687e5a11f1fa3690b764e026eeb056c7faf6",
+      "pump-report/tests/runtime/map-revalidation-price.test.mjs": "fc372e4e5ec23672dd784e8d556b06fc7b48e25dc5362d83c4dbda2a11fd52f7",
+      "pump-report/tests/runtime/publication-preflight-and-map-connected-once.mjs": "bfd53b21a331d9ef52abe2a6aa76443ff7bd7bd89afb9ffde5b18e28216e26d8"
+    },
+    "test_group": "LOCAL_FOCUSED_PASS",
+    "test_result_path": "pump-report/handoffs/root/MAP_HTTP_P0_REVALIDATION_20261231_V2/TEST_RESULT.json",
+    "test_result_sha256": "853e085746c541e4cdca3c6626f21c218b5106051c2a335f856d82953ee1b8a5",
+    "readme_path": "pump-report/handoffs/root/MAP_HTTP_P0_REVALIDATION_20261231_V2/README_RU.md",
+    "readme_sha256": "295635510c4dd2c0cfddd20611313b771bcce3786f7286b507ee752a948ceb01"
+  },
+  "current_liquidation_acquisition_boundary": {
+    "finding_source": "SOURCE local static review of existing runtime, registry and accepted liquidation handoffs; no external I/O",
+    "universal_liquidation_routes": "No verified route is present for the reviewed candidate catalogue; reviewed rows carry empty routes, and the 13 primary rows also have empty routes.",
+    "bingx_levels": "The worker does not provide BingX level credentials; the provider policy blocks the liquidation-level endpoint. The adapter's model intensity has no qualified absolute USD magnitude and is not publishable.",
+    "oi": "An OI parser exists, but the current runner does not request OI; even aggregate OI does not identify liquidation size by side, entry price or leverage.",
+    "consequence": "The P0 guard can validate an existing qualified map but cannot create one. No factual liquidation map or broad coin coverage is proven by this package.",
+    "minimum_external_evidence_for_map": "A permitted candidate-scoped source response with exact market identity, liquidation price bands, absolute side-specific size and units, price basis, source and receive clocks, plus applicable rights and budget admissions."
+  },
+  "external_io": {
+    "provider_http_or_ws": 0,
+    "market_http_or_ws": 0,
+    "native_sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "production_route_enabled": false,
+  "production_worker_deployed": false,
+  "publication": false
+}
