@@ -1,0 +1,73 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_LIQUIDATION_LABEL_PRODUCT_DECISION_V1",
+  "status": "READY_FOR_OWN_RELEASE_FULL",
+  "owner": "ANALYTICS",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "base_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "branch": "leases/report2-anomalies-liquidation-decision-input-20261231-1798749890937",
+  "artifact": {
+    "path": "pump-report/handoffs/analytics/LIQUIDATION_LABEL_PRODUCT_DECISION_20261231_V1/README_RU.md",
+    "purpose": "One-page owner input for event horizon and large-cluster target semantics; proposal only."
+  },
+  "decision_options": {
+    "horizon": [
+      {"duration_ms": 900000, "name": "15m", "tradeoff": "Fast; may yield few actual events on low-cap instruments."},
+      {"duration_ms": 3600000, "name": "60m", "tradeoff": "Proposed operational compromise; adds event time but also more overlap and drift."},
+      {"duration_ms": 14400000, "name": "4h", "tradeoff": "Matches the owner price horizon; makes event attribution less local."}
+    ],
+    "large_cluster": [
+      {"kind": "ABSOLUTE_EXECUTED_NOTIONAL", "decision_needed": "Owner/source must choose N and prove source-reported amount, unit, conversion and bin width."},
+      {"kind": "INSTRUMENT_RELATIVE_EVENT_SIZE", "decision_needed": "Owner must choose R and one frozen pre-t0 denominator such as OI or turnover; output remains relative, not a money-sized cluster."},
+      {"kind": "SOURCE_NATIVE_ACTUAL_SIZE_TIER", "decision_needed": "Admissible only if source defines a tier for actually executed events, not projected levels."}
+    ],
+    "proposal_not_adopted": "Use 60m for a first prospective event-label diagnostic; score event occurrence first. Keep a large monetary-cluster label on HOLD until owner selects absolute N and grouping width with source-unit proof. This is not empirically optimized."
+  },
+  "target_separation": {
+    "actual_liquidation_events": "Post-t0 executed event labels with exact venue/instrument, liquidated side, execution price, actual size/unit and proof clocks.",
+    "future_map_or_cluster": "Prediction frozen at t0. Evaluation needs an independently defined future event window, actual event records and preregistered grouping/large semantics.",
+    "price_response": "Existing T03/T05 close-price target only; not a liquidation, size, position, or map label."
+  },
+  "negative_and_coverage_rule": "No event is negative only after complete exact-instrument coverage from t0 through the registered horizon, with no gaps/loss/truncation and a post-horizon completeness receipt. Partial coverage is censored for the complete event/zone target; an individually proven event may remain lower-bound evidence, not a complete cluster-size label.",
+  "fixed_geometry": {
+    "maximum_zones_per_side_current_profile": 4,
+    "nearest_edge_minimum": "10% of P0",
+    "neighbor_gap_minimum": "10% of P0",
+    "changed": false,
+    "note": "The working spec prose still says three zones at line 520; current profile code says four. This brief follows the explicit current max4 instruction and does not resolve that prose drift."
+  },
+  "accepted_evidence": {
+    "owner_spec": {
+      "path": "checkpoints/pump-report-20261025/PUMP_REPORT_UNIFIED_WORKING_SPEC_RU.md",
+      "sha256": "384e038c734e02230845925fa564d46402ffc4be4555ca6345315ac5ea335048",
+      "refs": "OWNER06/07/08 lines 27-37; zone magnitude and relative-scale rules lines 489-506; stale 3-zone prose line 520."
+    },
+    "t03_t05_handoff": {
+      "path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/HANDOFF.json",
+      "sha256": "94491b0b1c788c326254164c8420544d435c30d2497a817f5db940bfa5dd1125",
+      "result": "9 records; 9/9 without proven first_available; OI UNKNOWN 9/9; 0 real future predictions; 0 verified liquidation labels; T05 INCONCLUSIVE."
+    },
+    "frozen_replay": {
+      "path": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/FROZEN_REPLAY.json",
+      "sha256": "f7f2a3a90639f43caff7d5d3a375248fb89ef59798d875091dbfe69ce8169742"
+    },
+    "geometry_code": {
+      "selector_path": "pump-report/analytics/zones.mjs",
+      "selector_sha256": "41136dad90eca94eda99c8d46819d1a7d4456dbf6d48cd8026d7524c2a7c578e",
+      "profile_path": "pump-report/profile/start-v1.mjs",
+      "profile_sha256": "59f5fd99227747ef243d0c4783f1a26f99d8177517c2200d5b3a4ca9e2c4b894",
+      "refs": "zones.mjs lines 26-28 and 41: absolute >=$100k current display class; lines 77-84: 10% edge/gap and profile limit; profile line 26: max 4."
+    }
+  },
+  "unresolved_owner_choices": [
+    "Select and preregister one post-t0 event horizon before prospective scoring.",
+    "Choose whether 'large' means absolute executed money or an explicitly relative event-size target.",
+    "For a band target, define absolute N or relative R and fix the price-bucket/grouping rule before holdout scoring."
+  ],
+  "recommended_next_step": "Owner records the horizon choice and 'large' meaning. SOURCE separately establishes an admitted actual-event feed with dynamic instrument coverage, rights, units, clock semantics, and loss proof. Until then: no large-zone training or quality claim; independent label count remains 0.",
+  "validation": {
+    "tests_run": false,
+    "data_or_provider_io": 0,
+    "sql_d1_cloudflare_telegram_deploy_trade": 0,
+    "runtime_or_publication_changed": false
+  }
+}
