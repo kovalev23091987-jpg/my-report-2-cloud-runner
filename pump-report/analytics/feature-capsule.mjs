@@ -221,6 +221,24 @@ const positiveDecimalText=value=>typeof value==='string'&&/^\d+(?:\.\d+)?$/.test
 const nonnegativeDecimalText=value=>typeof value==='string'&&/^\d+(?:\.\d+)?$/.test(value);
 const plainObject=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const modelSnapshotError=code=>{throw Error(code);};
+function compareDecimalText(left,right){
+  if(!nonnegativeDecimalText(left)||!nonnegativeDecimalText(right))return null;
+  const parts=value=>{let [whole,fraction='']=value.split('.');whole=whole.replace(/^0+(?=\d)/,'');fraction=fraction.replace(/0+$/,'');return {whole,fraction};};
+  const a=parts(left),b=parts(right);
+  if(a.whole.length!==b.whole.length)return a.whole.length<b.whole.length?-1:1;
+  if(a.whole!==b.whole)return a.whole<b.whole?-1:1;
+  const width=Math.max(a.fraction.length,b.fraction.length),af=a.fraction.padEnd(width,'0'),bf=b.fraction.padEnd(width,'0');
+  return af===bf?0:af<bf?-1:1;
+}
+function validBingxModelPoint(point,currentPrice){
+  if(!plainObject(point)||Object.keys(point).sort().join(',')!=='cumulativeLong,cumulativeShort,currentIntensity,price'||
+    !positiveDecimalText(point.price)||!nonnegativeDecimalText(point.currentIntensity))return false;
+  const relation=compareDecimalText(point.price,currentPrice);
+  if(relation===null)return false;
+  if(relation<0)return nonnegativeDecimalText(point.cumulativeLong)&&point.cumulativeShort===null;
+  if(relation>0)return point.cumulativeLong===null&&nonnegativeDecimalText(point.cumulativeShort);
+  return point.cumulativeLong==='0'&&point.cumulativeShort==='0';
+}
 
 async function prepareBingxModelLevelSnapshot({source,input,analysis,analysis_key,input_sha256,recorded_ts}){
   if(source===null||source===undefined)return null;
@@ -250,9 +268,7 @@ async function prepareBingxModelLevelSnapshot({source,input,analysis,analysis_ke
     clock.age_ms_at_receive!==receipt.received_ts-clock.update_time_ms||
     clock.inside_source_refresh_window!==(clock.age_ms_at_receive<=clock.refresh_window_ms)||
     !positiveDecimalText(source.source_current_price)||!Array.isArray(points)||
-    points.some(point=>!plainObject(point)||!positiveDecimalText(point.price)||
-      !nonnegativeDecimalText(point.currentIntensity)||!nonnegativeDecimalText(point.cumulativeLong)||
-      !nonnegativeDecimalText(point.cumulativeShort)||Object.values(point).some(value=>typeof value!=='string')))
+    points.some(point=>!validBingxModelPoint(point,source.source_current_price)))
     modelSnapshotError('BINGX_MODEL_LEVEL_SNAPSHOT_QUALIFICATION_REQUIRED');
   const body={
     schema:'BINGX_MODEL_LEVEL_SNAPSHOT_PROJECTION_V1',status:'CAPTURED',source:'BINGX',
@@ -300,10 +316,7 @@ async function validateBingxModelLevelSnapshot(snapshot,capsule){
     return;
   }
   if(snapshot.points===null||!Array.isArray(snapshot.points)||
-    snapshot.point_count!==snapshot.points.length||snapshot.points.some(point=>!plainObject(point)||
-      !positiveDecimalText(point.price)||!nonnegativeDecimalText(point.currentIntensity)||
-      !nonnegativeDecimalText(point.cumulativeLong)||!nonnegativeDecimalText(point.cumulativeShort)||
-      Object.values(point).some(value=>typeof value!=='string'))||
+    snapshot.point_count!==snapshot.points.length||snapshot.points.some(point=>!validBingxModelPoint(point,snapshot.current_price))||
     !(plainObject(snapshot.raw_parsed_json)||Array.isArray(snapshot.raw_parsed_json)))
     modelSnapshotError('FEATURE_MODEL_LEVEL_POINTS_INVALID');
   const rawRows=Array.isArray(snapshot.raw_parsed_json)?snapshot.raw_parsed_json:[snapshot.raw_parsed_json];

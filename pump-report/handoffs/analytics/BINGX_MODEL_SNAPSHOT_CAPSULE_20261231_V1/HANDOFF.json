@@ -40,6 +40,13 @@
       "original receipt id/request/receive/http/body/cache fields",
       "source snapshot digest, capsule digest, analysis_key, analysis SHA, original input SHA"
     ],
+    "point_rules": {
+      "comparison": "exact decimal-string comparator; no Number conversion or rounding",
+      "below_current_price": "cumulativeLong is a nonnegative decimal string; cumulativeShort must be null",
+      "equal_current_price": "both cumulative fields must be the exact string \"0\"",
+      "above_current_price": "cumulativeLong must be null; cumulativeShort is a nonnegative decimal string",
+      "unknown_point_keys_or_other_null_shapes": "reject"
+    },
     "semantics": "model input only; a future price touch is not a liquidation-event label; cumulativeLong/Short remain provider model fields",
     "caps": {
       "model_snapshot_bytes": 524288,
@@ -50,17 +57,17 @@
     "integration_seam": "Current retained-capsules caller does not pass bingx_model_snapshot. ROOT must pass an independently admitted source result to this optional ANA builder argument; this package does not wire or enable that route."
   },
   "source_files_sha256": {
-    "pump-report/analytics/feature-capsule.mjs": "010cd7325bb8cbd2ef78dbd80901ac74882bfa27dd0f386d0e4a229d6b55805c",
-    "pump-report/tests/analytics/feature-capsule.test.mjs": "d92bd0462608a40e2f042b9587cc790955d0c53a5d5a7834be37665bd62cbab0"
+    "pump-report/analytics/feature-capsule.mjs": "630f341882e346390195723e3437da14c8038c4f484b0aaa63817932ca86f295",
+    "pump-report/tests/analytics/feature-capsule.test.mjs": "7fc5d3a540a582d932b612fa902f2f66281a8d91f0e282d0d9ca8b1acb719bdc"
   },
-  "code_diff_sha256": "18c176c5d5596e1a29eb9403fefae67368535c18e662663033811d1f48910b25",
+  "code_diff_sha256": "36531bb1274779b72b90347aad44f5209a842e95cdb1697a5d0a331c3aacae9e",
   "focused_test": {
     "name": "V09 BingX model-level snapshot preserves exact parsed points and receipt, rejects bad binding, and omits over-cap rows whole",
     "command": "node --test --test-name-pattern='V09 BingX model-level snapshot preserves exact parsed points and receipt, rejects bad binding, and omits over-cap rows whole' pump-report/tests/analytics/feature-capsule.test.mjs",
-    "result": "1/1 PASS, 0 failures, 0 skipped, exit 0"
+    "result": "1/1 PASS, 0 failures, 0 skipped, exit 0; final run after nullable cumulative-side rules (77.852833ms)"
   },
   "handoff_metadata_validation": {
-    "command": "jq -e '(.status == \"READY_FOR_OWN_RELEASE_FULL\") and ((.scope.allowed_paths | length) == 3)' pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_CAPSULE_20261231_V1/HANDOFF.json",
+    "command": "jq -e '(.status == \"READY_FOR_OWN_RELEASE_FULL\") and ((.scope.allowed_paths | length) == 3) and (.implementation.point_rules.comparison == \"exact decimal-string comparator; no Number conversion or rounding\")' pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_CAPSULE_20261231_V1/HANDOFF.json",
     "result": "PASS; exit 0; output true"
   },
   "git_diff_check": "PASS; no output",

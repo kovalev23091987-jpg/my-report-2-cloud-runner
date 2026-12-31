@@ -1,3 +1,4 @@
+Previous package result before nullable-side amendment:
 ✔ V09 BingX model-level snapshot preserves exact parsed points and receipt, rejects bad binding, and omits over-cap rows whole (111.394584ms)
 ℹ tests 1
 ℹ suites 0
@@ -8,5 +9,17 @@
 ℹ todo 0
 ℹ duration_ms 189.603833
 
-git diff --check: PASS (no output)
+Final result after official nullable cumulative-side semantics amendment:
+✔ V09 BingX model-level snapshot preserves exact parsed points and receipt, rejects bad binding, and omits over-cap rows whole (77.852833ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125.293083
+
+Earlier intermediate assertion attempt after the amendment failed because the tamper fixture crossed the currentPrice side and therefore correctly raised FEATURE_MODEL_LEVEL_POINTS_INVALID; the fixture was adjusted to mutate an above-current point and the exact same test then passed as recorded above.
+git diff --check: PASS (no output).
 Synthetic fixture only. No provider, market, HTTP, SQL/D1, Cloudflare, Telegram, or deploy calls.

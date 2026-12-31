@@ -134,7 +134,11 @@ test('V08 oversized or invalid reference input fails closed and prior T/S implem
   await save('protected-prior-files-integrity.json',{result:'PASS',files:results,old_test_runs:0,new_native_IO:0});
 });
 
-function bingxModelSnapshotInput(points=[{price:'0.20000',currentIntensity:'18.500',cumulativeLong:'10.00',cumulativeShort:'8.500'}]){
+function bingxModelSnapshotInput(points=[
+  {price:'0.15000',currentIntensity:'7.250',cumulativeLong:'10.00',cumulativeShort:null},
+  {price:'0.17000',currentIntensity:'1.000',cumulativeLong:'0',cumulativeShort:'0'},
+  {price:'0.20000',currentIntensity:'18.500',cumulativeLong:null,cumulativeShort:'8.500'}
+]){
   const x=fixture(),receipt={receipt_id:'ARTIFICIAL_BINGX_RECEIPT_1',request_started_ts:T+900,received_ts:T+1000,http_status:200,body_bytes:420,cache_hit:false};
   const raw={symbol:x.instrument.native_symbol,currentPrice:'0.1700',updateTime:T,refreshSeconds:60,intensityUnit:'modelIntensity',points:structuredClone(points)};
   const snapshot={schema:'BINGX_MODEL_LIQUIDATION_LEVELS_CAPTURE_V1',status:'CAPTURED_UNQUALIFIED',
@@ -159,27 +163,32 @@ test('V09 BingX model-level snapshot preserves exact parsed points and receipt, 
   assert.equal(snapshot.status,'CAPTURED');assert.equal(snapshot.capture_ts,T+1000);assert.equal(snapshot.source_clock.update_time_raw,T);
   assert.deepEqual(snapshot.receipt,sourceInput.snapshot.candidate_receipt);assert.deepEqual(snapshot.points,sourceInput.snapshot.points);
   assert.deepEqual(snapshot.raw_parsed_json,sourceInput.snapshot.raw.liquidation_levels);
-  assert.equal(snapshot.points[0].price,'0.20000');assert.equal(snapshot.points[0].currentIntensity,'18.500');
+  assert.equal(snapshot.points[0].price,'0.15000');assert.equal(snapshot.points[0].cumulativeLong,'10.00');assert.equal(snapshot.points[0].cumulativeShort,null);
+  assert.equal(snapshot.points[1].price,'0.17000');assert.equal(snapshot.points[1].cumulativeLong,'0');assert.equal(snapshot.points[1].cumulativeShort,'0');
+  assert.equal(snapshot.points[2].price,'0.20000');assert.equal(snapshot.points[2].cumulativeLong,null);assert.equal(snapshot.points[2].cumulativeShort,'8.500');
+  assert.equal(snapshot.points[2].currentIntensity,'18.500');
   assert.equal(snapshot.analysis_key,analysis_key);assert.equal(snapshot.input_sha256,await capsuleDigest(sourceInput.input));
   assert.equal(snapshot.source_snapshot_sha256,await capsuleDigest(body));assert.equal(p.sha256,await capsuleDigest(p.capsule));
   assert.deepEqual(read.model_level_snapshot,snapshot);assert.deepEqual(sourceInput.input,before);
 
   for(const mutate of [s=>s.venue='OTHER',s=>s.model_intensity_unit='USD',
-    s=>s.candidate_receipt.received_ts=T+6000,s=>s.points[0].currentIntensity=18.5]){
+    s=>s.candidate_receipt.received_ts=T+6000,s=>s.points[2].currentIntensity=18.5,
+    s=>s.points[0].cumulativeLong=null,s=>s.points[2].cumulativeShort=null,
+    s=>s.points[1].cumulativeLong='0.00',s=>s.points[2].unexpected='1']){
     const invalid=bingxModelSnapshotInput();mutate(invalid.snapshot);
     await assert.rejects(prepareModelSnapshot(invalid),/BINGX_MODEL_LEVEL_SNAPSHOT_QUALIFICATION_REQUIRED/);
   }
-  const altered=structuredClone(p.capsule);altered.model_level_snapshot.points[0].price='0.20001';
+  const altered=structuredClone(p.capsule);altered.model_level_snapshot.points[2].price='0.20001';
   await assert.rejects(readFeatureCapsule({capsule:altered,sha256:await capsuleDigest(altered)}),/FEATURE_MODEL_LEVEL_RAW_PROJECTION_MISMATCH/);
 
   const huge=Array.from({length:2000},(_,i)=>({price:String(i+1)+'.'+('1'.repeat(70)),
-    currentIntensity:'2'.repeat(80),cumulativeLong:'3'.repeat(80),cumulativeShort:'4'.repeat(80)}));
+    currentIntensity:'2'.repeat(80),cumulativeLong:null,cumulativeShort:'4'.repeat(80)}));
   const oversized=await prepareModelSnapshot(bingxModelSnapshotInput(huge)),omitted=oversized.p.capsule.model_level_snapshot;
   assert.equal(omitted.status,'CAPTURE_OMITTED_CAP');assert.equal(omitted.reason,'MODEL_SNAPSHOT_BYTE_CAP');
   assert.equal(omitted.points,null);assert.equal(omitted.raw_parsed_json,null);assert.equal(omitted.point_count,huge.length);
   assert.ok(omitted.projected_bytes>omitted.cap_bytes);await readFeatureCapsule(oversized.p);
   const moderate=Array.from({length:250},(_,i)=>({price:String(i+1)+'.'+('1'.repeat(30)),
-    currentIntensity:'2'.repeat(30),cumulativeLong:'3'.repeat(30),cumulativeShort:'4'.repeat(30)}));
+    currentIntensity:'2'.repeat(30),cumulativeLong:null,cumulativeShort:'4'.repeat(30)}));
   const featureCap=await prepareModelSnapshot(bingxModelSnapshotInput(moderate)),featureOmission=featureCap.p.capsule.model_level_snapshot;
   assert.ok(featureOmission.projected_bytes<524288);
   assert.equal(featureOmission.status,'CAPTURE_OMITTED_CAP');assert.equal(featureOmission.reason,'FEATURE_CAPSULE_BYTE_CAP');
