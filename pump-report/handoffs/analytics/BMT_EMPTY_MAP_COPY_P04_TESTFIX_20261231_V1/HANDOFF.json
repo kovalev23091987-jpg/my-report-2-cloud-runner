@@ -1,0 +1,55 @@
+{
+  "schema": "ANA_BMT_EMPTY_MAP_COPY_P04_TESTFIX_HANDOFF_V1",
+  "status": "P04_TARGETED_PASS",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-anomalies-bmt-p04-testfix-20261231-1798677126000",
+  "expected_main": "198e499419ddc94dd195ad2a934d25ccdb1bbb1f",
+  "acquire_commit": "da84d0a58535a19199acd9719bb174fc94e5894d",
+  "test_commit": "2b661e97b5966f0058b7f68a6af7380a04f47c40",
+  "lease": {
+    "owner": "CODEX:OFFLINE_ANALYTICS_BMT_P04_TESTFIX_20261231:1798677220000",
+    "acquired_ts": 1798677220000,
+    "expires_ts": 1798678720000,
+    "expected_main": "198e499419ddc94dd195ad2a934d25ccdb1bbb1f",
+    "scope": [
+      "pump-report/tests/analytics/concise-user-copy.test.mjs",
+      "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_P04_TESTFIX_20261231_V1/**"
+    ],
+    "acquire_receipt_blob_sha1": "578b300247beecf1331cc3376d0b5857b87828bf"
+  },
+  "change": {
+    "file": "pump-report/tests/analytics/concise-user-copy.test.mjs",
+    "base_blob_sha1": "205917cc9a15432a8f33417304a31e818d9fd1f6",
+    "result_blob_sha1": "6a703fcb504ab03def3a912fdd08d6d90320e522",
+    "result_sha256": "8bc7122957b9812f4cae8abdefd375e36e6f78e079e621b9857610133ec1e5f4",
+    "runtime_or_renderer_changed": false,
+    "details": [
+      "Removed only P04's sameEngine(x,a) comparison, which compared current main RULES_VERSION v8 to archived baseline v4 before P04's copy assertions.",
+      "Changed P04 public-copy expectation to reject all empty/partial map explanation lines while preserving the map's internal PARTIAL status, PARTIAL_QUALIFIED_MAP reason, coverage object, and rejected_zones array.",
+      "Replaced archived relative-intensity map rows with six explicit ARTIFICIAL_ONLY test zones: three UP and three DOWN, USD magnitude 100000 each, around P0=105 with 10% edge and neighbor-gap margins. Archived input remains used only for base instrument/plan/wave facts.",
+      "Kept six distinct source, venue, model, version, and scale provenance values; public fields remain checked in rendered text and scale provenance is checked in the internal selected zones."
+    ],
+    "synthetic_boundary": "The six test zones and their USD magnitudes are artificial fixtures only; they are not market facts, labels, or SHADOW_REGISTER rows."
+  },
+  "verification": {
+    "focused_command": "node --test --test-name-pattern='P04 retained Unicode/native card keeps three entries' pump-report/tests/analytics/concise-user-copy.test.mjs",
+    "focused_result": "PASS: tests=1, pass=1, fail=0, skipped=0",
+    "diff_check": "PASS: git diff --check",
+    "scope": "Only P04 within tests/analytics/concise-user-copy.test.mjs; no runtime/renderer changes and no other tests run.",
+    "intermediate_findings": [
+      "The first post-removal P04 run showed archived relative-intensity rows were unqualified under current main, so the prior 3+3 expectation was stale.",
+      "After replacing those rows with explicit synthetic qualified zones, the old public SCALE assertion was stale because scale provenance is not rendered; it is now checked on internal selected zones."
+    ]
+  },
+  "io": {
+    "market": 0,
+    "provider": 0,
+    "sql": 0,
+    "d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0
+  },
+  "main_changed": false
+}
