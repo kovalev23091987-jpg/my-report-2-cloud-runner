@@ -1,0 +1,56 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL",
+  "owner": "CODEX:OFFLINE_ANA_LIQUIDATION_LABEL_PRODUCT_DECISION_20261231:1798749890937",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-anomalies-liquidation-decision-input-20261231-1798749890937",
+  "source_commit": "bb37bf878477b1ea3300dc30ae9e5df053e143dd",
+  "expected_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "remote_main_at_release": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "acquired_ts": 1798749890937,
+  "released_ts": 1798750384000,
+  "expires_ts": 1798753490937,
+  "timely_release": true,
+  "FULL_before_expiry": true,
+  "acquire_full_path": "pump-report/handoffs/analytics/LIQUIDATION_LABEL_PRODUCT_DECISION_20261231_V1/OWN_ACQUIRE_FULL.json",
+  "acquire_full_sha256": "9cafb49af3fb3ae7571ab2562d79bd2502ce6d77d584456bc74ce82acb421205",
+  "acquire_full_git_blob_sha1": "de4e3ba3c3a1d3863fff56ec23c12bcdfa3640ae",
+  "own_lease_path": "pump-report/handoffs/analytics/LIQUIDATION_LABEL_PRODUCT_DECISION_20261231_V1/OWN_LEASE.json",
+  "own_lease_sha256": "941dd3f16a209ac1cf170f3bef3c9cfb8a554713f50c85b80ee37ab586aaec1e",
+  "own_lease_git_blob_sha1": "65d281c7d44b3d9f71e269e0f775666be6ef814f",
+  "full_checks": {
+    "fresh_readback_24_named_files": "24/24 exact current-main Git blob matches",
+    "all4_sha256": "4/4 exact current-main SHA256 matches",
+    "execution_fence_active": false,
+    "root_scope": "RELEASED_FULL_EVIDENCE_ONLY_NO_ADDITIONAL_IO",
+    "main_changed_since_acquire": false,
+    "remote_branch_readback": "Exact own branch bytes confirmed after release push and bounded readback."
+  },
+  "allowed_scope": [
+    "pump-report/handoffs/analytics/LIQUIDATION_LABEL_PRODUCT_DECISION_20261231_V1/**"
+  ],
+  "handoff_files": {
+    "pump-report/handoffs/analytics/LIQUIDATION_LABEL_PRODUCT_DECISION_20261231_V1/README_RU.md": {
+      "sha256": "6836a9b88c60465b200ac66e613e5780c8f39301a18fea8d8e37889fdbd4f344",
+      "git_blob_sha1": "fe2a65c24b116e19765c1f5a3aa8ced4bad0ca69"
+    },
+    "pump-report/handoffs/analytics/LIQUIDATION_LABEL_PRODUCT_DECISION_20261231_V1/HANDOFF.json": {
+      "sha256": "a0557ac944d7f3dd7535ee1556a5c59039ee7dd56d0c122a49bc38ca97d5139b",
+      "git_blob_sha1": "6bc2da14485e2c37d8c0001b97b765602b98cf80"
+    }
+  },
+  "validation": {
+    "tests_run": false,
+    "json_parse": "PASS",
+    "git_diff_check": "PASS",
+    "provider_calls": 0,
+    "market_calls": 0,
+    "sql_d1": 0,
+    "cloudflare_io": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trading_io": 0,
+    "code_or_publication_changed": false
+  }
+}
