@@ -1,0 +1,83 @@
+{
+  "schema": "BINGX_LEVELS_RIGHTS_ACCESS_COVERAGE_SOURCE_HANDOFF_V1",
+  "status": "DOCUMENTED_ROUTE; ACCESS_PRICE_UNSPECIFIED; RIGHTS_HOLD; SYMBOL_COVERAGE_NOT_GUARANTEED",
+  "checked_utc": "2026-12-31",
+  "scope": "Official documentation only for GET /openApi/swap/v1/liquidation/levels: account/key/plan, storage/transformation/Telegram rights, and exact-symbol coverage. No market/data endpoint, account, credential, payment, code, tests, SQL/D1, Telegram, or deployment.",
+  "findings": {
+    "access_and_plan": {
+      "endpoint": "GET /openApi/swap/v1/liquidation/levels",
+      "signing": "HMAC-signed; API Key with Read permission. Trading permission is not required.",
+      "account": "A BingX account is required to create/manage an API key. The key creation page says the API Key and Secret are issued in the website User Center/API Management; Secret is shown once.",
+      "plan": "No mandatory paid subscription or endpoint-specific price is stated in the reviewed docs. They also do not explicitly guarantee perpetual Free entitlement. Status: NO_PAID_PLAN_REQUIREMENT_DOCUMENTED; FREE_ENTITLEMENT_NOT_EXPLICIT.",
+      "rate": "2 requests/second per UID, per pinned API reference / FAQ.",
+      "quote_basis": "The endpoint's intensity unit is modelIntensity; no absolute USD/USDT notional is documented in the pinned response contract."
+    },
+    "rights": {
+      "status": "HOLD",
+      "agreement_latest_update": "2026-12-28 (UTC+8)",
+      "sections": {
+        "5.1": "Account registration is required before using Services.",
+        "6.1": "License is limited to personal, internal use; non-transferable and non-sublicensable.",
+        "6.2": "Prior written Company consent is required for the listed acts, including storing, further transmission/dissemination, broadcasting/publishing, derivative works, or other exploitation of Properties/any portion."
+      },
+      "application": "The Agreement does not state a clear exception for storing/transformation of modelIntensity or an owner-only private Telegram card. Applicability to this exact private derived output is unresolved; do not treat API-key access as redistribution permission.",
+      "missing_witness": "Written consent from the Agreement's Company, Nieve Cruz, S.A., covering automated read-only access to this endpoint, retention, transformation of modelIntensity, and private Telegram delivery to the account owner. The reviewed public docs do not name a data-licensing mailbox/contact. No contact was made."
+    },
+    "symbol_coverage": {
+      "status": "NO_UNIVERSAL_ACTIVE_USDT_M_GUARANTEE_DOCUMENTED",
+      "documented_method": "The v1 chartSymbols endpoint returns a per-symbol chartSupport.liquidationLevels flag. That is an exact-symbol support check, not a promise that every active USDT-M contract is supported.",
+      "current_project_fact": "No exact-symbol support response is evidenced by this docs-only package. The v1 absolute-zone ROOT handoff says actual support for a particular symbol remains unknown.",
+      "boundary": "Do not infer V1 coverage from the V2 product notice; V2 is a separate route and its gradual mainstream-pair rollout does not establish V1 coverage."
+    }
+  },
+  "official_sources": [
+    {
+      "title": "BingX API reference (pinned official repository revision)",
+      "url": "https://github.com/BingX-API/api-ai-skills/blob/373c1a71b7242a8df94e4e16fcdff747e14d2314/skills/swap-account/api-reference.md",
+      "revision_commit": "373c1a71b7242a8df94e4e16fcdff747e14d2314",
+      "file_blob_sha": "d229a152b2cddb603298419674784ffda42ececf",
+      "relevant_sections": "9 chartSymbols; 13 liquidation levels",
+      "establishes": "Read/HMAC signing, per-UID rate, per-symbol chartSupport.liquidationLevels, levels response fields, intensityUnit=modelIntensity."
+    },
+    {
+      "title": "BingX API FAQ — signed analytics endpoints and API Key requirements",
+      "url": "https://developers.bingx.com/api-docs?id=sign-faq&view=docs",
+      "page_updated": "2026-12-21",
+      "relevant_entry": "FAQ on Liquidation Heatmap, Liquidation Levels/Statistics, Historical Open Interest, and Long/Short Ratios",
+      "establishes": "Levels is a signed Read-permission endpoint; no trading permission is required; rate 2/s per UID."
+    },
+    {
+      "title": "BingX API Key creation guide",
+      "url": "https://developers.bingx.com/api-docs?id=apikey-create&view=docs",
+      "checked": "2026-12-31",
+      "relevant_sections": "Create/manage key in User Center/API Management; private endpoints require API Key and Secret; Read-only is sufficient.",
+      "establishes": "Account/key setup prerequisite. The guide does not state endpoint pricing or permanent Free entitlement."
+    },
+    {
+      "title": "BingX User Agreement",
+      "url": "https://bingx.com/en/support/articles/360033286474-user-agreement",
+      "latest_update": "2026-12-28 (UTC+8)",
+      "relevant_sections": "5.1; 6.1; 6.2",
+      "establishes": "Account and restrictive personal/internal-use license; prior written consent for listed storage, derivative and publication/transmission uses."
+    }
+  ],
+  "proof_hashes": {
+    "pinned_official_api_reference_blob": "d229a152b2cddb603298419674784ffda42ececf",
+    "current_main_root_handoff_blob": "691aaf5fca957ca1db7d673d677b1d0092c0380c",
+    "prior_source_model_intensity_handoff_blob": "8e1f24db49fc5c9ac5492caa55df745faca3b61e",
+    "prior_source_model_intensity_release_blob": "3ae4572669aa968bad517e3a07ed61329904cdc6",
+    "previous_T02_handoff_blob": "2d346a5e235c279557e984800073d83452a58987db65cdf0a2763767b6e47ec1",
+    "external_rendered_pages_sha256": "NOT_RETAINED; canonical URL and published/update date recorded. No raw page bytes were stored, so no page digest is claimed."
+  },
+  "project_boundary": {
+    "current_main": "198e499419ddc94dd195ad2a934d25ccdb1bbb1f",
+    "adapter_integration": "The existing root handoff documents v1 modelIntensity as relative/unqualified and the route as not admitted/wired for production. This handoff changes no route or policy.",
+    "next_gate": "Keep HOLD until written Company consent for exact storage/transformation/private-Telegram use is obtained. Separately, before any candidate test, establish actual key presence through the authorized secret/config path, positive provider+whole budget admission, and an exact-symbol chartSupport.liquidationLevels witness. No action in this package acquires a key or performs a call."
+  },
+  "limitations": [
+    "No statement that access is permanently free; no endpoint price is documented in the reviewed pages.",
+    "No blanket guarantee that all active USDT-M symbols support liquidation levels.",
+    "No legal conclusion about whether an owner-only private Telegram card is covered by the Agreement.",
+    "No live support, API credential, market response, current quota, or actual project route admission was checked."
+  ]
+}
