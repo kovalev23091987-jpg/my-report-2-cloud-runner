@@ -1,0 +1,76 @@
+{
+  "schema": "PUMP_REPORT_ROOT_CONTRACT_RULE_SYNC_V1",
+  "status": "DOCS_ALIGNED_CANDIDATE_BRANCH_ONLY_NOT_MAIN_OR_PRODUCTION",
+  "recorded_utc": "2026-12-31T21:45:32Z",
+  "owner": "CODEX:PUMP_ROOT_CONTRACT_RULE_SYNC_20261231:1798753279508",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-root-contract-sync-20261231-1798753201508",
+  "base_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "owner_approved_requirements": {
+    "zones_per_side": "0 to 4 confirmed large combined zones per side; show only qualifying zones; if none, omit liquidation section and preserve ordinary signal",
+    "nearest_edge": "at least 10% of current BingX P0",
+    "adjacent_free_gap": "at least 10% of current BingX P0",
+    "comparison": "decimal exact, no pre-comparison rounding",
+    "absence_copy": "no liquidation section or reason in Telegram when no confirmed large zone; internal reason and coverage remain saved"
+  },
+  "changed_files": {
+    "pump-report/CONTRACT_RU.md": {
+      "baseline_git_blob_sha1": "ee07ed10ae10032674fd6953c2da8d3a0b554619",
+      "new_git_blob_sha1": "532c1f3b89277d352f4a9a3344e469f1db57662f",
+      "sha256": "d73e023dd91cac39ce1bcfc3de44dfbc93377537053ca5fa877d5cfd909eeae1",
+      "bytes": 29581
+    },
+    "pump-report/TZ_V2_RU.md": {
+      "baseline_git_blob_sha1": "44bf4dde437bf38f4fc32ab5207fdf6c4c5127e1",
+      "new_git_blob_sha1": "dec370e828999b47d7fcd7155c1bb7e3195f686d",
+      "sha256": "3a1e129c4339928ee0b391a51f4dd484bd9a2b1b436d948ebcf7386b7146c162",
+      "bytes": 105622
+    },
+    "checkpoints/pump-report-20261025/PUMP_REPORT_UNIFIED_WORKING_SPEC_RU.md": {
+      "baseline_git_blob_sha1": "c3b2e866c59f901959dd4fd57a790c3a5f001923",
+      "new_git_blob_sha1": "f28f7fe6f2985b04ce59e5fb9ad117629b218025",
+      "sha256": "213227ecce4d8d4e31a32398f16d64440bf1a1c7cce1d1ab4914f3276ff8d7c1",
+      "bytes": 119150
+    }
+  },
+  "cross_check": {
+    "profile_path": "pump-report/profile/start-v1.mjs",
+    "profile_key": "maximum_liquidation_zones_per_side",
+    "profile_value": 4,
+    "geometry_path": "pump-report/analytics/zones.mjs",
+    "geometry_rules": "Existing main rejects nearest-edge distance below 10% P0 and adjacent free gap below 10% P0 using exact decimal helpers.",
+    "code_evidence_sha256": {
+      "pump-report/profile/start-v1.mjs": "59f5fd99227747ef243d0c4783f1a26f99d8177517c2200d5b3a4ca9e2c4b894",
+      "pump-report/analytics/zones.mjs": "41136dad90eca94eda99c8d46819d1a7d4456dbf6d48cd8026d7524c2a7c578e",
+      "pump-report/analytics/math.mjs": "da3f132edbeaa72337d32586c7ca6acc83caa6f19f147596df1073b6259c497f"
+    },
+    "static_assertions": "PASS: three normative docs agree on 0–4, both 10% geometry rules, no liquidation text when no large zone, ordinary signal remains; purchase-zone limit unchanged.",
+    "git_diff_check": "PASS",
+    "tests_run": false
+  },
+  "unchanged": {
+    "runtime": true,
+    "profile": true,
+    "geometry_code": true,
+    "source_routes": true,
+    "budget": true,
+    "learning": true,
+    "worker": true,
+    "telegram": true
+  },
+  "external_io": {
+    "github_ref_reads": true,
+    "git_branch_pushes": 3,
+    "provider_market_http_ws": 0,
+    "native_sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0,
+    "tests": 0
+  },
+  "main_ref_mutation": false,
+  "production_changed": false,
+  "next": "Candidate branch only. ROOT may prepare a reviewed main integration under a separate fresh scope; SOURCE is checking exact official BingX V2 docs; ANALYTICS is independently checking geometry/render callsites."
+}
