@@ -1,0 +1,36 @@
+{
+  "schema": "PUMP_ROOT_IMPLEMENTATION_PIN_CONSISTENCY_TEST_V1",
+  "status": "PASS_OFFLINE_SYNTHETIC",
+  "test_group": "checked-in implementation pin matches every locally available bundled module",
+  "command": "node --test pump-report/tests/runtime/implementation-pin-consistency.test.mjs",
+  "result": {
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "duration_ms": 54.065542
+  },
+  "checks": {
+    "pin_schema_and_excluded_self_module": "PASS",
+    "pin_aggregate_sha256_matches_sorted_pin_object": "PASS",
+    "static_and_generated_bundle_module_keysets_match": "PASS; 83 modules",
+    "locally_available_module_hashes_match": "PASS; 82 modules",
+    "legacy_worker_external_hash_format_preserved": "PASS; source bytes unavailable locally and not independently verified"
+  },
+  "pin_sha256_before": "942250f2b5cecc60133c59624810b78427379bdfade757a8c75ade73c93fcf04",
+  "pin_sha256_after": "754001831b036a13227dd52e8531ab77e9bf63c85045ee4119a210830c5e0a55",
+  "files": {
+    "pump-report/runtime/implementation-pin.mjs": "e0540198ec8ec3ecaac4fc647f776e213fb4a52215c8a7e1914faa4693f6ecfe",
+    "pump-report/tests/runtime/implementation-pin-consistency.test.mjs": "2865276cb863ae307cb72614596e4b9590be61f3c18f6a5fc2ede3e29ab48c88"
+  },
+  "external_io": {
+    "provider_http": 0,
+    "market_http": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "production_install": "NOT_PERFORMED"
+}
