@@ -1,0 +1,64 @@
+{
+  "schema": "PUMP_ROOT_BINGX_MODEL_LEVELS_SOURCE_MAIN_INTEGRATION_V1",
+  "status": "MAINLINE_SOURCE_LIBRARY_PRESENT;NO_PRODUCTION_USE",
+  "authority": {
+    "main_before_root_acquire": "34d79befc3a78d21cbf789a0f45ed7154001fcae",
+    "root_acquire_commit": "7ab99f5b15a114b9cea5aac3c40809c58f3faedb",
+    "source_integration_commit": "46219457339447c5bf6922802bb3b37fcd1e44f2",
+    "root_owner": "CODEX:PUMP_ROOT_BINGX_SOURCE_ADAPTER_MAIN_INTEGRATION_20261229:1798575158339",
+    "root_expires_ts": 1798577858339
+  },
+  "source_qualification": {
+    "branch": "refs/heads/work/report2-sources-bingx-source-price-20261229",
+    "commit": "1b4f8c30ffa8318fa456934d624198bc52b9f3dd",
+    "release_record_ref": "refs/heads/leases/report2-sources",
+    "release_record_sha256": "dd2b428c53a781d06af2111924ca9aa6178c362973d7bf593f3e16682919560a",
+    "release_record_status": "RELEASED_FULL_READBACK",
+    "test_result": "14 passed, 0 failed",
+    "provider_io": 0
+  },
+  "files": {
+    "pump-report/sources/bingx-liquidation-levels.mjs": "80adbec26664b8d8caca2a963b3627f29eec4bb4a1f1a20f606e450beebbd523",
+    "pump-report/tests/sources/bingx-liquidation-levels.test.mjs": "f7a8ac14941f6d04eb82134809f04ab674f31678b63c5cad3ae7b73db7ca2039",
+    "pump-report/handoffs/sources/BINGX_MODEL_LIQUIDATION_LEVELS_20261229_V1/GLOBAL_CHART_SYMBOLS_RUN_SCOPE_V2.json": "7b1d8da713b3744667ea11fcc17541eb803de2e79104a7ff018e135f51edc7f8",
+    "pump-report/handoffs/sources/BINGX_MODEL_LIQUIDATION_LEVELS_20261229_V1/SOURCE_CURRENT_PRICE_FIELD_V1.json": "28fa62413cc52f324e90b81dd98517655d7ec91d710993d4c9c822fb7e60b62a",
+    "pump-report/runtime/budget.mjs": "6f723a90cb589b34388e097e70813e3fe0d9e61d91cc8850551febafe2e0c3bf",
+    "pump-report/tests/runtime/bingx-signed-request-identity.test.mjs": "9da2a32513b94be113076438706dddf21dfc68c9c5cc0e5b52db8cdaca65d661"
+  },
+  "unchanged_controls": {
+    "pump-report/runtime/provider-policy.mjs": "1143a91cb77288bf6f4cf748f5d4a08a3c3127c6d72475cd0752400c65cdfded",
+    "pump-report/runtime/worker.mjs": "d58d73d976503e95149c35a668f305560483d26a701083ad07219fc1ee146a6a",
+    "pump-report/profile/start-v1.mjs": "a4b9745429f80cee0e35945c962d803e916e75d1977fd741cf0b5fc1bf394521",
+    "map_http_upper_bound": 1
+  },
+  "adapter_contract": {
+    "model_intensity_unit": "modelIntensity",
+    "source_current_price": "exact positive decimal string or qualified null",
+    "absolute_magnitude_value": null,
+    "absolute_magnitude_unit": null,
+    "publishable": false,
+    "request_count": "one global chartSymbols capability per adapter run plus at most one liquidation/levels request per candidate that passes capability; no candidate does not become zero size",
+    "current_budget_fit": "not qualified; a cold run with N supported candidates needs 1+N HTTP while profile map_http_upper_bound remains 1"
+  },
+  "verification": {
+    "command": "node --test pump-report/tests/sources/bingx-liquidation-levels.test.mjs pump-report/tests/runtime/bingx-signed-request-identity.test.mjs",
+    "passed": 21,
+    "failed": 0,
+    "network_io": 0,
+    "provider_calls": 0,
+    "diff_check": "PASS",
+    "exact_remote_main_after_code_readback": "46219457339447c5bf6922802bb3b37fcd1e44f2"
+  },
+  "production_gates": {
+    "routes_admitted": false,
+    "api_key_or_secret_confirmed": false,
+    "api_use_rights_confirmed": false,
+    "fresh_provider_budget_admission": false,
+    "whole_budget_admission": false,
+    "worker_wiring": false,
+    "deployment": false,
+    "actual_liquidation_response": false,
+    "telegram_map_or_ack": false
+  },
+  "scope_boundary": "Source library and its tests are present in main. It is not called by Worker; policy still denies both signed v1 routes. No provider/market HTTP, credentials, SQL/D1, Cloudflare, Telegram, deployment or trading was performed. No map can be claimed from this package."
+}

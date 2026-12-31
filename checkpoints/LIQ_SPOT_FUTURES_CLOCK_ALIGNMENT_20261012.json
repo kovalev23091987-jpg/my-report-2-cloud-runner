@@ -1,0 +1,138 @@
+{
+  "schema": "LIQ_SPOT_FUTURES_CLOCK_ALIGNMENT_20261012_V1",
+  "recorded_utc": "2026-10-12T19:53:53.618221+00:00",
+  "basis_main": "fb37a9f4c7daadbb60bd961e635a01a4c281f21c",
+  "status": "NATURAL_ARCHIVE_3P248S_AND_TWO_CANDIDATE_SUBSECOND_MANUAL_CLOUD_70_PASS",
+  "owner_instruction": "Keep both HTX spot and futures in each applicable coin conclusion, synchronize their snapshot times or keep the gap very small, apply across active blocks; preserve original source clocks and paused blocks.",
+  "observed_old_archive": {
+    "hour_bucket": 1791828000000,
+    "futures_source_market_ts": 1791829555890,
+    "spot_source_ts": 1791830157450,
+    "source_gap_ms": 601560,
+    "futures_qualified_assets": 105,
+    "spot_present_assets": 90,
+    "spot_quote_checked_assets": 88,
+    "meaning": "both retained, no synchronous price spread"
+  },
+  "official_futures_batch": {
+    "url": "https://api.hbdm.com/linear-swap-ex/market/detail/batch_merged",
+    "documentation": "https://huobiapi.github.io/docs/usdt_swap/v1/en/#general-get-a-batch-of-market-data-overview",
+    "live_probe_ts": 1791831360079,
+    "http_status": 200,
+    "bytes": 115527,
+    "returned_contracts": 403,
+    "sample_exact": [
+      "BTC-USDT",
+      "FIL-USDT",
+      "STRK-USDT"
+    ],
+    "public_no_key": true,
+    "one_additional_archive_call_per_hour": true
+  },
+  "implementation": {
+    "archive": "Concurrent same-hour HTX spot and futures batch requests remain the near-sync target; reader labels <=30s ALIGNED_PAIR and up to 630s BOUNDED_LAG_PAIR. Legacy :25/:35 pair at 601560ms is usable only as bounded-lag price context with exact clocks, never decision evidence.",
+    "report": "Shared HTX spot/futures price context permits <=630000ms including timestamp jitter, labels any >30s lag in manual and Telegram joint conclusion; context remains non-scoring and non-entry. Context older than five minutes is explicitly labeled in both manual and Telegram; single-market quote is never called fresh solely because it is within the ten-minute outer cap.",
+    "n12": "Recent trade samples keep their stricter original <=60s freshness and <=30s joint directional clock rule; older or mismatched samples remain separate context, without an artificial common direction.",
+    "liq": "Spot reference to existing future levels permits <=630000ms market source gap, explicitly prints any >30s lag, and never treats spot as a liquidation level or new source. Context older than five minutes is explicitly labeled.",
+    "unchanged": "N05 exact four-hour closed windows; N10 same closed 15-minute candle window; N11 futures-only exemption; N04 on-chain facts and N15 sector facts do not acquire false spot/futures consensus."
+  },
+  "limits": {
+    "archive_http_per_hour": 2,
+    "archive_http_per_utc_day_max": 48,
+    "full_report_http_d1_cap_unchanged": 164,
+    "archive_free_d1_guard_bytes": 400000000,
+    "archive_payload_max_bytes": 100000,
+    "no_new_external_spot_pairs": true
+  },
+  "local_proof": {
+    "free_history_tests": "14 pass including old 10-minute fallback and new exact pair",
+    "n12_and_liq_target_tests": "25 pass",
+    "output_contract_freeze": "12 pass, golden report bytes unchanged",
+    "full_local_validation": "1424 pass, one frozen hash corrected afterward, one assembled-runtime-only test cannot run without decrypted runtime",
+    "owner_10m_targeted_tests": "26 passed, one assembled-runtime-only test skipped; old 601560ms archive bound and ten-minute LIQ context verified.",
+    "owner_10m_frozen_output": "12 passed; golden output unchanged for identical canonical inputs.",
+    "owner_10m_freshness_label_targeted_tests": "38 pass; one assembled-runtime-only test skipped; frozen output 12 pass."
+  },
+  "first_cloud_attempt": {
+    "run": 38295144826,
+    "head": "3a073c143d2c9ecff95b87df39ef872f160a1fe8",
+    "result": "FAILED_TEST_EXPECTATIONS_ONLY",
+    "target_tests_passed": 65,
+    "target_tests_failed": 2,
+    "repair": "Corrected 68-second fixture expectation and updated an old N16 cost assertion to the owner's current paused-block rule; runtime checks before target tests passed."
+  },
+  "pending": [
+    "Actual post-change natural manual and exact Telegram SENT when a publishable candidate occurs",
+    "LIQ factual future-level source coverage and long-term outcome calibration across 105 assets"
+  ],
+  "owner_clarification": "Aim for maximum synchronization. About ten minutes is the outer contextual tolerance; +30 seconds allows scheduling timestamp jitter. Preserve exact original clocks, label delayed comparisons, never turn delay into score or entry.",
+  "prior_cloud_30s_proof": {
+    "assembled_run": 38295431419,
+    "exact_head": "fb37a9f4c7daadbb60bd961e635a01a4c281f21c",
+    "result": "SUCCESS",
+    "target_tests_passed": 67,
+    "full_generation_validate": "SUCCESS",
+    "artifact_target_tap_sha256": "e9d8b67a2bc1d370f82f27669ddc4f6674176569884a5277dc7e011753e183ee",
+    "worker_deploy_run": 38295543096,
+    "worker_version": "26cbf056-906f-4474-a15d-4ac0d812c40f",
+    "scope": "SUPERSEDED_30S_POLICY;DO_NOT_USE_AS_10M_ACCEPTANCE"
+  },
+  "cloud_10m_pre_freshness_label": {
+    "run": 38296652516,
+    "head": "d057d217be14900b819bd12d46f6f662756f0f74",
+    "result": "SUCCESS",
+    "target_tests_passed": 68,
+    "full_generation_validate": "SUCCESS",
+    "target_tap_sha256": "d883d6145f7cf212068cf80a722a468076fcdcff04dd0674eadf5cbfd43684e1"
+  },
+  "worker_10m_deploy": {
+    "run": 38296813214,
+    "head": "d057d217be14900b819bd12d46f6f662756f0f74",
+    "result": "SUCCESS",
+    "version": "6e5f4b9d-b2a2-4a08-9f4d-bf3d9f0adf03",
+    "deployed_utc": "2026-10-12T19:19:11Z"
+  },
+  "final_cloud_10m_with_freshness_label": {
+    "run": 38297706168,
+    "exact_head": "4e3075dd5fd3c1edcd20df2e70eb6096b0901b2b",
+    "result": "SUCCESS",
+    "target_tests_passed": 68,
+    "full_generation_validate": "SUCCESS",
+    "target_tap_sha256": "c15498dabe974fcc60e2596bb863b1a93c73df401d75bafe501ea9dbf96549e1"
+  },
+  "natural_hourly_archive": {
+    "scheduled_ts": 1791833752000,
+    "hour_bucket": 1791831600000,
+    "run_status": "CLOSED",
+    "worker_version": "6e5f4b9d-b2a2-4a08-9f4d-bf3d9f0adf03",
+    "spot_source_ts": 1791833756679,
+    "spot_received_ts": 1791833759891,
+    "futures_source_ts": 1791833759927,
+    "futures_received_ts": 1791833760020,
+    "batch_source_skew_ms": 3248,
+    "qualified_joint_sample_skew_ms_min_median_max": [
+      3248,
+      3248,
+      3248
+    ],
+    "near_sync_target_ms": 30000,
+    "futures_target_count": 105,
+    "futures_qualified_count": 105,
+    "spot_present_count": 90,
+    "spot_qualified_count": 87,
+    "joint_quote_qualified_count": 87,
+    "strk_spot_and_futures_qualified": true,
+    "archive_source_http": 2,
+    "full_report_source_budget_unchanged": true,
+    "report_triggered": false,
+    "telegram": false,
+    "d1_size_after_bytes": 380928,
+    "payload_bytes": 51774,
+    "payload_sha256": "9d080d326fd38d4b86b0d55fab4234eb1208b21ffa8788275bc05830ca4fecc3",
+    "independent_readback_sha256_match": true,
+    "cloud_d1_database_id": "82dad15b-00ef-485f-862a-7746fae49444"
+  },
+  "natural_full_report_proof": "checkpoints/LIQ_NEAR_SYNC_FULL_REPORT_AND_3X3_DISPLAY_20261012.json",
+  "latest_assembled_cloud_run": 38300494775,
+  "latest_assembled_head": "095d6318e3cb5335a6601dbc131962addb5423a2"
+}

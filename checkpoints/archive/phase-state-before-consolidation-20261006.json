@@ -1,0 +1,483 @@
+{
+  "schema": "report2-continuation-phase-state-v1",
+  "current_phase": "CORE_BLOCKS",
+  "phases": [
+    {
+      "id": "CORE_BLOCKS",
+      "status": "IN_PROGRESS",
+      "completion_receipt": null,
+      "previous_completion_receipt": {
+        "path": "checkpoints/core15-functional-acceptance-20261004.json",
+        "sha256": "61a25f296cb0f8cc849c67c404487b0d55fc28e1b9877398d73a274536567c13"
+      },
+      "previous_completed_ts": 1791150935708,
+      "reopened_reason": "Saved fresh report has all_blocks_have_useful_data=false and all_blocks_decision_accounted=false; cumulative scoped proofs are reusable evidence, not universal all15 usefulness acceptance."
+    },
+    {
+      "id": "LIQUIDATION_COVERAGE",
+      "status": "PENDING",
+      "completion_receipt": null,
+      "previous_completion_receipt": {
+        "path": "checkpoints/liquidation-phase-functional-acceptance-20261004.json",
+        "sha256": "90e0fb49666de60951f50fa4ce0eac4b09d962094b64acb13a142bbb3b4e8955"
+      },
+      "previous_completed_ts": 1791154697290,
+      "reopened_reason": "Predecessor usefulness acceptance reopened; retain existing scoped evidence without repeating completed probes."
+    },
+    {
+      "id": "JOINT_REPORT",
+      "status": "PENDING",
+      "completion_receipt": null,
+      "previous_completion_receipt": {
+        "path": "checkpoints/joint-report-functional-acceptance-20261005.json",
+        "sha256": "4b696df873f87bb56520d2a69f00464aa56560e9fbb1514d3583c7c91b45f44b"
+      },
+      "previous_completed_ts": 1791163289172,
+      "reopened_reason": "Predecessor usefulness acceptance reopened; retain existing scoped evidence without repeating completed probes."
+    },
+    {
+      "id": "TELEGRAM",
+      "status": "PENDING",
+      "completion_receipt": null,
+      "previous_completion_receipt": {
+        "path": "checkpoints/telegram-functional-acceptance-20261005.json",
+        "sha256": "fab0b5e5d2543f5839c1a4867a91fe4a88555e20f8b22c34dd65e7cdc15f4fcf"
+      },
+      "reopened_reason": "Predecessor usefulness acceptance reopened; retain existing scoped evidence without repeating completed probes.",
+      "previous_completed_ts": 1791166512309
+    }
+  ],
+  "lease": {
+    "owner": null,
+    "acquired_ts": null,
+    "expires_ts": null
+  },
+  "next_action": "GENERAL_REMAINING_GAP_WORK_AND_EXISTING_NATURAL_FRESH_REPORT; SAME_SNAPSHOT_TELEGRAM_SENT_PENDING; FINAL_CURRENT_ENTRYPOINT_CLEANUP_REQUIRED",
+  "last_verified_release": "checkpoints/canonical-candidate-completion-release-evidence-20261006.json",
+  "common_future_universe": "checkpoints/htx-all-modes-crypto-futures-universe-20261004.json.gz",
+  "spot_only_assets_included": false,
+  "new_iteration_is_new_phase": false,
+  "updated_ts": 1791262827900,
+  "owner_scope_amendment": {
+    "id": "OWNER_RAW24H_DEFERRAL_20261004",
+    "path": "checkpoints/OWNER_RAW24H_DEFERRAL_20261004.md",
+    "sha256": "1403893f3f0c1d2e72de85c3864e15cbbebf81cabbbd97a6c8abc6faa7131264",
+    "deferred_metric": "EXACT_SIGNED_RAW_24H",
+    "joint_report_without_metric_authorized": true,
+    "other_entry_rules_unchanged": true
+  },
+  "owner_nansen_deferral": {
+    "id": "OWNER_NANSEN_DEFERRAL_20261005",
+    "path": "checkpoints/OWNER_NANSEN_DEFERRAL_20261005.md",
+    "sha256": "a9f25d3bc6c5c09236ba44e009662aae3e8d4e0d5fd09a1489b0e6db84878f2e",
+    "nansen_http_calls_current_completion": 0,
+    "n05_fact_requirement_waived": false,
+    "separate_later_check_authorized": true
+  },
+  "economical_continuation": {
+    "path": "checkpoints/ECONOMICAL_CONTINUATION_20261004.md",
+    "sha256": "fed8b4d552e2edbf91c5c5a6e8241ef1173ce0bb87e2831c9b9b4fe6dc38c9be",
+    "reuse_completed_probes": true,
+    "resume_pending_job_without_redispatch": true
+  },
+  "free_source_search_register": "checkpoints/FREE_16_SOURCE_SEARCH_20261004.md",
+  "completion_claim_correction": "checkpoints/FRESH_REPORT_USEFULNESS_CORRECTION_20261005.json",
+  "reusable_liquidation_acceptance": "checkpoints/liquidation-phase-functional-acceptance-20261004.json",
+  "usefulness_acceptance_reopened_at": "2026-10-05T03:45:18.965613+00:00",
+  "pending_work": {
+    "status": "PR155_MERGED_CLOUD_CODE_AND_ACTUAL_GTRADE_VERIFIED_JOINT_TELEGRAM_PENDING",
+    "PR": 155,
+    "merged_main": "d198fe9e6b93becbe97fb0697ead88e41a33c17e",
+    "tested_head": "75cacf8d9c7fe32f0b5f9731192c4fd717b8f891",
+    "tree": "283952e9263981aae8a7ea209e2f3393e0ec6417",
+    "cloud_run": 37372745983,
+    "sourceHTTP": 3,
+    "MAIN": 0,
+    "Telegram": 0
+  },
+  "last_control": "checkpoints/all15-control-usefulness-20261005.json",
+  "pending": {
+    "status": "ACTUAL_0525_QNT10_WIF9_POST_PR174_NATURAL_REPORT_AND_TELEGRAM_PENDING",
+    "checkpoint": "checkpoints/ACTUAL_SCHEDULED_0525MSK_20261006.json",
+    "cloud_run": 37403854284,
+    "actual_core_participation": {
+      "QNT": 10,
+      "WIF": 9
+    },
+    "telegram_sent": 0,
+    "project_complete": false
+  },
+  "owner_final_batch_amendment": {
+    "path": "checkpoints/OWNER_BATCHED_FINAL_VALIDATION_20261005.md",
+    "owner_instruction_at": "2026-10-05T12:48:00+03:00",
+    "individual_probes_allowed": false,
+    "repeated_main_allowed": false,
+    "final_connected_validation_required": true
+  },
+  "core_waiting_admission": {
+    "source": "NANSEN",
+    "saved_utc_day": "2026-10-05",
+    "saved_attempts": 8,
+    "daily_cap": 8,
+    "earliest_day_rollover": "2026-10-06T00:00:00Z",
+    "actual_admission_still_required": false,
+    "deferred_by_owner": true,
+    "blocks_current_completion": false,
+    "separate_later_check": true
+  },
+  "owner_maximum_useful_blocks_amendment": {
+    "id": "OWNER_MAXIMUM_USEFUL_BLOCKS_20261005",
+    "path": "checkpoints/OWNER_MAXIMUM_USEFUL_BLOCKS_20261005.md",
+    "required_full_15_each_asset": false,
+    "desired_participating_blocks_range": [
+      6,
+      10
+    ],
+    "range_is_not_trade_threshold": true,
+    "score_and_entry_rules_unchanged": true,
+    "authorization": "Owner requested implementation in this chat and explicitly authorized removing the previous chat restriction at 2026-10-05T18:39:46+03:00.",
+    "previous_lease": {
+      "owner": "HTX:20261005T105956332Z:39db034a-9ae1-49f3-a193-e377658ede58",
+      "acquired_ts": 1791197996644,
+      "expires_ts": 1791218672342
+    },
+    "sha256": "c7519f06133c9069231d5673dbdc631e51df7df8cf1de925cfa6137a31cd1fd9",
+    "continuous_telegram_manual_on_request": true
+  },
+  "last_released_lease": {
+    "owner": "HTX:20261006T045409519Z:supply-paired-consumers",
+    "acquired_ts": 1791262449523,
+    "expires_ts": 1791262929523,
+    "released_ts": 1791262827900,
+    "reason": "PR178 actual replay and decreasing/cache branch verification finished; release before natural scheduled analytics"
+  },
+  "bounded_next_check": {
+    "status": "ONE_SHOT_COMPLETED_ACTUAL_FRESH_REPORT_READ",
+    "cloud_run": 37411365931,
+    "source_cloud_run": 37413576711,
+    "sourceHTTP": 0,
+    "MAIN": 0,
+    "Telegram_send": 0,
+    "D1": 0,
+    "no_automatic_continuation": true
+  },
+  "last_actual_readback": {
+    "cloud_run": 37413576711,
+    "head": "fc4db3746b622cd669dcf7e243d19ffa92eb2ae2",
+    "run_id": "1791260701995-1791260712949",
+    "generated_at": "2026-10-06T04:26:37.940Z",
+    "proof": "checkpoints/ACTUAL_SCHEDULED_0726MSK_20261006.json",
+    "actual_top2": [
+      "UNI-USDT",
+      "BR-USDT"
+    ],
+    "participating": {
+      "UNI": 9,
+      "BR": 7
+    },
+    "neutral": {
+      "UNI": 7,
+      "BR": 6
+    },
+    "unscored": {
+      "UNI": 2,
+      "BR": 1
+    },
+    "nonzero_score": {
+      "UNI": 0,
+      "BR": 0
+    },
+    "telegram_SENT": false,
+    "project_complete": false
+  },
+  "owner_priority_blocks_amendment": {
+    "owner_instruction_at": "2026-10-05T21:46:54+03:00",
+    "priority_block_ids": [
+      "N01",
+      "N02",
+      "N05",
+      "N12",
+      "N15"
+    ],
+    "other_unavailable_blocks_not_critical": true,
+    "per_coin_tuning_forbidden": true,
+    "weights_and_entry_rules_unchanged": true,
+    "source_caps_unchanged": true,
+    "nansen_remains_deferred": true,
+    "n05_four_hour_waiver": false,
+    "n02_added_at": "2026-10-05T21:48:26+03:00",
+    "source_utilization_requested_at": "2026-10-05T21:50:43+03:00",
+    "additional_source_gap_analysis_requested_at": "2026-10-05T21:58:09+03:00",
+    "scope_record": "checkpoints/OWNER_PRIORITY_SOURCE_ACCOUNTING_20261005.md"
+  },
+  "owner_general_liquidation_amendment": {
+    "at": "2026-10-05T22:24:19+03:00",
+    "priority": "REAL_FUTURE_LIQUIDATION_LEVELS",
+    "additional_sources_for_concrete_general_gaps_authorized": true,
+    "per_coin_tuning_forbidden": true,
+    "source_count_is_not_evidence": true,
+    "entry_and_budget_rules_unchanged": true
+  },
+  "general_liquidation_diagnosis": "checkpoints/GENERAL_LIQUIDATION_SOURCE_DIAGNOSIS_20261005.json",
+  "pending_next_scheduled": {
+    "run": 37394649188,
+    "status": "ADMITTED_COMPLETED_ACTUAL_READBACK",
+    "next_due_is_not_trigger_guarantee": true
+  },
+  "owner_estimated_liquidation_amendment": {
+    "at": "2026-10-05T22:38:38+03:00",
+    "verified_estimated_levels_authorized": true,
+    "estimate_labels_required": true,
+    "merge_nearby_levels_pct": 5,
+    "merge_separately_above_and_below": true,
+    "display_farther_level": true,
+    "exact_sources_inputs_freshness_units_required": true,
+    "source_overlap_not_independent_votes": true,
+    "threshold_weights_entry_caps_unchanged": true,
+    "arbitrary_synthetic_htx_levels_not_authorized": true
+  },
+  "pending_estimated_liquidation": {
+    "status": "PR155_MERGED_CLOUD_CODE_AND_ACTUAL_GTRADE_VERIFIED_JOINT_TELEGRAM_PENDING",
+    "PR": 155,
+    "merged_main": "d198fe9e6b93becbe97fb0697ead88e41a33c17e",
+    "tested_head": "75cacf8d9c7fe32f0b5f9731192c4fd717b8f891",
+    "tree": "283952e9263981aae8a7ea209e2f3393e0ec6417",
+    "cloud_run": 37372745983,
+    "sourceHTTP": 3,
+    "MAIN": 0,
+    "Telegram": 0,
+    "assets_with_actual_scoped_estimates": 52,
+    "assets": 102,
+    "position_source_clock_known": false,
+    "receipt_only_context": true,
+    "nonzero_score_effect": 0
+  },
+  "source_route_use_readback": "checkpoints/SOURCE_ROUTE_USE_READBACK_20261005.json",
+  "owner_actual_data_economy_cloud_amendment": {
+    "cloud_execution_preferred": true,
+    "actual_received_data_required": true,
+    "original_cutoff_replay_and_batched_checks_preferred": true,
+    "existing_119_contract_102_asset_universe_only": true,
+    "verified_source_estimates_labelled": true,
+    "merge_nearby_relative_price_pct": 5,
+    "show_farthest_original_level": true,
+    "source_overlap_not_independent": true,
+    "instructions_at_msk": [
+      "2026-10-05T22:53:20+03:00",
+      "2026-10-05T22:54:33+03:00",
+      "2026-10-05T22:56:24+03:00",
+      "2026-10-05T22:58:08+03:00",
+      "2026-10-05T22:59:03+03:00"
+    ]
+  },
+  "pending_direction_repair": {
+    "PR": 156,
+    "merged_main": "3b3493490a42629147287b64e59da81fa3b5090a",
+    "tested_head": "90d9f5e8b92af8d10bb27eaf7c77b56dc165367f",
+    "cloud_run": 37374688612,
+    "sourceHTTP": 0,
+    "MAIN": 0,
+    "Telegram": 0,
+    "actual_same_wave_origin_diagnosed": true,
+    "awaiting_fresh_report": false,
+    "fresh_proof_run": 37375551922
+  },
+  "storage_recovery": {
+    "status": "NATURAL_HOURLY_EXACT_ARCHIVE_READTHROUGH_VERIFIED_OWNER_RELEASED",
+    "last_cloud_run": 37409462780,
+    "after_db_bytes": 492883968,
+    "actual_moved_records_total": 120,
+    "history_discarded": false,
+    "source_reservations_reset": false,
+    "proof": "checkpoints/general-repairs-161-164-release-evidence-20261006.json"
+  },
+  "pending_provider_market": {
+    "PR": 160,
+    "merged_main": "184db54a6696a2adc07dffb9aa30a8e796205a8a",
+    "sourceHTTP": 2,
+    "MAIN": 0,
+    "Telegram": 0,
+    "actual_scoped_N02_N15_consumer": "FIL-USDT",
+    "awaiting_fresh_joint_report": true
+  },
+  "pending_gtrade_planning": {
+    "PR": 165,
+    "merged_main": "75bb80c5f9087b4b4fe4138f65fcfcc419e3487a",
+    "tested_head": "907c40d9623ee5ed75b01e87305afcc4221507f1",
+    "cloud_run": 37390578944,
+    "artifact": 11380368652,
+    "sha256": "09d25ac17e30d0b5fa7e2d14a82675db8d013a4f4bd6b5ee0c9557d870322bf0",
+    "sourceHTTP": 0,
+    "MAIN": 0,
+    "Telegram": 0,
+    "fresh_joint_levels_not_accepted": true
+  },
+  "pending_published_calendar": {
+    "PR": 166,
+    "proof": "checkpoints/published-token-calendar-release-evidence-20261006.json",
+    "sourceHTTP_evaluation": 3,
+    "sourceHTTP_cloud": 0,
+    "MAIN": 0,
+    "Telegram": 0,
+    "awaiting_fresh_joint_report": true
+  },
+  "pending_source_accounting": {
+    "PR": 167,
+    "merged_main": "8c037659a620b297a0c6df447698fc2c2baa5941",
+    "cloud_run": 37393624882,
+    "sourceHTTP": 0,
+    "MAIN": 0,
+    "Telegram": 0,
+    "fresh_readback": 37394649188,
+    "used_provider_ids_per_block_verified": true,
+    "cache_HIT_classification_defect": "PR177_MERGED_ORIGINAL_CLOCK_VALID_HIT_CLASSIFICATION_VERIFIED",
+    "latest_release_proof": "checkpoints/original-clock-cache-use-release-evidence-20261006.json"
+  },
+  "pending_liquidation_comparability": {
+    "PR": 168,
+    "merged_main": "71893d5199b144c6b3553cd9a4c497c348497690",
+    "tested_head": "5fabd6eee71efcb2f6fcc6e0e2ab11c02f6797d1",
+    "cloud_run": 37394915412,
+    "sourceHTTP": 0,
+    "MAIN": 0,
+    "Telegram": 0,
+    "actual_retained_two_account_replay": true,
+    "new_joint_readback": false
+  },
+  "pending_flow_sector_priority": {
+    "status": "PR169_PR170_FRESH_GENERAL_FLOW_SECTOR_USE_PROVEN_TELEGRAM_PENDING",
+    "proof": "checkpoints/general-flow-sector-priority-release-evidence-20261006.json",
+    "PRs": [
+      169,
+      170
+    ],
+    "sourceHTTP": 0,
+    "MAIN": 0,
+    "Telegram": 0,
+    "fresh_joint_proven": true,
+    "fresh_joint_run": 37398950554
+  },
+  "source_catalog_analysis": "checkpoints/SOURCE_CATALOG_ACTUAL_USE_20261006.md",
+  "pending_n07_canonical_cache": {
+    "PR": 171,
+    "merged_main": "fa8c743e50411e074e6a1ef50302eeafe7743b8a",
+    "tested_head": "82eca73484c4b5f53934fee6d87e10e35c448237",
+    "cloud_run": 37399285688,
+    "actual_source_evaluation_http": 3,
+    "cloud_regression_source_http": 0,
+    "MAIN": 0,
+    "Telegram": 0,
+    "awaiting_fresh_joint_use": false,
+    "actual_joint_use_run": 37403854284
+  },
+  "pending_supporting_calendar": {
+    "PRs": [
+      172,
+      173
+    ],
+    "proof": "checkpoints/supporting-calendar-dependency-release-evidence-20261006.json",
+    "sourceHTTP": 0,
+    "MAIN": 0,
+    "Telegram": 0,
+    "fresh_joint_use_pending": true,
+    "fresh_dependency_resolution_run": 37403854284,
+    "calendar_actual_fact_accepted": false
+  },
+  "pending_current_direction_diagnosis": {
+    "cloud_run": 37403854284,
+    "source_run_id": "1791253403789-1791253419323",
+    "canonical_readback": 37404607065,
+    "episode_readback": 37405375170,
+    "sourceHTTP": 0,
+    "MAIN": 0,
+    "Telegram": 0,
+    "source_writes": 0,
+    "WIF_quality82_is_bidirectional_unqualified": true,
+    "statistical_origin_event_close": "2026-10-05T22:15:00Z",
+    "latest_actual_related_event_close": "2026-10-06T02:15:00Z",
+    "producer_first_seen": "2026-10-06T02:24:43.010Z",
+    "current_related_event_timely_under_existing_10min_gate": true,
+    "fresh_observation_handoff_not_yet_fixed": false,
+    "no_claim_WIF_send_was_eligible": true,
+    "proof": "checkpoints/ACTUAL_0525_DIRECTION_DIAGNOSIS_20261006.json",
+    "prospective_handoff_release_PR": 174,
+    "latest_source_cloud_run": 37413576711,
+    "latest_exact_readback": 37414443568,
+    "latest_exact_proof": "checkpoints/ACTUAL_0726_OBSERVATION_DIAGNOSIS_20261006.json",
+    "UNI_early_quality": 64,
+    "UNI_below_70": true,
+    "UNI_relative_short_price_long_conflict": true,
+    "BR_handoff_wave_null": true,
+    "BR_previous_wave_not_current": true,
+    "no_current_observation_plan": true,
+    "no_eligible_publication_loss_proven_in_this_run": true
+  },
+  "pending_prospective_observation": {
+    "PR": 174,
+    "proof": "checkpoints/prospective-observation-handoff-release-evidence-20261006.json",
+    "sourceHTTP": 0,
+    "MAIN": 0,
+    "Telegram": 0,
+    "actual_retained_input_verified": true,
+    "fresh_joint_and_SENT_pending": true
+  },
+  "pending_post174_actual": {
+    "cloud_run": 37413576711,
+    "counts": {
+      "UNI": 9,
+      "BR": 7
+    },
+    "telegram_SENT": false,
+    "blockers": {
+      "UNI": "CANONICAL_DIRECTION_NOT_CLOSED",
+      "BR": "WAVE_NOT_CURRENT"
+    }
+  },
+  "pending_canonical_completion": {
+    "PR": 175,
+    "proof": "checkpoints/canonical-candidate-completion-release-evidence-20261006.json",
+    "fresh_actual_readback_pending": false,
+    "sourceHTTP": 0,
+    "MAIN": 0,
+    "Telegram": 0,
+    "missing_QNT_root_cause": "Exceeded maximum DB size",
+    "exact_proof": "checkpoints/QNT_CANONICAL_STORAGE_FAILURE_0625MSK_20261006.json",
+    "maintenance_after_bytes": 492883968,
+    "fresh_after_maintenance_pending": false,
+    "fresh_after_maintenance_run": 37413576711,
+    "two_expected_two_saved": true
+  },
+  "pending_shared_risk_expiry": {
+    "status": "GENERAL_FIX_MERGED_CLOUD_VERIFIED_FRESH_SAME_RUN_BR_UNI_N08_N09_USED",
+    "PR": 176,
+    "proof": "checkpoints/htx-risk-cache-decision-validity-release-evidence-20261006.json",
+    "fresh_same_run_used": true,
+    "fresh_run": 37413576711,
+    "BR_N08_N09_confirmed": true
+  },
+  "owner_observation_delivery_amendment": {
+    "observation_delivery_required_before_entry_ready": true,
+    "approved_forms_unchanged": true,
+    "minimum_quality_70_preserved": true,
+    "exact_trigger_and_cancellation_required": true,
+    "qualified_direction_and_freshness_required": true,
+    "send_frequency_not_fabricated": true
+  },
+  "pending_paired_supply_context": {
+    "PR": 178,
+    "proof": "checkpoints/paired-finalized-supply-consumer-release-evidence-20261006.json",
+    "actual_original_replay_verified": true,
+    "controlled_decrease_and_cache_verified": true,
+    "fresh_joint_decrease_use_pending": true,
+    "sourceHTTP": 0,
+    "MAIN": 0,
+    "Telegram": 0
+  },
+  "owner_documentation_cleanup_amendment": {
+    "at_msk": "2026-10-06T07:59:38+03:00",
+    "single_authoritative_main_entry_required": true,
+    "history_not_current_acceptance": true,
+    "preserve_verified_evidence": true,
+    "final_cleanup_pending": true
+  }
+}

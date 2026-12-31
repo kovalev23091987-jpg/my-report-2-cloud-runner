@@ -1,0 +1,77 @@
+{
+  "schema": "PUMP_BINGX_SIGNED_REQUEST_IDENTITY_HANDOFF_V1",
+  "status": "LOCAL_OFFLINE_BROKER_SEAM_VERIFIED_PRODUCTION_NOT_CONNECTED",
+  "scope": {
+    "owner": "ROOT",
+    "base_main": "083e6e7722b8419158fd78974e9c72ae7bcb6d25",
+    "lease_owner": "CODEX:PUMP_ROOT_SIGNED_BINGX_BROKER_20261229:1798531710774",
+    "lease_expires_ts": 1798536210774,
+    "allowed": [
+      "Fail-closed signed BingX request identity in the common request broker",
+      "One focused offline test group",
+      "A handoff documenting integration boundaries"
+    ],
+    "excluded": [
+      "Provider route admission or budget/cap changes",
+      "Market/provider HTTP, SQL/D1, Cloudflare, Telegram, deployment or trading"
+    ]
+  },
+  "files": [
+    {
+      "path": "pump-report/runtime/budget.mjs",
+      "sha256": "6f723a90cb589b34388e097e70813e3fe0d9e61d91cc8850551febafe2e0c3bf"
+    },
+    {
+      "path": "pump-report/tests/runtime/bingx-signed-request-identity.test.mjs",
+      "sha256": "9da2a32513b94be113076438706dddf21dfc68c9c5cc0e5b52db8cdaca65d661"
+    }
+  ],
+  "behavior": {
+    "signed_routes": [
+      "/openApi/swap/v1/quote/chartSymbols",
+      "/openApi/swap/v1/liquidation/levels"
+    ],
+    "requires": [
+      "BINGX provider and GET",
+      "Exact HTTPS open-api.bingx.com host and one allowlisted path",
+      "Canonical symbol, timestamp and 64-character lowercase hex signature query",
+      "X-BX-APIKEY header and ttl_ms=0",
+      "Existing provider route admission and normal atomic reserve/finalize"
+    ],
+    "refuses": [
+      "Generic request() carrying a signature for either signed route",
+      "Persistent or negative cache use/write for signed reads",
+      "In-flight result coalescing for signed reads"
+    ],
+    "error_boundary": "Broker errors retain only safe receipt/status/timing fields; raw URL, API key and signature are not returned or persisted by this broker path."
+  },
+  "verification": {
+    "command": "node --test pump-report/tests/runtime/bingx-signed-request-identity.test.mjs",
+    "result": "7 passed, 0 failed",
+    "cases": [
+      "Signature and key reach only the injected fetch; broker persistence is clean",
+      "Invalid endpoint/query and generic signed request refuse before reserve/HTTP",
+      "Nonzero TTL refuses before reserve/HTTP",
+      "Pre-existing cache entry is ignored and request is charged separately",
+      "Installed provider route admission remains required",
+      "Network error redacts URL/key and preserves charged unknown cost",
+      "Concurrent signed requests do not coalesce across credential scopes"
+    ],
+    "diff_check": "PASS",
+    "network_io": 0,
+    "external_provider_calls": 0
+  },
+  "integration_boundary": {
+    "production_connected": false,
+    "adapter_wired": false,
+    "current_policy_route_status": "NOT_ADMITTED",
+    "reason": "runtime/provider-policy.mjs currently allows existing BingX v2 quote routes but excludes both v1 paths listed above. This package deliberately does not change policy.",
+    "remaining_gates": [
+      "Primary evidence and a separately admitted exact provider route for both endpoints",
+      "An eligible API key and confirmed use/rights for this purpose",
+      "A fresh whole/provider budget admission for the actual request shape",
+      "Resolve the cold-request cost mismatch: the current source adapter uses two cold requests per candidate while the saved source budget bound is one; SOURCE is preparing run-local shared chartSymbols reuse, which still needs its own qualification",
+      "Only after those gates, integrate the adapter and prove a real natural report; local tests do not establish liquidation-level accuracy or publication readiness"
+    ]
+  }
+}

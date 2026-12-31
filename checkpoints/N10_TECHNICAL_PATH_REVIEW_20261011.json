@@ -1,0 +1,118 @@
+{
+  "schema": "N10_TECHNICAL_PATH_REVIEW_20261011_V1",
+  "block": "N10",
+  "status": "THREE_CONNECTED_RELEASES_MERGED;ACTUAL_TEXT_COVERAGE_PARTIAL",
+  "first_release": {
+    "pr": 313,
+    "merged_main": "2fd34babeae54784cecf3e5444d0a8113cba31a6",
+    "validated_candidate_head": "c0be9fab2542f5445fc5a63cbe66db9a3f5d402c",
+    "cloud_run": 38154845151,
+    "artifact_id": 11707957590,
+    "artifact_digest": "sha256:af9dcd2ea69fc047145efbac739ebe4034c49f6c3bbe67b3fe0e0c4435241cd9",
+    "validation": "ASSEMBLED_PRODUCER_CONSUMER_CURRENT_REPORT_TELEGRAM_OUTPUT_FREEZE_GENERATION_BINDING_PASS",
+    "provider_http": 0,
+    "fresh_approved_sent": false
+  },
+  "scope": "Технический путь, фактический триггер, цель и отмена; без изменения весов, порога, стратегии, формы отчёта и Telegram",
+  "current_universe_assets": 104,
+  "source_use": [
+    {
+      "source": "HTX_OFFICIAL",
+      "role": "Точная цена и контекст диапазона; закрытые свечи и оригинальные часы необходимы для целевого уровня",
+      "proof": [
+        "checkpoints/HTX_104_ASSET_COLLECTION_AND_N05_PLAN_20261010.json",
+        "checkpoints/technical-native-release-evidence-20261004.json",
+        "checkpoints/ACTUAL_PRODUCER_TECHNICAL_TARGET_CONNECTED_20261009.json"
+      ],
+      "actual_coverage_limit": "104/104 исходных price/OI/funding строк доказаны в отдельном сборе; 104/104 закрытых N10 свечных окон и целей не доказаны; историческая N10 нейтральная контекстная проверка охватывала 102 прежних актива"
+    },
+    {
+      "source": "BINANCE_BYBIT_OKX_EXACT_VOLUME_PROFILES",
+      "role": "Только свежий сверенный независимый ценовой конфликт может скрыть запасную цель N10; сравнение POC и объёмный score принадлежат своему прежнему блоку",
+      "proof": [
+        "current-generation/tests/htx-volume-profile.test.mjs"
+      ],
+      "actual_coverage_limit": "Точный каталог или HTTP 200 не доказывают полезный профиль; нужны совпавшие полные минуты сделок и свечей, одинаковое окно и оригинальные часы. Сквозное покрытие всех 104 не доказано"
+    },
+    {
+      "source": "ADMITTED_NATIVE_POSITION_LEVELS",
+      "role": "Только свежие фактические уровни с явным разрешением на цель или препятствие; оценочные и условные уровни остаются контекстом",
+      "proof": [
+        "current-generation/tests/dynamic-liquidation-panel.test.mjs"
+      ],
+      "actual_coverage_limit": "Нет доказательства пригодных уровней по всем 104; разные подключения к одному upstream не считаются независимыми"
+    }
+  ],
+  "corrections_in_candidate": [
+    "Старая метка timely без оригинального producer timing больше не создаёт измеренную свечную цель",
+    "Цель, которую уже прошла текущая цена, не показывается как предстоящий потенциал",
+    "Точный пригодный уровень перед целью закрывает claim о свободном пути; уже пройденный уровень, оценочный bucket и условная cross-margin цена этого не делают",
+    "При сверенном конфликте текущей цены с независимой биржей запасная цель N10 удерживается с точной причиной; триггер, отмена, score и ENTRY не повышаются",
+    "Для цели смешанного native cluster используется ближайший реально наблюдавшийся допущенный уровень с его собственными провайдерами, временем и notional; средняя цена соседних позиций не превращается в вымышленную цель",
+    "Дополнительная проверка после первого выпуска: цель заранее зафиксированного сценария, уже пройденная текущей ценой, удерживается с точной причиной; start-closing не публикуется"
+  ],
+  "local_offline_test": {
+    "tests": 32,
+    "passed": 32,
+    "failed": 0,
+    "command": "node --test current-generation/tests/technical-move-potential.test.mjs current-generation/tests/dynamic-liquidation-panel.test.mjs current-generation/tests/htx-volume-profile.test.mjs",
+    "provider_http": 0
+  },
+  "acceptance_remaining": [
+    "Prove natural post-PR315 N10 15m path fact and exact approved report use; do not infer from offline validation",
+    "Expand exact useful N10 factual and text coverage across approved assets under current quota/cadence without redefining report/Telegram format",
+    "Qualify exact identity and actual matched independent closed-candle observations; current OKX symbol catalog 74 is structural only",
+    "No false target, contradictory combined conclusion, new score or ENTRY; preserve exact refusal",
+    "Fresh approved SENT binding remains unproven"
+  ],
+  "other_blocks_unchanged": "N05 открыт; N01–N03 и N06–N09 на паузе; N11 без согласования не начинать",
+  "second_release": {
+    "pr": 314,
+    "merged_main": "c40bbaa653ed458447de5c1890440c626d3ff875",
+    "validated_candidate_head": "bc4e80bfeb769f8d2202cf208ba1a418af6b61ac",
+    "cloud_run": 38155220766,
+    "artifact_id": 11708112390,
+    "artifact_digest": "sha256:392efe708372cff7c019fea8ee57b89809944a8ad76a680ec0f4b5291ba2813d",
+    "validation": "ASSEMBLED_PRODUCER_CONSUMER_CURRENT_REPORT_TELEGRAM_OUTPUT_FREEZE_GENERATION_BINDING_PASS",
+    "provider_http": 0,
+    "fresh_approved_sent": false
+  },
+  "actual_source_use_audit": "checkpoints/N10_ACTUAL_SOURCE_USE_AUDIT_20261011.json",
+  "actual_coverage": {
+    "approved": 104,
+    "htx_basic": 104,
+    "n10_analytical_assets_24h": 16,
+    "published_manual_range_snapshots_24h": 6,
+    "current_independent_n10_profiles": 0,
+    "new_15m_path_natural_report_observed": false,
+    "complete": false
+  },
+  "third_release": {
+    "schema": "N10_RECENT_PATH_CONNECTED_RELEASE_20261011_V1",
+    "status": "MERGED_ASSEMBLED_OFFLINE_VERIFIED;NATURAL_TEXT_USE_PENDING",
+    "pr": 315,
+    "merged_main": "35e7ed19406b888e60bb6441ac1c5fcb675530d0",
+    "validated_candidate_head": "b00049fe8d554a70397829c63f693e3437c5cef6",
+    "cloud_run": 38157852584,
+    "artifact_id": 11708996768,
+    "artifact_digest": "sha256:e59b6ed74a9f5a12b7854a6fe4fc1073d1a0ce4ed451dc9eff09fc58b9d7c9f0",
+    "proof": "ASSEMBLED_ENCRYPTED_RUNTIME_EXACT_FILES_ORIGINAL_PRODUCER_CONSUMER_APPROVED_MANUAL_REPORT_TELEGRAM_GENERATION_BINDING_OFFLINE_PASS",
+    "local_tests": {
+      "targeted": 10,
+      "passed": 10,
+      "failed": 0
+    },
+    "source_use": "Reuses validated exact 15 closed 1m HTX candles from trajectory for a neutral 15m price path line in existing manual context.",
+    "extra_provider_http": 0,
+    "source_independence_added": 0,
+    "score_changed": false,
+    "target_changed": false,
+    "entry_changed": false,
+    "telegram_format_changed": false,
+    "approved_manual_layout_changed": false,
+    "natural_post_merge_manual_line_observed": false,
+    "new_fresh_approved_sent": false,
+    "n10_complete": false
+  },
+  "source_limits_and_expansion": "checkpoints/N10_SOURCE_LIMITS_AND_EXPANSION_20261011.json"
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "PUMP_ROOT_SIGNED_BINGX_BROKER_MAIN_INTEGRATION_V1",
+  "status": "MAINLINE_INTEGRATED_OFFLINE_SIGNED_BROKER_ROUTE_NOT_ADMITTED",
+  "authority": {
+    "main_before_own_acquire": "df904797e214d26684a35af9352c423f77cd1be0",
+    "main_with_active_own_lease": "8d18ac994afa8f7170d13da3e34140a23baf5d91",
+    "authority_files": {
+      "AGENTS.md": "a2156f9b877c21ec70a36712f31f48efbd4f45f9499adb927b357939468f5f5c",
+      "pump-report/AGENTS.md": "02326b0efb79ba7c5d6695449577c2018360c40a551da8f5baa3f6b19030da38",
+      "pump-report/CONTRACT_RU.md": "3ba03eff162c9336f2c333fed799bd7f13f43f3bc46eea72842c568cbc9148a1",
+      "checkpoints/CLOUD_PHASE_STATE_20261004.json": "a690da90af710c87480c4c6753d0737125401ec51d14fb36d4b50cee4bb3c837",
+      "checkpoints/CURRENT_PROJECT_STATUS.json": "1a3136360f2e76331528e475a6beb5742d184ec7488c1c394a9ba37ef6956b95",
+      "checkpoints/OWNER_REVIEW_RESUME_POINT_20261010.json": "0be7335d81c01667027dc1be30b5255185426dd45c595dcd9e922f760764ac1d",
+      "checkpoints/ACTIVE_WORKING_WINDOW_20261012.json": "fa8caec256df405709d2d3e140666c99f461a1ad92d99ad94281dee3a345e5a8",
+      "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "7701890a650cd29c57b46b97a4df8b24c378e9fc9994b8c20abb1da62843b580",
+      "REPORT2_CURRENT_GENERATION.json": "87df1b74ba07b0917fc8c70d7e1a619dc2b0177a2590e598d7d7598cf89fe873"
+    },
+    "phase_lease_before": "RELEASED",
+    "fence_found": false,
+    "all4_active_lease_full_readback": true,
+    "all4_sha256": {
+      "checkpoints/CLOUD_PHASE_STATE_20261004.json": "7c6a82193e261a2b0b98eed8ca447f340d004c2b4747e08b03bd78e63fc2ff36",
+      "checkpoints/CURRENT_PROJECT_STATUS.json": "c60368c85f376ffb1b03e195f19bad31cbe99f333192af6bbfab818d1f5e9d02",
+      "checkpoints/OWNER_REVIEW_RESUME_POINT_20261010.json": "1b794befb5844208df80d7f0e252b17665e1226f950e35cbc23fbe6730c17392",
+      "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "15e4d07ace3ffe233b06bd17d7cf84f6b720fdd3953de4ed240fd473bc82fbe8"
+    }
+  },
+  "scope": {
+    "owner": "CODEX:PUMP_ROOT_BINGX_BROKER_MAIN_INTEGRATION_20261229:1798534120630",
+    "acquired_ts": 1798534120630,
+    "expires_ts": 1798536820630,
+    "acquire_commit": "8d18ac994afa8f7170d13da3e34140a23baf5d91",
+    "lease_branch": "leases/report2-root-bingx-broker-main-integration-20261229-1798534120630",
+    "included": [
+      "Integrate previously verified fail-closed signed BingX request broker seam into main",
+      "One focused offline test group",
+      "Exact code/route/admission handoff"
+    ],
+    "excluded": [
+      "Provider policy route changes",
+      "Budget/cap/reserve changes",
+      "API credentials or secrets",
+      "Provider/market HTTP",
+      "SQL/D1",
+      "Cloudflare",
+      "Telegram",
+      "Deployment",
+      "Trading"
+    ]
+  },
+  "changed_files": {
+    "pump-report/runtime/budget.mjs": "6f723a90cb589b34388e097e70813e3fe0d9e61d91cc8850551febafe2e0c3bf",
+    "pump-report/tests/runtime/bingx-signed-request-identity.test.mjs": "9da2a32513b94be113076438706dddf21dfc68c9c5cc0e5b52db8cdaca65d661"
+  },
+  "unchanged_control_files": {
+    "pump-report/runtime/provider-policy.mjs": "1143a91cb77288bf6f4cf748f5d4a08a3c3127c6d72475cd0752400c65cdfded",
+    "pump-report/runtime/worker.mjs": "d58d73d976503e95149c35a668f305560483d26a701083ad07219fc1ee146a6a",
+    "pump-report/profile/start-v1.mjs": "a4b9745429f80cee0e35945c962d803e916e75d1977fd741cf0b5fc1bf394521"
+  },
+  "behavior": {
+    "method": "requestSignedRead",
+    "routes": [
+      "/openApi/swap/v1/quote/chartSymbols",
+      "/openApi/swap/v1/liquidation/levels"
+    ],
+    "requires_exact_bingx_https_get_signature_header_and_ttl_zero": true,
+    "route_policy_admission_still_required": true,
+    "bypasses_persistent_cache_negative_cache_and_inflight_coalescing": true,
+    "normal_atomic_reserve_finalize_preserved": true,
+    "raw_signed_url_and_api_key_redacted_from_broker_error": true
+  },
+  "verification": {
+    "command": "node --test pump-report/tests/runtime/bingx-signed-request-identity.test.mjs",
+    "passed": 7,
+    "failed": 0,
+    "network_io": 0,
+    "provider_calls": 0,
+    "diff_check": "PASS",
+    "cases": [
+      "Valid signed request sends one fetch and persists no credential or signed URL",
+      "Invalid scope rejects before reserve/HTTP",
+      "Nonzero TTL rejects before reserve/HTTP",
+      "Existing cache is ignored and request is separately charged",
+      "Provider policy route admission remains mandatory",
+      "Network failure redacts signed URL and API key while retaining unknown charge",
+      "Concurrent signed requests do not coalesce across credentials"
+    ]
+  },
+  "integration_state": {
+    "present_in_main_source_after_release": true,
+    "connected_to_source_adapter": false,
+    "provider_routes_admitted": false,
+    "provider_key_and_use_rights_confirmed": false,
+    "fresh_provider_or_whole_budget_admission": false,
+    "source_adapter_run_cost_qualified": false,
+    "production_worker_deployed": false,
+    "liquidation_data_or_delivery_proven": false,
+    "reason": "The unchanged current provider allowlist excludes both signed v1 paths. This package integrates only the guarded request identity method and does not authorize or send a request."
+  }
+}

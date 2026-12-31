@@ -1,0 +1,94 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_LIQUIDATION_GEOMETRY_HANDOFF_V1",
+  "status": "RELEASED_LOCAL_BRANCH_ONLY",
+  "owner": "CODEX:ANALYTICS_LIQUIDATION_DISTANCE_SPACING_RESUME_20261229:1798575120497",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "branch": "leases/report2-anomalies-liquidation-distance-resume-20261229-1798575120497",
+  "worktree": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/report2-bingx-migration-20261024/.worktrees/ana-liq-geometry-resume-1798575120497",
+  "lease": {
+    "acquire_commit": "24bca64385fc388ef23a3c7fc9b437d577c0815b",
+    "acquire_full_sha256": "1d0103921f8e5937fda297f77e9195ff9888fcbac60662df7532908ad15b644d",
+    "acquired_ts": 1798575120497,
+    "expires_ts": 1798577820497,
+    "expected_main": "34d79befc3a78d21cbf789a0f45ed7154001fcae"
+  },
+  "final_authority_readback": {
+    "remote_main": "7ab99f5b15a114b9cea5aac3c40809c58f3faedb",
+    "main_advanced_after_acquire": true,
+    "allowed_scope_files_changed_on_main_since_expected_main": false,
+    "main_mutated_by_analytics": false,
+    "phase_fence": null,
+    "owner_paused_at_acquire": false,
+    "root_lease_at_acquire": "RELEASED",
+    "root_lease_after_main_advance": {
+      "owner": "CODEX:PUMP_ROOT_BINGX_SOURCE_ADAPTER_MAIN_INTEGRATION_20261229:1798575158339",
+      "status": "OWNED",
+      "scope_overlap_with_ANA": false
+    }
+  },
+  "reuse": {
+    "previous_released_source_commit": "105dcd2c5962f580c740568496add6fd5337790c",
+    "previous_release_head": "df9be6af013ef6e911a5289f58b43e1441558524",
+    "previous_handoff_sha256": "f8a1b76bb4c5d8bc5d7acc27fcef397fd895ca2d47ff8af3de24aa4d844d3cb6",
+    "main_diff_on_E2_scope_since_previous_base": "none",
+    "patch_check": "git apply --check passed on current-base branch"
+  },
+  "implementation": {
+    "summary": "Exact decimal 10% P0 nearest-edge and between-zone spacing gates on both sides; cap 4 per side; apply during candidate selection and recheck in assessPublicationMap against the current reference_price. Rejected geometry and fifth candidates remain in internal rejected_zones. Capsule v2/v3 preserve fourth-zone features and proof references. Normal entry/exit plan and absent-map readiness are unchanged.",
+    "geometry": {
+      "up_edge": "lower >= P0 * 1.10",
+      "down_edge": "upper <= P0 * 0.90",
+      "up_gap": "next.lower - previous.upper >= P0 * 0.10",
+      "down_gap": "previous.lower - next.upper >= P0 * 0.10",
+      "comparison": "BigInt rational comparison of decimal representations; no pre-comparison rounding",
+      "maximum_per_side": 4,
+      "upper_distance_cap": null
+    },
+    "changed_files": {
+      "pump-report/analytics/math.mjs": "da3f132edbeaa72337d32586c7ca6acc83caa6f19f147596df1073b6259c497f",
+      "pump-report/analytics/zones.mjs": "50092ba7bd2929ded24a113df75b7038b0d226837775ba80fb91fe74d7c1f1e8",
+      "pump-report/analytics/index.mjs": "5e3dea0fabf99de8bfb94d24c882652d941f3a474cd1fde975d31b7d7278a082",
+      "pump-report/analytics/feature-capsule.mjs": "db19e4e23cae32b652ea2823536a3102c87f4d87d0208e361f59eda2896fa04f",
+      "pump-report/analytics/feature-capsule-v2.mjs": "6f9536ea82704e48faee1895824825fe10bcb0299b2e6dc73555625222b1389c",
+      "pump-report/profile/start-v1.mjs": "59f5fd99227747ef243d0c4783f1a26f99d8177517c2200d5b3a4ca9e2c4b894",
+      "pump-report/tests/analytics/liquidity-zones.test.mjs": "a2c6e83af7531a9b118fb1cf8fc38f06f202c182b6aa8928061a57c32f45ec0f"
+    },
+    "patch": {
+      "path": "pump-report/handoffs/analytics/LIQUIDATION_DISTANCE_SPACING_RESUME_20261229_V1/GEOMETRY.patch",
+      "sha256": "a8b6a3de94cb56291417d645b783ac3ee942ba0bbb52e570ffa0c5a3eef78451"
+    }
+  },
+  "verification": {
+    "command": "node --test pump-report/tests/analytics/liquidity-zones.test.mjs",
+    "result": "PASS",
+    "tests": 15,
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "node": "v24.21.0",
+    "result_artifact": {
+      "path": "pump-report/handoffs/analytics/LIQUIDATION_DISTANCE_SPACING_RESUME_20261229_V1/TEST_RESULT.txt",
+      "sha256": "27dcd322ef07a569ea91f26c6b613dd309c82c7a3dc810195a6ebf46f60496e6"
+    },
+    "scope": "One focused affected test group only; no other suites rerun.",
+    "external_io": {
+      "provider": 0,
+      "market": 0,
+      "d1_sql": 0,
+      "cloudflare": 0,
+      "telegram": 0,
+      "deploy": 0,
+      "trade": 0
+    }
+  },
+  "deployment_status": "LOCAL_BRANCH_ONLY_NOT_DEPLOYED",
+  "implementation_commit": "ba211f818734ecb87ef46de8ceedb0cf5285d60f",
+  "release": {
+    "source_commit": "ba211f818734ecb87ef46de8ceedb0cf5285d60f",
+    "released_ts": 1798575409095,
+    "remote_main_at_release": "46219457339447c5bf6922802bb3b37fcd1e44f2",
+    "main_scope_recheck": "No E2 implementation/test path changed between expected_main 34d79befc3a78d21cbf789a0f45ed7154001fcae and current main 46219457339447c5bf6922802bb3b37fcd1e44f2.",
+    "release_full_record": "pump-report/handoffs/analytics/LIQUIDATION_DISTANCE_SPACING_RESUME_20261229_V1/OWN_RELEASE_FULL.json",
+    "production_deployed": false
+  }
+}

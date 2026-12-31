@@ -1,0 +1,9 @@
+Focused offline renderer group: PASS
+Tests: 2; passed: 2; failed: 0; skipped: 0
+1) absent map, a conflicting WITHOUT_MAP carrying a stale zone, and E2-rejected near candidate emit no map text; normal plan and internal findings/rejection remain.
+2) qualified one-sided map emits only its populated side; qualified two-sided map emits both populated sides; no empty-side, partial-coverage or empty-zone copy.
+The same group also confirms TRADE_SAMPLE and TRADE_PRICE_RESPONSE stay in findings/trade_context and do not enter card_text.
+git diff --check: PASS
+External/provider/market/SQL/D1/Cloudflare/Telegram/deploy I/O: 0.
+
+Non-acceptance compatibility probe (not repeated): the earlier six-file command ran 49 tests, 33 passed and 16 failed. Two test modules initially resolved legacy baselines relative to their redirected output folder; those paths were corrected afterward. The remaining old comparison/assertion failures were not treated as this patch's acceptance signal. ROOT separately reported a larger legacy baseline comparison and instructed not to broaden this patch to fix existing failures. This diagnostic result is not used as the focused acceptance result.

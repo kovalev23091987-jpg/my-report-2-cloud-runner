@@ -1,0 +1,68 @@
+{
+  "schema": "PUMP_REPORT_ROOT_MAP_CALL_AFTER_PREFLIGHT_HANDOFF_V1",
+  "status": "OFFLINE_FIX_RELEASED_ON_MAIN_NOT_PRODUCTION",
+  "recorded_utc": "2026-12-30T22:14:40Z",
+  "main_base": "4d42fd7cf2e0c7128c14af4f4eff6b5c0c1831dd",
+  "own_lease": {
+    "path": "pump-report/handoffs/root/MAP_CALL_AFTER_PREFLIGHT_20261230_V1/OWN_LEASE.json",
+    "owner": "CODEX:PUMP_ROOT_MAP_AFTER_PREFLIGHT_20261230:1798666295000",
+    "branch": "leases/report2-root-map-after-preflight-20261230-1798666295000",
+    "acquire_commit": "def523f577ccc09ecfe707a6f755db8f4fefa503",
+    "full_commit": "2bff23bc09521703f37c94d37e9e6ad33e291dce",
+    "expires_ts": 1798669895000
+  },
+  "change": {
+    "summary": "The optional liquidation map is requested only after fresh publication price/book refresh, plan match, a current execution fence check, and only when publication is enabled. The request uses refreshed P0 and a deadline bounded by mandatory fact freshness. A map timeout remains nonblocking for the ordinary signal.",
+    "changed_paths": [
+      "pump-report/runtime/runner.mjs",
+      "pump-report/runtime/delivery.mjs",
+      "pump-report/runtime/worker.mjs",
+      "pump-report/tests/runtime/optional-freshness-connected.test.mjs"
+    ],
+    "runtime_policy_or_source_admission_changed": false,
+    "budget_or_request_cap_changed": false,
+    "production_deployed": false
+  },
+  "focused_evidence": {
+    "root_test_result": "pump-report/handoffs/root/MAP_CALL_AFTER_PREFLIGHT_20261230_V1/TEST_RESULT.json",
+    "root_tests": "5/5 PASS",
+    "ana_handoff": {
+      "path": "pump-report/handoffs/analytics/MAP_PREFLIGHT_RUNTIME_ACCEPTANCE_20261230_V1/HANDOFF.json",
+      "git_blob": "3cfa5a2170257c06ff4f6acb44c85a0ec5c50e79",
+      "result": "2/2 focused E08/E11 PASS on local ROOT overlay; test-only branch, no runtime/main change"
+    },
+    "source_handoff": {
+      "path": "pump-report/handoffs/sources/COINPRED_T02_DOCS_HOLD_20261230_V1/HANDOFF.json",
+      "sha256": "7c46355bc6b2e2c2d2017c5e38aa3095caf08cfa07116191083e339181f61b4b",
+      "release_full_sha256": "aafbb857ca3e71c73f859416bc64005542dd6b593d1ecee2aea834aa32605842",
+      "result": "Coinpred documented recurring Free 20 calls/day, but endpoint size units, private Telegram/storage rights, and exact WEEX-to-BingX identity remain HOLD. No provider/API/key call."
+    }
+  },
+  "remaining_blockers": [
+    "No admitted source currently proves absolute large liquidation magnitudes for the full set of small BingX contracts. BingX v1 modelIntensity remains relative and cannot be displayed as USDT size.",
+    "Coinpred requires an API key; documented amount units and rights to retain, derive, and send results to private Telegram are unresolved. Its WEEX catalog has no proven exact mapping to the target BingX contracts.",
+    "No live qualified liquidation level, source receipt, Telegram card, or ACK was produced by this package.",
+    "Legacy unfiltered analytics E08/E11 summary assertions fail; compare against clean main before deciding whether the tests or runtime need another change."
+  ],
+  "accounting": {
+    "provider_http_or_ws": 0,
+    "market_http_or_ws": 0,
+    "sql_or_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0,
+    "local_offline_tests": 7
+  },
+  "next_step": "Baseline the two legacy E08/E11 lifecycle summary failures on clean main versus the ROOT overlay; keep all new provider/API calls and production deployment blocked until separately admitted.",
+  "root_release": {
+    "code_candidate_commit": "af01ecf75cc018de9e2b2d50d2c44a796c21b783",
+    "release_commit": "5fcceb96be96a07e5fd1c7b6f5aad949a9ea8fe5",
+    "main_full_readback": "5fcceb96be96a07e5fd1c7b6f5aad949a9ea8fe5",
+    "own_lease_status": "RELEASED",
+    "own_release_full_path": "pump-report/handoffs/root/MAP_CALL_AFTER_PREFLIGHT_20261230_V1/OWN_RELEASE_FULL.json",
+    "all4": "PASS",
+    "fresh_guards": "24/24 exact",
+    "production_deployed": false
+  }
+}

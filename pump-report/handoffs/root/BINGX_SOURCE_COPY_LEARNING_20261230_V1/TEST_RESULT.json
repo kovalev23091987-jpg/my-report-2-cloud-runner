@@ -1,0 +1,21 @@
+{
+  "schema": "PUMP_ROOT_BINGX_COPY_LEARNING_TEST_RESULT_V1",
+  "command": "node --test pump-report/tests/sources/bingx-liquidation-levels.test.mjs pump-report/tests/runtime/bingx-signed-request-identity.test.mjs pump-report/tests/analytics/learning-window-diagnostic.test.mjs pump-report/tests/analytics/bmt-empty-map-copy.test.mjs pump-report/tests/analytics/trade-quote-notional.test.mjs",
+  "scope": "One combined affected offline group",
+  "tests": 24,
+  "passed": 24,
+  "failed": 0,
+  "skipped": 0,
+  "elapsed_ms_approx": 122,
+  "diff_check": "PASS",
+  "external_io": {
+    "provider_http_or_ws": 0,
+    "market_http_or_ws": 0,
+    "sql_or_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "result_limit": "Mock/offline tests validate structure and copy; they do not prove a live source response, provider rights, budget admission, trained forecast quality, or Telegram delivery."
+}

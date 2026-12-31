@@ -1,0 +1,311 @@
+{
+  "schema": "N15_FREE_HOURLY_HISTORY_DEPLOYMENT_V1",
+  "recorded_utc": "2026-10-12T15:55:29.438595+00:00",
+  "owner_scope": "HTX-only hourly historical statistics: 104 approved futures contracts and existing HTX spot pairs; owner excluded external spot for 15 HTX-missing pairs",
+  "state": "HTX_ONLY_DEPLOYED_FIRST_REAL_ARCHIVE_READBACK_NEXT_NATURAL_RUN_PENDING",
+  "github_code_head": "8b7a03c1a05ad0c8c41f8fc0d33e08e49f514399",
+  "worker": {
+    "name": "my-report-2-free-history",
+    "etag": "c58eba6d7925c8a2cc1870e798c0005de76069da81b7f1e6ba86c1355ac5e321",
+    "cron": "35 * * * *",
+    "data_db": "057a2847-2cc4-4e52-8534-1be1596d21d5",
+    "archive_db": "82dad15b-00ef-485f-862a-7746fae49444",
+    "archive_db_created": true,
+    "schema_applied": true,
+    "binding_and_schedule_readback": true,
+    "first_actual_run": {
+      "scheduled_ts": 1791819352000,
+      "status": "ERROR_FROM_RETIRED_BITGET_LANE",
+      "htx_futures": {
+        "present": 104,
+        "qualified": 104,
+        "payload_sha256": "2f79f9c97c6689c2b4026f3f6e700c5cb6177c6f488125a37a6970608c4af607"
+      },
+      "htx_spot": {
+        "present": 89,
+        "quote_checked": 88,
+        "payload_sha256": "a029e82e2ceb4cc87feccbaa6b9126911260079e886f84885f99e2d04a9c6705"
+      },
+      "note": "Both HTX lanes archived real data; old Bitget lane HTTP403 made whole run ERROR before owner HTX-only decision."
+    },
+    "gate_target_expansion": "RETIRED_OWNER_HTX_ONLY;HISTORICAL_D1_PROBE_NOT_DELETED",
+    "bitget_rave_route": "RETIRED_OWNER_HTX_ONLY;HISTORICAL_HTTP403_NOT_DELETED",
+    "current_deployed_sources": [
+      "HTX_FUTURES_FROM_CLOSED_COLLECTOR",
+      "HTX_SPOT_ONE_BULK_HTTP_PER_HOUR"
+    ],
+    "script_readback_excludes": [
+      "GATE",
+      "KUCOIN",
+      "BITGET"
+    ],
+    "observability_enabled": true
+  },
+  "bounds": {
+    "target_assets": 104,
+    "retention_days": 270,
+    "max_archive_db_bytes": 400000000,
+    "max_spot_source_http_per_hour": 1,
+    "max_spot_source_http_per_day": 24,
+    "report_http_cap_unchanged": 164,
+    "r2_enabled": false,
+    "paid_storage_enabled": false,
+    "source_is_closed_candle_for_spot": false,
+    "spot_ticker_source_trade_clock_verified": false,
+    "bitget_rave_spot_cadence_hours": null
+  },
+  "source_checks": {
+    "htx_spot_exact_pairs_current": 89,
+    "htx_spot_missing": [
+      "AKE",
+      "BR",
+      "BTR",
+      "CASHCAT",
+      "GPS",
+      "LAB",
+      "MYX",
+      "OKB",
+      "ONG",
+      "PAXG",
+      "RAVE",
+      "UB",
+      "USELESS",
+      "VELVET",
+      "哈基米"
+    ],
+    "gate_spot_same_ticker_candidates_current": 15,
+    "bybit_spot_candidates": [
+      "BR",
+      "GPS"
+    ],
+    "okx_spot_candidates": [
+      "OKB",
+      "PAXG"
+    ],
+    "bitget_spot_candidates": [
+      "BR",
+      "GPS",
+      "LAB",
+      "MYX",
+      "PAXG",
+      "RAVE",
+      "VELVET"
+    ],
+    "candidate_note": "Historical research only. By owner decision, no external spot is collected or used for 15 assets without HTX spot."
+  },
+  "saved_primary_identity_inputs": [
+    {
+      "path": "checkpoints/n05-alias-route-batch-38245108128/HTX-CURRENT-IDENTITIES.json.gz",
+      "sha256": "bff469a15b735ccc4c6859f6bb956a917d688169c60d4c54c7ee2fc0811689f8"
+    },
+    {
+      "path": "checkpoints/n05-native-qualification-38052957545/GATE-ALL-CURRENCY-IDENTITY.json.gz",
+      "sha256": "b74ef586f4951455382b336b1abe998df295ce54ff10643e503f9b0f157c9b8b"
+    }
+  ],
+  "identity_analysis": [
+    {
+      "asset": "AKE",
+      "htx_spot_catalog": "ABSENT",
+      "htx_futures": "PRESENT_IN_104_TARGETS",
+      "gate_spot": "CURRENT_PAIR_OBSERVED_CANDIDATE",
+      "saved_official_same_address": [],
+      "identity_for_live_consumer": "UNVERIFIED_PENDING_FRESH_BINDING"
+    },
+    {
+      "asset": "BR",
+      "htx_spot_catalog": "ABSENT",
+      "htx_futures": "PRESENT_IN_104_TARGETS",
+      "gate_spot": "CURRENT_PAIR_OBSERVED_CANDIDATE",
+      "saved_official_same_address": [],
+      "identity_for_live_consumer": "UNVERIFIED_PENDING_FRESH_BINDING"
+    },
+    {
+      "asset": "BTR",
+      "htx_spot_catalog": "ABSENT",
+      "htx_futures": "PRESENT_IN_104_TARGETS",
+      "gate_spot": "CURRENT_PAIR_OBSERVED_CANDIDATE",
+      "saved_official_same_address": [],
+      "identity_for_live_consumer": "UNVERIFIED_PENDING_FRESH_BINDING"
+    },
+    {
+      "asset": "CASHCAT",
+      "htx_spot_catalog": "ABSENT",
+      "htx_futures": "PRESENT_IN_104_TARGETS",
+      "gate_spot": "CURRENT_PAIR_OBSERVED_CANDIDATE",
+      "saved_official_same_address": [],
+      "identity_for_live_consumer": "UNVERIFIED_PENDING_FRESH_BINDING"
+    },
+    {
+      "asset": "GPS",
+      "htx_spot_catalog": "ABSENT",
+      "htx_futures": "PRESENT_IN_104_TARGETS",
+      "gate_spot": "CURRENT_PAIR_OBSERVED_CANDIDATE",
+      "saved_official_same_address": [],
+      "identity_for_live_consumer": "UNVERIFIED_PENDING_FRESH_BINDING"
+    },
+    {
+      "asset": "LAB",
+      "htx_spot_catalog": "ABSENT",
+      "htx_futures": "PRESENT_IN_104_TARGETS",
+      "gate_spot": "CURRENT_PAIR_OBSERVED_CANDIDATE",
+      "saved_official_same_address": [],
+      "identity_for_live_consumer": "UNVERIFIED_PENDING_FRESH_BINDING"
+    },
+    {
+      "asset": "MYX",
+      "htx_spot_catalog": "ABSENT",
+      "htx_futures": "PRESENT_IN_104_TARGETS",
+      "gate_spot": "CURRENT_PAIR_OBSERVED_CANDIDATE",
+      "saved_official_same_address": [],
+      "identity_for_live_consumer": "UNVERIFIED_PENDING_FRESH_BINDING"
+    },
+    {
+      "asset": "OKB",
+      "htx_spot_catalog": "ABSENT",
+      "htx_futures": "PRESENT_IN_104_TARGETS",
+      "gate_spot": "CURRENT_PAIR_OBSERVED_CANDIDATE",
+      "saved_official_same_address": [
+        {
+          "address": "0x75231f58b43240c9718dd58b4967c5114342a86c",
+          "htx_chain": "ETH",
+          "gate_chain": "ETH"
+        }
+      ],
+      "identity_for_live_consumer": "UNVERIFIED_PENDING_FRESH_BINDING"
+    },
+    {
+      "asset": "ONG",
+      "htx_spot_catalog": "ABSENT",
+      "htx_futures": "PRESENT_IN_104_TARGETS",
+      "gate_spot": "CURRENT_PAIR_OBSERVED_CANDIDATE",
+      "saved_official_same_address": [],
+      "identity_for_live_consumer": "UNVERIFIED_PENDING_FRESH_BINDING"
+    },
+    {
+      "asset": "PAXG",
+      "htx_spot_catalog": "ABSENT",
+      "htx_futures": "PRESENT_IN_104_TARGETS",
+      "gate_spot": "CURRENT_PAIR_OBSERVED_CANDIDATE",
+      "saved_official_same_address": [],
+      "identity_for_live_consumer": "UNVERIFIED_PENDING_FRESH_BINDING"
+    },
+    {
+      "asset": "RAVE",
+      "htx_spot_catalog": "ABSENT",
+      "htx_futures": "PRESENT_IN_104_TARGETS",
+      "gate_spot": "CURRENT_PAIR_OBSERVED_CANDIDATE",
+      "saved_official_same_address": [],
+      "identity_for_live_consumer": "UNVERIFIED_PENDING_FRESH_BINDING"
+    },
+    {
+      "asset": "UB",
+      "htx_spot_catalog": "ABSENT",
+      "htx_futures": "PRESENT_IN_104_TARGETS",
+      "gate_spot": "CURRENT_PAIR_OBSERVED_CANDIDATE",
+      "saved_official_same_address": [],
+      "identity_for_live_consumer": "UNVERIFIED_PENDING_FRESH_BINDING"
+    },
+    {
+      "asset": "USELESS",
+      "htx_spot_catalog": "ABSENT",
+      "htx_futures": "PRESENT_IN_104_TARGETS",
+      "gate_spot": "CURRENT_PAIR_OBSERVED_CANDIDATE",
+      "saved_official_same_address": [],
+      "identity_for_live_consumer": "UNVERIFIED_PENDING_FRESH_BINDING"
+    },
+    {
+      "asset": "VELVET",
+      "htx_spot_catalog": "ABSENT",
+      "htx_futures": "PRESENT_IN_104_TARGETS",
+      "gate_spot": "CURRENT_PAIR_OBSERVED_CANDIDATE",
+      "saved_official_same_address": [],
+      "identity_for_live_consumer": "UNVERIFIED_PENDING_FRESH_BINDING"
+    },
+    {
+      "asset": "哈基米",
+      "htx_spot_catalog": "ABSENT",
+      "htx_futures": "PRESENT_IN_104_TARGETS",
+      "gate_spot": "CURRENT_PAIR_OBSERVED_CANDIDATE",
+      "saved_official_same_address": [],
+      "identity_for_live_consumer": "UNVERIFIED_PENDING_FRESH_BINDING"
+    }
+  ],
+  "history_consumer": "BOUNDED_HTX_ONLY_READ_AND_DESCRIPTIVE_RELATIVE_PATTERN_CODE;NO_MANUAL_OR_TELEGRAM_USE",
+  "tests": "11/11 local after HTX-only restriction; first real D1 futures104/104 qualified and HTX spot89 present/88 quote-qualified",
+  "phase_completion": false,
+  "remaining": [
+    "Next natural HTX-only Cron run at 16:35 UTC / 19:35 MSK: exact D1 run and hash readback without retired external lanes",
+    "Multi-day gap, free D1 storage and source-hour observation; 270-day retention is a cap, not yet proven capacity",
+    "Enough genuine history and source→fact→N15 analysis→manual report/Telegram consumer proof; current archive is separate and has no report effect",
+    "N15 sector/peer/relative-strength full requirements and all-104 exact coverage are not complete"
+  ],
+  "all104_spot_coverage": {
+    "receipt": "checkpoints/n15-spot-coverage-20261012/ALL104-SPOT-BULK-RECEIPT.json",
+    "fifteen_futures_comparison": "checkpoints/n15-spot-coverage-20261012/FIFTEEN-SPOT-FUTURES-COMPARISON.json",
+    "fresh_public_bulk_http": 3,
+    "HTX_spot_present": 89,
+    "HTX_spot_bounded": 88,
+    "Gate_spot_present": 99,
+    "Gate_spot_bounded": 99,
+    "Bitget_spot_present": 85,
+    "Bitget_spot_bounded": 85,
+    "HTX_missing_15_Gate_quote_present": 15,
+    "Gate_near_HTX_futures_14": 14,
+    "Gate_RAVE_conflict_pct": 29.4104,
+    "Bitget_RAVE_vs_HTX_futures_pct": -0.179,
+    "exact_external_identity_for_report_all15": false,
+    "report_telegram_consumer_use": false,
+    "source_clock_scope": "HTX_BATCH_AND_BITGET_TICKER;GATE_RECEIPT_ONLY",
+    "official_api_docs": [
+      "https://huobiapi.github.io/docs/spot/v1/en/",
+      "https://www.gate.com/docs/developers/apiv4/en/",
+      "https://www.bitget.com/docs/catalog/market/market-data"
+    ],
+    "live_adapter_replay": {
+      "HTX": {
+        "target": 104,
+        "present": 89,
+        "bounded": 88,
+        "payload_sha256": "9928b1bb7a142d6b6edcd7b110df62ba3193c860dbdb38c12130958bceb9b7b3"
+      },
+      "GATE": {
+        "target": 104,
+        "present": 99,
+        "bounded_after_RAVE_conflict": 98,
+        "payload_sha256": "a2de35a541a305b663aad1e07c6d0cf54d25914258c633b3d88a0c2d6debc333"
+      },
+      "BITGET": {
+        "target": 1,
+        "present": 1,
+        "bounded": 1,
+        "payload_sha256": "6c3569a99701d70ed8c7dc9524d2b5437e5e2acf87ecfc43701da9d25541e895"
+      }
+    },
+    "historical_external_research_only": true,
+    "active_spot_venue": "HTX",
+    "active_spot_present": 89,
+    "active_spot_quote_qualified": 88,
+    "external_spot_accepted": false,
+    "bounded_ticker_union_historical_not_active": 104,
+    "bounded_union_after_RAVE_conflict_historical_not_active": 104
+  },
+  "actual_d1_readback": {
+    "database_id": "82dad15b-00ef-485f-862a-7746fae49444",
+    "hour_bucket": 1791817200000,
+    "futures_source_bucket": 1791818700000,
+    "futures_source_market_ts": 1791818762890,
+    "futures_received_ts": 1791818763482,
+    "futures_present": 104,
+    "futures_qualified": 104,
+    "futures_payload_chars": 25045,
+    "spot_source_ts": 1791819364764,
+    "spot_received_ts": 1791819365230,
+    "spot_present": 89,
+    "spot_quote_qualified": 88,
+    "spot_payload_chars": 30224,
+    "spot_ace": "PRESENT_BUT_QUOTE_NOT_QUALIFIED;LAST_0.0701_BID_0.0876_ASK_0.1754_NO_QUOTE_VOLUME",
+    "spot_rave": "ABSENT_ON_HTX",
+    "historical_gate_and_bitget_rows_not_used": true
+  }
+}

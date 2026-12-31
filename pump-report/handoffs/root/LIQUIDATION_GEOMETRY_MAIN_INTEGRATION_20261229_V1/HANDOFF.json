@@ -1,0 +1,76 @@
+{
+  "schema": "PUMP_ROOT_LIQUIDATION_GEOMETRY_MAIN_INTEGRATION_V1",
+  "status": "E2_GEOMETRY_RELEASED_TO_MAIN;NO_LIVE_LIQUIDATION_DATA",
+  "authority": {
+    "main_before_root_acquire": "44d3e31dc8803e5fec02c634d55c287f567a12eb",
+    "root_acquire_commit": "f5d9248ad3a69123cb0462e611c75e276d940df1",
+    "main_code_commit": "ff898b39637ab86db8d1b1741e29c0b33ccbef71",
+    "root_owner": "CODEX:PUMP_ROOT_ANA_GEOMETRY_MAIN_INTEGRATION_20261229:1798575623654",
+    "root_expires_ts": 1798578323654
+  },
+  "analytics_release": {
+    "branch": "refs/heads/leases/report2-anomalies-liquidation-distance-resume-20261229-1798575120497",
+    "release_head": "5020c76d7e6279477fdcb230995a1d049dedecd0",
+    "handoff_sha256": "9be7a3d3782de0ebeab2847a2dc6984647fbd0341fa9c61c57303c02368ca3ee",
+    "own_release_full_sha256": "1b9dbaafbf84492ab983c76033a748a7cdce1e50e936abcf72e79b5fb474849d",
+    "source_implementation_commit": "ba211f818734ecb87ef46de8ceedb0cf5285d60f",
+    "test": "15/15",
+    "external_io": 0
+  },
+  "code_files_sha256": {
+    "pump-report/analytics/math.mjs": "da3f132edbeaa72337d32586c7ca6acc83caa6f19f147596df1073b6259c497f",
+    "pump-report/analytics/zones.mjs": "50092ba7bd2929ded24a113df75b7038b0d226837775ba80fb91fe74d7c1f1e8",
+    "pump-report/analytics/index.mjs": "5e3dea0fabf99de8bfb94d24c882652d941f3a474cd1fde975d31b7d7278a082",
+    "pump-report/analytics/feature-capsule.mjs": "db19e4e23cae32b652ea2823536a3102c87f4d87d0208e361f59eda2896fa04f",
+    "pump-report/analytics/feature-capsule-v2.mjs": "6f9536ea82704e48faee1895824825fe10bcb0299b2e6dc73555625222b1389c",
+    "pump-report/profile/start-v1.mjs": "59f5fd99227747ef243d0c4783f1a26f99d8177517c2200d5b3a4ca9e2c4b894",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs": "a2c6e83af7531a9b118fb1cf8fc38f06f202c182b6aa8928061a57c32f45ec0f",
+    "pump-report/handoffs/analytics/LIQUIDATION_DISTANCE_SPACING_RESUME_20261229_V1/HANDOFF.json": "9be7a3d3782de0ebeab2847a2dc6984647fbd0341fa9c61c57303c02368ca3ee",
+    "pump-report/handoffs/analytics/LIQUIDATION_DISTANCE_SPACING_RESUME_20261229_V1/OWN_RELEASE_FULL.json": "1b9dbaafbf84492ab983c76033a748a7cdce1e50e936abcf72e79b5fb474849d",
+    "pump-report/handoffs/analytics/LIQUIDATION_DISTANCE_SPACING_RESUME_20261229_V1/GEOMETRY.patch": "a8b6a3de94cb56291417d645b783ac3ee942ba0bbb52e570ffa0c5a3eef78451",
+    "pump-report/handoffs/analytics/LIQUIDATION_DISTANCE_SPACING_RESUME_20261229_V1/TEST_RESULT.txt": "27dcd322ef07a569ea91f26c6b613dd309c82c7a3dc810195a6ebf46f60496e6"
+  },
+  "requirements_implemented": {
+    "up_nearest_edge": "lower >= 1.10 * current BingX P0",
+    "down_nearest_edge": "upper <= 0.90 * current BingX P0",
+    "up_free_gap": "farther lower - nearer upper >= 0.10 * P0",
+    "down_free_gap": "nearer lower - farther upper >= 0.10 * P0",
+    "comparison": "decimal rational; no pre-comparison rounding",
+    "maximum_zones_per_side": 4,
+    "no_upper_distance_cap": true,
+    "selection_and_publication_validator": true,
+    "capsule_v2_v3_keep_fourth_zone_proofs": true
+  },
+  "verification": {
+    "command": "node --test pump-report/tests/analytics/liquidity-zones.test.mjs",
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "network_io": 0,
+    "provider_calls": 0,
+    "d1_sql": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0,
+    "diff_check": "PASS",
+    "exact_remote_main_readback": "ff898b39637ab86db8d1b1741e29c0b33ccbef71"
+  },
+  "preserved": {
+    "normal_trade_plan": true,
+    "ordinary_signal_without_map": true,
+    "source_lineage_and_observed_vs_external_model": true,
+    "provider_policy_changed": false,
+    "budget_or_caps_changed": false,
+    "worker_wiring_changed": false
+  },
+  "remaining_liquidation_gates": [
+    "BingX model adapter is not wired to Worker",
+    "both signed BingX v1 routes remain unadmitted",
+    "API key and read permission are unconfirmed",
+    "cold source adapter costs 1 global chartSymbols + up to N candidate reads while current map cap is 1",
+    "modelIntensity has no independent absolute-size calibration or confirmed large-zone threshold",
+    "no real source response, Telegram map, original/hash/message ID/ACK"
+  ],
+  "project_complete": false
+}
