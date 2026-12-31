@@ -1,6 +1,6 @@
 {
   "schema": "BINGX_MODEL_SNAPSHOT_CAPSULE_HANDOFF_V1",
-  "status": "READY_FOR_OWN_RELEASE_FULL",
+  "status": "RELEASED_FULL",
   "owner": "CODEX:OFFLINE_ANALYTICS_BINGX_MODEL_SNAPSHOT_CAPSULE_20261231:1798723391000",
   "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
   "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
@@ -67,7 +67,7 @@
     "result": "1/1 PASS, 0 failures, 0 skipped, exit 0; final run after nullable cumulative-side rules (77.852833ms)"
   },
   "handoff_metadata_validation": {
-    "command": "jq -e '(.status == \"READY_FOR_OWN_RELEASE_FULL\") and ((.scope.allowed_paths | length) == 3) and (.implementation.point_rules.comparison == \"exact decimal-string comparator; no Number conversion or rounding\")' pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_CAPSULE_20261231_V1/HANDOFF.json",
+    "command": "jq -e '(.status == \"RELEASED_FULL\") and ((.scope.allowed_paths | length) == 3) and (.implementation.point_rules.comparison == \"exact decimal-string comparator; no Number conversion or rounding\") and (.release_proof.sha256 == \"61f6af442ae2f1dd7144eb629afa6d506036cbf9ddebb0e7d7b43469debfb60c\")' pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_CAPSULE_20261231_V1/HANDOFF.json",
     "result": "PASS; exit 0; output true"
   },
   "git_diff_check": "PASS; no output",
@@ -81,5 +81,13 @@
   },
   "synthetic_only": true,
   "train_or_label_created": false,
-  "release_boundary": "OWN_RELEASE_FULL is recorded separately after scoped branch readback; no main promotion or production enablement is implied."
+  "release_proof": {
+    "path": "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_CAPSULE_20261231_V1/OWN_RELEASE_FULL.json",
+    "sha256": "61f6af442ae2f1dd7144eb629afa6d506036cbf9ddebb0e7d7b43469debfb60c",
+    "git_blob_sha1": "10244b9b0eceb05a3a08c313e8cbdc6bdd81eefc",
+    "release_commit": "04a2aad3d1b6fec310806361bc288feb4df39075",
+    "remote_readback": "PASS; GitHub content bytes matched the local file blob",
+    "remote_main_at_readback": "d80714371230750f1768972b9d414c319b245eaa"
+  },
+  "release_boundary": "OWN_RELEASE_FULL proof read back from the scoped branch; final RELEASED_FULL handoff is read back separately. Main was not promoted and production was not enabled."
 }
