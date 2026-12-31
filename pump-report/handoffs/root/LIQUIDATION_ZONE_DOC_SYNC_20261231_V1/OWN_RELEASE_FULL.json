@@ -1,0 +1,73 @@
+{
+  "schema": "PUMP_REPORT_ROOT_OFFLINE_BOUNDED_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL_DOCS_CANDIDATE_BRANCH_ONLY_NO_MAIN_OR_PRODUCTION_CHANGE",
+  "recorded_utc": "2026-12-31T21:11:25Z",
+  "owner": "CODEX:PUMP_ROOT_LIQUIDATION_ZONE_DOC_SYNC_20261231:1798751057222",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-root-doc-four-zones-20261231-1798750559000",
+  "base_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "release_commit": "c4320dfcd065d4b39ba731a1ffbe37af43797785",
+  "expected_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "remote_main_at_release": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "own_lease_expires_ts": 1798752857222,
+  "released_ts": 1798751465761,
+  "timely_release": true,
+  "FULL_before_expiry": true,
+  "acquire_full_path": "pump-report/handoffs/root/LIQUIDATION_ZONE_DOC_SYNC_20261231_V1/OWN_ACQUIRE_FULL.json",
+  "acquire_full_sha256": "fb8b2266b715b6706f9f234cc5c27d7edd96efeb4467771a5356dffb2e902344",
+  "lease_path": "pump-report/handoffs/root/LIQUIDATION_ZONE_DOC_SYNC_20261231_V1/OWN_LEASE.json",
+  "lease_sha256": "512d7fe28e2be8711ce845e446fc5b80c4a9e4e21465a84bf2f9548b89fe9407",
+  "fresh_24_at_acquire": {
+    "exact": "24/24",
+    "all4": "4/4"
+  },
+  "post_release_authority_readback": {
+    "main_unchanged": true,
+    "non_target_named_guards_unchanged": "23/23",
+    "authorized_target_named_guard": {
+      "path": "checkpoints/pump-report-20261025/PUMP_REPORT_UNIFIED_WORKING_SPEC_RU.md",
+      "pre_scope_git_blob_sha1": "c3b2e866c59f901959dd4fd57a790c3a5f001923",
+      "post_scope_git_blob_sha1": "cb2220af384fe4dc2b7ae1ad7fcf0844a98d08f6"
+    },
+    "all4_sha256": {
+      "AGENTS.md": "a2156f9b877c21ec70a36712f31f48efbd4f45f9499adb927b357939468f5f5c",
+      "MY_REPORT_2_STARTUP_CONTRACT.md": "34c9a89f520ffd6205ebaa38ef7e6156120551f997537690d1e4ace8785d35a3",
+      "pump-report/AGENTS.md": "02326b0efb79ba7c5d6695449577c2018360c40a551da8f5baa3f6b19030da38",
+      "pump-report/CONTRACT_RU.md": "3ba03eff162c9336f2c333fed799bd7f13f43f3bc46eea72842c568cbc9148a1"
+    },
+    "all4_unchanged": "4/4"
+  },
+  "changed_files_sha256": {
+    "pump-report/TZ_V2_RU.md": {
+      "sha256": "4fa3079a4eb35ac9371cbaea6cb62bed76a5b6d78fc89ffa38f73ff04f0b0d9d",
+      "git_blob_sha1": "43de33b4d6c018fcd4b5d5c85f7474b9cb4dccb3"
+    },
+    "checkpoints/pump-report-20261025/PUMP_REPORT_UNIFIED_WORKING_SPEC_RU.md": {
+      "sha256": "f9f56691403564da6fe01e624ae8391a4e7397bf97895f97fb9ce856d7b3b3be",
+      "git_blob_sha1": "cb2220af384fe4dc2b7ae1ad7fcf0844a98d08f6"
+    },
+    "pump-report/handoffs/root/LIQUIDATION_ZONE_DOC_SYNC_20261231_V1/HANDOFF.json": {
+      "sha256": "54da4a44b06d7f7297e29475c8649ed695149f67f2c4adfd55bc9cefe54afb08",
+      "git_blob_sha1": "62e0ab187409973071f0a60ebd53a03dc9e3a869"
+    },
+    "pump-report/handoffs/root/LIQUIDATION_ZONE_DOC_SYNC_20261231_V1/README_RU.md": {
+      "sha256": "5c9cf0e03a92ed2473c2c4c125926985eb42db94cd5f8db661ec8739a408f784",
+      "git_blob_sha1": "b95fd0f81871fad0d15abd7eee46142b936082ae"
+    }
+  },
+  "scope": "Documentation-only alignment of current normative rules for 0–4 zones each side, 10% P0 nearest edge and 10% P0 adjacent free gap, omission of empty liquidation section. Historical source and all runtime/production paths unchanged.",
+  "validation": {
+    "static_assertions": "PASS",
+    "git_diff_check": "PASS",
+    "tests_run": false,
+    "external_market_or_provider_calls": 0,
+    "native_sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployments": 0,
+    "trades": 0
+  },
+  "production_changed": false,
+  "main_changed": false
+}
