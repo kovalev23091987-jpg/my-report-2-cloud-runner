@@ -1,0 +1,156 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_LIQUIDATION_EVENT_LABEL_CONTRACT_V1",
+  "status": "DESIGN_ONLY_NO_SOURCE_CAPTURE_NO_TRAINING",
+  "created_utc": "2026-12-31T19:56:35Z",
+  "owner": "ANALYTICS",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "base_main": "2d1689a22349a264dafbebb764ac7b17da66e9ad",
+  "scope": "Minimal future contract for independent labels from actually executed liquidation events on final Telegram candidates. Static design only. No provider/source capture, code, tests, SQL/D1, market IO, Telegram, runtime, deployment, or publication changes.",
+  "event_record_unit": {
+    "meaning": "One actually executed forced-liquidation event, preserving source venue and source identity.",
+    "required_fields": [
+      "source_event_id_or_documented_dedupe_key",
+      "source_id",
+      "venue",
+      "venue_instrument",
+      "canonical_instrument",
+      "instrument_mapping_evidence_ref",
+      "contract_type",
+      "base_asset",
+      "quote_currency",
+      "settlement_currency",
+      "contract_multiplier",
+      "liquidated_position_side",
+      "event_price",
+      "executed_quantity",
+      "quantity_unit",
+      "actual_notional",
+      "notional_currency",
+      "notional_conversion_basis",
+      "event_ts",
+      "received_ts",
+      "first_available_ts",
+      "clock_evidence_ref",
+      "receipt_ref",
+      "source_payload_sha256",
+      "coverage_window_id",
+      "sequence_or_cursor",
+      "completeness_status"
+    ],
+    "semantics": [
+      "liquidated_position_side is distinct from signal direction, aggressor side, and price-zone location.",
+      "Keep event venue truth; cross-venue mapping never relabels the event as a BingX execution.",
+      "Calculate absolute notional only when source quantity, contract multiplier, currency, and conversion basis are evidenced."
+    ]
+  },
+  "deduplication": {
+    "preferred_key": "Stable source event ID scoped by source and venue instrument.",
+    "fallback": "Only a source-documented unique composite key with original fields and receipt digest.",
+    "ambiguous_duplicates": "Preserve as conflict/UNKNOWN; never merge on approximate time, price, or side alone."
+  },
+  "candidate_binding": {
+    "candidate_id": "sha256(run_id + \"|\" + analysis_key)",
+    "frozen_fields": [
+      "run_id",
+      "candidate_id",
+      "analysis_key",
+      "analysis_sha256",
+      "input_sha256",
+      "signal_id",
+      "instrument_id",
+      "asset_id",
+      "wave_id",
+      "venue_contract_mapping_and_evidence_ref",
+      "t0",
+      "bingx_reference_price_P0",
+      "prediction_version",
+      "prediction_source_and_units",
+      "predicted_zone_ids_side_lower_upper",
+      "prediction_frozen_ts"
+    ],
+    "identity_gate": "Exact candidate contract and source venue instrument mapping required per row; dynamic candidate universe is evaluated individually, without assuming coverage from an allowlist."
+  },
+  "causal_time_rules": {
+    "feature_gate": "Every feature must have evidenced first_available_ts <= t0. Freeze features and predictions at t0; future event receipts are never features.",
+    "label_window": "No liquidation-event forecast horizon is preregistered. The T03/T05 15-minute target is PRICE_RESPONSE only and must not be reused as a liquidation-label horizon. Freeze a separate event horizon before any prospective score.",
+    "label_availability": "Keep event_ts, received_ts, and first_available_ts separately. Labels may mature after t0, but only enter a later training cutoff after they were first available; they never rewrite the frozen t0 feature row.",
+    "clock_conflict": "Missing, conflicting, coarse, or unprovable clocks produce UNKNOWN/CENSORED.",
+    "clock_validation": "Keep source event, local receive, and first-available clocks separate with evidence and precision. Validate ordering/skew only against documented clock semantics; unexplained inversion/conflict yields UNKNOWN."
+  },
+  "candidate_coverage_and_censoring": {
+    "per_candidate_states": [
+      "NOT_CHECKED",
+      "UNSUPPORTED",
+      "PARTIAL_OR_LOSS_POSSIBLE",
+      "SUPPORTED_COMPLETE",
+      "NO_EVENT_COMPLETE"
+    ],
+    "completeness_evidence": [
+      "exact instrument scope and covered start/end",
+      "continuity/heartbeat or equivalent source proof",
+      "sequence/cursor and pagination completion where provided",
+      "known rate, symbol, size, retention, and truncation limits",
+      "dropped-message/gap indicators and last complete-through clock"
+    ],
+    "negative_rule": "No qualifying event is a negative only with SUPPORTED_COMPLETE coverage for the exact contract through the full registered horizon and a defined qualifying target.",
+    "censor_rule": "Unsupported small coin, non-admitted route, partial feed, loss, unresolved mapping, or incomplete horizon is UNKNOWN/CENSORED, never zero."
+  },
+  "separation_of_targets": {
+    "actual_liquidation_event": "Only source event records satisfying event and coverage gates.",
+    "price_response": "A distinct diagnostic target from closed price bars; OHLC touch/movement does not prove a liquidation.",
+    "projected_map_or_model_intensity": "Forecast feature only; never an executed-event label.",
+    "estimated_open_interest": "Feature/context only; never an executed-event label or actual position distribution."
+  },
+  "zone_target": {
+    "preferred_grouping": "Use provider-native actual-event price buckets only when their semantics, side, units, and completeness are documented.",
+    "raw_event_fallback": "Aggregate actual notional by exact venue contract, liquidated position side, future horizon, and exact exchange tick. Do not merge adjacent ticks without a separately preregistered width rule.",
+    "large_threshold": "UNRESOLVED. Do not create a binary large-cluster label until owner/data establishes an objective realized-event cutoff. Existing display qualification is not automatically a label threshold.",
+    "prediction_constraints": "Any future displayed prediction still obeys the accepted nearest-edge >=10% P0, neighbor free gap >=10% P0, and max 4 zones per side. These geometry rules do not create an actual-event label."
+  },
+  "blind_evaluation": {
+    "split": "Chronological split by candidate t0; keep same wave and overlapping target windows in one split. Freeze model/version before later-date holdout.",
+    "metrics": [
+      "candidate label-coverage rate with NOT_CHECKED/UNSUPPORTED/PARTIAL/CENSORED denominators",
+      "zone precision and recall after large-target definition is fixed; match each prediction to at most one future actual cluster per instrument/side/horizon",
+      "distribution of normalized absolute distance from predicted interval to actual event/cluster price, divided by frozen P0",
+      "probability reliability and Brier score only if per-zone probability was frozen before t0"
+    ],
+    "reporting": "Publish counts, denominators, censored rows, and uncertainty. No holdout tuning."
+  },
+  "current_evidence": {
+    "accepted_t03_t05_handoff": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/HANDOFF.json",
+    "accepted_t03_t05_handoff_sha256": "94491b0b1c788c326254164c8420544d435c30d2497a817f5db940bfa5dd1125",
+    "frozen_replay_sha256": "f7f2a3a90639f43caff7d5d3a375248fb89ef59798d875091dbfe69ce8169742",
+    "learning_window_diagnostic_sha256": "7ee47b9c96e3225ba24a7a179baa1428b5118265802f09699d411821155fd899",
+    "feature_capsule_sha256": "7230b4a2e1f74d265d91e93c91a0c439daeca89b15833469b233894e91338743",
+    "outcome_journal_sha256": "46fbc923cc2aa2271df83dde54b77dc2f96fcc1c3fd9d5333408d87411bfc2e3",
+    "accepted_archive_summary": "9 records; 9/9 no proven first_available; 0 qualified OI pairs; 0 independent verified liquidation labels; 0 real prospective predictions; T05 INCONCLUSIVE.",
+    "training_status": "No liquidation learner is trained or evaluated. Current diagnostic target is PRICE_RESPONSE only.",
+    "liquidation_event_horizon": "NOT_PREREGISTERED; no event-horizon evaluation is currently eligible.",
+    "source_admission": "No qualified actual-liquidation event route or real event capture is established by this handoff.",
+    "independent_liquidation_labels": 0,
+    "real_prospective_predictions": 0,
+    "qualified_oi_pairs": 0
+  },
+  "unresolved_gates": [
+    "A source with actual execution semantics and documented permissions/admission.",
+    "Exact support/completeness/loss evidence for each dynamic final candidate instrument.",
+    "Source-defined or owner-approved realized-event large cutoff and adjacent-price grouping rule.",
+    "Enough prospective mature independent labels for a later-date blind evaluation."
+  ],
+  "next_analytics_seam": "After a source is admitted, first freeze a separate liquidation event horizon plus owner/data criteria for large and any non-native grouping; then add a pure analytics event normalizer/join validator for identity, clocks, dedupe, units, completeness, censoring, and frozen candidate linkage. Keep it separate from PRICE_RESPONSE and runtime/publication.",
+  "prohibitions": [
+    "Do not infer liquidation events or notional from OHLC, price touch, OI, modelIntensity, or a projected map.",
+    "Do not treat absent/partial/unsupported feed as a negative event label.",
+    "Do not change AUTO, Telegram, runtime pin, source route, budgets, owner thresholds, or publication from this design."
+  ],
+  "external_io": {
+    "provider_http": 0,
+    "market_io": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  }
+}
