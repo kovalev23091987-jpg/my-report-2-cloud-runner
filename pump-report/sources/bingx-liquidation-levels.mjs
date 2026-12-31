@@ -61,15 +61,25 @@ export async function buildBingxSignedReadRequest({kind, symbol, timestamp, apiK
 }
 
 function rowsFrom(body) {
-  if (!object(body) || body.code !== 0) return null;
-  if (Array.isArray(body.data)) return body.data.every(object) ? body.data : null;
-  return object(body.data) ? [body.data] : null;
+  if (!object(body) || !Number.isInteger(body.code)) return {error: 'BINGX_LEVELS_MALFORMED_PAYLOAD'};
+  if (body.code !== 0) return {error: 'BINGX_LEVELS_API_ERROR', api_code: body.code};
+  if (Array.isArray(body.data)) {
+    return body.data.every(object)
+      ? {rows: body.data}
+      : {error: 'BINGX_LEVELS_MALFORMED_PAYLOAD'};
+  }
+  return object(body.data)
+    ? {rows: [body.data]}
+    : {error: 'BINGX_LEVELS_MALFORMED_PAYLOAD'};
 }
 
 function exactRows(body, symbol) {
-  const rows = rowsFrom(body);
-  return rows === null ? null : rows.filter(row => row.symbol === symbol);
+  const parsed = rowsFrom(body);
+  return parsed.error ? parsed : {...parsed, matches: parsed.rows.filter(row => row.symbol === symbol)};
 }
+
+const httpFailureCode = status => status === 403 ? 'BINGX_HTTP_403_FORBIDDEN'
+  : status === 429 ? 'BINGX_HTTP_429_RATE_LIMITED' : 'BINGX_HTTP_NON_200';
 
 function receipt(response) {
   if (!object(response)) return null;
@@ -83,7 +93,7 @@ function receipt(response) {
   };
 }
 
-function notChecked(reason, {instrument, symbol = null, receipts = [], raw = null, capability_receipt = null} = {}) {
+function notChecked(reason, {instrument, symbol = null, receipts = [], raw = null, capability_receipt = null, source_api_code = null} = {}) {
   return {
     schema: 'BINGX_MODEL_LIQUIDATION_LEVELS_CAPTURE_V1',
     status: 'NOT_CHECKED', reason,
@@ -95,6 +105,7 @@ function notChecked(reason, {instrument, symbol = null, receipts = [], raw = nul
     absolute_magnitude_value: null,
     absolute_magnitude_unit: null,
     checked_sources: receipts.length ? ['BINGX'] : [],
+    source_api_code: Number.isInteger(source_api_code) ? source_api_code : null,
     capability_receipt,
     receipts,
     raw
@@ -125,10 +136,19 @@ export function createBingxLiquidationLevelsAdapter({broker, credentials, clock 
       timeout_ms, ttl_ms: 0, estimated_cost: {http: 1}, deadline_ts
     });
     const proof = receipt(response);
-    if (!response?.ok || response.status !== 200 || proof?.receipt_id === null || proof.received_ts === null
-      || proof.received_ts > clock()) {
-      const error = Object.assign(new Error('BINGX_SIGNED_RESPONSE_OR_RECEIPT_INVALID'), {
-        code: 'BINGX_SIGNED_RESPONSE_OR_RECEIPT_INVALID', receipt_id: proof?.receipt_id ?? null,
+    if (!response?.ok || response.status !== 200) {
+      const code = httpFailureCode(proof?.http_status ?? response?.status);
+      const error = Object.assign(new Error(code), {
+        code, receipt_id: proof?.receipt_id ?? null,
+        request_started_ts: proof?.request_started_ts ?? null, received_ts: proof?.received_ts ?? null,
+        status: proof?.http_status ?? response?.status ?? null, body_bytes: proof?.body_bytes ?? null,
+        cache_hit: proof?.cache_hit === true
+      });
+      throw error;
+    }
+    if (proof?.receipt_id === null || proof.received_ts === null || proof.received_ts > clock()) {
+      const error = Object.assign(new Error('BINGX_SIGNED_RECEIPT_INVALID'), {
+        code: 'BINGX_SIGNED_RECEIPT_INVALID', receipt_id: proof?.receipt_id ?? null,
         request_started_ts: proof?.request_started_ts ?? null, received_ts: proof?.received_ts ?? null,
         status: proof?.http_status ?? response?.status ?? null, body_bytes: proof?.body_bytes ?? null,
         cache_hit: proof?.cache_hit === true
@@ -154,14 +174,22 @@ export function createBingxLiquidationLevelsAdapter({broker, credentials, clock 
         receipts: failedReceipt ? [failedReceipt] : []});
     }
     const payload = clone(levels.response.data);
-    const matched = exactRows(payload, instrument.native_symbol);
     const receipts = [levels.proof];
-    if (!matched || matched.length !== 1 || !Array.isArray(matched[0].points)) {
-      return notChecked(matched?.length > 1 ? 'BINGX_LEVELS_DUPLICATE_EXACT_MATCH' : 'BINGX_LEVELS_EXACT_PAYLOAD_UNKNOWN',
-        {instrument, symbol: instrument.native_symbol, receipts, raw: {liquidation_levels: payload}});
+    const parsed = exactRows(payload, instrument.native_symbol);
+    if (parsed.error) {
+      return notChecked(parsed.error, {instrument, symbol: instrument.native_symbol, receipts,
+        ...(parsed.error === 'BINGX_LEVELS_API_ERROR' ? {source_api_code: parsed.api_code} : {})});
     }
+    if (parsed.rows.length === 0) return notChecked('BINGX_LEVELS_EMPTY_RESPONSE',
+      {instrument, symbol: instrument.native_symbol, receipts});
+    if (parsed.matches.length === 0) return notChecked('BINGX_LEVELS_EXACT_SYMBOL_ROW_MISSING',
+      {instrument, symbol: instrument.native_symbol, receipts});
+    if (parsed.matches.length > 1) return notChecked('BINGX_LEVELS_DUPLICATE_EXACT_MATCH',
+      {instrument, symbol: instrument.native_symbol, receipts});
+    if (!Array.isArray(parsed.matches[0].points)) return notChecked('BINGX_LEVELS_MALFORMED_PAYLOAD',
+      {instrument, symbol: instrument.native_symbol, receipts});
 
-    const row = matched[0];
+    const row = parsed.matches[0];
     const sourceUpdateTs = epochMs(row.updateTime);
     const sourceAgeMs = sourceUpdateTs !== null && levels.proof.received_ts >= sourceUpdateTs
       ? levels.proof.received_ts - sourceUpdateTs : null;
@@ -188,6 +216,7 @@ export function createBingxLiquidationLevelsAdapter({broker, credentials, clock 
       absolute_magnitude_value: null,
       absolute_magnitude_unit: null,
       publishable: false,
+      coverage:{response_checked:true,evidence_ref:levels.proof.receipt_id},
       capability_receipt: null,
       candidate_receipt: levels.proof,
       source_clock: {

@@ -1,0 +1,97 @@
+{
+  "schema": "PUMP_REPORT_ROOT_LIQUIDATION_COVERAGE_DIAGNOSTIC_V2",
+  "recorded_utc": "2026-12-31T09:51:06.610Z",
+  "status": "PASS_OFFLINE_DIAGNOSTIC_ONLY_PENDING_FULL_RELEASE",
+  "owner": "CODEX:PUMP_ROOT_LIQUIDATION_COVERAGE_RELEASE_20261231:1798710414483",
+  "thread_id": "01a1de6e-a0bb-7b00-a3b5-55f45034a10b",
+  "base_main": "d10b77cad1eebdef5a2dd783a16d9450cbe1d94a",
+  "lease_branch": "leases/report2-root-liq-coverage-release-20261231-1798710414483",
+  "lease_acquire_commit": "5fd0e277806e1c8f45216ac4aa1919640d09e519",
+  "lease_file": "pump-report/handoffs/root/LIQUIDATION_COVERAGE_DIAGNOSTIC_20261231_V2/OWN_LEASE.json",
+  "acquire_full_file": "pump-report/handoffs/root/LIQUIDATION_COVERAGE_DIAGNOSTIC_20261231_V2/OWN_ACQUIRE_FULL.json",
+  "acquire_full_sha256": "559684d3824ccb58209941b13f85cfbe741c954a5eb84b4aeec00cd6880773ad",
+  "scope": "Persist exact internal map request/response coverage for final report candidates inside the existing run record; merge SOURCE BingX error taxonomy; keep no-route/error/checked-empty distinct and do not alter public card text or provider admissions.",
+  "changes": [
+    {
+      "path": "pump-report/runtime/runner.mjs",
+      "sha256": "fd37e7745b787fe252a061901bfd9d17e1041b0dd3b70f82bd3005ad7aaf4e53"
+    },
+    {
+      "path": "pump-report/runtime/worker.mjs",
+      "sha256": "a9ad044bf4d8e91edfb2333a297b9baf6ed9ee6f75d5ef991595d1c0bf3e9f0b"
+    },
+    {
+      "path": "pump-report/sources/bingx-liquidation-levels.mjs",
+      "sha256": "3957c85231627c82ef97590d49ab4b50d98000324740e431d822da5c47496fc0"
+    },
+    {
+      "path": "pump-report/sources/index.mjs",
+      "sha256": "1f40f1e5fc7d1cbf158f68ca464fa0eddffb3a5865e0a022c4fd37aaff0fc691"
+    },
+    {
+      "path": "pump-report/tests/runtime/optional-freshness-connected.test.mjs",
+      "sha256": "1214fccd608a66e5ad4b879e700428b53801cf986a183d1ca4960ad546d099c7"
+    },
+    {
+      "path": "pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+      "sha256": "9a69ea3fb235f0e0a5367485dee68134272736735f4ee45ab6d8c748a5a55b62"
+    },
+    {
+      "path": "pump-report/tests/sources/sources.test.mjs",
+      "sha256": "a3989777a0cb802e394559b8f0931c74f7cbdab47bd1f25a33fb8af77db12e1c"
+    },
+    {
+      "path": "pump-report/tests/analytics/concise-user-copy.test.mjs",
+      "sha256": "60a3b9f21202b855cd101dbf1df9044398f4ef3424378494b8d838f3883156a3"
+    }
+  ],
+  "tests": [
+    {
+      "command": "node --test pump-report/tests/runtime/optional-freshness-connected.test.mjs pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+      "result": "11/11 PASS",
+      "kind": "offline synthetic fixtures"
+    },
+    {
+      "command": "node --test --test-name-pattern='P04 retained Unicode/native card keeps three entries' pump-report/tests/analytics/concise-user-copy.test.mjs",
+      "result": "1/1 PASS",
+      "kind": "offline renderer text fixture"
+    },
+    {
+      "command": "node --test --test-name-pattern='map HTTP failure preserves its original receipt' pump-report/tests/sources/sources.test.mjs",
+      "result": "1/1 PASS",
+      "kind": "offline targeted source fixture"
+    },
+    {
+      "command": "git diff --cached --check",
+      "result": "PASS",
+      "kind": "whitespace/diff validation"
+    }
+  ],
+  "independent_review": {
+    "analytics": "PASS; row tied to run/analysis/instrument, checked vs not checked distinct, omission and receipt conflict retained, no public reason leakage; no residual defect in scope.",
+    "sources": "PASS; modelIntensity to absolute USD size is not documented in checked corpus; admission remains closed, profile cap 1 HTTP and provider policy excludes both BingX endpoints."
+  },
+  "current_liquidation_blockers": {
+    "registry": "13/13 curated exact BingX instruments have empty liquidations.routes; runtime therefore does not request map data for these entries.",
+    "provider": "chartSymbols and liquidation/levels are not admitted; the cost contract needs 1 shared chartSymbols request plus 1 request per supported candidate.",
+    "magnitude": "BingX modelIntensity has no documented absolute conversion; absolute_magnitude_value remains null and publishable false.",
+    "training": "saved 43/71 development windows, 0 independently verified liquidation labels; no validated model claim."
+  },
+  "production": {
+    "main_contains_code": false,
+    "worker_deployed": false,
+    "route_wired": false,
+    "provider_admission": false,
+    "publication": false,
+    "telegram": false
+  },
+  "external_io": {
+    "provider_http": 0,
+    "market_http": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  }
+}

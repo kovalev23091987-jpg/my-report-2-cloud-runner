@@ -1,323 +1,2 @@
-import {createNativeTailGuard} from './native-tail-guard.mjs';
-import {createPumpSources} from '../sources/index.mjs';
-import {createCandidateCostQuoteBridge} from './candidate-cost-quote-bridge.mjs';
-import {requestUrl} from '../sources/bingx.mjs';
-import {analyzePump,evaluateOutcome} from '../analytics/index.mjs';
-import {BINGX_IDENTITY_REGISTRY} from '../registry/index.mjs';
-import {createReviewedNativeScopeRegistry} from '../registry/native-reviewed550.mjs';
-import {withReviewedFundingQuoteRegistry} from '../registry/funding-quote-profile.mjs';
-import {START_PROFILE} from '../profile/start-v1.mjs';
-import {assessPublicationMap} from '../analytics/zones.mjs';
-import {emptyMap,factUsable,ownerInstrumentExcluded,ownerPublicationRefusal,isBingxNativeSymbol} from '../contracts/index.mjs';
-import {parseManualInput} from './manual-input.mjs';
-import {manualResponseText} from './manual-response.mjs';
-import {readSavedOutcome,validOutcomeAnalysisKey} from './saved-outcome.mjs';
-import {formatSavedOutcomeView} from '../analytics/outcome-presentation.mjs';
-import {createUnifiedBudget,createRequestBroker} from './budget.mjs';
-import {createDelivery,automaticWindowOpen,textHash} from './delivery.mjs';
-import {reserveNativeRun,finalizeNativeRun,NATIVE_POLICY} from './native-budget.mjs';
-import {PRODUCTION_PLAN,productionPolicies,productionAdmission} from './production-policy.mjs';
-import {createPumpRunner} from './runner.mjs';
-import {createRetainedCapsuleWriter} from './retained-capsules.mjs';
-import {IMPLEMENTATION_PIN} from './implementation-pin.mjs';
-import {autoRunSummary} from './automatic-summary.mjs';
-import {runSourceFeasibility} from './source-feasibility.mjs';
-import {createSavedStatisticsAudit,saveProspectiveAuditPlan} from './saved-statistics-audit.mjs';
-import {PROVIDER_STAGE,PROVIDER_POLICY_VERSION,PROVIDER_POLICIES,QUALIFICATION_EXPIRES_TS,PROTECTED_HTTP,TELEGRAM_DIAGNOSTIC_ID,MANUAL_ACCEPTANCE_ID,MANUAL_ACCEPTANCE_SYMBOL,MAP_DIAGNOSTIC_ID,DAY_DIAGNOSTIC_ID,J_DIAGNOSTIC_ID,J_DIAGNOSTIC_SYMBOL,METADATA_DIAGNOSTIC_ID,METADATA_DIAGNOSTIC_URL,CORRECTED_METADATA_ID,SUMMARY_INDEX_ACCEPTANCE_ID,SOURCE_FEASIBILITY_ID,SAVED_STATISTICS_AUDIT_ID} from './provider-policy.mjs';
-import {createAnonymousDisplayInfoRequestFactory,createSubtleSha256} from '../sources/bingx-anonymous-display-info-request.mjs';
-import {DISCOVERY_PLAN} from './discovery-reserve.mjs';
-import {createSourceEvidenceAdmission} from './source-evidence-admission.mjs';
-import {sendSavedTelegram,TELEGRAM_HTTP_TIMEOUT_MS} from './telegram-send.mjs';
-import {createCatalogSnapshotWriter} from './catalog-snapshot.mjs';
-
-export const PUMP_VERSION='pump-report-v1.10-native-source-evidence-admission';
-export const TELEGRAM_DIAGNOSTIC_TEXT='ĞŸĞ°Ğ¼Ğ¿-Ğ¾Ñ‚Ñ‡Ñ‘Ñ‚: Ğ¿Ñ€Ğ¾Ğ²ĞµÑ€ĞºĞ° Ğ´Ğ¾ÑÑ‚Ğ°Ğ²ĞºĞ¸.\n\nĞ­Ñ‚Ğ¾ Ñ‚ĞµÑ…Ğ½Ğ¸Ñ‡ĞµÑĞºĞ¾Ğµ ÑĞ¾Ğ¾Ğ±Ñ‰ĞµĞ½Ğ¸Ğµ, Ğ±ĞµĞ· Ñ‚Ğ¾Ñ€Ğ³Ğ¾Ğ²Ğ¾Ğ³Ğ¾ ÑĞ¸Ğ³Ğ½Ğ°Ğ»Ğ°. ĞÑĞ½Ğ¾Ğ²Ğ½Ğ¾Ğ¹ Ğ¾Ñ‚Ñ‡Ñ‘Ñ‚ ĞµÑ‰Ñ‘ Ğ¿Ñ€Ğ¾Ñ…Ğ¾Ğ´Ğ¸Ñ‚ Ğ¿Ñ€Ğ¾Ğ²ĞµÑ€ĞºÑƒ Ğ´Ğ°Ğ½Ğ½Ñ‹Ñ….';
-const json=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
-const replyCode=error=>/^[A-Z0-9_:.-]{1,160}$/.test(error?.code??'')?error.code:'PUMP_RUNTIME_ERROR';
-
-const publicationOverlap=(a,b)=>a&&b&&a.lower<=b.upper&&b.lower<=a.upper;
-function publicationPlanMatches(before,checked,profile){
-  const move=Math.abs((checked.reference_price/before.reference_price-1)*100);
-  return Boolean(checked.ready&&move<=profile.publication_recheck_max_price_move_pct&&
-    before.plan?.entry_zones?.some(a=>checked.plan?.entry_zones?.some(b=>publicationOverlap(a,b)))&&publicationOverlap(before.plan?.exit_zone,checked.plan?.exit_zone));
-}
-export async function preparePumpPublication({analysis,input,sources,assert_execution=async()=>{},clock=Date.now,profile=START_PROFILE}){
-  if(!analysis?.ready||ownerPublicationRefusal(analysis)||analysis.run_id!==input?.run_id||analysis.mode!==input.mode||
-    JSON.stringify(analysis.instrument)!==JSON.stringify(input.instrument))throw Error('PUBLICATION_INPUT_BINDING_REQUIRED');
-  if(input.mode==='AUTO'&&!automaticWindowOpen(clock()))return {accepted:false,analysis,input,reason:'PUBLICATION_WINDOW_CLOSED'};
-  const fresh=await sources.getCore({instrument:analysis.instrument,run_id:analysis.run_id,mode:analysis.mode,purpose:'DELIVERY',force_refresh:true,only_facts:['price','orderbook']});
-  let next={...input,facts:{...input.facts,...fresh.facts},analysis_ts:clock(),previous_wave:analysis.next_wave??input.previous_wave};
-  next.publication_preflight={version:'pump-publication-preflight-v1',known_ts:next.analysis_ts,purpose:'DELIVERY',
-    price_fact_id:next.facts.price?.fact_id??null,orderbook_fact_id:next.facts.orderbook?.fact_id??null};
-  let checked=analyzePump(next,profile);
-  if(!publicationPlanMatches(analysis,checked,profile))return {accepted:false,analysis:checked,input:next,reason:'PLAN_OR_PRICE_CHANGED'};
-  if(input.mode==='AUTO'&&!automaticWindowOpen(clock()))return {accepted:false,analysis:checked,input:next,reason:'PUBLICATION_WINDOW_CLOSED'};
-  if(!ownerPublicationRefusal(checked)&&checked.liquidations?.map_mode!=='WITH_MAP'&&typeof sources.getLiquidations==='function'){
-    await assert_execution();
-    const at=clock(),mandatoryUntil=Math.min(...['price','orderbook','candles'].map(key=>next.facts[key]?.expires_ts??0));
-    const deadline_ts=Math.min(at+profile.liquidation_deadline_ms,at+Math.max(0,Math.floor((mandatoryUntil-at)/2)));
-    if(deadline_ts>at){
-      try{next.liquidations=await sources.getLiquidations({instrument:analysis.instrument,run_id:analysis.run_id,reference_price:checked.reference_price,deadline_ts});}
-      catch(error){next.liquidations=emptyMap(/BUDGET|RESERVE|QUOTA/.test(error.code??'')?'NOT_CHECKED_BUDGET':'ERROR',error.code??'OPTIONAL_MAP_ERROR');}
-      next.analysis_ts=clock();checked=analyzePump(next,profile);
-    }
-  }
-  let map=assessPublicationMap(checked,{at:next.analysis_ts,profile});
-  // A short/unknown remaining map lifetime must not block the independent core
-  // idea or be stretched to fit transport. Save a new explicit WITHOUT_MAP original.
-  if(checked.ready&&checked.liquidations?.map_mode==='WITH_MAP'&&(!map.valid||map.effective_deadline_ts-next.analysis_ts<TELEGRAM_HTTP_TIMEOUT_MS)){
-    next.publication_map_omission={reason:!map.valid?map.reason:'MAP_VALIDITY_TOO_SHORT_FOR_PUBLICATION',
-      effective_deadline_ts:map.effective_deadline_ts,selected_zone_count:checked.liquidations.qualified_zone_count};
-    next.liquidations={...next.liquidations,status:'NOT_CHECKED',reason:next.publication_map_omission.reason,zones:[]};
-    checked=analyzePump(next,profile);
-  }
-  return {accepted:publicationPlanMatches(analysis,checked,profile),analysis:checked,input:next,reason:'PLAN_OR_PRICE_CHANGED'};
-}
-export async function revalidatePumpCard({card,store,sources,clock=Date.now,profile=START_PROFILE,prepared_input=null}){
-  const refusal=ownerPublicationRefusal(card.analysis);if(refusal)return {valid:false,reason:refusal};
-  if(card.expires_ts<=clock()||card.mode==='AUTO'&&!automaticWindowOpen(clock()))return {valid:false,reason:'CARD_OR_WINDOW_EXPIRED'};
-  if(!card.analysis.ready||!card.analysis.plan)return {valid:false,reason:'PLAN_NOT_READY'};
-  const saved=await store.get(card.analysis.source_input_key);if(!saved?.input)return {valid:false,reason:'ORIGINAL_INPUT_NOT_SAVED'};
-  if(prepared_input&&(JSON.stringify(prepared_input)!==JSON.stringify(saved.input)||
-    card.analysis.source_input_key!=='pump:analysis:'+await textHash(JSON.stringify(saved.analysis))))return {valid:false,reason:'PREPARED_INPUT_NOT_ORIGINAL'};
-  const fresh=prepared_input?{facts:prepared_input.facts}:await sources.getCore({instrument:card.analysis.instrument,run_id:card.analysis.run_id,mode:card.mode,purpose:'DELIVERY',force_refresh:true,only_facts:['price','orderbook']});
-  const facts={...saved.input.facts,...fresh.facts};if(!['price','orderbook'].every(key=>factUsable(facts[key],clock())))return {valid:false,reason:'MANDATORY_FACT_RECHECK_FAILED'};
-  // The same engine qualifies the retained candle tail, including an honest
-  // INCOMPLETE older path. Fresh price/book alone never make candles usable.
-  const checked=analyzePump({...saved.input,facts,analysis_ts:clock(),previous_wave:card.analysis.next_wave??saved.input.previous_wave},profile);
-  const map=assessPublicationMap(card.analysis,{at:clock(),profile});
-  return {valid:publicationPlanMatches(card.analysis,checked,profile)&&map.valid,reason:map.valid?'PLAN_OR_PRICE_CHANGED':map.reason};
-}
-
-const captureFailure=code=>Object.assign(Error(code),{code});
-const productionCaptureId=id=>typeof id==='string'&&Array.isArray(PRODUCTION_PLAN.capture_ids)&&PRODUCTION_PLAN.capture_ids.length===3&&new Set(PRODUCTION_PLAN.capture_ids).size===3&&PRODUCTION_PLAN.capture_ids.includes(id);
-function createPrivateCapture(env){
-  const secrets=Object.entries(env).filter(([k,v])=>/TOKEN|KEY|SECRET/i.test(k)&&typeof v==='string'&&v.length>5).map(([,v])=>v);
-  const state={complete:true,entries:0,bytes:0,redacted:false},responses=[];
-  const scrub=value=>{
-    if(typeof value==='string'){for(const secret of secrets)if(value.includes(secret)){state.redacted=true;state.complete=false;value=value.split(secret).join('[REDACTED]');}return value;}
-    if(Array.isArray(value))return value.map(scrub);
-    return value&&typeof value==='object'?Object.fromEntries(Object.entries(value).map(([k,v])=>[scrub(k),scrub(v)])):value;
-  };
-  return {state,responses,record(args,response,error=null){
-    const u=new URL(args.url),query=Object.fromEntries([...u.searchParams].filter(([k])=>['symbol','interval','limit','startTime','endTime'].includes(k)));
-    const entry=scrub({request:{provider:args.provider,family:args.family,purpose:args.purpose??'CORE',method:args.method??'GET',url:u.origin+u.pathname,query,headers_omitted:true},
-      response,error:error?replyCode(error):null,capture_basis:'BROKER_PARSED_JSON_NOT_WIRE_BYTES'});
-    const bytes=new TextEncoder().encode(JSON.stringify(entry)).byteLength;
-    if(state.entries>=24||state.bytes+bytes>8388608){state.complete=false;return;}
-    responses.push(entry);state.entries++;state.bytes+=bytes;
-  }};
-}
-async function readLaunchCapture(runtime,result,{run_id,request_id,publish_requested,delivery_enabled}){
-  const answer=result.request_id===request_id?(result.manual_result??result.result??result.manual?.find(r=>r.request_id===request_id)?.result):null;
-  const envelope={schema:'PUMP_LAUNCH_READINESS_ACTUAL_V1',capture_id:request_id,run_id,request_id,
-    implementation_sha256:IMPLEMENTATION_PIN.sha256,publication_allowed:false,analyses:[],actual_receipts:[],
-    raw_responses:runtime.privateCapture.responses,raw_capture:{...runtime.privateCapture.state},
-    status:'NO_COMPLETED_ANALYSIS_FOR_THIS_REQUEST'};
-  if(!answer?.analysis_key||!answer.analysis)return envelope;
-  const original=await runtime.store.get(answer.analysis_key);
-  if(!original?.input||JSON.stringify(original.analysis)!==JSON.stringify(answer.analysis)||
-    answer.analysis_key!=='pump:analysis:'+await textHash(JSON.stringify(original.analysis))||
-    original.implementation_sha256!==IMPLEMENTATION_PIN.sha256||original.evidence_class!=='OBSERVED'||
-    original.analysis.run_id!==run_id||original.input.run_id!==run_id||original.input.mode!==original.analysis.mode||
-    JSON.stringify(original.input.instrument)!==JSON.stringify(original.analysis.instrument)||original.input.analysis_ts!==original.analysis.analysis_ts||
-    !Number.isSafeInteger(original.saved_ts)||original.saved_ts<original.analysis.analysis_ts||original.saved_ts>Date.now()||
-    original.input.run_purpose!=='PRODUCTION'||original.analysis.run_purpose!=='PRODUCTION')throw captureFailure('LAUNCH_ORIGINAL_READBACK_MISMATCH');
-  envelope.analyses.push({analysis_key:answer.analysis_key,analysis:answer.analysis,original});
-  envelope.publication_allowed=Boolean(publish_requested&&delivery_enabled&&answer.analysis.ready&&!ownerPublicationRefusal(answer.analysis));
-  envelope.status='CAPTURED_ORIGINAL_NO_PUBLICATION';
-  const id=answer.delivery?.card_id;
-  if(!id)return envelope;
-  if(!/^PUMP:[a-f0-9]{64}$/.test(id))throw captureFailure('LAUNCH_CARD_ID_UNBOUND');
-  const card=await runtime.store.get('pump:card:'+id);
-  if(!card||card.card_id!==id||card.text_hash!==await textHash(card.text))throw captureFailure('LAUNCH_CARD_READBACK_MISMATCH');
-  const {source_input_key,...cardAnalysis}=card.analysis??{};
-  const same_original=source_input_key===answer.analysis_key&&card.text===original.analysis.card_text&&JSON.stringify(cardAnalysis)===JSON.stringify(original.analysis);
-  const originalExpiry=Math.min(...['price','candles','orderbook'].map(k=>original.input.facts?.[k]?.expires_ts));
-  const receipt_bound=card.state==='SENT'&&/^[1-9][0-9]*$/.test(String(card.message_id??''))&&
-    card.receipt?.card_id===id&&String(card.receipt.message_id)===String(card.message_id)&&
-    card.receipt.text_hash===card.text_hash&&card.receipt.recipient===card.recipient&&Number.isSafeInteger(card.send_started_ts)&&
-    Number.isSafeInteger(card.receipt.confirmed_ts)&&card.receipt.confirmed_ts>=card.send_started_ts&&card.receipt.confirmed_ts<=Date.now()&&
-    Number.isSafeInteger(card.receipt.http_started_ts)&&card.receipt.http_started_ts>=card.send_started_ts&&card.receipt.http_started_ts<card.expires_ts&&
-    Number.isSafeInteger(card.receipt.http_ack_received_ts)&&card.receipt.http_ack_received_ts>=card.receipt.http_started_ts&&card.receipt.http_ack_received_ts<=card.receipt.confirmed_ts&&
-    Number.isSafeInteger(originalExpiry)&&Number.isSafeInteger(card.expires_ts)&&card.expires_ts<=originalExpiry&&card.receipt.http_started_ts<originalExpiry&&
-    card.receipt.http_clock_basis==='CALL_TO_FETCH_AND_PARSED_ACK_NOT_WIRE_TIMESTAMP'&&Number.isSafeInteger(card.created_ts)&&original.saved_ts<=card.created_ts&&card.created_ts<=card.send_started_ts;
-  if(same_original&&answer.delivery?.state==='SENT'&&!receipt_bound)throw captureFailure('LAUNCH_SENT_RECEIPT_READBACK_MISMATCH');
-  envelope.actual_receipts.push({analysis_key:source_input_key,card,same_original,receipt_bound,delivery_result:answer.delivery});
-  envelope.status=same_original?'CAPTURED_SAME_ORIGINAL_CARD':'DIFFERENT_SAVED_ANALYSIS_CARD_NOT_CURRENT_SENT_PROOF';
-  return envelope;
-}
-
-async function services(env,{run_id,mode,launch_capture=false,clock=Date.now,fetch_impl=globalThis.fetch.bind(globalThis)}){
-  if(IMPLEMENTATION_PIN?.schema!=='PUMP_BUNDLED_IMPLEMENTATION_PIN_V1'||!/^[a-f0-9]{64}$/.test(IMPLEMENTATION_PIN.sha256??''))throw Object.assign(Error('PINNED_IMPLEMENTATION_ARTIFACT_REQUIRED'),{code:'PINNED_IMPLEMENTATION_ARTIFACT_REQUIRED'});
-  const production=PROVIDER_STAGE==='PRODUCTION_QUALIFIED',run_purpose=production?'PRODUCTION':'ACCEPTANCE_TEST';
-  if(production&&!['AUTO','MANUAL','LOOKUP'].includes(mode)||launch_capture&&(!production||mode!=='MANUAL'||!productionCaptureId(run_id)))throw captureFailure('PRODUCTION_OPERATION_SCOPE_REQUIRED');
-  const policy=production?{...NATIVE_POLICY,evidence_ref:PRODUCTION_PLAN.evidence_ref}:NATIVE_POLICY;
-  const native=await reserveNativeRun({db:env.DATA_DB,run_id,mode,run_purpose,clock,policy,future_schedule:production?DISCOVERY_PLAN:null}),store=native.store;
-  try{
-  if(mode!=='LOOKUP')await store.install();
-  const native_tail=production?createNativeTailGuard({store,run_id,mode,clock}):null;
-  const feasibility=PROVIDER_STAGE==='SOURCE_FEASIBILITY_SINGLE'&&mode==='CONTROL'&&run_id===SOURCE_FEASIBILITY_ID;
-  const candidateCostBinding=Object.freeze({implementation_sha256:IMPLEMENTATION_PIN.sha256,registry_sha256:await textHash(JSON.stringify(Object.entries(IMPLEMENTATION_PIN.modules??{}).filter(([n])=>n.startsWith('registry/')||n==='sources/index.mjs').sort(([a],[b])=>a.localeCompare(b)))),cost_contract:'BINGX10_TG1_MAP1_ALLOC12_V1'});
-  const candidateCostBridge=createCandidateCostQuoteBridge(candidateCostBinding);
-  const budget=createUnifiedBudget({store,run_id,mode:['MAP_CHECK','DAY_CHECK','METADATA_CHECK'].includes(mode)?'AUTO':['CONTROL','DELIVERY_CHECK'].includes(mode)?'MANUAL':mode==='LOOKUP'?'STATISTICS':mode,clock,candidate_cost_quotes:candidateCostBridge.hooks,policies:production?productionPolicies(PROVIDER_POLICIES):PROVIDER_POLICIES,protected_reserves:PROTECTED_HTTP,admission:production?productionAdmission(native.admission,PROVIDER_POLICY_VERSION,{mode,maximum_http_attempts:launch_capture?PRODUCTION_PLAN.manual_capture_http_max:undefined}):{provider_policy_version:PROVIDER_POLICY_VERSION,expires_ts:QUALIFICATION_EXPIRES_TS,strict_automatic_window:mode==='AUTO',run_purpose,...(feasibility?{allowed_providers:['BINGX'],max_http_attempts:3}:{}),...(PROVIDER_STAGE==='PRODUCTION_QUALIFIED'?{discovery:DISCOVERY_PLAN}:{}),...(['SUMMARY_INDEX_ACCEPTANCE_ONLY','SAVED_STATISTICS_AUDIT_SINGLE'].includes(PROVIDER_STAGE)?{allowed_providers:[]}:mode==='METADATA_CHECK'?{allowed_providers:['BINGX_WEB_METADATA']}:PROVIDER_STAGE==='J_INTEGRATION_ACCEPTANCE'&&run_id===J_DIAGNOSTIC_ID?{allowed_providers:['BINGX']}:{})}});
-  const baseBroker=createRequestBroker({budget,store,clock,fetch_impl,max_response_bytes:mode==='MAP_CHECK'?262144:2000000}),captured=[],privateCapture=launch_capture?createPrivateCapture(env):null;let operationFailure=false;
-  const broker=feasibility?{...baseBroker,operationFailed:()=>operationFailure,request:async args=>{
-    try{const response=await baseBroker.request(args);captured.push({request:{url:args.url,method:'GET',started_ts:response.request_started_ts},response});if(response.semantic_status!=='SUCCESS')operationFailure=true;return response;}
-    catch(error){operationFailure=true;captured.push({request:{url:args.url,method:'GET'},error:error.code??'SOURCE_REQUEST_FAILED'});throw error;}
-  }}:privateCapture?{...baseBroker,request:async args=>{
-    try{const response=await baseBroker.request(args);privateCapture.record(args,response);return response;}
-    catch(error){privateCapture.record(args,null,error);throw error;}
-  }}:baseBroker;
-  const identityRegistry=withReviewedFundingQuoteRegistry(createReviewedNativeScopeRegistry(BINGX_IDENTITY_REGISTRY));
-  const on_catalog_snapshot=production?createCatalogSnapshotWriter({store,implementation_sha256:IMPLEMENTATION_PIN.sha256,evidence_class:'OBSERVED',clock}):null;
-  const sources=createPumpSources({broker,identityRegistry,profile:feasibility?{...START_PROFILE,optional_http_upper_bound:1}:START_PROFILE,clock,on_catalog_snapshot,candidate_cost_binding:candidateCostBinding});
-  candidateCostBridge.bind(sources);
-  const delivery=createDelivery({store,clock,recipient:String(env.TELEGRAM_CHAT_ID??'UNCONFIGURED'),prepare:context=>preparePumpPublication({...context,sources,clock}),revalidate:async (card,context)=>{
-    if(card.analysis.kind==='DELIVERY_DIAGNOSTIC')return {valid:mode==='DELIVERY_CHECK'&&card.analysis.diagnostic_id===TELEGRAM_DIAGNOSTIC_ID&&card.expires_ts>clock()&&card.text===TELEGRAM_DIAGNOSTIC_TEXT};
-    return revalidatePumpCard({card,store:context?.native_stage?store.withStage(context.native_stage):store,sources,clock,prepared_input:context?.prepared_input??null});
-  },send:async ({text,recipient,card_id,native_stage=null})=>{
-    const requiredStore=native_stage?store.withStage(native_stage):store;
-    const savedCard=await requiredStore.get('pump:card:'+card_id);
-    const refusal=ownerPublicationRefusal(savedCard?.analysis);if(refusal&&savedCard?.analysis?.kind!=='DELIVERY_DIAGNOSTIC')throw Object.assign(Error(refusal),{code:refusal,send_attempted:false});
-    const diagnostic=mode==='DELIVERY_CHECK'&&text===TELEGRAM_DIAGNOSTIC_TEXT&&PROVIDER_STAGE==='QUALIFICATION_ONLY';
-    let acceptedManual=false;
-    if(PROVIDER_STAGE==='MANUAL_ACCEPTANCE'&&mode==='MANUAL'&&run_id===MANUAL_ACCEPTANCE_ID){const card=await store.get('pump:card:'+card_id);acceptedManual=card?.mode==='MANUAL'&&card.analysis?.ready===true&&card.analysis.run_id===run_id&&card.analysis.instrument?.native_symbol===MANUAL_ACCEPTANCE_SYMBOL+'-USDT';}
-    if(!diagnostic&&!acceptedManual&&(env.PUMP_REPORT_DELIVERY_ENABLED!=='1'||PROVIDER_STAGE!=='PRODUCTION_QUALIFIED'))throw Object.assign(Error('DELIVERY_NOT_ADMITTED'),{code:'DELIVERY_NOT_ADMITTED',send_attempted:false});
-    const token=String(env.TELEGRAM_BOT_TOKEN??'');if(!token||!recipient||recipient==='UNCONFIGURED')throw Object.assign(Error('TELEGRAM_BINDING_MISSING'),{send_attempted:false});
-    return sendSavedTelegram({budget,fetch_impl,token,recipient,text,card:savedCard,clock,native_tail,native_stage});
-  }});
-  const retained_features=createRetainedCapsuleWriter({store:native_tail?.projectionStore??store,projection_budget:native_tail?.projection_budget??null,implementation_sha256:IMPLEMENTATION_PIN.sha256,evidence_class:'OBSERVED'});
-  const runner=createPumpRunner({store,sources,analyzePump,evaluateOutcome,budget,delivery,profile:START_PROFILE,clock,evidence_class:'OBSERVED',run_purpose,retained_features,native_tail,assess_source_evidence:createSourceEvidenceAdmission(identityRegistry),await_source_window:args=>broker.awaitProviderWindow(args)});
-  return {native,store,budget,broker,sources,delivery,runner,captured,privateCapture,native_tail};
-  }catch(error){error.pumpNative=native;throw error;}
-}
-
-export function createPumpWorker(legacy={}){
-  return {
-    async fetch(request,env,ctx){
-      const url=new URL(request.url);if(!url.pathname.startsWith('/pump/'))return typeof legacy.fetch==='function'?legacy.fetch(request,env,ctx):new Response('Not Found',{status:404});
-      if(url.pathname==='/pump/health')return json({version:PUMP_VERSION,implementation_sha256:IMPLEMENTATION_PIN?.sha256??null,provider_stage:PROVIDER_STAGE,automatic_enabled:env.PUMP_REPORT_ENABLED==='1',delivery_enabled:env.PUMP_REPORT_DELIVERY_ENABLED==='1',legacy_schedules_restored:false});
-      const key=String(env.PUMP_CONTROL_KEY??'');if(!key||request.headers.get('x-pump-control-key')!==key)return json({error:'UNAUTHORIZED'},401);
-      if(request.method!=='POST')return json({error:'POST_REQUIRED'},405);
-      let body;try{const raw=await request.text();if(raw.length>16384)throw Error();body=JSON.parse(raw||'{}');if(!body||typeof body!=='object'||Array.isArray(body))throw Error();}catch{return json({error:'INVALID_BODY'},400);}
-      const production=PROVIDER_STAGE==='PRODUCTION_QUALIFIED',captureField=Object.hasOwn(body,'capture_id');
-      const captureRequested=production&&url.pathname==='/pump/manual'&&captureField&&productionCaptureId(body.capture_id)&&body.request_id===body.capture_id;
-      if(captureField&&!captureRequested||production&&url.pathname==='/pump/manual'&&productionCaptureId(body.request_id)&&!captureRequested)return json({error:'EXACT_PRODUCTION_MANUAL_CAPTURE_REQUIRED'},400);
-      if(production&&(!['/pump/manual','/pump/run','/pump/manual-result','/pump/outcome','/pump/summary','/pump/statistics-audit'].includes(url.pathname)||['grant_id','probe_id','diagnostic_id','kind'].some(k=>Object.hasOwn(body,k))))return json({error:'QUALIFICATION_ROUTE_NOT_PRODUCTION'},400);
-      if(production&&url.pathname==='/pump/run'&&env.PUMP_REPORT_ENABLED!=='1')return json({error:'AUTOMATIC_REPORT_DISABLED'},503);
-      const launchCapture=captureRequested;
-      const probe=url.pathname==='/pump/source-probe';
-      const deliveryCheck=url.pathname==='/pump/delivery-check';
-      const mapProbe=url.pathname==='/pump/map-probe';
-      const dayProbe=url.pathname==='/pump/day-probe';
-      const integrationCheck=url.pathname==='/pump/integration-check';
-      const metadataProbe=url.pathname==='/pump/metadata-probe';
-      const feasibilityCheck=url.pathname==='/pump/source-feasibility';
-      const savedAudit=url.pathname==='/pump/statistics-audit';
-      const savedAuditSingle=PROVIDER_STAGE==='SAVED_STATISTICS_AUDIT_SINGLE'&&savedAudit;
-      if(PROVIDER_STAGE==='SAVED_STATISTICS_AUDIT_SINGLE'&&(!savedAuditSingle||body.grant_id!==SAVED_STATISTICS_AUDIT_ID||Object.keys(body).some(k=>k!=='grant_id')))return json({error:'EXACT_SAVED_STATISTICS_AUDIT_REQUIRED'},400);
-      const lookup=['/pump/manual-result','/pump/outcome','/pump/summary','/pump/statistics-audit'].includes(url.pathname);
-      if(!probe&&!lookup&&!deliveryCheck&&!mapProbe&&!dayProbe&&!integrationCheck&&!metadataProbe&&!feasibilityCheck&&!['/pump/manual','/pump/run'].includes(url.pathname))return json({error:'NOT_FOUND'},404);
-      if(PROVIDER_STAGE==='SOURCE_FEASIBILITY_SINGLE'&&(!feasibilityCheck||body.grant_id!==SOURCE_FEASIBILITY_ID||Object.keys(body).some(k=>k!=='grant_id')))return json({error:'EXACT_SOURCE_FEASIBILITY_OPERATION_REQUIRED'},400);
-      if(feasibilityCheck&&PROVIDER_STAGE!=='SOURCE_FEASIBILITY_SINGLE')return json({error:'SOURCE_FEASIBILITY_NOT_ADMITTED'},400);
-      const summaryCheck=PROVIDER_STAGE==='SUMMARY_INDEX_ACCEPTANCE_ONLY'&&url.pathname==='/pump/summary';
-      if(PROVIDER_STAGE==='SUMMARY_INDEX_ACCEPTANCE_ONLY'&&(!summaryCheck||body.grant_id!==SUMMARY_INDEX_ACCEPTANCE_ID||body.max_records!==4||Object.keys(body).some(key=>!['grant_id','max_records'].includes(key))))return json({error:'EXACT_SUMMARY_INDEX_ACCEPTANCE_REQUIRED'},400);
-      if(metadataProbe&&(PROVIDER_STAGE!=='METADATA_CORRECTED_ONCE'||body.grant_id!==CORRECTED_METADATA_ID))return json({error:'METADATA_PROBE_NOT_ADMITTED'},400);
-      if(metadataProbe&&Object.keys(body).some(key=>key!=='grant_id'))return json({error:'INVALID_METADATA_PROBE_PARAMS'},400);
-      if(deliveryCheck&&(body.diagnostic_id!==TELEGRAM_DIAGNOSTIC_ID||PROVIDER_STAGE!=='QUALIFICATION_ONLY'))return json({error:'DELIVERY_DIAGNOSTIC_NOT_ADMITTED'},400);
-      if(mapProbe&&(body.probe_id!==MAP_DIAGNOSTIC_ID||PROVIDER_STAGE!=='MANUAL_ACCEPTANCE'))return json({error:'MAP_PROBE_NOT_ADMITTED'},400);
-      if(dayProbe&&(body.probe_id!==DAY_DIAGNOSTIC_ID||PROVIDER_STAGE!=='DAY_WINDOW_ACCEPTANCE'))return json({error:'DAY_PROBE_NOT_ADMITTED'},400);
-      if(integrationCheck&&(body.grant_id!==J_DIAGNOSTIC_ID||PROVIDER_STAGE!=='J_INTEGRATION_ACCEPTANCE'))return json({error:'INTEGRATION_CHECK_NOT_ADMITTED'},400);
-      if(integrationCheck&&Object.keys(body).some(key=>key!=='grant_id'))return json({error:'INVALID_INTEGRATION_CHECK_PARAMS'},400);
-      if(probe&&!['clock','catalog','price','ticker','candles','orderbook'].includes(body.kind))return json({error:'INVALID_PROBE_KIND'},400);
-      if(probe&&!['clock','catalog'].includes(body.kind)&&!isBingxNativeSymbol(body.symbol))return json({error:'INVALID_PROBE_SYMBOL'},400);
-      if(url.pathname==='/pump/manual-result'&&!(typeof body.request_id==='string'&&/^[A-Za-z0-9:._-]{1,160}$/.test(body.request_id)))return json({error:'INVALID_REQUEST_ID'},400);
-      if(url.pathname==='/pump/outcome'&&(!validOutcomeAnalysisKey(body.analysis_key)||Object.keys(body).some(key=>key!=='analysis_key')))return json({error:'EXACT_OUTCOME_ANALYSIS_KEY_REQUIRED'},400);
-      if(url.pathname==='/pump/summary'&&body.max_records!==undefined&&(!Number.isInteger(body.max_records)||body.max_records<1||body.max_records>40))return json({error:'SUMMARY_LIMIT_1_TO_40'},400);
-      if(savedAudit&&!savedAuditSingle&&PROVIDER_STAGE!=='PRODUCTION_QUALIFIED')return json({error:'SAVED_STATISTICS_AUDIT_NOT_ADMITTED'},400);
-      if(savedAudit&&!savedAuditSingle&&(Object.keys(body).some(k=>!['after','limit','plan_id'].includes(k))||!Number.isSafeInteger(body.after??0)||(body.after??0)<0||!Number.isSafeInteger(body.limit??10)||(body.limit??10)<1||(body.limit??10)>10||!/^[a-f0-9]{64}$/.test(body.plan_id??'')))return json({error:'SAVED_AUDIT_BOUND_AND_PLAN_REQUIRED'},400);
-      if((url.pathname==='/pump/manual'&&body.mode!==undefined&&body.mode!=='MANUAL')||(url.pathname==='/pump/run'&&body.mode!==undefined&&body.mode!=='AUTO'))return json({error:'ROUTE_MODE_MISMATCH'},400);
-      if(url.pathname==='/pump/manual'&&ownerInstrumentExcluded(parseManualInput(body.symbol??body.text,{context_symbol:body.context_symbol??null}).symbol))return json({status:'OWNER_ASSET_DELIVERY_EXCLUDED',manual_response_text:'BTC Ğ¸ ETH Ğ¸ÑĞºĞ»ÑÑ‡ĞµĞ½Ñ‹ Ğ¸Ğ· ĞŸĞ°Ğ¼Ğ¿-Ğ¾Ñ‚Ñ‡Ñ‘Ñ‚Ğ° Ğ¿Ğ¾ Ğ²Ğ°ÑˆĞµĞ¼Ñƒ ÑƒĞºĞ°Ğ·Ğ°Ğ½Ğ¸Ñ.'},400);
-      if(PROVIDER_STAGE!=='QUALIFICATION_ONLY'&&probe)return json({error:'PREVIOUS_QUALIFICATION_GRANT_SPENT'},400);
-      const acceptedManual=PROVIDER_STAGE==='MANUAL_ACCEPTANCE'&&url.pathname==='/pump/manual'&&body.request_id===MANUAL_ACCEPTANCE_ID&&parseManualInput(body.symbol??body.text,{context_symbol:body.context_symbol??null}).symbol===MANUAL_ACCEPTANCE_SYMBOL;
-      if(PROVIDER_STAGE==='MANUAL_ACCEPTANCE'&&url.pathname==='/pump/manual'&&!acceptedManual)return json({error:'EXACT_MANUAL_ACCEPTANCE_REQUEST_REQUIRED'},400);
-      if(!production&&Date.now()>=QUALIFICATION_EXPIRES_TS)return json({error:'PROVIDER_ADMISSION_EXPIRED'},503);
-      if(!probe&&!lookup&&!deliveryCheck&&!mapProbe&&!dayProbe&&!integrationCheck&&!metadataProbe&&!feasibilityCheck&&!acceptedManual&&PROVIDER_STAGE!=='PRODUCTION_QUALIFIED')return json({error:'PROVIDER_QUALIFICATION_PENDING'},503);
-      const mode=feasibilityCheck?'CONTROL':metadataProbe?'METADATA_CHECK':probe?'CONTROL':deliveryCheck?'DELIVERY_CHECK':mapProbe?'MAP_CHECK':dayProbe?'DAY_CHECK':lookup?'LOOKUP':url.pathname==='/pump/run'?'AUTO':'MANUAL';
-      const run_id=launchCapture?body.capture_id:savedAuditSingle?SAVED_STATISTICS_AUDIT_ID:feasibilityCheck?SOURCE_FEASIBILITY_ID:summaryCheck?SUMMARY_INDEX_ACCEPTANCE_ID:metadataProbe?CORRECTED_METADATA_ID:deliveryCheck?TELEGRAM_DIAGNOSTIC_ID:mapProbe?MAP_DIAGNOSTIC_ID:dayProbe?DAY_DIAGNOSTIC_ID:integrationCheck?J_DIAGNOSTIC_ID:acceptedManual?MANUAL_ACCEPTANCE_ID:crypto.randomUUID();
-      if(mode==='AUTO'&&!automaticWindowOpen(Date.now()))return json({status:'OUTSIDE_AUTOMATIC_WINDOW',run_id});
-      let runtime,result,finalizationStarted=false;
-      try{
-        runtime=await services(env,{run_id,mode,launch_capture:launchCapture});
-        if(feasibilityCheck)result=await runSourceFeasibility({...runtime,run_id});
-        else if(metadataProbe){
-          const factory=createAnonymousDisplayInfoRequestFactory({clock:Date.now,uuid:()=>crypto.randomUUID(),sha256:createSubtleSha256(crypto.subtle),time_zone_hours:-new Date().getTimezoneOffset()/60});
-          const signed=await factory.build();
-          if(signed.url!==METADATA_DIAGNOSTIC_URL||signed.method!=='GET')throw Object.assign(Error('EXACT_METADATA_REQUEST_REQUIRED'),{code:'EXACT_METADATA_REQUEST_REQUIRED'});
-          const response=await runtime.broker.request({provider:'BINGX_WEB_METADATA',family:'IDENTITY_METADATA',cache_key:CORRECTED_METADATA_ID,...signed,ttl_ms:0,timeout_ms:10000,estimated_cost:{http:1}});
-          const value=response.data,rows=Array.isArray(value?.result)?value.result:Array.isArray(value?.data)?value.data:Array.isArray(value)?value:null;
-          const safe={status:'METADATA_REPLY_UNQUALIFIED',run_id,http_status:response.status,receipt_id:response.receipt_id,received_ts:response.received_ts,normalized_response_sha256:await textHash(JSON.stringify(value)),row_count:rows?.length??null,row_keys:rows?.[0]&&typeof rows[0]==='object'?Object.keys(rows[0]):[],taxonomy_enum_qualified:false,native_contract_bridge_qualified:false};
-          await runtime.store.set('pump:metadata-qualification:'+CORRECTED_METADATA_ID,safe);
-          result={...safe,response,resources:runtime.budget.summary(),trading_signal:false,crypto_identity_promotions:0};
-        }else if(deliveryCheck){
-          const card=await runtime.delivery.enqueue({kind:'DELIVERY_DIAGNOSTIC',diagnostic_id:TELEGRAM_DIAGNOSTIC_ID,ready:true,instrument:{instrument_id:'PUMP:TECHNICAL_DELIVERY_ONLY'},wave_id:TELEGRAM_DIAGNOSTIC_ID,card_text:TELEGRAM_DIAGNOSTIC_TEXT},{mode:'MANUAL',expires_ts:Math.min(Date.now()+60000,QUALIFICATION_EXPIRES_TS)});
-          const delivery=await runtime.delivery.dispatch(card.card_id),saved=await runtime.store.get('pump:card:'+card.card_id);
-          if(delivery.state==='SENT'&&(saved?.text!==TELEGRAM_DIAGNOSTIC_TEXT||saved.receipt?.card_id!==card.card_id))throw Object.assign(Error('DIAGNOSTIC_SAVED_RECEIPT_MISMATCH'),{code:'DIAGNOSTIC_SAVED_RECEIPT_MISMATCH'});
-          result={status:'TECHNICAL_DELIVERY_CHECK',run_id,delivery,text_hash:saved?.text_hash,original_saved_before_send:true,saved_receipt_readback:delivery.state==='SENT'&&delivery.receipt_readback===true,trading_signal:false};
-        }else if(integrationCheck){
-          result=await runtime.runner.execute({mode:'MANUAL',symbol:J_DIAGNOSTIC_SYMBOL,run_id,publish:false,request_id:J_DIAGNOSTIC_ID});
-          result={...result,integration_check:true,publish_requested:false,manual_response_text:manualResponseText(result)};
-        }else if(dayProbe){
-          const instrument=BINGX_IDENTITY_REGISTRY.find(e=>e.instrument.native_symbol==='BTC-USDT')?.instrument;
-          if(!instrument||typeof runtime.sources.getDayGrowth!=='function')throw Object.assign(Error('DAY_SOURCE_NOT_CONNECTED'),{code:'DAY_SOURCE_NOT_CONNECTED'});
-          const day=await runtime.sources.getDayGrowth({instrument,run_id,mode:'MANUAL'});
-          result={status:'DAY_WINDOW_PROBE',run_id,day,resources:runtime.budget.summary(),trading_signal:false};
-          await runtime.store.set('pump:day-qualification:'+DAY_DIAGNOSTIC_ID,result);
-        }else if(mapProbe){
-          const response=await runtime.broker.request({provider:'SWOLECHARTS',family:'LIQUIDATIONS',purpose:'CORE',method:'GET',url:'https://swolecharts.com/api/liquidation-levels/BTC',candidate_id:'BINGX:USDT_M:100:BTC-USDT',ttl_ms:0,timeout_ms:10000,estimated_cost:{http:1},cache_key:MAP_DIAGNOSTIC_ID});
-          result={status:response.ok?'MAP_PROVIDER_REPLY_RECEIVED':'MAP_PROVIDER_REPLY_ERROR',run_id,response,map_qualified:false,base_idea_nonblocking:true};
-          await runtime.store.set('pump:map-qualification:'+MAP_DIAGNOSTIC_ID,result);
-        }else if(probe){
-          if(!['clock','catalog','price','ticker','candles','orderbook'].includes(body.kind))throw Object.assign(Error('INVALID_PROBE_KIND'),{code:'INVALID_PROBE_KIND'});
-          const params={};if(!['clock','catalog'].includes(body.kind)){if(!isBingxNativeSymbol(body.symbol))throw Object.assign(Error('INVALID_PROBE_SYMBOL'),{code:'INVALID_PROBE_SYMBOL'});params.symbol=body.symbol;}
-          if(body.kind==='candles'){params.interval='1m';params.limit=125;params.endTime=Math.floor(Date.now()/60000)*60000;params.startTime=params.endTime-125*60000;}
-          const sourceUrl=body.kind==='clock'?'https://open-api.bingx.com/openApi/swap/v2/server/time':requestUrl(body.kind,params);
-          const response=await runtime.broker.request({provider:'BINGX',family:'QUALIFICATION',cache_key:'QUALIFICATION:'+body.kind+':'+JSON.stringify(params),url:sourceUrl,timeout_ms:10000,ttl_ms:60000,estimated_cost:{http:1}});
-          result={status:response.ok?'PROVIDER_REPLY_RECEIVED':'PROVIDER_REPLY_ERROR',run_id,response};
-          await runtime.store.set('pump:qualification:'+response.receipt_id,result);
-        }else if(url.pathname==='/pump/manual')result=await runtime.runner.execute({mode:'MANUAL',symbol:body.symbol??body.text,context_symbol:body.context_symbol??null,run_id,publish:body.publish!==false,request_id:body.request_id??crypto.randomUUID()});
-        else if(url.pathname==='/pump/run')result=await runtime.runner.execute({mode:'AUTO',run_id,publish:body.publish!==false});
-        else if(url.pathname==='/pump/manual-result')result={status:'RESULT',result:await runtime.runner.getManualResult(body.request_id)};
-        else if(url.pathname==='/pump/outcome'){
-          const view=await readSavedOutcome({store:runtime.store,analysis_key:body.analysis_key});
-          result={...view,outcome_response_text:formatSavedOutcomeView(view)};
-        }
-        else if(savedAuditSingle){
-          const plan=await saveProspectiveAuditPlan({store:runtime.store,split_ts:Date.now()+14*86400000});
-          result=await createSavedStatisticsAudit({store:runtime.store})({after:0,limit:1,plan_id:plan.plan_id});
-          result={...result,qualification_run_id:SAVED_STATISTICS_AUDIT_ID,provider_HTTP:0,Telegram:0,native_lookup_family:'EXISTING_LOOKUP_CAP10_UNCHANGED',split_plan:plan,split_interval_status:'PROSPECTIVE_ENGINEERING_PLAN_NOT_PROVEN_OPTIMAL'};
-          await runtime.store.set('pump:statistics-audit-qualification:'+SAVED_STATISTICS_AUDIT_ID,result);
-        }
-        else if(savedAudit)result=await createSavedStatisticsAudit({store:runtime.store})({after:body.after??0,limit:body.limit??10,plan_id:body.plan_id});
-        else if(url.pathname==='/pump/summary')result={status:'SUMMARY',result:await runtime.runner.getSummary({max_records:body.max_records??40})};
-        else result={error:'NOT_FOUND'};
-        if(url.pathname==='/pump/manual')result={...result,manual_response_text:manualResponseText(result)};
-        if(url.pathname==='/pump/manual-result')result={...result,manual_response_text:manualResponseText(result.result)};
-        if(launchCapture)result={...result,launch_capture:await readLaunchCapture(runtime,result,{run_id,request_id:body.request_id,publish_requested:body.publish!==false,delivery_enabled:env.PUMP_REPORT_DELIVERY_ENABLED==='1'})};
-        finalizationStarted=true;const finalized=await finalizeNativeRun(runtime.native);return json({...result,native_receipt:finalized});
-      }catch(error){
-        const native=runtime?.native??error.pumpNative;
-        let finalized=null;if(native&&!finalizationStarted&&native.store.usage().unknown_ops===0)try{finalizationStarted=true;finalized=await finalizeNativeRun(native);}catch{}
-        let detail=String(error?.message??'').slice(0,600);for(const [name,value] of Object.entries(env))if(/TOKEN|KEY/.test(name)&&typeof value==='string'&&value.length>5)detail=detail.split(value).join('[REDACTED]');
-        return json({status:'ERROR',run_id,error:replyCode(error),error_name:String(error?.name??'Error').slice(0,60),error_detail:detail,native_receipt:finalized,native_usage:native?.store.usage()??null,resources:runtime?.budget.summary()??null},503);
-      }
-    },
-    async scheduled(controller,env,ctx){
-      // The retained old scheduled handler is deliberately never invoked.
-      if(env.PUMP_REPORT_ENABLED!=='1'||PROVIDER_STAGE!=='PRODUCTION_QUALIFIED'||!automaticWindowOpen(Date.now()))return;
-      const work=(async()=>{const run_id=crypto.randomUUID();let runtime,finalizationStarted=false;try{runtime=await services(env,{run_id,mode:'AUTO'});const result=await runtime.runner.execute({mode:'AUTO',run_id,publish:true});finalizationStarted=true;await finalizeNativeRun(runtime.native);try{console.log('PUMP_AUTO_SUMMARY',JSON.stringify(autoRunSummary(result,IMPLEMENTATION_PIN.sha256)));}catch{}}catch(error){const native=runtime?.native??error.pumpNative;if(native&&!finalizationStarted&&native.store.usage().unknown_ops===0)try{finalizationStarted=true;await finalizeNativeRun(native);}catch{}console.log('PUMP_RUN_STATUS',JSON.stringify({run_id,error:replyCode(error),usage:native?.store.usage()??null}));}})();
-      if(ctx?.waitUntil)ctx.waitUntil(work);else await work;
-    }
-  };
-}
+YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×9õ:-jZ.¶›­–)Ş³V–×÷'B¶7&VFTæF—fUF–ÄwV&GÒg&öÒrâöæF—fR×F–ÂÖwV&BæÖ§2s°¦–×÷'B¶7&VFUV×6÷W&6W7Òg&öÒrââ÷6÷W&6W2ö–æFW‚æÖ§2s°¦–×÷'B¶7&VFT6æF–FFT6÷7EV÷FT'&–FvWÒg&öÒrâö6æF–FFRÖ6÷7B×V÷FRÖ'&–FvRæÖ§2s°¦–×÷'B·&WVW7EW&ÇÒg&öÒrââ÷6÷W&6W2ö&–æw‚æÖ§2s°¦–×÷'B¶æÇ—¦UV×ÆWfÇVFT÷WF6öÖWÒg&öÒrââöæÇ—F–72ö–æFW‚æÖ§2s°¦–×÷'B´$”äu…ô”DTåD•E•õ$Tt•5E%—Òg&öÒrââ÷&Vv—7G'’ö–æFW‚æÖ§2s°¦–×÷'B¶7&VFU&Wf–WvVDæF—fU66÷U&Vv—7G'—Òg&öÒrââ÷&Vv—7G'’öæF—fR×&Wf–WvVCSSæÖ§2s°¦–×÷'B·v—F…&Wf–WvVDgVæF–æuV÷FU&Vv—7G'—Òg&öÒrââ÷&Vv—7G'’ögVæF–ær×V÷FR×&öf–ÆRæÖ§2s°¦–×÷'Bµ5D%Eõ$ôd”ÄWÒg&öÒrââ÷&öf–ÆR÷7F'B×cæÖ§2s°¦–×÷'B¶76W75V&Æ–6F–öäÖÒg&öÒrââöæÇ—F–72÷¦öæW2æÖ§2s°¦–×÷'B¶V×G”ÖÆf7EW6&ÆRÆ÷væW$–ç7G'VÖVçDW†6ÇVFVBÆ÷væW%V&Æ–6F–öå&VgW6ÂÆ—4&–æw„æF—fU7–Ö&öÇÒg&öÒrââö6öçG&7G2ö–æFW‚æÖ§2s°¦–×÷'B·'6TÖçVÄ–çWGÒg&öÒrâöÖçVÂÖ–çWBæÖ§2s°¦–×÷'B¶ÖçVÅ&W7öç6UFW‡GÒg&öÒrâöÖçVÂ×&W7öç6RæÖ§2s°¦–×÷'B·&VE6fVD÷WF6öÖRÇfÆ–D÷WF6öÖTæÇ—6—4¶W—Òg&öÒrâ÷6fVBÖ÷WF6öÖRæÖ§2s°¦–×÷'B¶f÷&ÖE6fVD÷WF6öÖUf–WwÒg&öÒrââöæÇ—F–72ö÷WF6öÖR×&W6VçFF–öâæÖ§2s°¦–×÷'B¶7&VFUVæ–f–VD'VFvWBÆ7&VFU&WVW7D'&ö¶W'Òg&öÒrâö'VFvWBæÖ§2s°¦–×÷'B¶7&VFTFVÆ—fW'’ÆWFöÖF–5v–æF÷t÷VâÇFW‡D†6‡Òg&öÒrâöFVÆ—fW'’æÖ§2s°¦–×÷'B·&W6W'fTæF—fU'VâÆf–æÆ—¦TæF—fU'VâÄäD•dUõôÄ”5—Òg&öÒrâöæF—fRÖ'VFvWBæÖ§2s°¦–×÷'Bµ$ôET5D”ôåõÄâÇ&öGV7F–öåöÆ–6–W2Ç&öGV7F–öäFÖ—76–öçÒg&öÒrâ÷&öGV7F–öâ×öÆ–7’æÖ§2s°¦–×÷'B¶7&VFUV×'VææW'Òg&öÒrâ÷'VææW"æÖ§2s°¦–×÷'B¶7&VFU&WF–æVD67VÆUw&—FW'Òg&öÒrâ÷&WF–æVBÖ67VÆW2æÖ§2s°¦–×÷'B´”ÕÄTÔTåDD”ôåõ”çÒg&öÒrâö–×ÆVÖVçFF–öâ×–âæÖ§2s°¦–×÷'B¶WFõ'Vå7VÖÖ'—Òg&öÒrâöWFöÖF–2×7VÖÖ'’æÖ§2s°¦–×÷'B·'Vå6÷W&6TfV6–&–Æ—G—Òg&öÒrâ÷6÷W&6RÖfV6–&–Æ—G’æÖ§2s°¦–×÷'B¶7&VFU6fVE7FF—7F–74VF—BÇ6fU&÷7V7F—fTVF—EÆçÒg&öÒrâ÷6fVB×7FF—7F–72ÖVF—BæÖ§2s°¦–×÷'Bµ$õd”DU%õ5DtRÅ$õd”DU%õôÄ”5•õdU%4”ôâÅ$õd”DU%õôÄ”4”U2ÅTÄ”d”4D”ôåôU…•$U5õE2Å$õDT5DTEô…EEÅDTÄTu$ÕôD”täõ5D”5ô”BÄÔåTÅô44UDä4Uô”BÄÔåTÅô44UDä4Uõ5”Ô$ôÂÄÔôD”täõ5D”5ô”BÄD•ôD”täõ5D”5ô”BÄ¥ôD”täõ5D”5ô”BÄ¥ôD”täõ5D”5õ5”Ô$ôÂÄÔUDDDôD”täõ5D”5ô”BÄÔUDDDôD”täõ5D”5õU$ÂÄ4õ%$T5DTEôÔUDDDô”BÅ5TÔÔ%•ô”äDU…ô44UDä4Uô”BÅ4õU$4UôdT4”$”Ä•E•ô”BÅ4dTEõ5DD•5D”55ôTD•Eô”GÒg&öÒrâ÷&÷f–FW"×öÆ–7’æÖ§2s°¦–×÷'B¶7&VFTæöç–Ö÷W4F—7Æ”–æfõ&WVW7Df7F÷'’Æ7&VFU7V'FÆU6†#SgÒg&öÒrââ÷6÷W&6W2ö&–æw‚Öæöç–Ö÷W2ÖF—7Æ’Ö–æfò×&WVW7BæÖ§2s°¦–×÷'B´D•44õdU%•õÄçÒg&öÒrâöF—66÷fW'’×&W6W'fRæÖ§2s°¦–×÷'B¶7&VFU6÷W&6TWf–FVæ6TFÖ—76–öçÒg&öÒrâ÷6÷W&6RÖWf–FVæ6RÖFÖ—76–öâæÖ§2s°¦–×÷'B·6VæE6fVEFVÆVw&ÒÅDTÄTu$Õô…EEõD”ÔTõUEôÕ7Òg&öÒrâ÷FVÆVw&Ò×6VæBæÖ§2s°¦–×÷'B¶7&VFT6FÆöu6æ6†÷Ew&—FW'Òg&öÒrâö6FÆör×6æ6†÷BæÖ§2s° ¦W‡÷'B6öç7BTÕõdU%4”ôãÒwV××&W÷'B×cãÖæF—fR×6÷W&6RÖWf–FVæ6RÖFÖ—76–öâs°¦W‡÷'B6öç7BDTÄTu$ÕôD”täõ5D”5õDU…CÒ}	ıÍòİí-}#¢ıí-]­Mí--­‚åÆåÆí
+İ-â-]]İ}]­íRíí]İRÂ]r-í=í-í=â=İ½â	íİí-İí’í-}"]ıí]íM"ıí-]­2Mİİ½Râs°¦6öç7B§6öãÒ‡fÇVRÇ7FGW3Ó#“ÓææWr&W7öç6R„¥4ôâç7G&–æv–g’‡fÇVR’Ç·7FGW2Æ†VFW'3§²v6öçFVçB×G—Rs¢vÆ–6F–öâö§6öã²6†'6WC×WFbÓ‚rÂv66†RÖ6öçG&öÂs¢væò×7F÷&Rw×Ò“°¦6öç7B&WÇ”6öFSÖW'&÷#Óâõå´Õ£Ó•ó¢âÕ×³ÃcÒBòçFW7B†W'&÷#òæ6öFSóòrr“öW'&÷"æ6öFS¢uTÕõ%TåD”ÔUôU%$õ"s° ¦6öç7BV&Æ–6F–öä÷fW&ÆÒ†Æ"“Óæbf"bfæÆ÷vW#ÃÖ"çWW"bf"æÆ÷vW#ÃÖçWW#°¦gVæ7F–öâV&Æ–6F–öåÆäÖF6†W2†&Vf÷&RÆ6†V6¶VBÇ&öf–ÆR—°¢6öç7BÖ÷fSÔÖF‚æ'2‚†6†V6¶VBç&VfW&Væ6U÷&–6Rö&Vf÷&Rç&VfW&Væ6U÷&–6RÓ’£“°¢&WGW&â&ööÆVâ†6†V6¶VBç&VG’bfÖ÷fSÃ×&öf–ÆRçV&Æ–6F–öå÷&V6†V6µöÖ…÷&–6UöÖ÷fU÷7Bb`¢&Vf÷&RçÆãòæVçG'•÷¦öæW3òç6öÖR†Óæ6†V6¶VBçÆãòæVçG'•÷¦öæW3òç6öÖR†#ÓçV&Æ–6F–öä÷fW&Æ†Æ"’’’bgV&Æ–6F–öä÷fW&Æ†&Vf÷&RçÆãòæW†—E÷¦öæRÆ6†V6¶VBçÆãòæW†—E÷¦öæR’“°§Ğ¦gVæ7F–öâÖ&´Æ—V–FF–öäÖæ÷E&WVW7FVB†–çWBÇ&V6öâÇ7FvR—°¢–b†–çWBæÆ—V–FF–öç3òæÖöÖöFSÓÓÒut•D…ôÔr—&WGW&ã°¢–çWBæÆ—V–FF–öåöÖöF–væ÷7F–3×·7FFS¢täõEõ$UTU5DTBrÇ7FvRÇ&V6öâÇ&W7öç6Uö6†V6¶VC¦fÇ6RÆWf–FVæ6U÷&Vc¦çVÆÇÓ°§Ğ¦W‡÷'B7–æ2gVæ7F–öâ&W&UV×V&Æ–6F–öâ‡¶æÇ—6—2Æ–çWBÇ6÷W&6W2Æ76W'EöW†V7WF–öãÖ7–æ2‚“Óç·ÒÆ6Æö6³ÔFFRææ÷rÇ&öf–ÆSÕ5D%Eõ$ôd”ÄWÒ—°¢–b‚æÇ—6—3òç&VG—ÇÆ÷væW%V&Æ–6F–öå&VgW6Â†æÇ—6—2—ÇÆæÇ—6—2ç'Våö–BÓÖ–çWCòç'Våö–GÇÆæÇ—6—2æÖöFRÓÖ–çWBæÖöFWÇÀ¢¥4ôâç7G&–æv–g’†æÇ—6—2æ–ç7G'VÖVçB’ÓÔ¥4ôâç7G&–æv–g’†–çWBæ–ç7G'VÖVçB’—F‡&÷rW'&÷"‚uT$Ä”4D”ôåô”åUEô$”äD”äuõ$UT•$TBr“°¢–b†–çWBæÖöFSÓÓÒtUDòrbbWFöÖF–5v–æF÷t÷Vâ†6Æö6²‚’’—&WGW&â¶66WFVC¦fÇ6RÆæÇ—6—2Æ–çWBÇ&V6öã¢uT$Ä”4D”ôåõt”äDõuô4Äõ4TBwÓ°¢6öç7Bg&W6ƒÖv—B6÷W&6W2ævWD6÷&R‡¶–ç7G'VÖVçC¦æÇ—6—2æ–ç7G'VÖVçBÇ'Våö–C¦æÇ—6—2ç'Våö–BÆÖöFS¦æÇ—6—2æÖöFRÇW'÷6S¢tDTÄ•dU%’rÆf÷&6U÷&Vg&W6ƒ§G'VRÆöæÇ•öf7G3¥²w&–6RrÂv÷&FW&&öö²u×Ò“°¢ÆWBæW‡C×²ââæ–çWBÆf7G3§²ââæ–çWBæf7G2Âââæg&W6‚æf7G7ÒÆæÇ—6—5÷G3¦6Æö6²‚’Ç&Wf–÷W5÷vfS¦æÇ—6—2ææW‡E÷vfSóö–çWBç&Wf–÷W5÷vfWÓ°¢æW‡BçV&Æ–6F–öå÷&VfÆ–v‡C×·fW'6–öã¢wV××V&Æ–6F–öâ×&VfÆ–v‡B×crÆ¶æ÷vå÷G3¦æW‡BææÇ—6—5÷G2ÇW'÷6S¢tDTÄ•dU%’rÀ¢&–6Uöf7Eö–C¦æW‡Bæf7G2ç&–6Sòæf7Eö–CóöçVÆÂÆ÷&FW&&ööµöf7Eö–C¦æW‡Bæf7G2æ÷&FW&&öö³òæf7Eö–CóöçVÆÇÓ°¢ÆWB6†V6¶VCÖæÇ—¦UV×†æW‡BÇ&öf–ÆR“°¢–b‚V&Æ–6F–öåÆäÖF6†W2†æÇ—6—2Æ6†V6¶VBÇ&öf–ÆR’—°¢Ö&´Æ—V–FF–öäÖæ÷E&WVW7FVB†æW‡BÂuT$Ä”4D”ôåõÄåô4„ätTBrÂuÄåõ$T4„T4²r“°¢&WGW&â¶66WFVC¦fÇ6RÆæÇ—6—3¦6†V6¶VBÆ–çWC¦æW‡BÇ&V6öã¢uÄåôõ%õ$”4Uô4„ätTBwÓ°¢Ğ¢–b†–çWBæÖöFSÓÓÒtUDòrbbWFöÖF–5v–æF÷t÷Vâ†6Æö6²‚’’—°¢Ö&´Æ—V–FF–öäÖæ÷E&WVW7FVB†æW‡BÂuT$Ä”4D”ôåõt”äDõuô4Äõ4TBrÂut”äDõuõ$T4„T4²r“°¢&WGW&â¶66WFVC¦fÇ6RÆæÇ—6—3¦6†V6¶VBÆ–çWC¦æW‡BÇ&V6öã¢uT$Ä”4D”ôåõt”äDõuô4Äõ4TBwÓ°¢Ğ¢–b†6†V6¶VBæÆ—V–FF–öç3òæÖöÖöFSÓÓÒut•D…ôÔr—°¢æW‡BæÆ—V–FF–öåöÖöF–væ÷7F–3×·7FFS¢u$UU4TBrÇ7FvS¢uT$Ä”4D”ôåõ$TdÄ”t…BrÇ&V6öã¦çVÆÂÀ¢&W7öç6Uö6†V6¶VC¦æW‡BæÆ—V–FF–öç3òæ6÷fW&vSòç&W7öç6Uö6†V6¶VCÓÓ×G'VRÆWf–FVæ6U÷&Vc¦æW‡BæÆ—V–FF–öç3òæ6÷fW&vSòæWf–FVæ6U÷&VcóöçVÆÇÓ°¢ÖVÇ6R–b†÷væW%V&Æ–6F–öå&VgW6Â†6†V6¶VB’—°¢Ö&´Æ—V–FF–öäÖæ÷E&WVW7FVB†æW‡BÂuT$Ä”4D”ôåõ$TeU4TBrÂuT$Ä”4D”ôåõ$TdÄ”t…Br“°¢ÖVÇ6R–b‡G—Vöb6÷W&6W2ævWDÆ—V–FF–öç2ÓÒvgVæ7F–öâr—°¢Ö&´Æ—V–FF–öäÖæ÷E&WVW7FVB†æW‡BÂtÄ•T”DD”ôåõ4õU$4UôäõEô4ôäd”uU$TBrÂuT$Ä”4D”ôåõ$TdÄ”t…Br“°¢ÖVÇ6W°¢v—B76W'EöW†V7WF–öâ‚“°¢6öç7BCÖ6Æö6²‚’ÆÖæFF÷'•VçF–ÃÔÖF‚æÖ–â‚ââå²w&–6RrÂv÷&FW&&öö²rÂv6æFÆW2uÒæÖ†¶W“ÓææW‡Bæf7G5¶¶W•ÓòæW‡—&W5÷G3óó’“°¢6öç7BFVFÆ–æU÷G3ÔÖF‚æÖ–â†B·&öf–ÆRæÆ—V–FF–öåöFVFÆ–æUö×2ÆB´ÖF‚æÖ‚ƒÄÖF‚æfÆö÷"‚†ÖæFF÷'•VçF–ÂÖB’ó"’’“°¢–b†FVFÆ–æU÷G3æB—°¢G'—°¢æW‡BæÆ—V–FF–öç3Öv—B6÷W&6W2ævWDÆ—V–FF–öç2‡¶–ç7G'VÖVçC¦æÇ—6—2æ–ç7G'VÖVçBÇ'Våö–C¦æÇ—6—2ç'Våö–BÇ&VfW&Væ6U÷&–6S¦6†V6¶VBç&VfW&Væ6U÷&–6RÆFVFÆ–æU÷G7Ò“°¢æW‡BæÆ—V–FF–öåöÖöF–væ÷7F–3×·7FFS¢ttUEDU%õ$UEU$äTBrÇ7FvS¢uT$Ä”4D”ôåõ$TdÄ”t…BrÇ&V6öã¦æW‡BæÆ—V–FF–öç3òç&V6öãóöçVÆÂÀ¢&W7öç6Uö6†V6¶VC¦æW‡BæÆ—V–FF–öç3òæ6÷fW&vSòç&W7öç6Uö6†V6¶VCÓÓ×G'VRÆWf–FVæ6U÷&Vc¦æW‡BæÆ—V–FF–öç3òæ6÷fW&vSòæWf–FVæ6U÷&VcóöçVÆÇÓ°¢Ö6F6‚†W'&÷"—°¢6öç7B&V6öãÖW'&÷"æ6öFSóòtõD”ôäÅôÔôU%$õ"s°¢6öç7B7FGW3ÒôDTDÄ”äWÅD”ÔTõUBòçFW7B‡&V6öâ“òuD”ÔTõUBs¢ô%TDtUGÅ$U4U%dWÅTõDòçFW7B‡&V6öâ“òtäõEô4„T4´TEô%TDtUBs¢tU%$õ"s°¢6öç7B&V6V—C×·&V6V—Eö–C§G—VöbW'&÷"ç&V6V—Eö–CÓÓÒw7G&–ærsöW'&÷"ç&V6V—Eö–C¦çVÆÂÀ¢&WVW7E÷7F'FVE÷G3¤çVÖ&W"æ—56fT–çFVvW"†W'&÷"ç&WVW7E÷7F'FVE÷G2“öW'&÷"ç&WVW7E÷7F'FVE÷G3¦çVÆÂÀ¢&V6V—fVE÷G3¤çVÖ&W"æ—56fT–çFVvW"†W'&÷"ç&V6V—fVE÷G2“öW'&÷"ç&V6V—fVE÷G3¦çVÆÂÀ¢‡GG÷7FGW3¤çVÖ&W"æ—4–çFVvW"†W'&÷"ç7FGW2“öW'&÷"ç7FGW3¦çVÆÂÀ¢&öG•ö'—FW3¤çVÖ&W"æ—56fT–çFVvW"†W'&÷"æ&öG•ö'—FW2’bfW'&÷"æ&öG•ö'—FW3ãÓöW'&÷"ïtçÛh‘éì¶»§q«^uÑÉÕµ•¹Ñ}¥èAU5@éQ!9%1}1%YIe}=91dô±İ…Ù•}¥éQ1I5}%9=MQ%}%±…É‘}Ñ•áĞéQ1I5}%9=MQ%}QaQô±íµ½‘”è59U0œ±•áÁ¥É•Í}ÑÌé5…Ñ ¹µ¥¸¡…Ñ”¹¹½Ü ¤¬ØÀÀÀÀ±EU1%%Q%=9}aA%IM}QL¥ô¤ì(€€€€€€€€€½¹ÍĞ‘•±¥Ù•Éäõ…İ…¥ĞÉÕ¹Ñ¥µ”¹‘•±¥Ù•Éä¹‘¥ÍÁ…Ñ ¡…É¹…É‘}¥¤±Í…Ù•õ…İ…¥ĞÉÕ¹Ñ¥µ”¹ÍÑ½É”¹•Ğ ÁÕµÀé…Éèœ­…É¹…É‘}¥¤ì(€€€€€€€€€¥˜¡‘•±¥Ù•Éä¹ÍÑ…Ñ”ôôôM9Pœ˜˜¡Í…Ù•ü¹Ñ•áĞ„ôõQ1I5}%9=MQ%}QaQññÍ…Ù•¹É••¥ÁĞü¹…É‘}¥„ôõ…É¹…É‘}¥¤¥Ñ¡É½Ü=‰©•Ğ¹…ÍÍ¥¸¡ÉÉ½È %9=MQ%}MY}I%AQ}5%M5Q œ¤±í½‘”è%9=MQ%}MY}I%AQ}5%M5Q ô¤ì(€€€€€€€€€É•ÍÕ±ĞõíÍÑ…ÑÕÌèQ!9%1}1%YIe}!,œ±ÉÕ¹}¥±‘•±¥Ù•Éä±Ñ•áÑ}¡…Í éÍ…Ù•ü¹Ñ•áÑ}¡…Í ±½É¥¥¹…±}Í…Ù•‘}‰•™½É•}Í•¹éÑÉÕ”±Í…Ù•‘}É••¥ÁÑ}É•…‘‰…¬é‘•±¥Ù•Éä¹ÍÑ…Ñ”ôôôM9Pœ˜™‘•±¥Ù•Éä¹É••¥ÁÑ}É•…‘‰…¬ôôõÑÉÕ”±ÑÉ…‘¥¹}Í¥¹…°é™…±Í•ôì(€€€€€€€õ•±Í”¥˜¡¥¹Ñ•É…Ñ¥½¹¡•¬¥ì(€€€€€€€€€É•ÍÕ±Ğõ…İ…¥ĞÉÕ¹Ñ¥µ”¹ÉÕ¹¹•È¹•á•ÕÑ”¡íµ½‘”è59U0œ±Íåµ‰½°é)}%9=MQ%}Me5	=0±ÉÕ¹}¥±ÁÕ‰±¥Í é™…±Í”±É•ÅÕ•ÍÑ}¥é)}%9=MQ%}%ô¤ì(€€€€€€€€€É•ÍÕ±Ğõì¸¸¹É•ÍÕ±Ğ±¥¹Ñ•É…Ñ¥½¹}¡•¬éÑÉÕ”±ÁÕ‰±¥Í¡}É•ÅÕ•ÍÑ•é™…±Í”±µ…¹Õ…±}É•ÍÁ½¹Í•}Ñ•áĞéµ…¹Õ…±I•ÍÁ½¹Í•Q•áĞ¡É•ÍÕ±Ğ¥ôì(€€€€€€€õ•±Í”¥˜¡‘…åAÉ½‰”¥ì(€€€€€€€€€½¹ÍĞ¥¹ÍÑÉÕµ•¹Ğõ	%9a}%9Q%Qe}I%MQId¹™¥¹¡”ôù”¹¥¹ÍÑÉÕµ•¹Ğ¹¹…Ñ¥Ù•}Íåµ‰½°ôôô	QµUMPœ¤ü¹¥¹ÍÑÉÕµ•¹Ğì(€€€€€€€€€¥˜ …¥¹ÍÑÉÕµ•¹ÑññÑåÁ•½˜ÉÕ¹Ñ¥µ”¹Í½ÕÉ•Ì¹•Ñ…åÉ½İÑ „ôô™Õ¹Ñ¥½¸œ¥Ñ¡É½Ü=‰©•Ğ¹…ÍÍ¥¸¡ÉÉ½È e}M=UI}9=Q}=99Qœ¤±í½‘”èe}M=UI}9=Q}=99Qô¤ì(€€€€€€€€€½¹ÍĞ‘…äõ…İ…¥ĞÉÕ¹Ñ¥µ”¹Í½ÕÉ•Ì¹•Ñ…åÉ½İÑ ¡í¥¹ÍÑÉÕµ•¹Ğ±ÉÕ¹}¥±µ½‘”è59U0ô¤ì(€€€€€€€€€É•ÍÕ±ĞõíÍÑ…ÑÕÌèe}]%9=]}AI=	œ±ÉÕ¹}¥±‘…ä±É•Í½ÕÉ•ÌéÉÕ¹Ñ¥µ”¹‰Õ‘•Ğ¹ÍÕµµ…Éä ¤±ÑÉ…‘¥¹}Í¥¹…°é™…±Í•ôì(€€€€€€€€€…İ…¥ĞÉÕ¹Ñ¥µ”¹ÍÑ½É”¹Í•Ğ ÁÕµÀé‘…äµÅÕ…±¥™¥…Ñ¥½¸èœ­e}%9=MQ%}%±É•ÍÕ±Ğ¤ì(€€€€€€€õ•±Í”¥˜¡µ…ÁAÉ½‰”¥ì(€€€€€€€€€½¹ÍĞÉ•ÍÁ½¹Í”õ…İ…¥ĞÉÕ¹Ñ¥µ”¹‰É½­•È¹É•ÅÕ•ÍĞ¡íÁÉ½Ù¥‘•ÈèM]=1!IQLœ±™…µ¥±äè1%EU%Q%=9Lœ±ÁÕÉÁ½Í”è=Iœ±µ•Ñ¡½èPœ±ÕÉ°è¡ÑÑÁÌè¼½Íİ½±•¡…ÉÑÌ¹½´½…Á¤½±¥ÅÕ¥‘…Ñ¥½¸µ±•Ù•±Ì½	Qœ±…¹‘¥‘…Ñ•}¥è	%9`éUMQ}4èÄÀÀé	QµUMPœ±ÑÑ±}µÌèÀ±Ñ¥µ•½ÕÑ}µÌèÄÀÀÀÀ±•ÍÑ¥µ…Ñ•‘}½ÍĞéí¡ÑÑÀèÅô±…¡•}­•äé5A}%9=MQ%}%ô¤ì(€€€€€€€€€É•ÍÕ±ĞõíÍÑ…ÑÕÌéÉ•ÍÁ½¹Í”¹½¬ü5A}AI=Y%I}IA1e}I%Yœè5A}AI=Y%I}IA1e}II=Hœ±ÉÕ¹}¥±É•ÍÁ½¹Í”±µ…Á}ÅÕ…±¥™¥•é™…±Í”±‰…Í•}¥‘•…}¹½¹‰±½­¥¹œéÑÉÕ•ôì(€€€€€€€€€…İ…¥ĞÉÕ¹Ñ¥µ”¹ÍÑ½É”¹Í•Ğ ÁÕµÀéµ…ÀµÅÕ…±¥™¥…Ñ¥½¸èœ­5A}%9=MQ%}%±É•ÍÕ±Ğ¤ì(€€€€€€€õ•±Í”¥˜¡ÁÉ½‰”¥ì(€€€€€€€€€¥˜ …l±½¬œ°…Ñ…±½œœ°ÁÉ¥”œ°Ñ¥­•Èœ°…¹‘±•Ìœ°½É‘•É‰½½¬t¹¥¹±Õ‘•Ì¡‰½‘ä¹­¥¹¤¥Ñ¡É½Ü=‰©•Ğ¹…ÍÍ¥¸¡ÉÉ½È %9Y1%}AI=	}-%9œ¤±í½‘”è%9Y1%}AI=	}-%9ô¤ì(€€€€€€€€€½¹ÍĞÁ…É…µÌõíôí¥˜ …l±½¬œ°…Ñ…±½œt¹¥¹±Õ‘•Ì¡‰½‘ä¹­¥¹¤¥í¥˜ …¥Í	¥¹á9…Ñ¥Ù•Måµ‰½°¡‰½‘ä¹Íåµ‰½°¤¥Ñ¡É½Ü=‰©•Ğ¹…ÍÍ¥¸¡ÉÉ½È %9Y1%}AI=	}Me5	=0œ¤±í½‘”è%9Y1%}AI=	}Me5	=0ô¤íÁ…É…µÌ¹Íåµ‰½°õ‰½‘ä¹Íåµ‰½°íô(€€€€€€€€€¥˜¡‰½‘ä¹­¥¹ôôô…¹‘±•Ìœ¥íÁ…É…µÌ¹¥¹Ñ•ÉÙ…°ôœÅ´œíÁ…É…µÌ¹±¥µ¥ĞôÄÈÔíÁ…É…µÌ¹•¹‘Q¥µ”õ5…Ñ ¹™±½½È¡…Ñ”¹¹½Ü ¤¼ØÀÀÀÀ¤¨ØÀÀÀÀíÁ…É…µÌ¹ÍÑ…ÉÑQ¥µ”õÁ…É…µÌ¹•¹‘Q¥µ”´ÄÈÔ¨ØÀÀÀÀíô(€€€€€€€€€½¹ÍĞÍ½ÕÉ•UÉ°õ‰½‘ä¹­¥¹ôôô±½¬œü¡ÑÑÁÌè¼½½Á•¸µ…Á¤¹‰¥¹à¹½´½½Á•¹Á¤½Íİ…À½ØÈ½Í•ÉÙ•È½Ñ¥µ”œéÉ•ÅÕ•ÍÑUÉ°¡‰½‘ä¹­¥¹±Á…É…µÌ¤ì(€€€€€€€€€½¹ÍĞÉ•ÍÁ½¹Í”õ…İ…¥ĞÉÕ¹Ñ¥µ”¹‰É½­•È¹É•ÅÕ•ÍĞ¡íÁÉ½Ù¥‘•Èè	%9`œ±™…µ¥±äèEU1%%Q%=8œ±…¡•}­•äèEU1%%Q%=8èœ­‰½‘ä¹­¥¹¬œèœ­)M=8¹ÍÑÉ¥¹¥™ä¡Á…É…µÌ¤±ÕÉ°éÍ½ÕÉ•UÉ°±Ñ¥µ•½ÕÑ}µÌèÄÀÀÀÀ±ÑÑ±}µÌèØÀÀÀÀ±•ÍÑ¥µ…Ñ•‘}½ÍĞéí¡ÑÑÀèÅõô¤ì(€€€€€€€€€É•ÍÕ±ĞõíÍÑ…ÑÕÌéÉ•ÍÁ½¹Í”¹½¬üAI=Y%I}IA1e}I%YœèAI=Y%I}IA1e}II=Hœ±ÉÕ¹}¥±É•ÍÁ½¹Í•ôì(€€€€€€€€€…İ…¥ĞÉÕ¹Ñ¥µ”¹ÍÑ½É”¹Í•Ğ ÁÕµÀéÅÕ…±¥™¥…Ñ¥½¸èœ­É•ÍÁ½¹Í”¹É••¥ÁÑ}¥±É•ÍÕ±Ğ¤ì(€€€€€€€õ•±Í”¥˜¡ÕÉ°¹Á…Ñ¡¹…µ”ôôôœ½ÁÕµÀ½µ…¹Õ…°œ¥É•ÍÕ±Ğõ…İ…¥ĞÉÕ¹Ñ¥µ”¹ÉÕ¹¹•È¹•á•ÕÑ”¡íµ½‘”è59U0œ±Íåµ‰½°é‰½‘ä¹Íåµ‰½°üı‰½‘ä¹Ñ•áĞ±½¹Ñ•áÑ}Íåµ‰½°é‰½‘ä¹½¹Ñ•áÑ}Íåµ‰½°üı¹Õ±°±ÉÕ¹}¥±ÁÕ‰±¥Í é‰½‘ä¹ÁÕ‰±¥Í „ôõ™…±Í”±É•ÅÕ•ÍÑ}¥é‰½‘ä¹É•ÅÕ•ÍÑ}¥üıÉåÁÑ¼¹É…¹‘½µUU% ¥ô¤ì(€€€€€€€•±Í”¥˜¡ÕÉ°¹Á…Ñ¡¹…µ”ôôôœ½ÁÕµÀ½ÉÕ¸œ¥É•ÍÕ±Ğõ…İ…¥ĞÉÕ¹Ñ¥µ”¹ÉÕ¹¹•È¹•á•ÕÑ”¡íµ½‘”èUQ<œ±ÉÕ¹}¥±ÁÕ‰±¥Í é‰½‘ä¹ÁÕ‰±¥Í „ôõ™…±Í•ô¤ì(€€€€€€€•±Í”¥˜¡ÕÉ°¹Á…Ñ¡¹…µ”ôôôœ½ÁÕµÀ½µ…¹Õ…°µÉ•ÍÕ±Ğœ¥É•ÍÕ±ĞõíÍÑ…ÑÕÌèIMU1Pœ±É•ÍÕ±Ğé…İ…¥ĞÉÕ¹Ñ¥µ”¹ÉÕ¹¹•È¹•Ñ5…¹Õ…±I•ÍÕ±Ğ¡‰½‘ä¹É•ÅÕ•ÍÑ}¥¥ôì(€€€€€€€•±Í”¥˜¡ÕÉ°¹Á…Ñ¡¹…µ”ôôôœ½ÁÕµÀ½½ÕÑ½µ”œ¥ì(€€€€€€€€€½¹ÍĞÙ¥•Üõ…İ…¥ĞÉ•…‘M…Ù•‘=ÕÑ½µ”¡íÍÑ½É”éÉÕ¹Ñ¥µ”¹ÍÑ½É”±…¹…±åÍ¥Í}­•äé‰½‘ä¹…¹…±åÍ¥Í}­•åô¤ì(€€€€€€€€€É•ÍÕ±Ğõì¸¸¹Ù¥•Ü±½ÕÑ½µ•}É•ÍÁ½¹Í•}Ñ•áĞé™½Éµ…ÑM…Ù•‘=ÕÑ½µ•Y¥•Ü¡Ù¥•Ü¥ôì(€€€€€€€ô(€€€€€€€•±Í”¥˜¡Í…Ù•‘Õ‘¥ÑM¥¹±”¥ì(€€€€€€€€€½¹ÍĞÁ±…¸õ…İ…¥ĞÍ…Ù•AÉ½ÍÁ•Ñ¥Ù•Õ‘¥ÑA±…¸¡íÍÑ½É”éÉÕ¹Ñ¥µ”¹ÍÑ½É”±ÍÁ±¥Ñ}ÑÌé…Ñ”¹¹½Ü ¤¬ÄĞ¨àØĞÀÀÀÀÁô¤ì(€€€€€€€€€É•ÍÕ±Ğõ…İ…¥ĞÉ•…Ñ•M…Ù•‘MÑ…Ñ¥ÍÑ¥ÍÕ‘¥Ğ¡íÍÑ½É”éÉÕ¹Ñ¥µ”¹ÍÑ½É•ô¤¡í…™Ñ•ÈèÀ±±¥µ¥ĞèÄ±Á±…¹}¥éÁ±…¸¹Á±…¹}¥‘ô¤ì(€€€€€€€€€É•ÍÕ±Ğõì¸¸¹É•ÍÕ±Ğ±ÅÕ…±¥™¥…Ñ¥½¹}ÉÕ¹}¥éMY}MQQ%MQ%M}U%Q}%±ÁÉ½Ù¥‘•É}!QQ@èÀ±Q•±•É…´èÀ±¹…Ñ¥Ù•}±½½­ÕÁ}™…µ¥±äèa%MQ%9}1==-UA}@ÄÁ}U9!9œ±ÍÁ±¥Ñ}Á±…¸éÁ±…¸±ÍÁ±¥Ñ}¥¹Ñ•ÉÙ…±}ÍÑ…ÑÕÌèAI=MAQ%Y}9%9I%9}A19}9=Q}AI=Y9}=AQ%50ôì(€€€€€€€€€…İ…¥ĞÉÕ¹Ñ¥µ”¹ÍÑ½É”¹Í•Ğ ÁÕµÀéÍÑ…Ñ¥ÍÑ¥Ìµ…Õ‘¥ĞµÅÕ…±¥™¥…Ñ¥½¸èœ­MY}MQQ%MQ%M}U%Q}%±É•ÍÕ±Ğ¤ì(€€€€€€€ô(€€€€€€€•±Í”¥˜¡Í…Ù•‘Õ‘¥Ğ¥É•ÍÕ±Ğõ…İ…¥ĞÉ•…Ñ•M…Ù•‘MÑ…Ñ¥ÍÑ¥ÍÕ‘¥Ğ¡íÍÑ½É”éÉÕ¹Ñ¥µ”¹ÍÑ½É•ô¤¡í…™Ñ•Èé‰½‘ä¹…™Ñ•ÈüüÀ±±¥µ¥Ğé‰½‘ä¹±¥µ¥ĞüüÄÀ±Á±…¹}¥é‰½‘ä¹Á±…¹}¥‘ô¤ì(€€€€€€€•±Í”¥˜¡ÕÉ°¹Á…Ñ¡¹…µ”ôôôœ½ÁÕµÀ½ÍÕµµ…Éäœ¥É•ÍÕ±ĞõíÍÑ…ÑÕÌèMU55Idœ±É•ÍÕ±Ğé…İ…¥ĞÉÕ¹Ñ¥µ”¹ÉÕ¹¹•È¹•ÑMÕµµ…Éä¡íµ…á}É•½É‘Ìé‰½‘ä¹µ…á}É•½É‘ÌüüĞÁô¥ôì(€€€€€€€•±Í”É•ÍÕ±Ğõí•ÉÉ½Èè9=Q}=U9ôì(€€€€€€€¥˜¡ÕÉ°¹Á…Ñ¡¹…µ”ôôôœ½ÁÕµÀ½µ…¹Õ…°œ¥É•ÍÕ±Ğõì¸¸¹É•ÍÕ±Ğ±µ…¹Õ…±}É•ÍÁ½¹Í•}Ñ•áĞéµ…¹Õ…±I•ÍÁ½¹Í•Q•áĞ¡É•ÍÕ±Ğ¥ôì(€€€€€€€¥˜¡ÕÉ°¹Á…Ñ¡¹…µ”ôôôœ½ÁÕµÀ½µ…¹Õ…°µÉ•ÍÕ±Ğœ¥É•ÍÕ±Ğõì¸¸¹É•ÍÕ±Ğ±µ…¹Õ…±}É•ÍÁ½¹Í•}Ñ•áĞéµ…¹Õ…±I•ÍÁ½¹Í•Q•áĞ¡É•ÍÕ±Ğ¹É•ÍÕ±Ğ¥ôì(€€€€€€€¥˜¡±…Õ¹¡…ÁÑÕÉ”¥É•ÍÕ±Ğõì¸¸¹É•ÍÕ±Ğ±±…Õ¹¡}…ÁÑÕÉ”é…İ…¥ĞÉ•…‘1…Õ¹¡…ÁÑÕÉ”¡ÉÕ¹Ñ¥µ”±É•ÍÕ±Ğ±íÉÕ¹}¥±É•ÅÕ•ÍÑ}¥é‰½‘ä¹É•ÅÕ•ÍÑ}¥±ÁÕ‰±¥Í¡}É•ÅÕ•ÍÑ•é‰½‘ä¹ÁÕ‰±¥Í „ôõ™…±Í”±‘•±¥Ù•Éå}•¹…‰±•é•¹Ø¹AU5A}IA=IQ}1%YIe}9	1ôôôœÄô¥ôì(€€€€€€€™¥¹…±¥é…Ñ¥½¹MÑ…ÉÑ•õÑÉÕ”í½¹ÍĞ™¥¹…±¥é•õ…İ…¥Ğ™¥¹…±¥é•9…Ñ¥Ù•IÕ¸¡ÉÕ¹Ñ¥µ”¹¹…Ñ¥Ù”¤íÉ•ÑÕÉ¸©Í½¸¡ì¸¸¹É•ÍÕ±Ğ±¹…Ñ¥Ù•}É••¥ÁĞé™¥¹…±¥é•‘ô¤ì(€€€€€õ…Ñ ¡•ÉÉ½È¥ì(€€€€€€€½¹ÍĞ¹…Ñ¥Ù”õÉÕ¹Ñ¥µ”ü¹¹…Ñ¥Ù”üı•ÉÉ½È¹ÁÕµÁ9…Ñ¥Ù”ì(€€€€€€€±•Ğ™¥¹…±¥é•õ¹Õ±°í¥˜¡¹…Ñ¥Ù”˜˜…™¥¹…±¥é…Ñ¥½¹MÑ…ÉÑ•˜™¹…Ñ¥Ù”¹ÍÑ½É”¹ÕÍ…” ¤¹Õ¹­¹½İ¹}½ÁÌôôôÀ¥ÑÉåí™¥¹…±¥é…Ñ¥½¹MÑ…ÉÑ•õÑÉÕ”í™¥¹…±¥é•õ…İ…¥Ğ™¥¹…±¥é•9…Ñ¥Ù•IÕ¸¡¹…Ñ¥Ù”¤íõ…Ñ¡íô(€€€€€€€±•Ğ‘•Ñ…¥°õMÑÉ¥¹œ¡•ÉÉ½Èü¹µ•ÍÍ…”üüœœ¤¹Í±¥” À°ØÀÀ¤í™½È¡½¹ÍĞm¹…µ”±Ù…±Õ•t½˜=‰©•Ğ¹•¹ÑÉ¥•Ì¡•¹Ø¤¥¥˜ ½Q=-9ñ-d¼¹Ñ•ÍĞ¡¹…µ”¤˜™ÑåÁ•½˜Ù…±Õ”ôôôÍÑÉ¥¹œœ˜™Ù…±Õ”¹±•¹Ñ øÔ¥‘•Ñ…¥°õ‘•Ñ…¥°¹ÍÁ±¥Ğ¡Ù…±Õ”¤¹©½¥¸ mIQtœ¤ì(€€€€€€€É•ÑÕÉ¸©Í½¸¡íÍÑ…ÑÕÌèII=Hœ±ÉÕ¹}¥±•ÉÉ½ÈéÉ•Á±å½‘”¡•ÉÉ½È¤±•ÉÉ½É}¹…µ”éMÑÉ¥¹œ¡•ÉÉ½Èü¹¹…µ”üüÉÉ½Èœ¤¹Í±¥” À°ØÀ¤±•ÉÉ½É}‘•Ñ…¥°é‘•Ñ…¥°±¹…Ñ¥Ù•}É••¥ÁĞé™¥¹…±¥é•±¹…Ñ¥Ù•}ÕÍ…”é¹…Ñ¥Ù”ü¹ÍÑ½É”¹ÕÍ…” ¤üı¹Õ±°±É•Í½ÕÉ•ÌéÉÕ¹Ñ¥µ”ü¹‰Õ‘•Ğ¹ÍÕµµ…Éä ¤üı¹Õ±±ô°ÔÀÌ¤ì(€€€€€ô(€€€ô°(€€€…Íå¹ŒÍ¡•‘Õ±•¡½¹ÑÉ½±±•È±•¹Ø±Ñà¥ì(€€€€€€¼¼Q¡”É•Ñ…¥¹•½±Í¡•‘Õ±•¡…¹‘±•È¥Ì‘•±¥‰•É…Ñ•±ä¹•Ù•È¥¹Ù½­•¸(€€€€€¥˜¡•¹Ø¹AU5A}IA=IQ}9	1„ôôœÄññAI=Y%I}MQ„ôôAI=UQ%=9}EU1%%ñğ……ÕÑ½µ…Ñ¥]¥¹‘½İ=Á•¸¡…Ñ”¹¹½Ü ¤¤¥É•ÑÕÉ¸ì(€€€€€½¹ÍĞİ½É¬ô¡…Íå¹Œ ¤ôùí½¹ÍĞÉÕ¹}¥õÉåÁÑ¼¹É…¹‘½µUU% ¤í±•ĞÉÕ¹Ñ¥µ”±™¥¹…±¥é…Ñ¥½¹MÑ…ÉÑ•õ™…±Í”íÑÉåíÉÕ¹Ñ¥µ”õ…İ…¥ĞÍ•ÉÙ¥•Ì¡•¹Ø±íÉÕ¹}¥±µ½‘”èUQ<ô¤í½¹ÍĞÉ•ÍÕ±Ğõ…İ…¥ĞÉÕ¹Ñ¥µ”¹ÉÕ¹¹•È¹•á•ÕÑ”¡íµ½‘”èUQ<œ±ÉÕ¹}¥±ÁÕ‰±¥Í éÑÉÕ•ô¤í™¥¹…±¥é…Ñ¥½¹MÑ…ÉÑ•õÑÉÕ”í…İ…¥Ğ™¥¹…±¥é•9…Ñ¥Ù•IÕ¸¡ÉÕ¹Ñ¥µ”¹¹…Ñ¥Ù”¤íÑÉåí½¹Í½±”¹±½œ AU5A}UQ=}MU55Idœ±)M=8¹ÍÑÉ¥¹¥™ä¡…ÕÑ½IÕ¹MÕµµ…Éä¡É•ÍÕ±Ğ±%5A159QQ%=9}A%8¹Í¡„ÈÔØ¤¤¤íõ…Ñ¡íõõ…Ñ ¡•ÉÉ½È¥í½¹ÍĞ¹…Ñ¥Ù”õÉÕ¹Ñ¥µ”ü¹¹…Ñ¥Ù”üı•ÉÉ½È¹ÁÕµÁ9…Ñ¥Ù”í¥˜¡¹…Ñ¥Ù”˜˜…™¥¹…±¥é…Ñ¥½¹MÑ…ÉÑ•˜™¹…Ñ¥Ù”¹ÍÑ½É”¹ÕÍ…” ¤¹Õ¹­¹½İ¹}½ÁÌôôôÀ¥ÑÉåí™¥¹…±¥é…Ñ¥½¹MÑ…ÉÑ•õÑÉÕ”í…İ…¥Ğ™¥¹…±¥é•9…Ñ¥Ù•IÕ¸¡¹…Ñ¥Ù”¤íõ…Ñ¡íõ½¹Í½±”¹±½œ AU5A}IU9}MQQULœ±)M=8¹ÍÑÉ¥¹¥™ä¡íÉÕ¹}¥±•ÉÉ½ÈéÉ•Á±å½‘”¡•ÉÉ½È¤±ÕÍ…”é¹…Ñ¥Ù”ü¹ÍÑ½É”¹ÕÍ…” ¤üı¹Õ±±ô¤¤íõô¤ ¤ì(€€€€€¥˜¡Ñàü¹İ…¥ÑU¹Ñ¥°¥Ñà¹İ…¥ÑU¹Ñ¥°¡İ½É¬¤í•±Í”…İ…¥Ğİ½É¬ì(€€€ô(€ôì)ô

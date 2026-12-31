@@ -1,69 +1,74 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {input,T,instrument} from '../analytics/fixtures.mjs';
-import {analyzePump,evaluateOutcome} from '../../analytics/index.mjs';
-import {emptyMap} from '../../contracts/index.mjs';
-import {MemoryStore} from '../../runtime/store.mjs';
-import {createDelivery} from '../../runtime/delivery.mjs';
-import {createPumpRunner} from '../../runtime/runner.mjs';
-import {preparePumpPublication,revalidatePumpCard} from '../../runtime/worker.mjs';
-import {START_PROFILE} from '../../profile/start-v1.mjs';
-
-// Artificial prices and clock only. Exercise the real runner, engine, immutable
-// outbox and publication recheck; no provider, native SQL or Telegram IO.
-test('map follows optional enrichment and fresh publication preflight',async()=>{
-  for(const mapFails of [false,true]){
-    let now=T,lastFreshFacts=null,mapCalls=0,guardChecks=0;const original=input(),store=new MemoryStore(),events=[],sent=[];
-    const sources={
-      async getOverview(){return {observations:[{instrument,facts:{price:structuredClone(original.facts.price)}}]};},
-      async getCore(args){
-        const facts=structuredClone(original.facts);
-        if(args.force_refresh){events.push('RECHECK');now+=2000;facts.price.value+=0.1;for(const key of ['price','orderbook']){facts[key].event_ts=now;facts[key].received_ts=now;facts[key].expires_ts=now+START_PROFILE.freshness_ms[key];}lastFreshFacts={price:facts.price,orderbook:facts.orderbook,candles:facts.candles};return {facts:{price:facts.price,orderbook:facts.orderbook}};}
-        return {facts,coverage:{status:'USABLE'}};
-      },
-      async getLiquidations(args){events.push('MAP');mapCalls++;assert.equal(guardChecks,5,'execution fence was checked immediately before map');const at=now,mandatoryUntil=Math.min(...['price','orderbook','candles'].map(key=>lastFreshFacts[key]?.expires_ts??0));assert.equal(args.reference_price,lastFreshFacts.price.value);assert.equal(args.deadline_ts,Math.min(at+START_PROFILE.liquidation_deadline_ms,at+Math.max(0,Math.floor((mandatoryUntil-at)/2))));now=args.deadline_ts;if(mapFails)throw Object.assign(Error('ARTIFICIAL_TIMEOUT'),{code:'SOURCE_DEADLINE_EXPIRED'});return emptyMap('TIMEOUT','ARTIFICIAL_TIMEOUT');},
-      async getOptional(args){events.push('OPTIONAL');assert.equal(args.deadline_ts,T+7500);now=args.deadline_ts;return {facts:{},coverage:{status:'NOT_CHECKED',reason:'SOURCE_DEADLINE_EXPIRED'}};}
-    };
-    const budget={setMode(){},summary(){throw Error('UNEXPECTED_WHOLE_RUN');}};
-    const delivery=createDelivery({store,clock:()=>now,recipient:'ARTIFICIAL',prepare:args=>preparePumpPublication({...args,sources,clock:()=>now}),revalidate:(card,context)=>revalidatePumpCard({card,store,sources,clock:()=>now,prepared_input:context?.prepared_input??null}),send:async payload=>{sent.push(payload);return {ok:true,status:200,body:{ok:true,result:{message_id:876,chat:{id:'ARTIFICIAL'}}}};}});
-    const runner=createPumpRunner({store,sources,analyzePump,evaluateOutcome,budget,delivery,clock:()=>now});
-    const result=await runner.checkInstrument(instrument,{run_id:'ARTIFICIAL_OPTIONAL_BOUND_'+mapFails,mode:'MANUAL',publish:true,assert_execution:async()=>{guardChecks++;}});
-    assert.equal(result.analysis.ready,true,JSON.stringify(result.analysis.reasons));assert.equal(result.analysis.reference_price,lastFreshFacts.price.value);assert.equal(result.delivery.state,'SENT');
-    assert.deepEqual(events,['OPTIONAL','RECHECK','MAP']);assert.equal(mapCalls,1);assert.equal(sent.length,1);assert.ok(now<lastFreshFacts.orderbook.expires_ts);
-    const saved=await store.get('pump:card:'+result.delivery.card_id);assert.equal(saved.text,sent[0].text);assert.equal(saved.receipt.text_hash,saved.text_hash);assert.equal(saved.receipt.message_id,'876');
-    const recorded=await store.get(result.analysis_key);assert.equal(recorded.input.facts.price.value,112.1);assert.equal(recorded.input.facts.orderbook.event_ts,lastFreshFacts.orderbook.event_ts);assert.equal(recorded.input.facts.orderbook.expires_ts,lastFreshFacts.orderbook.expires_ts);assert.equal(original.facts.price.value,112,'fixture price was not changed');assert.equal(original.facts.orderbook.event_ts,T,'fixture clocks were not changed');assert.equal(original.facts.orderbook.expires_ts,T+15000);
-  }
-});
-
-test('map request is skipped when publication preflight refresh fails',async()=>{
-  const sourceInput=input(),analysis=analyzePump(sourceInput);let mapCalls=0;
-  await assert.rejects(()=>preparePumpPublication({analysis,input:sourceInput,clock:()=>T,sources:{
-    async getCore(){throw Object.assign(Error('ARTIFICIAL_REFRESH_FAILED'),{code:'ARTIFICIAL_REFRESH_FAILED'});},
-    async getLiquidations(){mapCalls++;return emptyMap();}
-  }}),/ARTIFICIAL_REFRESH_FAILED/);
-  assert.equal(mapCalls,0);
-});
-
-test('map request is skipped when refreshed price changes the publication plan',async()=>{
-  const sourceInput=input(),analysis=analyzePump(sourceInput);let mapCalls=0;
-  const changed=structuredClone(sourceInput.facts.price);changed.value*=1.5;
-  const result=await preparePumpPublication({analysis,input:sourceInput,clock:()=>T,sources:{
-    async getCore(){return {facts:{price:changed,orderbook:sourceInput.facts.orderbook}};},
-    async getLiquidations(){mapCalls++;return emptyMap();}
-  }});
-  assert.equal(result.accepted,false);assert.equal(mapCalls,0);
-});
-
-test('publish:false leaves the candidate ready without requesting a map',async()=>{
-  const sourceInput=input();let mapCalls=0,now=T;
-  const sources={
-    async getOverview(){return {observations:[{instrument,facts:{price:sourceInput.facts.price}}]};},
-    async getCore(){return {facts:sourceInput.facts,coverage:{status:'USABLE'}};},
-    async getOptional(){return {facts:{},coverage:{status:'NOT_CHECKED'}};},
-    async getLiquidations(){mapCalls++;return emptyMap('TIMEOUT','ARTIFICIAL_TIMEOUT');}
-  };
-  const store=new MemoryStore(),delivery=createDelivery({store,clock:()=>now,recipient:'ARTIFICIAL',prepare:args=>preparePumpPublication({...args,sources,clock:()=>now}),revalidate:card=>revalidatePumpCard({card,store,sources,clock:()=>now}),send:async()=>{throw Error('UNEXPECTED_SEND');}});
-  const runner=createPumpRunner({store,sources,analyzePump,evaluateOutcome,budget:{setMode(){},summary(){return {total:0};}},delivery,clock:()=>now});
-  const result=await runner.checkInstrument(instrument,{run_id:'ARTIFICIAL_PUBLISH_FALSE_MAP',mode:'MANUAL',publish:false});
-  assert.equal(result.analysis.ready,true);assert.equal(mapCalls,0);
-});
+YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíç­8N‹Z–‹­¦ëeŠw¬Õ¥µÁ½ÉĞÑ•ÍĞ™É½´€¹½‘”éÑ•ÍĞœì)¥µÁ½ÉĞ…ÍÍ•ÉĞ™É½´€¹½‘”é…ÍÍ•ÉĞ½ÍÑÉ¥Ğœì)¥µÁ½ÉĞí¥¹ÁÕĞ±P±¥¹ÍÑÉÕµ•¹Ğ±é½¹•ô™É½´€œ¸¸½…¹…±åÑ¥Ì½™¥áÑÕÉ•Ì¹µ©Ìœì)¥µÁ½ÉĞí…¹…±åé•AÕµÀ±•Ù…±Õ…Ñ•=ÕÑ½µ•ô™É½´€œ¸¸¼¸¸½…¹…±åÑ¥Ì½¥¹‘•à¹µ©Ìœì)¥µÁ½ÉĞí•µÁÑå5…Áô™É½´€œ¸¸¼¸¸½½¹ÑÉ…ÑÌ½¥¹‘•à¹µ©Ìœì)¥µÁ½ÉĞí5•µ½ÉåMÑ½É•ô™É½´€œ¸¸¼¸¸½ÉÕ¹Ñ¥µ”½ÍÑ½É”¹µ©Ìœì)¥µÁ½ÉĞíÉ•…Ñ••±¥Ù•Éä±Ñ•áÑ!…Í¡ô™É½´€œ¸¸¼¸¸½ÉÕ¹Ñ¥µ”½‘•±¥Ù•Éä¹µ©Ìœì)¥µÁ½ÉĞíÉ•…Ñ•AÕµÁIÕ¹¹•Éô™É½´€œ¸¸¼¸¸½ÉÕ¹Ñ¥µ”½ÉÕ¹¹•È¹µ©Ìœì)¥µÁ½ÉĞíÁÉ•Á…É•AÕµÁAÕ‰±¥…Ñ¥½¸±É•Ù…±¥‘…Ñ•AÕµÁ…É‘ô™É½´€œ¸¸¼¸¸½ÉÕ¹Ñ¥µ”½İ½É­•È¹µ©Ìœì)¥µÁ½ÉĞíMQIQ}AI=%1ô™É½´€œ¸¸¼¸¸½ÁÉ½™¥±”½ÍÑ…ÉĞµØÄ¹µ©Ìœì((¼¼ÉÑ¥™¥¥…°ÁÉ¥•Ì…¹±½¬½¹±ä¸á•É¥Í”Ñ¡”É•…°ÉÕ¹¹•È°•¹¥¹”°¥µµÕÑ…‰±”(¼¼½ÕÑ‰½à…¹ÁÕ‰±¥…Ñ¥½¸É•¡•¬ì¹¼ÁÉ½Ù¥‘•È°¹…Ñ¥Ù”ME0½ÈQ•±•É…´%<¸)Ñ•ÍĞ µ…À™½±±½İÌ½ÁÑ¥½¹…°•¹É¥¡µ•¹Ğ…¹™É•Í ÁÕ‰±¥…Ñ¥½¸ÁÉ•™±¥¡Ğœ±…Íå¹Œ ¤ôùì(€™½È¡½¹ÍĞµ…Á…¥±Ì½˜m™…±Í”±ÑÉÕ•t¥ì(€€€±•Ğ¹½ÜõP±±…ÍÑÉ•Í¡…ÑÌõ¹Õ±°±µ…Á…±±ÌôÀ±Õ…É‘¡•­ÌôÀí½¹ÍĞ½É¥¥¹…°õ¥¹ÁÕĞ ¤±ÍÑ½É”õ¹•Ü5•µ½ÉåMÑ½É” ¤±•Ù•¹ÑÌõmt±Í•¹Ğõmtì(€€€½¹ÍĞÍ½ÕÉ•Ìõì(€€€€€…Íå¹Œ•Ñ=Ù•ÉÙ¥•Ü ¥íÉ•ÑÕÉ¸í½‰Í•ÉÙ…Ñ¥½¹Ìémí¥¹ÍÑÉÕµ•¹Ğ±™…ÑÌéíÁÉ¥”éÍÑÉÕÑÕÉ•‘±½¹”¡½É¥¥¹…°¹™…ÑÌ¹ÁÉ¥”¥õõuôíô°(€€€€€…Íå¹Œ•Ñ½É”¡…ÉÌ¥ì(€€€€€€€½¹ÍĞ™…ÑÌõÍÑÉÕÑÕÉ•‘±½¹”¡½É¥¥¹…°¹™…ÑÌ¤ì(€€€€€€€¥˜¡…ÉÌ¹™½É•}É•™É•Í ¥í•Ù•¹ÑÌ¹ÁÕÍ  I!,œ¤í¹½Ü¬ôÈÀÀÀí™…ÑÌ¹ÁÉ¥”¹Ù…±Õ”¬ôÀ¸Äí™½È¡½¹ÍĞ­•ä½˜lÁÉ¥”œ°½É‘•É‰½½¬t¥í™…ÑÍm­•åt¹•Ù•¹Ñ}ÑÌõ¹½Üí™…ÑÍm­•åt¹É••¥Ù•‘}ÑÌõ¹½Üí™…ÑÍm­•åt¹•áÁ¥É•Í}ÑÌõ¹½Ü­MQIQ}AI=%1¹™É•Í¡¹•ÍÍ}µÍm­•åtíõ±…ÍÑÉ•Í¡…ÑÌõíÁÉ¥”é™…ÑÌ¹ÁÉ¥”±½É‘•É‰½½¬é™…ÑÌ¹½É‘•É‰½½¬±…¹‘±•Ìé™…ÑÌ¹…¹‘±•ÍôíÉ•ÑÕÉ¸í™…ÑÌéíÁÉ¥”é™…ÑÌ¹ÁÉ¥”±½É‘•É‰½½¬é™…ÑÌ¹½É‘•É‰½½­õôíô(€€€€€€€É•ÑÕÉ¸í™…ÑÌ±½Ù•É…”éíÍÑ…ÑÕÌèUM	1õôì(€€€€€ô°(€€€€€…Íå¹Œ•Ñ1¥ÅÕ¥‘…Ñ¥½¹Ì¡…ÉÌ¥í•Ù•¹ÑÌ¹ÁÕÍ  5@œ¤íµ…Á…±±Ì¬¬í…ÍÍ•ÉĞ¹•ÅÕ…°¡Õ…É‘¡•­Ì°Ô°•á•ÕÑ¥½¸™•¹”İ…Ì¡•­•¥µµ•‘¥…Ñ•±ä‰•™½É”µ…Àœ¤í½¹ÍĞ…Ğõ¹½Ü±µ…¹‘…Ñ½ÉåU¹Ñ¥°õ5…Ñ ¹µ¥¸ ¸¸¹lÁÉ¥”œ°½É‘•É‰½½¬œ°…¹‘±•Ìt¹µ…À¡­•äôù±…ÍÑÉ•Í¡…ÑÍm­•åtü¹•áÁ¥É•Í}ÑÌüüÀ¤¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡…ÉÌ¹É•™•É•¹•}ÁÉ¥”±±…ÍÑÉ•Í¡…ÑÌ¹ÁÉ¥”¹Ù…±Õ”¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡…ÉÌ¹‘•…‘±¥¹•}ÑÌ±5…Ñ ¹µ¥¸¡…Ğ­MQIQ}AI=%1¹±¥ÅÕ¥‘…Ñ¥½¹}‘•…‘±¥¹•}µÌ±…Ğ­5…Ñ ¹µ…à À±5…Ñ ¹™±½½È ¡µ…¹‘…Ñ½ÉåU¹Ñ¥°µ…Ğ¤¼È¤¤¤¤í¹½Üõ…ÉÌ¹‘•…‘±¥¹•}ÑÌí¥˜¡µ…Á…¥±Ì¥Ñ¡É½Ü=‰©•Ğ¹…ÍÍ¥¸¡ÉÉ½È IQ%%%1}Q%5=UPœ¤±í½‘”èM=UI}1%9}aA%Iô¤íÉ•ÑÕÉ¸•µÁÑå5…À Q%5=UPœ°IQ%%%1}Q%5=UPœ¤íô°(€€€€€…Íå¹Œ•Ñ=ÁÑ¥½¹…°¡…ÉÌ¥í•Ù•¹ÑÌ¹ÁÕÍ  =AQ%=90œ¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡…ÉÌ¹‘•…‘±¥¹•}ÑÌ±P¬ÜÔÀÀ¤í¹½Üõ…ÉÌ¹‘•…‘±¥¹•}ÑÌíÉ•ÑÕÉ¸í™…ÑÌéíô±½Ù•É…”éíÍÑ…ÑÕÌè9=Q}!-œ±É•…Í½¸èM=UI}1%9}aA%Iõôíô(€€€ôì(€€€½¹ÍĞ‰Õ‘•ĞõíÍ•Ñ5½‘” ¥íô±ÍÕµµ…Éä ¥íÑ¡É½ÜÉÉ½È U9aAQ}]!=1}IU8œ¤íõôì(€€€½¹ÍĞ‘•±¥Ù•ÉäõÉ•…Ñ••±¥Ù•Éä¡íÍÑ½É”±±½¬è ¤ôù¹½Ü±É•¥Á¥•¹ĞèIQ%%%0œ±ÁÉ•Á…É”é…ÉÌôùÁÉ•Á…É•AÕµÁAÕ‰±¥…Ñ¥½¸¡ì¸¸¹…ÉÌ±Í½ÕÉ•Ì±±½¬è ¤ôù¹½İô¤±É•Ù…±¥‘…Ñ”è¡…É±½¹Ñ•áĞ¤ôùÉ•Ù…±¥‘…Ñ•AÕµÁ…É¡í…É±ÍÑ½É”±Í½ÕÉ•Ì±±½¬è ¤ôù¹½Ü±ÁÉ•Á…É•‘}¥¹ÁÕĞé½¹Ñ•áĞü¹ÁÉ•Á…É•‘}¥¹ÁÕĞüı¹Õ±±ô¤±Í•¹é…Íå¹ŒÁ…å±½…ôùíÍ•¹Ğ¹ÁÕÍ ¡Á…å±½…¤íÉ•ÑÕÉ¸í½¬éÑÉÕ”±ÍÑ…ÑÕÌèÈÀÀ±‰½‘äéí½¬éÑÉÕ”±É•ÍÕ±Ğéíµ•ÍÍ…•}¥èàÜØ±¡…Ğéí¥èIQ%%%0õõõôíõô¤ì(€€€½¹ÍĞÉÕ¹¹•ÈõÉ•…Ñ•AÕµÁIÕ¹¹•È¡íÍÑ½É”±Í½ÕÉ•Ì±…¹…±åé•AÕµÀ±•Ù…±Õ…Ñ•=ÕÑ½µ”±‰Õ‘•Ğ±‘•±¥Ù•Éä±±½¬è ¤ôù¹½İô¤ì(€€€½¹ÍĞÉ•ÍÕ±Ğõ…İ…¥ĞÉÕ¹¹•È¹¡•­%¹ÍÑÉÕµ•¹Ğ¡¥¹ÍÑÉÕµ•¹Ğ±íÉÕ¹}¥èIQ%%%1}=AQ%=91}	=U9|œ­µ…Á…¥±Ì±µ½‘”è59U0œ±ÁÕ‰±¥Í éÑÉÕ”±…ÍÍ•ÉÑ}•á•ÕÑ¥½¸é…Íå¹Œ ¤ôùíÕ…É‘¡•­Ì¬¬íõô¤ì(€€€…ÍÍ•ÉĞ¹•ÅÕ…°¡É•ÍÕ±Ğ¹…¹…±åÍ¥Ì¹É•…‘ä±ÑÉÕ”±)M=8¹ÍÑÉ¥¹¥™ä¡É•ÍÕ±Ğ¹…¹…±åÍ¥Ì¹É•…Í½¹Ì¤¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡É•ÍÕ±Ğ¹…¹…±åÍ¥Ì¹É•™•É•¹•}ÁÉ¥”±±…ÍÑÉ•Í¡…ÑÌ¹ÁÉ¥”¹Ù…±Õ”¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡É•ÍÕ±Ğ¹‘•±¥Ù•Éä¹ÍÑ…Ñ”°M9Pœ¤ì(€€€…ÍÍ•ÉĞ¹•ÅÕ…°¡É•ÍÕ±Ğ¹Í½ÕÉ•}½Ù•É…”¹±¥ÅÕ¥‘…Ñ¥½¹Ì¹ÍÑ…ÑÕÌ°Q%5=UPœ¤ì(€€€…ÍÍ•ÉĞ¹•ÅÕ…°¡É•ÍÕ±Ğ¹Í½ÕÉ•}½Ù•É…”¹±¥ÅÕ¥‘…Ñ¥½¹Ì¹É•ÅÕ•ÍÑ}ÍÑ…Ñ”±µ…Á…¥±ÌüQQI}II=HœèQQI}IQUI9œ¤ì(€€€…ÍÍ•ÉĞ¹•ÅÕ…°¡É•ÍÕ±Ğ¹Í½ÕÉ•}½Ù•É…”¹±¥ÅÕ¥‘…Ñ¥½¹Ì¹É•…Í½¸±µ…Á…¥±ÌüM=UI}1%9}aA%IœèIQ%%%1}Q%5=UPœ¤ì(€€€…ÍÍ•ÉĞ¹•ÅÕ…°¡É•ÍÕ±Ğ¹Í½ÕÉ•}½Ù•É…”¹±¥ÅÕ¥‘…Ñ¥½¹Ì¹É½İ}ÍÑ…Ñ”°9=Q}!-œ¤ì(€€€…ÍÍ•ÉĞ¹•ÅÕ…°¡É•ÍÕ±Ğ¹Í½ÕÉ•}½Ù•É…”¹±¥ÅÕ¥‘…Ñ¥½¹Ì¹½ÕÑ½µ”°9=Q}!-œ¤ì(€€€…ÍÍ•ÉĞ¹•ÅÕ…°¡É•ÍÕ±Ğ¹Í½ÕÉ•}½Ù•É…”¹±¥ÅÕ¥‘…Ñ¥½¹Ì¹ÉÕ¹}¥°IQ%%%1}=AQ%=91}	=U9|œ­µ…Á…¥±Ì¤ì(€€€…ÍÍ•ÉĞ¹•ÅÕ…°¡É•ÍÕ±Ğ¹Í½ÕÉ•}½Ù•É…”¹±¥ÅÕ¥‘…Ñ¥½¹Ì¹…¹…±åÍ¥Í}­•ä±É•ÍÕ±Ğ¹…¹…±åÍ¥Í}­•ä¤ì(€€€…ÍÍ•ÉĞ¹•ÅÕ…°¡É•ÍÕ±Ğ¹Í½ÕÉ•}½Ù•É…”¹±¥ÅÕ¥‘…Ñ¥½¹Ì¹¥¹ÍÑÉÕµ•¹Ñ}¥±¥¹ÍÑÉÕµ•¹Ğ¹¥¹ÍÑÉÕµ•¹Ñ}¥¤ì(€€€…ÍÍ•ÉĞ¹µ…Ñ ¡É•ÍÕ±Ğ¹Í½ÕÉ•}½Ù•É…”¹±¥ÅÕ¥‘…Ñ¥½¹Ì¹É½İ}¥°½ym„µ˜À´åuìØÑô¼¤ì(€€€…ÍÍ•ÉĞ¹‘••ÁÅÕ…°¡•Ù•¹ÑÌ±l=AQ%=90œ°I!,œ°5@t¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡µ…Á…±±Ì°Ä¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡Í•¹Ğ¹±•¹Ñ °Ä¤í…ÍÍ•ÉĞ¹½¬¡¹½Üñ±…ÍÑÉ•Í¡…ÑÌ¹½É‘•É‰½½¬¹•áÁ¥É•Í}ÑÌ¤ì(€€€½¹ÍĞÍ…Ù•õ…İ…¥ĞÍÑ½É”¹•Ğ ÁÕµÀé…Éèœ­É•ÍÕ±Ğ¹‘•±¥Ù•Éä¹…É‘}¥¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡Í…Ù•¹Ñ•áĞ±Í•¹ÑlÁt¹Ñ•áĞ¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡Í…Ù•¹É••¥ÁĞ¹Ñ•áÑ}¡…Í ±Í…Ù•¹Ñ•áÑ}¡…Í ¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡Í…Ù•¹É••¥ÁĞ¹µ•ÍÍ…•}¥°œàÜØœ¤ì(€€€½¹ÍĞÉ•½É‘•õ…İ…¥ĞÍÑ½É”¹•Ğ¡É•ÍÕ±Ğ¹…¹…±åÍ¥Í}­•ä¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡É•½É‘•¹¥¹ÁÕĞ¹™…ÑÌ¹ÁÉ¥”¹Ù…±Õ”°ÄÄÈ¸Ä¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡É•½É‘•¹¥¹ÁÕĞ¹™…ÑÌ¹½É‘•É‰½½¬¹•Ù•¹Ñ}ÑÌ±±…ÍÑÉ•Í¡…ÑÌ¹½É‘•É‰½½¬¹•Ù•¹Ñ}ÑÌ¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡É•½É‘•¹¥¹ÁÕĞ¹™…ÑÌ¹½É‘•É‰½½¬¹•áÁ¥É•Í}ÑÌ±±…ÍÑÉ•Í¡…ÑÌ¹½É‘•É‰½½¬¹•áÁ¥É•Í}ÑÌ¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡½É¥¥¹…°¹™…ÑÌ¹ÁÉ¥”¹Ù…±Õ”°ÄÄÈ°™¥áÑÕÉ”ÁÉ¥”İ…Ì¹½Ğ¡…¹•œ¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡½É¥¥¹…°¹™…ÑÌ¹½É‘•É‰½½¬¹•Ù•¹Ñ}ÑÌ±P°™¥áÑÕÉ”±½­Ìİ•É”¹½Ğ¡…¹•œ¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡½É¥¥¹…°¹™…ÑÌ¹½É‘•É‰½½¬¹•áÁ¥É•Í}ÑÌ±P¬ÄÔÀÀÀ¤ì(€€€…ÍÍ•ÉĞ¹•ÅÕ…°¡É•ÍÕ±Ğ¹Í½ÕÉ•}½Ù•É…”¹±¥ÅÕ¥‘…Ñ¥½¹Ì¹½É¥¥¹…±}¥¹ÁÕÑ}Í¡„ÈÔØ±…İ…¥ĞÑ•áÑ!…Í ¡)M=8¹ÍÑÉ¥¹¥™ä¡É•½É‘•¹¥¹ÁÕĞ¤¤¤ì(€€€…ÍÍ•ÉĞ¹•ÅÕ…°¡É•½É‘•¹¥¹ÁÕĞ¹±¥ÅÕ¥‘…Ñ¥½¹}µ…Á}‘¥…¹½ÍÑ¥Œ¹ÍÑ…Ñ”±É•ÍÕ±Ğ¹Í½ÕÉ•}½Ù•É…”¹±¥ÅÕ¥‘…Ñ¥½¹Ì¹É•ÅÕ•ÍÑ}ÍÑ…Ñ”¤ì(€€€…ÍÍ•ÉĞ¹•ÅÕ…°¡É•½É‘•¹¥¹ÁÕĞ¹±¥ÅÕ¥‘…Ñ¥½¹}µ…Á}‘¥…¹½ÍÑ¥Œ¹É•…Í½¸±É•ÍÕ±Ğ¹Í½ÕÉ•}½Ù•É…”¹±¥ÅÕ¥‘…Ñ¥½¹Ì¹É•…Í½¸¤ì(€€€…ÍÍ•ÉĞ¹‘½•Í9½Ñ5…Ñ ¡Í•¹ÑlÁt¹Ñ•áĞ°½IQ%%%1}Q%5=UQñM=UI}1%9}aA%I¼¤ì(€ô)ô¤ì()Ñ•ÍĞ µ…ÀÉ•ÅÕ•ÍĞ¥ÌÍ­¥ÁÁ•İ¡•¸ÁÕ‰±¥…Ñ¥½¸ÁÉ•™±¥¡ĞÉ•™É•Í ™…¥±Ìœ±…Íå¹Œ ¤ôùì(€½¹ÍĞÍ½ÕÉ•%¹ÁÕĞõ¥¹ÁÕĞ ¤±…¹…±åÍ¥Ìõ…¹…±åé•AÕµÀ¡Í½ÕÉ•%¹ÁÕĞ¤í±•Ğµ…Á…±±ÌôÀì(€…İ…¥Ğ…ÍÍ•ÉĞ¹É•©•ÑÌ  ¤ôùÁÉ•Á…É•AÕµÁAÕ‰±¥…Ñ¥½¸¡í…¹…±åÍ¥Ì±¥¹ÁÕĞéÍ½ÕÉ•%¹ÁÕĞ±±½¬è ¤ôùP±Í½ÕÉ•Ìéì(€€€…Íå¹Œ•Ñ½É” ¥íÑ¡É½Ü=‰©•Ğ¹…ÍÍ¥¸¡ÉÉ½È IQ%%%1}IIM!}%1œ¤±í½‘”èIQ%%%1}IIM!}%1ô¤íô°(€€€…Íå¹Œ•Ñ1¥ÅÕ¥‘…Ñ¥½¹Ì ¥íµ…Á…±±Ì¬¬íÉ•ÑÕÉ¸•µÁÑå5…À ¤íô(€õô¤°½IQ%%%1}IIM!}%1¼¤ì(€…ÍÍ•ÉĞ¹•ÅÕ…°¡µ…Á…±±Ì°À¤ì)ô¤ì()Ñ•ÍĞ µ…ÀÉ•ÅÕ•ÍĞ¥ÌÍ­¥ÁÁ•İ¡•¸É•™É•Í¡•ÁÉ¥”¡…¹•ÌÑ¡”ÁÕ‰±¥…Ñ¥½¸Á±…¸œ±…Íå¹Œ ¤ôùì(€½¹ÍĞÍ½ÕÉ•%¹ÁÕĞõ¥¹ÁÕĞ ¤±…¹…±åÍ¥Ìõ…¹…±åé•AÕµÀ¡Í½ÕÉ•%¹ÁÕĞ¤í±•Ğµ…Á…±±ÌôÀì(€½¹ÍĞ¡…¹•õÍÑÉÕÑÕÉ•‘±½¹”¡Í½ÕÉ•%¹ÁÕĞ¹™…ÑÌ¹ÁÉ¥”¤í¡…¹•¹Ù…±Õ”¨ôÄ¸Ôì(€½¹ÍĞÉ•ÍÕ±Ğõ…İ…¥ĞÁÉ•Á…É•AÕµÁAÕ‰±¥…Ñ¥½¸¡í…¹…±åÍ¥Ì±¥¹ÁÕĞéÍ½ÕÉ•%¹ÁÕĞ±±½¬è ¤ôùP±Í½ÕÉ•Ìéì(€€€…Íå¹Œ•Ñ½É” ¥íÉ•ÑÕÉ¸í™…ÑÌéíÁÉ¥”é¡…¹•±½É‘•É‰½½¬éÍ½ÕÉ•%¹ÁÕĞ¹™…ÑÌ¹½É‘•É‰½½­õôíô°(€€€…Íå¹Œ•Ñ1¥ÅÕ¥‘…Ñ¥½¹Ì ¥íµ…Á…±±Ì¬¬íÉ•ÑÕÉ¸•µÁÑå5…À ¤íô(€õô¤ì(€…ÍÍ•ÉĞ¹•ÅÕ…°¡É•ÍÕ±Ğ¹…•ÁÑ•±™…±Í”¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡µ…Á…±±Ì°À¤ì)ô¤ì()Ñ•ÍĞ µ…À‘•…‘±¥¹”•á¡…ÕÍÑ¥½¸¥Ì‘ÕÉ…‰±äÉ•½É‘•İ¥Ñ¡½ÕĞ„Í½ÕÉ”É•ÅÕ•ÍĞœ±…Íå¹Œ ¤ôùì(€½¹ÍĞÍ½ÕÉ•%¹ÁÕĞõ¥¹ÁÕĞ ¤±…¹…±åÍ¥Ìõ…¹…±åé•AÕµÀ¡Í½ÕÉ•%¹ÁÕĞ¤í±•Ğµ…Á…±±ÌôÀì(€½¹ÍĞ™…ÑÌõÍÑÉÕÑÕÉ•‘±½¹”¡Í½ÕÉ•%¹ÁÕĞ¹™…ÑÌ¤í™…ÑÌ¹ÁÉ¥”¹•áÁ¥É•Í}ÑÌõPí™…ÑÌ¹½É‘•É‰½½¬¹•áÁ¥É•Í}ÑÌõPì(€½¹ÍĞÉ•ÍÕ±Ğõ…İ…¥ĞÁÉ•Á…É•AÕµÁAÕ‰±¥…Ñ¥½¸¡í…¹…±åÍ¥Ì±¥¹ÁÕĞéÍ½ÕÉ•%¹ÁÕĞ±±½¬è ¤ôùP±Í½ÕÉ•Ìéì(€€€…Íå¹Œ•Ñ½É” ¥íÉ•ÑÕÉ¸í™…ÑÌéíÁÉ¥”é™…ÑÌ¹ÁÉ¥”±½É‘•É‰½½¬é™…ÑÌ¹½É‘•É‰½½­õôíô°(€€€…Íå¹Œ•Ñ1¥ÅÕ¥‘…Ñ¥½¹Ì ¥íµ…Á…±±Ì¬¬íÉ•ÑÕÉ¸•µÁÑå5…À Q%5=UPœ°M!=U1}9=Q}IU8œ¤íô(€õô¤ì(€…ÍÍ•ÉĞ¹•ÅÕ…°¡É•ÍÕ±Ğ¹…•ÁÑ•±ÑÉÕ”¤í…ÍÍ•ÉĞ¹•ÅÕ…°¡µ…Á…±±Ì°À¤ì(€…ÍÍ•ÉĞ¹‘••ÁÅÕ…°¡É•ÍÕ±Ğ¹¥¹ÁÕĞ¹±¥ÅÕ¥‘…Ñ¥½¹}µ…Á}‘¥…¹½ÍÑ¥Œ±íÍÑ…Ñ”è9=Q}IEUMQœ±ÍÑ…”èAU	1%Q%=9}AI1%!Pœ±É•…Í½¸è1%EU%Q%=9}1%9}U9Y%1	1œ±É•ÍÁ½¹Í•}¡•­•é™…±Í”±•Ù¥‘•¹•}É•˜é¹Õ±±ô¤ì)ô¤ì()Ñ•ÍĞ ÁÕ‰±¥Í é™…±Í”±•…Ù•ÌÑ¡”ƒ­8¶‰Ëkºwµç[ÛœÊ
+^ÛX\Ø[ÊÊÎÚYŠX\™\İ[[œİ[˜Ù[Ùˆ\œ›ÜŠ]›İÈX\™\İ[Ü™]\›ˆİXİ\™YÛÛ™JX\™\İ[
+NßBˆNÂˆÛÛœİ[]™\OXÜ™X]Q[]™\JÜİÜ™KÛØÚÎ››İË™XÚ\Y[‰ĞT•Q’PÒPS	Ë™\\™N˜\™ÜÏOœ™\\™T[\X›XØ][ÛŠË‹‹˜\™ÜËÛİ\˜Ù\ËÛØÚÎ››İßJKˆ™]˜[Y]NŠØ\™ÛÛ^
+OOœ™]˜[Y]T[\Ø\™
+ØØ\™İÜ™KÛİ\˜Ù\ËÛØÚÎ››İË™\\™YÚ[œ]˜ÛÛ^Ëœ™\\™YÚ[œ]ÏÛ[JKˆÙ[™˜\Ş[˜È^[ØYOÜÙ[œ\Ú
+^[ØY
+NÜ™]\›ˆÛÚÎYKİ]\ÎŒŒ›ÙNÛÚÎYK™\İ[ÛY\ÜØYÙWÚYÍ‹Ú]ÚY‰ĞT•Q’PÒPS	ß___Nß_JNÂˆÛÛœİYÙ]^ÜÙ][ÙJ
+^ßKİ[[X\J
+^Ü™]\›ˆİİ[Œ[ÙN‰ÓPS•PS	Ë[™\ÎÚİŒİ]\İXÜÎŒK[Z]ÎÚÜ\—Ü[ŒM[™\ÎÚİŒMKX[X[ÚÜ[—Ü™\Ù\™NŒß_Nß_NÂˆÛÛœİ[›™\XÜ™X]T[\[›™\ŠÜİÜ™KÛİ\˜Ù\Ë[˜[^™T[\]˜[X]Sİ]ÛÛYKYÙ][]™\KÛØÚÎ››İßJNÂˆÛÛœİ™\İ[X]ØZ][›™\‹™^Xİ]JÛ[ÙN‰ÓPS•PS	ËŞ[X›Ûš[œİ[Y[›˜]]™WÜŞ[X›Û[—ÚY™\]Y\İÚY‰ÔÖS•UP×Ô‘TUQTÕÉÊÜ[—ÚYX›\ÚY_JNÂˆ™]\›ˆÜ™\İ[Ø]™Y˜]ØZ]İÜ™K™Ù]
+	Ü[\œ[‰ÊÜ[—ÚY
+KİÜ™KX\Ø[ËÙ[NÂŸB‚\İ
+	Ùš[˜[[ˆ™]Z[œÈ^Xİ\‹XØ[™Y]HX\›İÈ›ÜˆÚXÚÙY[\K›Ë\›İ]H[™Y[]KY\œ›Üˆİ]ÛÛY\ÉË\Ş[˜Ê
+OOÂˆÛÛœİÚXÚÙY^Üİ]\Î‰ĞP”ÑS•	Ë™X\ÛÛ‰ÔÓÕTÑWÔ‘TÔ•×Ó“×ÓPT	Ë›Û™\Î–×KÚXÚÙYÜÛİ\˜Ù\Î–ÉĞ’S‘Ö	×KÛİ™\˜YÙNÜ™\ÜÛœÙWØÚXÚÙYYKˆ]šY[˜ÙWÜ™Y‰ÔÖS•UP×ÑSTWÓPTÔ‘PÑRT	ËÛİ\˜ÙWİÎ•LL]™[İÎ•LL™XÙZ]™YİÎ•^\™\×İÎ•
+ÍŒ_NÂˆÛÛœİOX]ØZ][Ûİ™\˜YÙPØ[™Y]JÜ[—ÚY‰ÔÖS•UP×ĞÓÕ‘TQÑWĞIËX\™\İ[˜ÚXÚÙYJNÂˆÛÛœİX]ØZ][Ûİ™\˜YÙPØ[™Y]JÜ[—ÚY‰ÔÖS•UP×ĞÓÕ‘TQÑWĞIËX\™\İ[˜ÚXÚÙYJNÂˆÛÛœİ›İÏXKœØ]™Y›X[X[ÌKœ™\İ[œÛİ\˜ÙWØÛİ™\˜YÙK›\]ZY][ÛœÎÂˆ\ÜÙ\™\]X[
+K›X\Ø[ËJNØ\ÜÙ\™\]X[
+KœÙ[›[™İJNØ\ÜÙ\™\]X[
+KœØ]™Yœİ]\Ë	ĞÓÓTUIÊNÂˆ\ÜÙ\™\]X[
+›İËœ›İ×Üİ]K	ĞÒPÒÑQ	ÊNØ\ÜÙ\™\]X[
+›İË›İ]ÛÛYK	Ó“×ÕTĞP“WÖ“Ó‘IÊNØ\ÜÙ\™\]X[
+›İËœİ]\Ë	ĞP”ÑS•	ÊNÂˆ\ÜÙ\™\]X[
+›İËœ[—ÚY	ÔÖS•UP×ĞÓÕ‘TQÑWĞIÊNØ\ÜÙ\™\]X[
+›İËš[œİ[Y[ÚY[œİ[Y[š[œİ[Y[ÚY
+NÂˆ\ÜÙ\™\]X[
+›İË™]šY[˜ÙWÜ™Y‹	ÔÖS•UP×ÑSTWÓPTÔ‘PÑRT	ÊNØ\ÜÙ\™Y\\]X[
+›İË˜ÚXÚÙYÜÛİ\˜Ù\ËÉĞ’S‘Ö	×JNÂˆ\ÜÙ\™Y\\]X[
+›İËœÛİ\˜ÙWØÛØÚÜËÜÛİ\˜ÙWİÎ•LL]™[İÎ•LL™XÙZ]™YİÎ•^\™\×İÎ•
+ÍŒÛİ\˜ÙWİ\]Wİ[YWÛ\Î›[JNÂˆ\ÜÙ\™\]X[
+›İË\ØX›WŞ›Û™WØÛİ[
+NØ\ÜÙ\™\]X[
+›İËœÙ[XİYŞ›Û™WØÛİ[
+NÂˆ\ÜÙ\™\]X[
+›İË›ÜšYÚ[˜[Ú[œ]ÜÚLM‹]ØZ]^\Ú
+”ÓÓ‹œİš[™ÚYJ
+]ØZ]KœİÜ™K™Ù]
+›İË˜[˜[\Ú\×ÚÙ^JJKš[œ]
+JJNÂˆ\ÜÙ\™\]X[
+›İËœ›İ×ÚY‹œØ]™Y›X[X[ÌKœ™\İ[œÛİ\˜ÙWØÛİ™\˜YÙK›\]ZY][ÛœËœ›İ×ÚY	ÜØ[YH^Xİ[ˆ[™ÜšYÚ[˜[\™HY[\İ[HY[YšYY	ÊNÂˆ\ÜÙ\™Ù\Ó›İX]Ú
+KœÙ[ÌK^ÔÓÕTÑWÔ‘TÔ•×Ó“×ÓPTÊNÂ‚ˆÛÛœİİ\”[X]ØZ][Ûİ™\˜YÙPØ[™Y]JÜ[—ÚY‰ÔÖS•UP×ĞÓÕ‘TQÑWĞ‰ËX\™\İ[˜ÚXÚÙYJNÂˆ\ÜÙ\››İ\]X[
+›İËœ›İ×ÚYİ\”[‹œØ]™Y›X[X[ÌKœ™\İ[œÛİ\˜ÙWØÛİ™\˜YÙK›\]ZY][ÛœËœ›İ×ÚY	ÙY™™\™[[œÈİ^HÙ\\˜]IÊNÂ‚ˆÛÛœİ›Ô›İ]OX]ØZ][Ûİ™\˜YÙPØ[™Y]JÜ[—ÚY‰ÔÖS•UP×ĞÓÕ‘TQÑWÓ“×Ô“ÕUIËX\™\İ[Üİ]\Î‰Ó“ÕĞÒPÒÑQ	Ë™X\ÛÛ‰Ó“×Õ‘T’Q’QQÓTURQUSÓ—Ô“ÕUIË›Û™\Î–×KÚXÚÙYÜÛİ\˜Ù\Î–×__JNÂˆÛÛœİ›Ô›İ]T›İÏ[›Ô›İ]KœØ]™Y›X[X[ÌKœ™\İ[œÛİ\˜ÙWØÛİ™\˜YÙK›\]ZY][ÛœÎÂˆ\ÜÙ\™\]X[
+›Ô›İ]T›İËœ›İ×Üİ]K	Ó“ÕĞÒPÒÑQ	ÊNØ\ÜÙ\™\]X[
+›Ô›İ]T›İË›İ]ÛÛYK	Ó“ÕĞÒPÒÑQ	ÊNÂˆ\ÜÙ\™\]X[
+›Ô›İ]T›İËœ™X\ÛÛ‹	Ó“×Õ‘T’Q’QQÓTURQUSÓ—Ô“ÕUIÊNØ\ÜÙ\™\]X[
+›Ô›İ]T›İËœİ]\Ë	Ó“ÕĞÒPÒÑQ	ÊNÂˆ\ÜÙ\››İ\]X[
+›Ô›İ]T›İËœİ]\Ë	ÕS”ÕTÔ•Q	ÊNØ\ÜÙ\™\]X[
+›Ô›İ]T›İËœ™\ÜÛœÙWÜ™XÙZ]™Y˜[ÙJNØ\ÜÙ\™Y\\]X[
+›Ô›İ]T›İËœ™XÙZ\Ë×JNÂ‚ˆÛÛœİÏX]ØZ][Ûİ™\˜YÙPØ[™Y]JÜ[—ÚY‰ÔÖS•UP×ĞÓÕ‘TQÑWÍÉËX\™\İ[Üİ]\Î‰Ó“ÕĞÒPÒÑQ	Ë™X\ÛÛ‰Ğ’S‘ÖÒÍ×Ñ“Ô’QS‰ËˆÚXÚÙYÜÛİ\˜Ù\Î–ÉĞ’S‘Ö	×K™XÙZ\Î–ŞÜ™XÙZ\ÚY‰ÔÖS•UP×Í×Ô‘PÑRT	Ë™\]Y\İÜİ\YİÎ•LŒ™XÙZ]™YİÎ•Üİ]\ÎË›ÙWØ]\ÎLKØXÚWÚ]™˜[ÙKÙXÜ™]‰Ó‘U‘T—ĞÓÔIßW__JNÂˆÛÛœİÔ›İÏZËœØ]™Y›X[X[ÌKœ™\İ[œÛİ\˜ÙWØÛİ™\˜YÙK›\]ZY][ÛœÎÂˆ\ÜÙ\™\]X[
+Ô›İËœ›İ×Üİ]K	Ó“ÕĞÒPÒÑQ	ÊNØ\ÜÙ\™\]X[
+Ô›İËœ™X\ÛÛ‹	Ğ’S‘ÖÒÍ×Ñ“Ô’QS‰ÊNÂˆ\ÜÙ\™\]X[
+Ô›İËœ™\ÜÛœÙWÜ™XÙZ]™YYJNØ\ÜÙ\™\]X[
+Ô›İËœ™\ÜÛœÙWØÚXÚÙY˜[ÙJNÂˆ\ÜÙ\™\]X[
+Ô›İË™]šY[˜ÙWÜ™Y‹	ÔÖS•UP×Í×Ô‘PÑRT	ÊNÂˆ\ÜÙ\™Y\\]X[
+Ô›İËœ™XÙZ\ËŞÜ™XÙZ\ÚY‰ÔÖS•UP×Í×Ô‘PÑRT	Ë™\]Y\İÜİ\YİÎ•LŒ™XÙZ]™YİÎ•Üİ]\ÎË›ÙWØ]\ÎLKØXÚWÚ]™˜[Ù_WJNÂˆ\ÜÙ\™Ù\Ó›İX]Ú
+ËœÙ[ÌK^Ğ’S‘ÖÒÍ×Ñ“Ô’QS‹ÊNÂ‚ˆÛÛœİY[]OX]ØZ][Ûİ™\˜YÙPØ[™Y]JÜ[—ÚY‰ÔÖS•UP×ĞÓÕ‘TQÑWÒQS•UIËX\™\İ[“Øš™Xİ˜\ÜÚYÛŠ\œ›ÜŠ	ĞT•Q’PÒPSÒQS•UWÔ‘R‘PÕSÓ‰ÊKØÛÙN‰ÓTURQUSÓ—ĞTÔÑUÓPTS‘×ÕS”UPSQ’QQ	ßJ_JNÂˆÛÛœİY[]T›İÏZY[]KœØ]™Y›X[X[ÌKœ™\İ[œÛİ\˜ÙWØÛİ™\˜YÙK›\]ZY][ÛœÎÂˆ\ÜÙ\™\]X[
+Y[]T›İËœ›İ×Üİ]K	Ó“ÕĞÒPÒÑQ	ÊNØ\ÜÙ\™\]X[
+Y[]T›İËœ™X\ÛÛ‹	ÓTURQUSÓ—ĞTÔÑUÓPTS‘×ÕS”UPSQ’QQ	ÊNÂˆ\ÜÙ\™\]X[
+Y[]T›İËœ™\ÜÛœÙWÜ™XÙZ]™Y˜[ÙJNØ\ÜÙ\™\]X[
+Y[]T›İËœ™\ÜÛœÙWØÚXÚÙY˜[ÙJNÂˆ\ÜÙ\™Ù\Ó›İX]Ú
+Y[]KœÙ[ÌK^ÓTURQUSÓ—ĞTÔÑUÓPTS‘×ÕS”UPSQ’QQÊNÂ‚ˆÛÛœİ›İÛX]ØZ][Ûİ™\˜YÙPØ[™Y]JÜ[—ÚY‰ÔÖS•UP×ĞÓÕ‘TQÑWÕ“ÕÓ—Ò	ËX\™\İ[“Øš™Xİ˜\ÜÚYÛŠ\œ›ÜŠ	ĞT•Q’PÒPSÒÍÉÊKÂˆÛÙN‰Ğ’S‘ÖÒÍ×Ñ“Ô’QS‰Ë™XÙZ\ÚY‰ÔÖS•UP×Õ“ÕÓ—Ô‘PÑRT	Ë™\]Y\İÜİ\YİÎ•LŒK™XÙZ]™YİÎ•ˆİ]\ÎË›ÙWØ]\ÎL‹ØXÚWÚ]™˜[Ù_J_JNÂˆÛÛœİ›İÛ”›İÏ]›İÛ‹œØ]™Y›X[X[ÌKœ™\İ[œÛİ\˜ÙWØÛİ™\˜YÙK›\]ZY][ÛœÎÂˆ\ÜÙ\™\]X[
+›İÛ”›İËœ™\ÜÛœÙWÜ™XÙZ]™YYJNØ\ÜÙ\™\]X[
+›İÛ”›İËœ™\ÜÛœÙWØÚXÚÙY˜[ÙJNÂˆ\ÜÙ\™\]X[
+›İÛ”›İË™]šY[˜ÙWÜ™Y‹	ÔÖS•UP×Õ“ÕÓ—Ô‘PÑRT	ÊNÂˆ\ÜÙ\™Y\\]X[
+›İÛ”›İËœ™XÙZ\ËŞÜ™XÙZ\ÚY‰ÔÖS•UP×Õ“ÕÓ—Ô‘PÑRT	Ë™\]Y\İÜİ\YİÎ•LŒK™XÙZ]™YİÎ•ˆÜİ]\ÎË›ÙWØ]\ÎL‹ØXÚWÚ]™˜[Ù_WJNÂ‚ˆÛÛœİÛZ]YX\^Üİ]\Î‰ÕTĞP“IË™X\ÛÛ›[ÚXÚÙYÜÛİ\˜Ù\Î–ÉĞ’S‘Ö	×KÛİ™\˜YÙNÜ™\ÜÛœÙWØÚXÚÙYYKˆ]šY[˜ÙWÜ™Y‰ÔÖS•UP×ÓÓRUQÔ‘PÑRT	ËÛİ\˜ÙWİÎ•]™[İÎ•™XÙZ]™YİÎ•^\™\×İÎ•
+ÌLKˆ›Û™\Î–Ş›Û™J	ÔÖS•UP×ÓÓRUQÖ“Ó‘IËLÌLÌKØ\ÜÙ]ÚYš[œİ[Y[˜\ÜÙ]ÚY™[YN‰Ğ’S‘Ö	ËX\šÙ]ÚYš[œİ[Y[š[œİ[Y[ÚYˆÛİ\˜ÙN‰Ğ’S‘ÖÓSÑS	Ëš[X\WÜ›İšY\‰Ğ’S‘Ö	Ë[Ù[ÚY‰ÔÖS•UP×ÓSÑS	Ë[Ù[İ™\œÚ[Û‰ÌIË]™[İÎ•™XÙZ]™YİÎ•ˆ^\™\×İÎ•
+ÌLšXÙWØİ\œ™[˜ŞN‰ÕTÑ	ßJW_NÂˆÛÛœİÛZ]YX]ØZ][Ûİ™\˜YÙPØ[™Y]JÜ[—ÚY‰ÔÖS•UP×ĞÓÕ‘TQÑWÓÓRUQ	ËX\™\İ[›ÛZ]YX\JNÂˆÛÛœİÛZ]Y›İÏ[ÛZ]YœØ]™Y›X[X[ÌKœ™\İ[œÛİ\˜ÙWØÛİ™\˜YÙK›\]ZY][ÛœÎÂˆ\ÜÙ\™\]X[
+ÛZ]Y›İËœ›İ×Üİ]K	ĞÒPÒÑQ	ÊNØ\ÜÙ\™\]X[
+ÛZ]Y›İË›İ]ÛÛYK	ÓÓRUQĞQ•T—Ô‘TUQTÕ	ÊNÂˆ\ÜÙ\™\]X[
+ÛZ]Y›İËœÛİ\˜ÙWÛX\Üİ]\Ë	ÕTĞP“IÊNØ\ÜÙ\™\]X[
+ÛZ]Y›İË\ØX›WŞ›Û™WØÛİ[JNÂˆ\ÜÙ\™\]X[
+ÛZ]Y›İËœÙ[XİYŞ›Û™WØÛİ[JNØ\ÜÙ\™\]X[
+ÛZ]Y›İË™]šY[˜ÙWÜ™Y‹	ÔÖS•UP×ÓÓRUQÔ‘PÑRT	ÊNÂˆ\ÜÙ\™\]X[
+ÛZ]YœØ]™Y›X[X[ÌKœ™\İ[˜[˜[\Ú\Ë›\]ZY][ÛœË›X\Û[ÙK	ÕÒUÕUÓPT	ÊNÂ‚ˆÛÛœİÛÛ™›XİX]ØZ][Ûİ™\˜YÙPØ[™Y]JÜ[—ÚY‰ÔÖS•UP×ĞÓÕ‘TQÑWÔ‘PÑRTĞÓÓ‘“PÕ	ËX\™\İ[Üİ]\Î‰ĞP”ÑS•	Ëˆ™X\ÛÛ‰ÔÓÕTÑWÔ‘TÔ•×Ó“×ÓPT	Ë›Û™\Î–×KÚXÚÙYÜÛİ\˜Ù\Î–ÉĞ’S‘Ö	×KÛİ™\˜YÙNÜ™\ÜÛœÙWØÚXÚÙYY_Kˆ™XÙZ\Î–ŞÜ™XÙZ\ÚY‰ÔÖS•UP×ĞÓÓ‘“PÕÔ‘PÑRT	Ë™\]Y\İÜİ\YİÎ•LŒ™XÙZ]™YİÎ•Üİ]\ÎŒŒ›ÙWØ]\ÎLØXÚWÚ]™˜[Ù_WKˆØ[™Y]WÜ™XÙZ\Ü™XÙZ\ÚY‰ÔÖS•UP×ĞÓÓ‘“PÕÔ‘PÑRT	Ë™\]Y\İÜİ\YİÎ•LŒ™XÙZ]™YİÎ•
+ÌKÜİ]\ÎŒŒ›ÙWØ]\ÎLØXÚWÚ]™˜[Ù___JNÂˆÛÛœİÛÛ™›Xİ›İÏXÛÛ™›XİœØ]™Y›X[X[ÌKœ™\İ[œÛİ\˜ÙWØÛİ™\˜YÙK›\]ZY][ÛœÎÂˆ\ÜÙ\™\]X[
+ÛÛ™›Xİ›İËœ™XÙZ\ÚYØÛÛ™›XİYJNØ\ÜÙ\™\]X[
+ÛÛ™›Xİ›İËœ™XÙZ\Ë›[™İŠNÂŸJNÂ

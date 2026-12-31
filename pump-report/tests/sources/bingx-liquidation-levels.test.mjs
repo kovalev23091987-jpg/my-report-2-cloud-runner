@@ -51,6 +51,7 @@ test('direct exact-symbol request: one dispatch, no preflight, same-run coalesci
   assert.equal(a.model_intensity_unit,'modelIntensity'); assert.equal(a.source_current_price,'0.1700');
   assert.equal(a.absolute_magnitude_value,null); assert.equal(a.absolute_magnitude_unit,null);
   assert.equal(a.publishable,false); assert.deepEqual(a.points,row.points);
+  assert.deepEqual(a.coverage,{response_checked:true,evidence_ref:a.candidate_receipt.receipt_id});
   assert.equal(a.source_clock.update_time_ms,T-1000); assert.equal(a.source_clock.inside_source_refresh_window,true);
   const next=setup(async()=>response(body),NEXT);
   const c=await next.adapter.read({instrument,run_id:NEXT,deadline_ts:T+5000});
@@ -85,24 +86,34 @@ test('source price and clock stay exact or unknown without becoming publication 
   assert.equal(result.source_clock.inside_source_refresh_window,null);
 });
 
-test('business failure, absent or malformed payload and duplicate exact symbol fail closed without retry',async()=>{
+test('HTTP/API/malformed and empty, missing or duplicate exact-symbol failures stay NOT_CHECKED without retry',async()=>{
   const cases=[
-    [{code:100001,data:[]},'BINGX_LEVELS_EXACT_PAYLOAD_UNKNOWN'],
-    [{code:0},'BINGX_LEVELS_EXACT_PAYLOAD_UNKNOWN'],
+    [{code:100001,msg:'synthetic business error',data:[]},'BINGX_LEVELS_API_ERROR'],
+    [{code:0,data:[]},'BINGX_LEVELS_EMPTY_RESPONSE'],
+    [{code:0,data:{...row,symbol:'OTHER-USDT'}},'BINGX_LEVELS_EXACT_SYMBOL_ROW_MISSING'],
     [{code:0,data:[row,{...row}]},'BINGX_LEVELS_DUPLICATE_EXACT_MATCH'],
-    [{code:0,data:[row,null]},'BINGX_LEVELS_EXACT_PAYLOAD_UNKNOWN'],
-    [{code:0,data:{...row,points:{price:'1'}}},'BINGX_LEVELS_EXACT_PAYLOAD_UNKNOWN']
+    [{code:0,data:[row,null]},'BINGX_LEVELS_MALFORMED_PAYLOAD'],
+    [{code:0,data:{...row,points:{price:'1'}}},'BINGX_LEVELS_MALFORMED_PAYLOAD'],
+    [null,'BINGX_LEVELS_MALFORMED_PAYLOAD']
   ];
   for(const [payload,reason] of cases){
-    const {adapter,calls}=setup(async()=>response(payload));
+    const fetchImpl=payload===null
+      ? async()=>new Response('{', {status:200,headers:{'content-type':'application/json'}})
+      : async()=>response(payload);
+    const {adapter,calls}=setup(fetchImpl);
     const result=await adapter.read({instrument,run_id:RUN,deadline_ts:T+5000});
     assert.equal(result.status,'NOT_CHECKED'); assert.equal(result.reason,reason);
     assert.equal(calls.length,1); assert.equal(result.publishable,false); assert.equal(result.absolute_magnitude_value,null);
+    if(reason==='BINGX_LEVELS_API_ERROR')assert.equal(result.source_api_code,100001);
+    assert.notEqual(result.reason,'UNSUPPORTED_CONFIRMED');
   }
-  const failed=setup(async()=>response(body,429));
-  const result=await failed.adapter.read({instrument,run_id:RUN,deadline_ts:T+5000});
-  assert.equal(result.status,'NOT_CHECKED'); assert.equal(result.reason,'BINGX_SIGNED_RESPONSE_OR_RECEIPT_INVALID');
-  assert.equal(failed.calls.length,1);
+  for(const [status,reason] of [[403,'BINGX_HTTP_403_FORBIDDEN'],[429,'BINGX_HTTP_429_RATE_LIMITED'],
+    [500,'BINGX_HTTP_NON_200']]){
+    const failed=setup(async()=>response(body,status));
+    const result=await failed.adapter.read({instrument,run_id:RUN,deadline_ts:T+5000});
+    assert.equal(result.status,'NOT_CHECKED'); assert.equal(result.reason,reason);
+    assert.equal(result.receipts[0].http_status,status); assert.equal(failed.calls.length,1);
+  }
 });
 
 test('exact binding, credentials and run scope guards stop before dispatch',async()=>{

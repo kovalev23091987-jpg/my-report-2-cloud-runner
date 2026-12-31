@@ -1,0 +1,55 @@
+{
+  "schema": "SOURCE_BINGX_LEVEL_ERROR_TAXONOMY_HANDOFF_V1",
+  "recorded_utc": "2026-12-30T23:59:42Z",
+  "status": "PASS_OFFLINE_SOURCE_PATCH",
+  "owner": "CODEX:PUMP_SOURCES_BINGX_ERROR_TAXONOMY_20261230:1798674765000",
+  "branch": "leases/report2-sources-bingx-error-taxonomy-20261230-1798674765",
+  "base_main": "198e499419ddc94dd195ad2a934d25ccdb1bbb1f",
+  "code_candidate_commit": "d377d8048ffbd55080bcbbced49ee3ae72b6b8e3",
+  "lease": {
+    "path": "pump-report/handoffs/sources/BINGX_LEVEL_ERROR_TAXONOMY_20261230_V1/OWN_LEASE.json",
+    "blob_sha": "a0a14588cb5951b5ffbff54a247fe4fec0a5e62a",
+    "acquire_commit": "5dd289d2c15853d9ec470130678c701e12f7ed6d",
+    "acquired_ts": 1798674765000,
+    "expires_ts": 1798677765000,
+    "fresh_guard_readback": "24/24 exact; all4 equal; CLOUD_PHASE lease null; execution-lock active=false"
+  },
+  "changed_files": [
+    {
+      "path": "pump-report/sources/bingx-liquidation-levels.mjs",
+      "git_blob": "1957ebbd25b2df0ff6571e26a6c9d4bec1fa23b6",
+      "sha256": "cd1f43dedbb678beed5999eec769b91291eb608f6d96ef3fdfd8dde8db4d336e"
+    },
+    {
+      "path": "pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+      "git_blob": "c004716d5abb0accc059b9047263266c583d2c2f",
+      "sha256": "ab08e21f3533d921d1f50c426d9b6e715c094275053ec70e0e09a524268897a3"
+    }
+  ],
+  "patch_sha256": "c2ac7481f92450751cc5384d4de695d97f60fc866ab42539fe24a270a8a85be5",
+  "behavior": [
+    "HTTP 403, HTTP 429 and other non-200 responses receive distinct safe reasons; status and receipt stay attached; no retry.",
+    "HTTP 200 numeric nonzero API code becomes BINGX_LEVELS_API_ERROR with source_api_code, never unsupported.",
+    "Invalid JSON/envelope/code/data/points becomes BINGX_LEVELS_MALFORMED_PAYLOAD.",
+    "Empty data, nonempty data with no exact symbol row, and duplicate exact symbol rows are distinct NOT_CHECKED reasons; none becomes UNSUPPORTED_CONFIRMED.",
+    "Successful captures retain the existing CAPTURED_UNQUALIFIED/modelIntensity behavior and publishable=false."
+  ],
+  "test": {
+    "command": "node --test pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+    "result": "5/5 PASS; git diff --check PASS",
+    "run_mode": "offline synthetic fixtures only"
+  },
+  "boundaries": {
+    "no_provider_http_or_ws": true,
+    "no_market_io": true,
+    "no_sql_d1": true,
+    "no_credentials_read_or_creation": true,
+    "no_telegram_or_deploy": true,
+    "runtime_or_worker_changed": false,
+    "provider_policy_or_budget_changed": false,
+    "provider_admission_added": false,
+    "production_wiring_added": false,
+    "main_changed": false
+  },
+  "remaining_gate": "The adapter remains unconnected and unadmitted on main. ROOT must handle separate route/rights/provider-purpose admission and integration; this package only classifies source outcomes."
+}
