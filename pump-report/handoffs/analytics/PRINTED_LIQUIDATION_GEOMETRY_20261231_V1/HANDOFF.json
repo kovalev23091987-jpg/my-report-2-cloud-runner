@@ -1,0 +1,46 @@
+{
+  "schema": "ANA_PRINTED_LIQUIDATION_GEOMETRY_HANDOFF_V1",
+  "status": "LOCAL_OFFLINE_PATCH_TESTED_NOT_IN_MAIN",
+  "base_main": "198e499419ddc94dd195ad2a934d25ccdb1bbb1f",
+  "branch": "leases/report2-anomalies-print-geometry-20261231-1798675290000",
+  "acquire_commit": "849daae5154fe3a3c5ddfb84fdaea741ffdeaae3",
+  "scope": "Only map-boundary display precision and one focused renderer geometry regression. Raw selected zones, selection, merge, profile, plan, runtime, dispatch and production are unchanged.",
+  "change": {
+    "file": "pump-report/analytics/index.mjs",
+    "behavior": "Map interval endpoints now use Number.toString shortest-round-trip text. Parsing an endpoint returns the same Number that passed the exact decimal geometry gate; non-map text retains its prior formatting."
+  },
+  "p0_display": {
+    "current_card": "No explicit P0/current-price field is rendered in the card.",
+    "test": "When a labeled P0/current-price value is present, geometry is checked against its printed numeric value; otherwise it is checked against analysis.reference_price."
+  },
+  "fixture": {
+    "kind": "synthetic only",
+    "cases": [
+      "UP and DOWN exact 10% nearest edges with P0=112.0000001",
+      "UP and DOWN exact 10% displayed neighbor gaps at P0=112.0000001",
+      "DOWN gap with P0=112.00000014, where the old 10-significant-digit formatter narrowed the displayed gap",
+      "raw publication validator still accepts each map, plan remains equal to no-map analysis"
+    ]
+  },
+  "files": {
+    "pump-report/analytics/index.mjs": "64f8999fd740881af21b2142bcc76d3a3b9bc863de0e0a36cc1c389806b2fa3c",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs": "16dadc928a7c13bb8a0b146bdac61d2cfa7551b8a3c9dfc130a69905f3eded3e"
+  },
+  "test": {
+    "command_file": "pump-report/handoffs/analytics/PRINTED_LIQUIDATION_GEOMETRY_20261231_V1/TEST_COMMAND.txt",
+    "result_file": "pump-report/handoffs/analytics/PRINTED_LIQUIDATION_GEOMETRY_20261231_V1/TEST_RESULT.log",
+    "count": 1,
+    "passed": 1,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "io": {
+    "market": 0,
+    "provider_http": 0,
+    "d1_sql": 0,
+    "telegram": 0,
+    "deploy": 0
+  },
+  "production_changed": false,
+  "main_changed": false
+}
