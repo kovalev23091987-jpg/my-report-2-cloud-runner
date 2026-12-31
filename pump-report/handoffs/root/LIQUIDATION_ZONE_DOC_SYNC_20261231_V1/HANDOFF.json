@@ -1,0 +1,68 @@
+{
+  "schema": "PUMP_REPORT_ROOT_LIQUIDATION_ZONE_DOC_SYNC_V1",
+  "status": "DOCS_ALIGNED_CANDIDATE_BRANCH_ONLY_NOT_MAIN_OR_PRODUCTION",
+  "recorded_utc": "2026-12-31T21:08:31Z",
+  "owner": "CODEX:PUMP_ROOT_LIQUIDATION_ZONE_DOC_SYNC_20261231:1798751057222",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-root-doc-four-zones-20261231-1798750559000",
+  "base_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "owner_approved_requirements": {
+    "zones_per_side": "0 to 4; print only confirmed large qualified combined zones; when none, omit liquidation section and preserve otherwise valid signal",
+    "nearest_edge": "at least 10% of current BingX P0",
+    "adjacent_free_gap": "at least 10% of P0",
+    "comparison": "decimal exact, no pre-comparison rounding"
+  },
+  "changed_files": {
+    "pump-report/TZ_V2_RU.md": {
+      "baseline_git_blob_sha1": "44bf4dde437bf38f4fc32ab5207fdf6c4c5127e1",
+      "new_git_blob_sha1": "43de33b4d6c018fcd4b5d5c85f7474b9cb4dccb3",
+      "sha256": "4fa3079a4eb35ac9371cbaea6cb62bed76a5b6d78fc89ffa38f73ff04f0b0d9d"
+    },
+    "checkpoints/pump-report-20261025/PUMP_REPORT_UNIFIED_WORKING_SPEC_RU.md": {
+      "baseline_git_blob_sha1": "c3b2e866c59f901959dd4fd57a790c3a5f001923",
+      "new_git_blob_sha1": "cb2220af384fe4dc2b7ae1ad7fcf0844a98d08f6",
+      "sha256": "f9f56691403564da6fe01e624ae8391a4e7397bf97895f97fb9ce856d7b3b3be"
+    }
+  },
+  "cross_check": {
+    "profile_path": "pump-report/profile/start-v1.mjs",
+    "profile_key": "maximum_liquidation_zones_per_side",
+    "profile_value": 4,
+    "geometry_path": "pump-report/analytics/zones.mjs",
+    "existing_geometry_rules": "Current code already rejects nearest-edge distance below 10% P0 and adjacent gap below 10% P0.",
+    "static_assertions": "PASS; both current specs contain 0–4, both 10% geometry rules and omit liquidation text when none; the three purchase zones remain unchanged.",
+    "git_diff_check": "PASS",
+    "tests_run": false,
+    "code_evidence": {
+      "pump-report/profile/start-v1.mjs": "59f5fd99227747ef243d0c4783f1a26f99d8177517c2200d5b3a4ca9e2c4b894",
+      "pump-report/analytics/zones.mjs": "41136dad90eca94eda99c8d46819d1a7d4456dbf6d48cd8026d7524c2a7c578e",
+      "pump-report/analytics/math.mjs": "da3f132edbeaa72337d32586c7ca6acc83caa6f19f147596df1073b6259c497f"
+    },
+    "exact_comparison": "The existing math helpers compare decimal prices via integer fractions without fuzzy tolerance or pre-comparison price rounding."
+  },
+  "unchanged": {
+    "historical_source_spec": true,
+    "purchase_zone_rule": true,
+    "runtime": true,
+    "profile": true,
+    "worker": true,
+    "provider_routes": true,
+    "budget": true,
+    "telegram": true
+  },
+  "external_io": {
+    "github_ref_reads": true,
+    "git_branch_pushes": 3,
+    "provider_market_http_ws": 0,
+    "native_sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "config_mutations": 0,
+    "deployment": 0,
+    "trade": 0,
+    "main_ref_mutation": false
+  },
+  "telegram_silence_boundary": "A prior /pump/health response showed automatic_enabled=true and delivery_enabled=true but did not prove Cron, invocation, candidate, Telegram send, or ACK. Live implementation SHA 042acb6005a142e7d9904eb5b24acd143a4873bee6321d2fe2eb4bd0452e5de3 differs from current main pin 754001831b036a13227dd52e8531ab77e9bf63c85045ee4119a210830c5e0a55. Causation is unknown. The existing Cloudflare app link requires reauthentication; no bypass or second link used.",
+  "next": "Release this documentation-only candidate with FULL readback; await SOURCE HTX rights and ANA static scheduled-to-Telegram chain review; do not infer production fix or make live changes."
+}
