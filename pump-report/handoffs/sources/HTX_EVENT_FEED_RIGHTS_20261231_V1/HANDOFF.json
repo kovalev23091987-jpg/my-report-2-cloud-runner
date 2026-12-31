@@ -1,0 +1,87 @@
+{
+  "schema": "PUMP_REPORT_SOURCE_HTX_EVENT_RIGHTS_AND_SEMANTICS_HANDOFF_V1",
+  "status": "HOLD_RIGHTS_AND_FIELD_SEMANTICS",
+  "recorded_utc": "2026-12-31 20:08:30 UTC",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "expected_main": "2d1689a22349a264dafbebb764ac7b17da66e9ad",
+  "source_branch": "leases/report2-sources-htx-event-feed-rights-1798747513000",
+  "scope": "Targeted static review of official HTX terms and official USDT-swap API documentation only. This extends the prior event-feed handoff; it does not repeat other venues or make any API/data request.",
+  "prior_event_feed_handoff": {
+    "path": "pump-report/handoffs/sources/REALIZED_LIQUIDATION_EVENT_FEEDS_20261231_V1/HANDOFF.json",
+    "sha256": "e49fffeac54717ec7f2375799fa9a20f4f899c4170ff7f131367d0d313816a7d",
+    "boundary": "HTX was the closest technical retrospective-event candidate, but remained HOLD for rights and exact-contract proof."
+  },
+  "official_sources": {
+    "api_reference": {
+      "url": "https://huobiapi.github.io/docs/usdt_swap/v1/en/",
+      "title": "Huobi USDT Margined Contracts API Reference",
+      "reviewed_sections": [
+        {
+          "lines": "760-762",
+          "claim": "V1 liquidation route is labeled public: GET /linear-swap-api/v1/swap_liquidation_orders."
+        },
+        {
+          "lines": "19114-19129",
+          "claim": "V1 accepts contract_code or pair; trade_type=0 requests fully filled liquidated orders, 5/6 distinguish liquidated close/open orders; create_date offers 7 or 90 days; page_size max 50."
+        },
+        {
+          "lines": "19171-19193",
+          "claim": "V1 response lists direction buy/sell, created_at as liquidation time, volume in contracts, amount in token, trade_turnover in quotation token, price as bankruptcy price, and response ts as timestamp. The page does not state units for created_at or ts, nor map direction to liquidated position side."
+        },
+        {
+          "lines": "3272-3296",
+          "claim": "Separate V3 POST /linear-swap-api/v3/swap_liquidation_orders. Its trade_type values 5 and 6 mean liquidated long and short positions; query window wording conflicts: start_time says max 2 hours, end_time says max 48 hours, both within 90 days."
+        },
+        {
+          "lines": "3323-3341",
+          "claim": "V3 response again calls created_at liquidation time without a unit and direction buy/sell. The response schema does not define direction as position side."
+        }
+      ],
+      "short_quotes": [
+        {
+          "section": "V1 response fields",
+          "text": "created_at: liquidation time"
+        },
+        {
+          "section": "V1/V3 direction",
+          "text": "buy/sell"
+        },
+        {
+          "section": "V3 trade_type",
+          "text": "5: Liquidate long positions; 6: Liquidate short positions"
+        }
+      ],
+      "interpretation": "The 13-digit examples resemble milliseconds but do not establish a documented unit. Do not infer milliseconds from examples alone."
+    },
+    "terms": {
+      "official_urls": [
+        "https://www.htx.com/en-in/support/360000298561/",
+        "https://www.htx.com/en-us/support/360000298561/",
+        "https://www.htx.com/zh-cn/support/360000298561/"
+      ],
+      "observed_result": "The official pages opened, but the documentation reader returned zero readable lines. No clause text was available to quote or verify.",
+      "separate_api_terms": "No readable official API-specific data licence/terms text was established in this bounded check."
+    }
+  },
+  "verdicts": {
+    "public_access": "DOCUMENTED for the V1 endpoint as an API classification only. This is not a storage, training, or redistribution permission.",
+    "persistent_storage": "UNKNOWN; no readable primary clause explicitly permits or prohibits storing these event responses.",
+    "internal_processing": "UNKNOWN; no readable primary clause explicitly permits internal analytical processing.",
+    "internal_training": "UNKNOWN; no readable primary clause explicitly permits retention for model training.",
+    "closed_telegram_derived_aggregates": "UNKNOWN; the audience and the applicable publication rights are unresolved. Do not treat 'closed' or 'private' as an established exception.",
+    "created_at": "UNKNOWN unit. The docs call it liquidation time; they do not label it milliseconds in the V1/V3 response field.",
+    "direction": "V1 direction is buy/sell, not documented as long/short position side. V3 provides a separate request filter (trade_type 5=liquidated long, 6=liquidated short), but that does not redefine direction and the V3 access type is not established by the reviewed section.",
+    "contract_side_note": "Do not carry V3 trade_type meanings back to V1: V1 uses 5=liquidated close orders and 6=liquidated open orders."
+  },
+  "decision": {
+    "status": "HOLD",
+    "exact_reason": "No verified permission for storage/internal training/derived Telegram display, and V1 created_at units plus direction-to-position-side semantics remain undocumented. V3 side can be requested by filter, but its access type and conflicting history-window wording need resolution.",
+    "next_gate": "Obtain readable current official HTX terms or an explicit issuer permission covering retention, internal training, and derived closed-Telegram output; separately obtain a primary clarification for V1 timestamp unit/direction mapping (or use V3 only after its access and query-window contract are unambiguous). No capture before separate admission."
+  },
+  "no_io": {
+    "market_or_provider_data_calls": 0,
+    "account_or_key_actions": 0,
+    "terms_acceptance": 0,
+    "code_or_tests": 0
+  }
+}
