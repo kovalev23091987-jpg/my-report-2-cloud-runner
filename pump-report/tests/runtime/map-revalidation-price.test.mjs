@@ -46,6 +46,18 @@ test('a mapped card refuses a missing revalidated P0 before any budget reservati
   assert.equal(http,0);
 });
 
+test('rounded text boundary is checked against the fresh P0, not only the raw zone',async()=>{
+  const analysis=mappedAnalysis(100,110.00000014);let reservations=0,http=0;
+  const budget={reserve:async()=>{reservations++;return {state:'RESERVED'};},finalize:async()=>{}};
+  const text='Ликвидации сверху: 110.0000001–115.0000001 — большая, ARTIFICIAL.\n';
+  await assert.rejects(()=>sendSavedTelegram({budget,token:'ARTIFICIAL',recipient:'ARTIFICIAL',text,clock:()=>T,
+    revalidated_reference_price:100.0000001,revalidated_reference_price_expires_ts:T+30000,
+    card:{mode:'MANUAL',card_id:'ARTIFICIAL_ROUNDED_MAP',expires_ts:T+30000,analysis},
+    fetch_impl:async()=>{http++;throw Error('MUST_NOT_FETCH');}}),/PUBLICATION_MAP_DISPLAYED_DISTANCE_BELOW_10_PERCENT_P0/);
+  assert.equal(reservations,0);
+  assert.equal(http,0);
+});
+
 test('revalidatePumpCard checks retained zones against its newly observed BingX price',async()=>{
   const check=async({lower})=>{
     const savedInput=input();
@@ -70,7 +82,7 @@ test('revalidatePumpCard checks retained zones against its newly observed BingX 
 test('a revalidated P0 that expires before actual Telegram HTTP blocks the send',async()=>{
   let now=T,reserved=0,http=0,finalized=null;
   const budget={reserve:async()=>{reserved++;now=T+50;return {state:'RESERVED'};},finalize:async(receipt,meta)=>{finalized=meta;receipt.state='FINALIZED';}};
-  await assert.rejects(()=>sendSavedTelegram({budget,token:'ARTIFICIAL',recipient:'ARTIFICIAL',text:'ARTIFICIAL',clock:()=>now,
+  await assert.rejects(()=>sendSavedTelegram({budget,token:'ARTIFICIAL',recipient:'ARTIFICIAL',text:'Ликвидации сверху: 110–115 — большая, ARTIFICIAL.\n',clock:()=>now,
     revalidated_reference_price:100,revalidated_reference_price_expires_ts:T+100,
     card:{mode:'MANUAL',card_id:'ARTIFICIAL_EXPIRED_P0',expires_ts:T+30000,analysis:mappedAnalysis()},
     native_tail:{beforeTelegram:()=>{now+=51;}},

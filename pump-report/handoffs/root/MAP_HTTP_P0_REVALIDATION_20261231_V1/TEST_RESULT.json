@@ -5,14 +5,15 @@
   "lease_branch": "leases/report2-root-map-http-p0-revalidation-20261231-1798755166000",
   "test_command": "node --test pump-report/tests/runtime/map-revalidation-price.test.mjs pump-report/tests/runtime/delivery.test.mjs pump-report/tests/runtime/telegram-http-expiry-connected.test.mjs",
   "result": {
-    "tests": 17,
-    "passed": 17,
+    "tests": 18,
+    "passed": 18,
     "failed": 0,
     "git_diff_check": "PASS"
   },
   "cases": [
     "latest revalidated price is passed to the final Telegram map guard",
     "an immutable map that falls below the 10% distance at fresh P0 is refused before budget reservation and HTTP",
+    "a rounded, already displayed boundary is checked exactly against fresh P0 and refused when it falls below 10% even if the raw zone passes",
     "missing revalidated P0 is refused before budget reservation",
     "revalidated P0 expiring before HTTP is refused after reservation and no Telegram HTTP is made",
     "existing delivery, ACK and expiry behavior in the named connected group remains passing"
