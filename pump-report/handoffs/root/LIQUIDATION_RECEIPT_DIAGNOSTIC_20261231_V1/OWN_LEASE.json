@@ -1,0 +1,28 @@
+{
+  "schema": "PUMP_REPORT_ROOT_BOUNDED_LEASE_V1",
+  "owner": "CODEX:PUMP_ROOT_LIQUIDATION_RECEIPT_DIAGNOSTIC_20261231:1798736582502",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "acquired_ts": 1798736582502,
+  "expires_ts": 1798740182502,
+  "expected_main": "dc4fb57e7744bf0bbc6760d0c071e5304a837788",
+  "scope": "Offline-only ROOT correction to per-candidate liquidation response_received telemetry. Set it true only when response_checked is true or a sanitized receipt contains a valid received_ts; preserve request-start-only partial receipts as response not yet received. Preserve no-route, checked-empty, and request-error distinctions. Run only the focused synthetic regression. Keep every provider route disabled; modelIntensity unqualified, absolute magnitude null, publication false. No provider/market HTTP or WS, credentials, SQL/D1, Cloudflare, Telegram, deployment, trade, provider admission, budget/cap change, or live route enablement.",
+  "branch": "leases/report2-root-liquidation-receipt-diagnostic-20261231-1798736582502",
+  "status": "ACTIVE_BOUNDED",
+  "fresh_main_readback": "dc4fb57e7744bf0bbc6760d0c071e5304a837788",
+  "fresh_readback_24_named_files": true,
+  "all4_fresh": true,
+  "previous_lease": {
+    "owner": "CODEX:PUMP_ROOT_BINGX_MODEL_SNAPSHOT_READBACK_INTEGRATION_20261231:1798733044920",
+    "released_ts": 1798733635285,
+    "status": "RELEASED_FULL; current main is its release commit plus the release proof file only"
+  },
+  "external_io": {
+    "provider_http": 0,
+    "market_http": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  }
+}
