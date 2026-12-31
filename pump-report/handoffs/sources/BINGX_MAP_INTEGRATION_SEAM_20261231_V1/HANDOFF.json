@@ -1,0 +1,62 @@
+{
+  "schema": "SOURCE_BINGX_MAP_INTEGRATION_SEAM_HANDOFF_V1",
+  "recorded_utc": "2026-12-31T00:12:59Z",
+  "status": "STATIC_REVIEW_HOLD_FOR_ROOT_ADMISSIONS",
+  "owner": "CODEX:PUMP_SOURCES_BINGX_MAP_INTEGRATION_SEAM_20261231:1798675979000",
+  "branch": "leases/report2-sources-bingx-map-integration-seam-20261231-1798675979",
+  "pinned_main": "198e499419ddc94dd195ad2a934d25ccdb1bbb1f",
+  "lease": {
+    "path": "pump-report/handoffs/sources/BINGX_MAP_INTEGRATION_SEAM_20261231_V1/OWN_LEASE.json",
+    "blob": "c574920b327bf97a6286562ad6c7751d771abacc",
+    "acquire_commit": "44928392bc61587b2e6dd02be52982be6b1b7198",
+    "expires_ts": 1798676879000,
+    "fresh_all4": true,
+    "fresh_guard_blobs": "24/24 exact"
+  },
+  "code_pins": {
+    "pump-report/sources/bingx-liquidation-levels.mjs": "a3281ea7b4d76eeab3b81aac674668ef14c43530",
+    "pump-report/sources/index.mjs": "46321e517136d72619d0f502e9eeaf6d04934949",
+    "pump-report/sources/candidate-route-cost.mjs": "93bc94581f952db204fc2f0615fc674d1a80b684",
+    "pump-report/runtime/candidate-cost-quote-bridge.mjs": "504871cd3161c29cd9b0152a0ae23c57c596abba",
+    "pump-report/runtime/budget.mjs": "6356b2100e751f5f4266152020489dd89265d1d0",
+    "pump-report/runtime/provider-policy.mjs": "7270572633e57245c4b18ece98b7750172b919e2",
+    "pump-report/runtime/production-policy.mjs": "5d3cbfb40b4519b6c73bcbabee17e2f0e04a18d9",
+    "pump-report/runtime/runner.mjs": "d585b7ab5b17862d1e3876eabebd3eb6065f0af8",
+    "pump-report/runtime/worker.mjs": "ef460a5fa676807efaf82df915d3d2e21cc2071d",
+    "pump-report/profile/start-v1.mjs": "e6aab4ae6fb7e6fc56224754874e07530346cf1f",
+    "pump-report/registry/native-reviewed550.mjs": "689e56e13085b407c4724e802cc4b961822d4b12",
+    "pump-report/contracts/index.mjs": "a9d9ee4f4140fad690a29a86299f4fa2a3ef6151",
+    "pump-report/analytics/index.mjs": "6116d246b9a85ba79ddb668c75873d0ec6834b77",
+    "pump-report/sources/liquidations.mjs": "0e912c77b6e165fa5c727eaf11fc3fea99f23fe9",
+    "pump-report/handoffs/sources/F560_SELECTED_COST_FUTURE_CAPACITY_V1.json": "4e9d65a1c24d1a941af685333fcf290cb9574a46",
+    "pump-report/handoffs/sources/F562_SOURCE_SELECTION_MATRIX_V1.json": "8d063da4c9ac47ba5547e8ebf5dca72f39e6b993"
+  },
+  "source_path": {
+    "adapter_contract": "buildBingxSignedReadRequest signs exact symbol+timestamp, returns X-BX-APIKEY and X-SOURCE-KEY, then requestSignedRead(provider=BINGX,family=LIQUIDATIONS,purpose=CORE, estimated_cost.http=1, ttl_ms=0). Direct one GET per candidate; no chartSymbols preflight; run-local coalescing only. Successful reply is CAPTURED_UNQUALIFIED, modelIntensity, absolute magnitude null, publishable=false.",
+    "source_factory": "sources/index.mjs neither imports nor constructs the adapter; getLiquidations selects configured Swole, Orderly, Hyperliquid routes, else returns NO_VERIFIED_LIQUIDATION_ROUTE. A direct BingX map fallback would need a source-owned constructor and canonical map normalizer; adapter's current capture envelope is not the existing emptyMap/zones contract.",
+    "final_candidate_path": "runner.checkInstrument requests delivery.preparePublication only when ready/publish eligible. Worker.preparePumpPublication refreshes price/book, recomputes plan, then calls sources.getLiquidations with fresh checked.reference_price and a deadline bounded by map timeout plus half of remaining mandatory TTL. Failures are caught to nonblocking map status and the plan is rechecked; delivery mints its one-use preparation token only after the callback returns accepted. The one map GET belongs inside this existing late preflight seam, not before finalist/preflight.",
+    "broker_policy": "budget.mjs recognizes the signed v1 levels path and validates exact symbol/timestamp/signature/API-key/source-key/cache identity, then still calls budget.assertTarget. provider-policy.mjs BINGX allowlist does not include /openApi/swap/v1/liquidation/levels; productionPolicies only adds trades. Thus current route is denied even though signed broker understands it.",
+    "credentials": "worker.services createsPumpSources({broker,identityRegistry,profile,clock,on_catalog_snapshot,candidate_cost_binding}) without credentials. Adapter expects credentials.apiKey/apiSecret. No Worker env-name binding or proof of configured BingX Read credentials appears in these pins; presence is UNKNOWN.",
+    "actualAdmissionAndRights": "productionAdmission allows provider BINGX generically, not this route. Exact route/provider-purpose admission, live credential presence, current provider/day/month budget headroom, written rights for storing/transforming points and Telegram output, and exact small-symbol support/response are absent or UNKNOWN."
+  },
+  "cost": {
+    "request_cost": "One candidate attempt = 1 HTTP (adapter estimated_cost.http=1, ttl=0); N actually final-preflight candidates consume N map HTTP, no retry. In ten future hourly slots, 3/5/7/10 finalists imply 3/5/7/10 map attempts; planning only, not guaranteed capacity/admission.",
+    "current_bounds": "profile map_http_upper_bound=1, liquidation_requests_per_run=8; budget RESOURCE_LIMITS.liquidations_per_run=8. Production slot total=12 with BINGX=10, Telegram=1 and one unassigned optional map slot.",
+    "mismatch": "F560 (planning-only) says map_provider_to_add_only_after_selection_and_admission and map_global_remainder_per_slot=1. Current candidate quote allocates 12 but operation=11, BINGX=10/Telegram=1, unassigned_map_http_upper_bound=0; budget.admitCandidate hard-validates that quote and the surplus path sets activeQuoteNoMap, explicitly refusing LIQUIDATIONS. The slot is not yet a usable map grant.",
+    "rootVariant": "Keep http_per_slot/candidate_http_upper_bound=12 and profile map cap=1. After selection and separate admission, allocate the existing remainder as the map: provider split BINGX=11 (existing ten plus one direct map) and Telegram=1, never 13 total. Update the source cost quote and its budget validator/surplus guard to bind the one map slot; the actual one-call reserve remains family LIQUIDATIONS, purpose CORE and must charge provider/global day/month caps. Do not spend map on a rejected/nonfinal candidate."
+  },
+  "requiredRootSeams": [
+    "Provider policy: admit exact BINGX signed route with current policy version/evidence; keep production allowlist closed until rights/provider admission exists.",
+    "Worker: pass explicit env-backed read credentials to source factory without exposing/logging them; no binding/current key presence is proven.",
+    "Sources: construct the adapter, add one direct-BingX fallback in getLiquidations for exact BingX USDT-M candidates, normalize points into the canonical map envelope while preserving modelIntensity as relative and publishable=false; keep failures nonblocking and no chartSymbols/second call.",
+    "Cost/budget: assign the existing global map remainder to BINGX in candidate provider split and quote/validator/surplus semantics while keeping total 12 and map=1 per candidate; preserve actual daily/monthly/provider/native reserves."
+  ],
+  "unchanged": {
+    "main_changed": false,
+    "code_changed": false,
+    "tests_run": false,
+    "provider_or_market_io": false,
+    "credentials_read_or_created": false,
+    "policy_or_budget_changed": false
+  }
+}
