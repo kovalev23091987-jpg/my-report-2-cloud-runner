@@ -1,0 +1,24 @@
+{
+  "schema": "ANA_LIQUIDATION_PUBLISHED_MAP_GUARD_HANDOFF_V1",
+  "status": "READY_FOR_OWN_RELEASE_FULL",
+  "scope_owner": "ANALYTICS",
+  "branch": "leases/report2-analytics-map-text-guard-20261231-1798754478000",
+  "base_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "own_lease_path": "pump-report/handoffs/analytics/LIQUIDATION_PUBLISHED_MAP_GUARD_20261231_V1/OWN_LEASE.json",
+  "own_lease_sha256": "a9af867095d80df60ea09763425ba3b5d97d36521d19956435dec6853d587863",
+  "own_acquire_full_path": "pump-report/handoffs/analytics/LIQUIDATION_PUBLISHED_MAP_GUARD_20261231_V1/OWN_ACQUIRE_FULL.json",
+  "own_acquire_full_sha256": "f19d2d88089eef4c2710e82e7c258b24b09c18227db59fbfca095f2e69fe7ba7",
+  "changed_files": {
+    "pump-report/analytics/index.mjs": "6424c88ad927f2bb52d95a521fd6208b79d1287aa46950aaba0561241d6e7189",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs": "5e73e51b1f3e1f1e00d29fac63842abf3569481ecbd48654a66e4d06004994b0"
+  },
+  "change": "The card formatter now tries 10–17 significant digits for map boundaries and validates the exact displayed decimals against the same result.reference_price: UP nearest lower edge, DOWN nearest upper edge, and every adjacent free gap. Malformed or unrenderable map geometry omits only the optional map section. If a valid precise map would exceed the card length budget, the renderer retries without the optional map. Raw map objects, selection, merge, size qualification, 10% rules, max-four cap, plans and other copy remain unchanged.",
+  "test_result_path": "pump-report/handoffs/analytics/LIQUIDATION_PUBLISHED_MAP_GUARD_20261231_V1/TEST_RESULT.json",
+  "test_result": "one named affected analytics test passed; git diff --check passed",
+  "bmt_copy": "Current analytics output already omits TRADE_SAMPLE and TRADE_PRICE_RESPONSE narrative lines; map wording does not say 'Уровни предварительные'. Map headings are emitted only for WITH_MAP; map absence/rejection prints no liquidation section. Plan-specific 'предварительная область' and 'предварительная цель' wording remains unchanged. Internal trade facts/context remain in analysis.",
+  "p0_runtime_seam": "Not changed: runtime/worker.mjs, runtime/delivery.mjs and runtime/telegram-send.mjs are ROOT-owned. For the late fresh-P0 check, the smallest shared API is assessPublicationMap(analysis,{at,profile,reference_price}), where optional reference_price overrides only the geometry anchor and defaults to analysis.reference_price. ROOT can pass checked.reference_price without mutating immutable card.analysis or saved text.",
+  "external_io": {"provider_market_http_ws": 0, "sql_d1": 0, "cloudflare": 0, "telegram": 0, "deploy": 0, "trade": 0},
+  "main_mutated": false,
+  "production_deployed": false,
+  "release_full_path": "pump-report/handoffs/analytics/LIQUIDATION_PUBLISHED_MAP_GUARD_20261231_V1/OWN_RELEASE_FULL.json"
+}

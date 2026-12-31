@@ -1,6 +1,6 @@
 import {assertInput, ANALYSIS_SCHEMA, CONTRACT_VERSION, factUsable, finite, positive, CANDLE_NATIVE_RELATIVE_UNIT, CANDLE_NATIVE_RELATIVE_KIND, CANDLE_CCXT_TIME_BASIS, candleNativeComparisonKey,OWNER_MIN_PLAN_POTENTIAL_PCT,ownerPublicationRefusal} from '../contracts/index.mjs';
 import {START_PROFILE} from '../profile/start-v1.mjs';
-import {closedCandles, unique} from './math.mjs';
+import {closedCandles, unique, growthAtLeast, declineAtLeast, distanceAtLeastPercent} from './math.mjs';
 import {analyzeMovement, constructPlanDecision, describeMovementDetails} from './movement.mjs';
 import {consumePriceStructure} from './price-structure.mjs';
 import {measureLiquidity} from './liquidity.mjs';
@@ -17,6 +17,29 @@ const wellFormed=s=>s.replace(/\p{Cs}/gu,'�');
 const label=value=>clip(String(value??'').replace(/[\r\n\p{C}]/gu,' '),128);
 const shortLabel=(value,n=32)=>{const s=label(value);return s.length>n?clip(s,n-1)+'…':s;};
 const px=value=>Number(value.toPrecision(10)).toString();
+const mapPx=(value,digits)=>Number(value.toPrecision(digits)).toString();
+function safeMapPricePrecision(map,reference){
+  if(map?.map_mode!=='WITH_MAP'||!positive(reference)||!Array.isArray(map.zones_up)||!Array.isArray(map.zones_down)||
+    map.zones_up.length+map.zones_down.length===0||map.zones_up.length>4||map.zones_down.length>4)return null;
+  if([...map.zones_up,...map.zones_down].some(z=>!positive(z?.lower)||!positive(z?.upper)||z.lower>z.upper))return null;
+  for(let digits=10;digits<=17;digits++){
+    let valid=true;
+    for(const [side,zones] of [['UP',map.zones_up],['DOWN',map.zones_down]]){
+      const displayed=zones.map(z=>({lower:Number(mapPx(z.lower,digits)),upper:Number(mapPx(z.upper,digits))}))
+        .sort((a,b)=>side==='UP'?a.lower-b.lower||a.upper-b.upper:b.upper-a.upper||b.lower-a.lower);
+      let previous=null;
+      for(const z of displayed){
+        const edgePass=side==='UP'?growthAtLeast(z.lower,reference,10):declineAtLeast(z.upper,reference,10);
+        const gapPass=!previous||(side==='UP'?distanceAtLeastPercent(z.lower,previous.upper,reference,10):distanceAtLeastPercent(previous.lower,z.upper,reference,10));
+        if(!edgePass||!gapPass){valid=false;break;}
+        previous=z;
+      }
+      if(!valid)break;
+    }
+    if(valid)return digits;
+  }
+  return null;
+}
 function profileReady(p){
   return typeof p?.version==='string'&&['wave_max_age_ms','wave_search_ms','impulse_window_ms','volume_baseline_ms','candle_interval_ms','sharp_speed_multiple','reclaim_closed_bars',
     'pivot_radius_bars','entry_zone_normal_range_fraction','liquidation_merge_gap_normal_range','liquidation_merge_max_width_normal_range','maximum_entry_zones','maximum_liquidation_zones_per_side'].every(k=>positive(p[k]))&&
@@ -37,7 +60,7 @@ function coreFact(f,kind,at,p,instrument){
   }
   return currentFact(f,at,p.freshness_ms[kind]);
 }
-function mapLine(z,at,compact=false){
+function mapLine(z,at,compact=false,priceDigits=10){
   let magnitude='величина не определена';
   if(finite(z.magnitude_value)&&z.magnitude_unit){
     magnitude=px(z.magnitude_value)+' '+(compact?shortLabel(z.magnitude_unit,24):label(z.magnitude_unit));
@@ -51,20 +74,21 @@ function mapLine(z,at,compact=false){
   const knownLimits={PARTIAL_SOURCE_COVERAGE:'охват источника ограничен',OBSERVED_ACCOUNTS_ONLY:'только наблюдаемые аккаунты',RETURNED_BINS_ONLY:'только опубликованный диапазон',
     OVERLAPPING_COVERAGE_NOT_SUMMED:'перекрывающееся покрытие не суммировалось',MERGED_MAGNITUDE_MAX_SINGLE_COMPONENT_NOT_SUMMED:'величина объединения не является суммой'};
   const limits=z.limitations?.length?(compact?'; ограничения: ':'; ограничения источника: ')+unique(z.limitations.map(k=>knownLimits[k]??'дополнительные ограничения источника')).slice(0,2).map(t=>compact?shortLabel(t,26):t).join(', ')+(compact&&z.limitations.length>2?'; др.':''):'';
-  return px(z.lower)+'–'+px(z.upper)+' — '+magnitude+', '+shortLabel(z.source,compact?18:32)+(z.venue?' / '+shortLabel(z.venue,compact?14:24):'')+model+'; данные '+time+' МСК ('+age+' с назад)'+limits;
+  return mapPx(z.lower,priceDigits)+'–'+mapPx(z.upper,priceDigits)+' — '+magnitude+', '+shortLabel(z.source,compact?18:32)+(z.venue?' / '+shortLabel(z.venue,compact?14:24):'')+model+'; данные '+time+' МСК ('+age+' с назад)'+limits;
 }
 export function renderPumpCard(result,profile=START_PROFILE){
   const p=result.plan,narrative=result.user_narrative,selected=narrative.reasons.filter(f=>!['TRADE_SAMPLE','TRADE_PRICE_RESPONSE'].includes(f.code)).map(f=>wellFormed(f.text));
+  const mapPriceDigits=safeMapPricePrecision(result.liquidations,result.reference_price);
   const funding=fundingContextLine(result,profile);
-  function make(compact,includeFunding=true){
+  function make(compact,includeFunding=true,includeMap=true){
   const mode=presentationModeLines(result),lines=[label(result.instrument.native_symbol)+' · '+mode[0],...mode.slice(1),growthProofLine(result.growth_proof,compact),FUTURE_EVENT_TEXT,...(selected.length?[selected.join(' ')]:[]),
     'Покупка на откате: '+p.entry_zones.map(z=>px(z.lower)+'–'+px(z.upper)+' ('+(z.basis_level.kind==='HIGH'?'прежняя вершина':'прежний минимум')+' '+px(z.basis_level.price)+'; '+(z.confirmation_status==='CONFIRMED_RECLAIM'?'возврат подтверждён':'предварительная область')+')').join('; ')+'.',
     ...planExitLines(p,{compact})];
   if(funding&&includeFunding)lines.push(funding);
   if(narrative.limitation)lines.push(narrative.limitation);
   const map=result.liquidations;
-  if(map?.map_mode==='WITH_MAP')for(const [heading,zones]of [['Ликвидации сверху: ',map.zones_up],['Ликвидации снизу: ',map.zones_down]]){
-    if(Array.isArray(zones)&&zones.length)lines.push(heading+zones.map(z=>mapLine(z,result.analysis_ts,compact)).join('; ')+'.');
+  if(includeMap&&mapPriceDigits!==null&&map?.map_mode==='WITH_MAP')for(const [heading,zones]of [['Ликвидации сверху: ',map.zones_up],['Ликвидации снизу: ',map.zones_down]]){
+    if(Array.isArray(zones)&&zones.length)lines.push(heading+zones.map(z=>mapLine(z,result.analysis_ts,compact,mapPriceDigits)).join('; ')+'.');
   }
   lines.push('Важно: '+(narrative.warning?narrative.warning+'; ':'')+'пересмотреть план при цене ниже '+px(p.invalidation.price)+'.');
   return wellFormed(lines.join('\n'));
@@ -78,6 +102,10 @@ export function renderPumpCard(result,profile=START_PROFILE){
   if(funding){
     const without=make(false,false);if(without.length<=4096)return without;
     const compactWithout=make(true,false)+'\n'+notice;if(compactWithout.length<=4096)return compactWithout;
+  }
+  if(mapPriceDigits!==null){
+    const compactWithoutMap=make(true,true,false)+'\n'+notice;if(compactWithoutMap.length<=4096)return compactWithoutMap;
+    if(funding){const compactWithoutMapOrFunding=make(true,false,false)+'\n'+notice;if(compactWithoutMapOrFunding.length<=4096)return compactWithoutMapOrFunding;}
   }
   throw Error('CARD_LENGTH_INVARIANT');
 }

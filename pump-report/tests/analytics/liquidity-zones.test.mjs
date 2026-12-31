@@ -2,6 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {measureLiquidity} from '../../analytics/liquidity.mjs';import {selectZones,assessPublicationMap} from '../../analytics/zones.mjs';import {analyzePump} from '../../analytics/index.mjs';
 import {capsuleDigest,projectProtectedReferences} from '../../analytics/feature-capsule.mjs';
 import {capsuleDigest as capsuleDigestV2,projectProtectedReferences as projectProtectedReferencesV2} from '../../analytics/feature-capsule-v2.mjs';
+import {growthAtLeast,declineAtLeast,distanceAtLeastPercent} from '../../analytics/math.mjs';
 import {START_PROFILE as p} from '../../profile/start-v1.mjs';import {instrument,input,zone,T} from './fixtures.mjs';
 test('700 and 1000 pass, 2000 fails; whole-step buy budget and same-quantity exit are measured',()=>{
   const q=measureLiquidity({asks:[[100,10],[110,100]],bids:[[99.8,10],[90,100]]},{...instrument,quantity_step:1},p);
@@ -81,6 +82,28 @@ test('exact ten-percent edges and free gaps qualify on both sides without roundi
     assert.equal(retained,Boolean(expected),far.zone_id);
     if(!expected)assert.ok(q.rejected_zones.some(z=>z.zone_id===far.zone_id&&z.reason==='SPACING_BELOW_10_PERCENT_P0'),far.zone_id);
   }
+});
+test('rendered map prices retain exact ten-percent edges and gaps after rounding',()=>{
+  const x=input(),p0=100.00000007,scale=p0/112,scaleRows=rows=>rows.map(r=>({...r,open:r.open*scale,high:r.high*scale,low:r.low*scale,close:r.close*scale}));
+  const oldPx=value=>Number(value.toPrecision(10));
+  assert.equal(distanceAtLeastPercent(oldPx(125.000000098),oldPx(115.000000091),p0,10),false);
+  assert.equal(distanceAtLeastPercent(oldPx(85.000000063),oldPx(75.000000056),p0,10),false);
+  x.facts.price.value=p0;x.facts.candles.value=scaleRows(x.facts.candles.value);
+  x.facts.orderbook.value={asks:x.facts.orderbook.value.asks.map(([price,size])=>[price*scale,size]),bids:x.facts.orderbook.value.bids.map(([price,size])=>[price*scale,size])};
+  const own=(id,lo,hi)=>zone(id,lo,hi,{source:'BINGX_POSITION',primary_provider:'BINGX',venue:'BINGX',market_id:'BINGX:USDT_M:1:TEST-USDT',basis_type:'OBSERVED_POSITION',model_id:null,model_version:null,price_comparability:null,position_ids:['POS-'+id]});
+  const withMap=structuredClone(x);withMap.liquidations={status:'USABLE',zones:[own('U-near',110.000000077,115.000000091),own('U-far',125.000000098,130.00000011),
+    own('D-near',85.000000063,90.000000063),own('D-far',70.000000056,75.000000056)],coverage:null};
+  const noMap=analyzePump(x),rendered=analyzePump(withMap);assert.equal(rendered.ready,true);assert.equal(noMap.ready,true);assert.deepEqual(rendered.plan,noMap.plan);
+  const rangesFor=heading=>{
+    const line=rendered.card_text.split('\n').find(value=>value.startsWith(heading));assert.ok(line,heading);
+    return [...line.matchAll(/([0-9]+(?:\.[0-9]+)?)–([0-9]+(?:\.[0-9]+)?)/g)].map(match=>[Number(match[1]),Number(match[2])]);
+  };
+  const up=rangesFor('Ликвидации сверху: '),down=rangesFor('Ликвидации снизу: ');
+  assert.deepEqual(up,[[110.00000008,115.00000009],[125.0000001,130.00000011]]);
+  assert.deepEqual(down,[[85.000000063,90.000000063],[70.000000056,75.000000056]]);
+  assert.ok(growthAtLeast(up[0][0],p0,10));assert.ok(distanceAtLeastPercent(up[1][0],up[0][1],p0,10));
+  assert.ok(declineAtLeast(down[0][1],p0,10));assert.ok(distanceAtLeastPercent(down[0][0],down[1][1],p0,10));
+  assert.doesNotMatch(rendered.card_text,/Полученная выборка|Уровни предварительные/);
 });
 test('nearest valid zone survives an invalid closer candidate; far zones have no upper-distance cap',()=>{
   const q=selectZones({status:'USABLE',zones:[zone('too-near',105,108,{magnitude_value:500000}),zone('near',110,115),zone('far',125,126),zone('very-far',1000,1001)]},instrument,100,1,T,p);
