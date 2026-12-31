@@ -4,7 +4,7 @@
   "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
   "acquired_ts": 1798674765000,
   "expires_ts": 1798677765000,
-  "released_ts": null,
+  "released_ts": 1798675182000,
   "expected_main": "198e499419ddc94dd195ad2a934d25ccdb1bbb1f",
   "scope": "SOURCE-only offline error taxonomy for pump-report/sources/bingx-liquidation-levels.mjs and its focused tests; distinguish HTTP 403, 429, other non-200, API error, malformed payload, empty/missing/duplicate exact-symbol rows. Never infer unsupported without exact provider proof. Preserve one request/no retry, NOT_CHECKED fail-closed, and ordinary signal independence. One affected offline test group only. No worker/wiring/provider-policy/budget/caps/credentials changes; no network, API, market, SQL/D1, Telegram, Cloudflare, deployment, trade.",
   "branch": "leases/report2-sources-bingx-error-taxonomy-20261230-1798674765",
@@ -42,8 +42,8 @@
   },
   "fresh_24_match": true,
   "all4_equal": true,
-  "status": "OWNED",
-  "released": false,
+  "status": "RELEASED",
+  "released": true,
   "external_io": {
     "provider": 0,
     "market": 0,
@@ -52,5 +52,7 @@
     "telegram": 0,
     "deploy": 0,
     "trade": 0
-  }
+  },
+  "release_commit": "d377d8048ffbd55080bcbbced49ee3ae72b6b8e3",
+  "handoff_blob": "528bf041808133a0c786323454869aa7a18b5963"
 }
