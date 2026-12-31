@@ -2,7 +2,7 @@
 
 My Report 2 processes cryptocurrency market data for automated reports. This repository contains part of the reporting system and its development history. **Archive Planner** is a standalone Node.js module for checking monthly archive paths before writing files.
 
-[Release notes](https://github.com/kovalev23091987-jpg/my-report-2-cloud-runner/releases/tag/archive-planner-v1.0.0) · [Local example](#check-archive-paths-locally) · [Source](runner/binance-cold-batch-layout.mjs) · [Developer guide](CONTRIBUTING.md) · [Состояние проекта](#состояние-проекта)
+[Release notes](https://github.com/kovalev23091987-jpg/my-report-2-cloud-runner/releases/tag/archive-planner-v1.0.0) · [Local example](#check-archive-paths-locally) · [Source](runner/binance-cold-batch-layout.mjs) · [Developer guide](CONTRIBUTING.md) · [Planner changelog](CHANGELOG.md) · [Состояние проекта](#состояние-проекта)
 
 ## Archive Planner v1.0.0
 
@@ -17,7 +17,7 @@ cd archive-planner-v1.0.0 &&
 node --test runner/binance-cold-batch-layout.test.mjs
 ```
 
-On Linux systems without `shasum`, use `sha256sum -c archive-planner-v1.0.0.zip.sha256`. The release includes four extra boundary and error tests beyond the three in [the main branch](runner/binance-cold-batch-layout.test.mjs). Both use the same planner implementation.
+On Linux systems without `shasum`, use `sha256sum -c archive-planner-v1.0.0.zip.sha256`. The [main branch test suite](runner/binance-cold-batch-layout.test.mjs) includes the seven release tests plus five additional checks. Both use the same planner implementation.
 
 ## Check archive paths locally
 
