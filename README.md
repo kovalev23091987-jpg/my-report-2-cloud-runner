@@ -56,6 +56,13 @@ Run the regression tests locally with Node's built-in test runner.
 node --test runner/binance-cold-batch-layout.test.mjs
 ```
 
+### License for the archive planner
+
+The [MIT License](runner/binance-cold-batch-layout.LICENSE.txt) covers only
+`runner/binance-cold-batch-layout.mjs` and `runner/binance-cold-batch-layout.test.mjs`.
+Include the copyright and permission notices when distributing copies or substantial portions of these files.
+This license does not cover the rest of My Report 2.
+
 ## Состояние проекта
 
 ### Памп-отчёт — текущее состояние
