@@ -137,6 +137,12 @@ test('final run retains exact per-candidate map row for checked empty, no-route 
   assert.equal(noRouteRow.reason,'NO_VERIFIED_LIQUIDATION_ROUTE');assert.equal(noRouteRow.status,'NOT_CHECKED');
   assert.notEqual(noRouteRow.status,'UNSUPPORTED');assert.equal(noRouteRow.response_received,false);assert.deepEqual(noRouteRow.receipts,[]);
 
+  const pending=await runCoverageCandidate({run_id:'SYNTHETIC_COVERAGE_REQUEST_PENDING',mapResult:{status:'NOT_CHECKED',reason:'ARTIFICIAL_RESPONSE_PENDING',
+    checked_sources:['BINGX'],receipts:[{receipt_id:'SYNTHETIC_STARTED_NO_RESPONSE',request_started_ts:T-20,received_ts:null,http_status:null,body_bytes:null,cache_hit:false}]}});
+  const pendingRow=pending.saved.manual[0].result.source_coverage.liquidations;
+  assert.equal(pendingRow.response_received,false);assert.equal(pendingRow.response_checked,false);
+  assert.equal(pendingRow.evidence_ref,'SYNTHETIC_STARTED_NO_RESPONSE');assert.equal(pendingRow.receipts.length,1);
+
   const http403=await runCoverageCandidate({run_id:'SYNTHETIC_COVERAGE_403',mapResult:{status:'NOT_CHECKED',reason:'BINGX_HTTP_403_FORBIDDEN',
     checked_sources:['BINGX'],receipts:[{receipt_id:'SYNTHETIC_403_RECEIPT',request_started_ts:T-20,received_ts:T,http_status:403,body_bytes:91,cache_hit:false,secret:'NEVER_COPY'}]}});
   const http403Row=http403.saved.manual[0].result.source_coverage.liquidations;

@@ -33,6 +33,8 @@ async function liquidationMapCoverage(input,analysis,{run_id,analysis_key,model_
   }
   const response_checked=diagnostic?.response_checked===true||map.coverage?.response_checked===true;
   const model_response_received=model_level_snapshot_capture?.response_received===true;
+  const receipt_response_received=receipts.some(row=>Number.isSafeInteger(row.received_ts)&&row.received_ts>=0&&
+    (!Number.isSafeInteger(row.request_started_ts)||row.received_ts>=row.request_started_ts));
   const omission=input?.publication_map_omission??null;
   const omitted=diagnostic?.state==='OMITTED_AFTER_REQUEST'&&omission!==null;
   const outcome=omitted?'OMITTED_AFTER_REQUEST':response_checked?(zones.some(zone=>zone?.usable===true)?'USABLE_ZONES':'NO_USABLE_ZONE'):'NOT_CHECKED';
@@ -45,7 +47,7 @@ async function liquidationMapCoverage(input,analysis,{run_id,analysis_key,model_
     status:map.status??'NOT_CHECKED',reason,
     source_map_status:omitted?omission.source_map_status??null:null,source_map_reason:omitted?omission.source_map_reason??null:null,
     request_state:diagnostic?.state??'NOT_RECORDED',stage:diagnostic?.stage??null,
-    response_received:response_checked||receipts.length>0||model_response_received,response_checked,
+    response_received:response_checked||receipt_response_received||model_response_received,response_checked,
     evidence_ref:diagnostic?.evidence_ref??map.coverage?.evidence_ref??receipts[0]?.receipt_id??null,
     checked_sources:Array.isArray(map.checked_sources)?map.checked_sources:[],
     receipts,receipt_id_conflict,

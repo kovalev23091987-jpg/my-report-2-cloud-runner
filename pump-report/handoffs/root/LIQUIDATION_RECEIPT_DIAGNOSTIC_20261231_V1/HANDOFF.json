@@ -1,0 +1,35 @@
+{
+  "schema": "PUMP_REPORT_ROOT_LIQUIDATION_RECEIPT_DIAGNOSTIC_V1",
+  "status": "OFFLINE_FIX_TESTED_PENDING_FULL_RELEASE",
+  "owner": "CODEX:PUMP_ROOT_LIQUIDATION_RECEIPT_DIAGNOSTIC_20261231:1798736582502",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "base_main": "dc4fb57e7744bf0bbc6760d0c071e5304a837788",
+  "branch": "leases/report2-root-liquidation-receipt-diagnostic-20261231-1798736582502",
+  "scope": "ROOT-only diagnostic semantics for a partially captured liquidation request receipt.",
+  "finding": "A receipt object may exist after request start without a response timestamp. Prior response_received logic treated any receipt object as a received response.",
+  "change": "response_received now requires response_checked, explicit model snapshot response_received, or a sanitized receipt with a safe nonnegative received_ts not earlier than request_started_ts. Partial request-start receipts remain preserved but no longer imply a received response.",
+  "behavior_preserved": [
+    "no-route remains NOT_CHECKED with no receipt",
+    "checked empty response remains CHECKED and NO_USABLE_ZONE",
+    "received HTTP error remains response_received=true and response_checked=false",
+    "liquidation availability remains optional to ordinary signal readiness",
+    "no source route, unit qualification, publication rule or budget changed"
+  ],
+  "production": "NOT_DEPLOYED_BY_THIS_SCOPE; no production API/Worker/Telegram readback performed here",
+  "current_telegram_delivery": "NOT_RECHECKED; latest saved live-control observation is archived, so the current cause of silence is UNKNOWN",
+  "test_result_path": "pump-report/handoffs/root/LIQUIDATION_RECEIPT_DIAGNOSTIC_20261231_V1/TEST_RESULT.json",
+  "test_result_sha256": "9ae7e190f29f7fc0b89c20239f6fcd1d7468b98d7e14353a1c1ad8bedc7dca2f",
+  "changed_file_sha256": {
+    "pump-report/runtime/runner.mjs": "ad2252eb09cb452a62d5eee7f34a6673b07926f1b621574b008f2120d2e13d90",
+    "pump-report/tests/runtime/optional-freshness-connected.test.mjs": "360f5c3651b96b0289f7b6953b5443c9dc60a6979b9e43ace5a6a0726f4870b2"
+  },
+  "external_io": {
+    "provider_http": 0,
+    "market_http": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  }
+}

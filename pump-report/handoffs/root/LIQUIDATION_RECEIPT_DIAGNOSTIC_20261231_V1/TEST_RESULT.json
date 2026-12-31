@@ -1,0 +1,26 @@
+{
+  "schema": "PUMP_REPORT_ROOT_FOCUSED_TEST_RESULT_V1",
+  "status": "PASS",
+  "test_command": "node --test tests/runtime/optional-freshness-connected.test.mjs",
+  "test_file": "tests/runtime/optional-freshness-connected.test.mjs",
+  "tests": 6,
+  "pass": 6,
+  "fail": 0,
+  "skipped": 0,
+  "synthetic_only": true,
+  "provider_or_market_io": 0,
+  "sql_d1": 0,
+  "cloudflare": 0,
+  "telegram": 0,
+  "deployment": 0,
+  "trade": 0,
+  "assertions_added": [
+    "request-start receipt with null received_ts remains response_received=false and response_checked=false",
+    "partial receipt id remains retained as evidence_ref",
+    "existing successful HTTP 403 receipt remains response_received=true and response_checked=false"
+  ],
+  "changed_file_sha256": {
+    "pump-report/runtime/runner.mjs": "ad2252eb09cb452a62d5eee7f34a6673b07926f1b621574b008f2120d2e13d90",
+    "pump-report/tests/runtime/optional-freshness-connected.test.mjs": "360f5c3651b96b0289f7b6953b5443c9dc60a6979b9e43ace5a6a0726f4870b2"
+  }
+}
