@@ -1,0 +1,50 @@
+{
+  "schema": "ANA_BMT_P04_TEMP_OUTPUT_HANDOFF_V1",
+  "status": "TEST_ONLY_COMPLETE_RELEASED_PENDING_FULL_READBACK",
+  "expected_main": "b412a16b3a1264c9b03443727a37cfb50b4a1ff5",
+  "branch": "leases/report2-anomalies-bmt-p04-temp-output-20261231-1798680595000",
+  "owner": "CODEX:OFFLINE_ANALYTICS_BMT_P04_TEMP_OUTPUT_20261231:1798705474000",
+  "scope": [
+    "pump-report/tests/analytics/concise-user-copy.test.mjs",
+    "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_P04_TEMP_OUTPUT_20261231_V1/**"
+  ],
+  "source_commit": "81d5e9afafe626ff31bfcb138529c6b3a7d07cf1",
+  "source_file": {
+    "path": "pump-report/tests/analytics/concise-user-copy.test.mjs",
+    "git_blob_sha1": "b51b50930ac78ad31d5b2a112cfd886b0e2c122e",
+    "sha256": "60a3b9f21202b855cd101dbf1df9044398f4ef3424378494b8d838f3883156a3"
+  },
+  "change": {
+    "kind": "test_fixture_only",
+    "details": [
+      "P04 output is created with mkdtemp under os.tmpdir(), so a clean checkout does not need a pre-existing directory under an older handoff.",
+      "The test removes its temporary output recursively with node:test after().",
+      "P04 assertions require no empty/partial-map explanation in card text while preserving the internal PARTIAL reason and coverage; the synthetic six-zone fixture remains ARTIFICIAL_ONLY.",
+      "The current main did not contain the previously accepted P04 test correction, so that correction is present in the same P04 test file along with the temp-directory fix. No production or runtime files changed."
+    ]
+  },
+  "verification": {
+    "command": "node --test --test-name-pattern='P04 retained Unicode/native card keeps three entries' pump-report/tests/analytics/concise-user-copy.test.mjs",
+    "result": "PASS: 1 test, 0 failures, 0 skipped; exit 0",
+    "git_diff_check": "PASS; no output",
+    "scope": "offline/local only; no provider, market, SQL, D1, Cloudflare, Telegram, or deploy I/O"
+  },
+  "synthetic_boundary": "The P04 map values are ARTIFICIAL_ONLY acceptance fixtures. They are not market observations or training labels and do not update SHADOW_REGISTER.",
+  "acquisition": {
+    "full_path": "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_P04_TEMP_OUTPUT_20261231_V1/OWN_ACQUIRE_FULL.json",
+    "sha256": "9f17c624423ba9bb69d14f1320edc848a26b66cdf9a4e1eae62d6a6b23bb9553",
+    "git_blob_sha1": "6f0b279c0e2299f7173fd8aad0a0f6dbc424a9b0",
+    "expires_ts": 1798707574000
+  },
+  "learning_v1": {
+    "status": "PREVIOUSLY_COMPLETED_INDEPENDENT_OFFLINE_CHECK; NOT_RERUN",
+    "sha256sums": "f4ec33b13804d98cd52dc86e1a87fbdde125ce95b65bc869d5c35fa8a9fada8f",
+    "audit_windows_py": "63307d59e0002c9ee965e28f578b80b514c9f19631684579a501d4ef6d533732",
+    "check_cases_py": "6c837445811bd99e728caad703987a8e246bc5e55f6f3837d213f591c1d0671b",
+    "window_result_json": "7c21629f954800399bd8b469fd698c8d7c8a69992c894859d50b9a4943e7dea7",
+    "checks_json": "13b081c7c2b42deff7103f0174fb25ace2c936d10218608a5233540c5c996ee1",
+    "result": "SHA256SUMS 8/8 PASS; audit_windows.py and check_cases.py exit 0. Development only: 43+71 windows, 0 verified liquidation labels, 0 real future predictions, OI NOT_CHECKED 9/9, activation ineligible. M0 0.60957000; M1 0.60036456; M2 0.60896524; M3 0.60889706. Price response is not a liquidation label."
+  },
+  "main_changed": false,
+  "production_changed": false
+}
