@@ -1,0 +1,58 @@
+{
+  "schema": "ANA_OWN_RELEASE_FULL_V1",
+  "owner": "CODEX:ANA_PRINT_GEOMETRY_20261231:1798675290000",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "branch": "leases/report2-anomalies-print-geometry-20261231-1798675290000",
+  "expected_main": "198e499419ddc94dd195ad2a934d25ccdb1bbb1f",
+  "acquire_commit": "849daae5154fe3a3c5ddfb84fdaea741ffdeaae3",
+  "code_commit": "6a5e09de56c54ad66454104a658245a8498637be",
+  "test_commit": "b1a9b45b24610a162398ad6f323da664836ead62",
+  "handoff_commit": "a287516542382aa4019dbc431220a08069526145",
+  "final_evidence_commit": "95c72c1679ff69c61b588e5f3dd11d9afd72b843",
+  "lease_release_commit": "ac7b6f7863e4d87face27e9b544851c195b9bd81",
+  "acquired_ts": 1798675290000,
+  "released_ts": 1798675967000,
+  "expires_ts": 1798678890000,
+  "timely_release": true,
+  "FULL_before_expiry": true,
+  "allowed_paths": [
+    "pump-report/analytics/index.mjs",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs",
+    "pump-report/handoffs/analytics/PRINTED_LIQUIDATION_GEOMETRY_20261231_V1/**"
+  ],
+  "remote_exact_readback": {
+    "verified": true,
+    "files": "5/5",
+    "git_blobs": {
+      "pump-report/analytics/index.mjs": "1645cbcb441f472e097638754009ad5517917202",
+      "pump-report/tests/analytics/liquidity-zones.test.mjs": "c1343282b8df4c080faf4dffd49dbe2172d9284b",
+      "pump-report/handoffs/analytics/PRINTED_LIQUIDATION_GEOMETRY_20261231_V1/HANDOFF.json": "019c4d61e815ef41202637ae883cf0a4cfb08e23",
+      "pump-report/handoffs/analytics/PRINTED_LIQUIDATION_GEOMETRY_20261231_V1/TEST_COMMAND.txt": "2237cdc5ad2a67dad00ad63333e81e7bf1c1c8b1",
+      "pump-report/handoffs/analytics/PRINTED_LIQUIDATION_GEOMETRY_20261231_V1/TEST_RESULT.log": "a3c093fecd5a4c8f6c1ee6972ba4cb98ca12daee"
+    },
+    "main_after_readback": "198e499419ddc94dd195ad2a934d25ccdb1bbb1f"
+  },
+  "test": {
+    "command": "node --test --test-name-pattern='printed map edges and gaps preserve exact ten-percent geometry on both sides' pump-report/tests/analytics/liquidity-zones.test.mjs",
+    "count": 1,
+    "passed": 1,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "sha256": {
+    "pump-report/analytics/index.mjs": "64f8999fd740881af21b2142bcc76d3a3b9bc863de0e0a36cc1c389806b2fa3c",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs": "16dadc928a7c13bb8a0b146bdac61d2cfa7551b8a3c9dfc130a69905f3eded3e",
+    "pump-report/handoffs/analytics/PRINTED_LIQUIDATION_GEOMETRY_20261231_V1/HANDOFF.json": "f8cdb4018bf3975888e6d8fc51421b3bff0bbeb356818a2dfca09d065faaf7f0",
+    "pump-report/handoffs/analytics/PRINTED_LIQUIDATION_GEOMETRY_20261231_V1/TEST_COMMAND.txt": "668e8f103b749c1dc44ff6314290a5f8a218c640bf7f32c730c23eb5c154bd09",
+    "pump-report/handoffs/analytics/PRINTED_LIQUIDATION_GEOMETRY_20261231_V1/TEST_RESULT.log": "569bb8156510bea3bff807eb67158fdd5d7b3e43a38b1380a7385f9f5aba34bc"
+  },
+  "io": {
+    "market": 0,
+    "provider_http": 0,
+    "d1_sql": 0,
+    "telegram": 0,
+    "deploy": 0
+  },
+  "production_changed": false,
+  "main_changed": false
+}
