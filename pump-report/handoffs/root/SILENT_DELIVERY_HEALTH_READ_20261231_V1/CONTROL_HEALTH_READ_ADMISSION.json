@@ -1,0 +1,42 @@
+{
+  "schema": "ROOT_PUMP_HEALTH_SINGLE_READ_ADMISSION_V1",
+  "status": "ACTIVE_ONE_ATTEMPT",
+  "owner": "CODEX:PUMP_ROOT_SILENT_DELIVERY_HEALTH_20261231:1798747406352",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "authority_main": "2d1689a22349a264dafbebb764ac7b17da66e9ad",
+  "issued_ts": 1798747406352,
+  "expires_ts": 1798748006352,
+  "operation": {
+    "method": "GET",
+    "url": "https://my-report-2-hub.kovalev23091987.workers.dev/pump/health",
+    "max_attempts": 1,
+    "retries": 0,
+    "redirects": 0,
+    "auth": "NONE",
+    "max_response_bytes": 16384
+  },
+  "purpose": "Check exact currently deployed Worker health fields after several days without Telegram signals. This endpoint returns only version, implementation SHA, provider stage, automatic/delivery flags, and legacy schedule boolean. It is not a D1 query or a report send.",
+  "limits": {
+    "cloudflare_worker_health_http": 1,
+    "worker_invocations": 1,
+    "native_sql_d1": 0,
+    "source_provider_http": 0,
+    "market_http_ws": 0,
+    "telegram": 0,
+    "config_mutations": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "unknowns_preserved": {
+    "cloudflare_admin_http_remaining": "UNKNOWN_NONZERO; this one exact action is the entire bounded allowance for this scope",
+    "native_budget": "NOT_READ",
+    "source_provider_budget": "NOT_READ"
+  },
+  "stop_conditions": [
+    "Any redirect",
+    "Any transport or HTTP error; no retry",
+    "Non-JSON or over-16KiB body; preserve only status/hash/size and stop",
+    "Do not infer signal eligibility or Telegram ACK from health fields"
+  ],
+  "owner_authority_ref": "checkpoints/PUMP_REPORT_OWNER_RESUME_20261025.json"
+}

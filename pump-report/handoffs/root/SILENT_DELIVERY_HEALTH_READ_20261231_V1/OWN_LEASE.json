@@ -1,0 +1,30 @@
+{
+  "schema": "PUMP_REPORT_ROOT_BOUNDED_LEASE_V1",
+  "owner": "CODEX:PUMP_ROOT_SILENT_DELIVERY_HEALTH_20261231:1798747406352",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "acquired_ts": 1798747406352,
+  "expires_ts": 1798751006352,
+  "expected_main": "2d1689a22349a264dafbebb764ac7b17da66e9ad",
+  "scope": "Single read-only production health request at the already documented /pump/health endpoint to inspect current Worker pin/provider stage and automatic/delivery booleans. Exactly one GET, zero retry, no D1/SQL, source/market/provider calls, Telegram, config change, deploy, or trade. Stop after one response, including 403/timeout.",
+  "branch": "leases/report2-root-pump-health-read-20261231-1798747406352",
+  "status": "ACTIVE_BOUNDED",
+  "fresh_main_readback": "2d1689a22349a264dafbebb764ac7b17da66e9ad",
+  "fresh_readback_24_named_files": true,
+  "all4_fresh": true,
+  "previous_root_lease": {
+    "owner": "CODEX:PUMP_ROOT_PIN_MANIFEST_ALIGNMENT_20261231:1798745375880",
+    "status": "RELEASED_FULL",
+    "release_full_path": "pump-report/handoffs/root/IMPLEMENTATION_PIN_REPAIR_20261231_V1/OWN_RELEASE_FULL.json",
+    "release_full_sha256": "2ee2427bfe42a78e551b46fb66447cb670c333f32dad5a62356fa359946693ce"
+  },
+  "external_io_upper_bound": {
+    "cloudflare_worker_health_http": 1,
+    "worker_invocations": 1,
+    "native_sql_d1": 0,
+    "source_provider_http": 0,
+    "market_http_ws": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  }
+}
