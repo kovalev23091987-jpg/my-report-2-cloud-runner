@@ -1,0 +1,24 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_LEASE_V1",
+  "owner": "CODEX:OFFLINE_ANALYTICS_MAP_TEXT_GUARD_20261231:1798754510000",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "acquired_ts": 1798754510000,
+  "expires_ts": 1798758110000,
+  "expected_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "branch": "leases/report2-analytics-map-text-guard-20261231-1798754478000",
+  "status": "ACTIVE_BOUNDED",
+  "scope": "Offline analytics-only final map text geometry guard. Change analytics/index.mjs only so actual rendered zone price strings are checked against the same analysis P0 and every displayed free gap; increase precision until displayed values pass or omit the displayed map fail-closed. Add one focused synthetic regression. Preserve raw ranges, zone selection, 10% thresholds, max-four cap, plan and non-map copy. ROOT owns runtime/worker.mjs, runtime/telegram-send.mjs and tests/runtime/**; do not edit them. No source/admission/provider/data/SQL/D1/Cloudflare/Telegram/deploy/trading changes.",
+  "allowed_paths": [
+    "pump-report/analytics/index.mjs",
+    "pump-report/tests/analytics/liquidity-zones.test.mjs",
+    "pump-report/handoffs/analytics/LIQUIDATION_PUBLISHED_MAP_GUARD_20261231_V1/**"
+  ],
+  "prohibitions": [
+    "No changes under runtime/**, sources/**, profile/**, contracts/**, or tests/runtime/**.",
+    "No provider, market, API, HTTP/WS, credentials, SQL/D1, Cloudflare, Telegram, deployment, cron, or trading IO.",
+    "No changes to raw zone values, map selection/merge, absolute size rule, 10% geometry, max-four cap, entry/target/cancellation plan or trade facts.",
+    "Run only the single named affected analytics test and git diff --check."
+  ],
+  "no_external_io": true,
+  "main_mutated": false
+}
