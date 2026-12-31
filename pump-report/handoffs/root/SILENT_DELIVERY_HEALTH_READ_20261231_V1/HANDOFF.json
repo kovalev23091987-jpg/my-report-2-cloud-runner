@@ -1,0 +1,68 @@
+{
+  "schema": "ROOT_PUMP_HEALTH_READ_HANDOFF_V1",
+  "status": "HEALTH_READ_CAPTURED_DIAGNOSIS_OPEN",
+  "owner": "CODEX:PUMP_ROOT_SILENT_DELIVERY_HEALTH_20261231:1798747406352",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-root-pump-health-read-20261231-1798747346534",
+  "base_main": "2d1689a22349a264dafbebb764ac7b17da66e9ad",
+  "authority": {
+    "fresh_24": "PASS_EXACT",
+    "all4": "PASS_EXACT",
+    "remote_main_rechecked": "2d1689a22349a264dafbebb764ac7b17da66e9ad",
+    "own_scope": "ACTIVE_BOUNDED_AT_CAPTURE"
+  },
+  "request": {
+    "url": "https://my-report-2-hub.kovalev23091987.workers.dev/pump/health",
+    "attempts": 1,
+    "retries": 0,
+    "started_ts": 1798747508366,
+    "received_ts": 1798747510229,
+    "http_status": 200,
+    "body_bytes": 278,
+    "body_sha256": "54ae20aed266c7a804cb1c0571d960bfbf77576fa3d30abc78e20846104f828a"
+  },
+  "actual_health_fields": {
+    "version": "pump-report-v1.10-native-source-evidence-admission",
+    "implementation_sha256": "042acb6005a142e7d9904eb5b24acd143a4873bee6321d2fe2eb4bd0452e5de3",
+    "provider_stage": "PRODUCTION_QUALIFIED",
+    "automatic_enabled": true,
+    "delivery_enabled": true,
+    "legacy_schedules_restored": false
+  },
+  "worker_vs_current_main": {
+    "live_implementation_sha256": "042acb6005a142e7d9904eb5b24acd143a4873bee6321d2fe2eb4bd0452e5de3",
+    "current_main_implementation_pin_sha256": "754001831b036a13227dd52e8531ab77e9bf63c85045ee4119a210830c5e0a55",
+    "matches": false,
+    "meaning": "The health response cannot be tied to the exact implementation currently on main; the response does not prove which saved artifact is deployed."
+  },
+  "interpretation": {
+    "confirmed": [
+      "The health endpoint responded HTTP 200.",
+      "Its response reports automatic_enabled=true, delivery_enabled=true and provider_stage=PRODUCTION_QUALIFIED.",
+      "legacy_schedules_restored=false."
+    ],
+    "not_confirmed": [
+      "No invocation/run/candidate/card/Telegram message_id or ACK was read.",
+      "No claim that a qualifying signal existed or that Telegram delivery succeeded.",
+      "No claim that current-main code is installed in the Worker.",
+      "No cause for the recent absence of Telegram reports."
+    ]
+  },
+  "local_map_path_note": "Current-main local code keeps an absent liquidation map nonblocking for an otherwise ready ordinary signal. The verified liquidation routes are not configured in the inspected local profile, so this code path cannot obtain a map from those routes. This is separate from the health read and does not prove a specific production run outcome.",
+  "next_gate": {
+    "needed": "A separate, fresh, bounded positive native SQL/D1 read admission with exact query/PK allowlist and proven current whole/native budget.",
+    "until_then": "No D1/SQL reads. Current whole/native budget and exact run/card/ACK evidence remain UNKNOWN. Do not call /pump/summary because it may catch up and persist state."
+  },
+  "actual_io": {
+    "worker_health_http": 1,
+    "provider_market_http_ws": 0,
+    "native_sql_d1": 0,
+    "telegram": 0,
+    "config_mutations": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "result_path": "pump-report/handoffs/root/SILENT_DELIVERY_HEALTH_READ_20261231_V1/HEALTH_READ_RESULT.json",
+  "result_sha256": "4534a5f887babbd0d8dfd7ac1c609f130dc3b5f9d3458cc84205352ad71736f5"
+}
