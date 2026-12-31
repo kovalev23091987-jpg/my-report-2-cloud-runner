@@ -1,0 +1,179 @@
+{
+  "schema": "PUMP_REPORT_SOURCES_BINGX_MODEL_INTENSITY_FIELD_MAP_V1",
+  "evidence_class": "STATIC_REVIEW_ONLY",
+  "classification": "A_CAPTURED_UNQUALIFIED_ONLY_IN_CURRENT_CONTRACT",
+  "base_main": "198e499419ddc94dd195ad2a934d25ccdb1bbb1f",
+  "scope": "Field-by-field static mapping of the saved official BingX v1 liquidation-level contract into the current source, canonical-map, selector, and publication path. No code/tests/provider/market/API/SQL/D1/Telegram/deploy/credentials/policy changes.",
+  "saved_schema_witnesses": [
+    {
+      "path": "pump-report/handoffs/sources/BINGX_MODEL_LIQUIDATION_LEVELS_20261229_V1/GLOBAL_CHART_SYMBOLS_RUN_SCOPE_V2.json",
+      "blob_sha": "5bad8ee10ea125bbdcb5c909090d537d868eaf55",
+      "lines": "22-42",
+      "notes": "Saved official-doc summary records signed v1 levels route, exact symbol, top-level response fields, modelIntensity, and that particular market support is not established."
+    },
+    {
+      "path": "pump-report/handoffs/sources/BINGX_MODEL_LIQUIDATION_LEVELS_20261229_V1/SOURCE_CURRENT_PRICE_FIELD_V1.json",
+      "blob_sha": "e4e1f8e48d8f80d7c193bb8699208aee464ff191",
+      "lines": "19-44",
+      "notes": "Saved currentPrice boundary: source decimal string, not P0, not size, not interval."
+    },
+    {
+      "path": "pump-report/handoffs/root/BINGX_V1_ABSOLUTE_ZONE_INTEGRATION_20261230_V1/HANDOFF.json",
+      "blob_sha": "691aaf5fca957ca1db7d673d677b1d0092c0380c",
+      "lines": "28-47",
+      "notes": "Saved root integration evidence: relative modelIntensity, no amount, >=100000 USD/USDT/USDC large gate, no adapter wiring/admission."
+    },
+    {
+      "path": "pump-report/handoffs/sources/T02_DIRECT_LEVELS_RECONCILIATION_20261229_V1/HANDOFF.json",
+      "blob_sha": "c5f4d72ed9f6c861a28db2195d6456fc267d6f9b",
+      "lines": "210-214",
+      "notes": "No real response or independent size/label; adapter is not training evidence."
+    },
+    {
+      "url": "https://github.com/BingX-API/api-ai-skills/blob/373c1a71b7242a8df94e4e16fcdff747e14d2314/skills/swap-account/api-reference.md",
+      "source_commit": "373c1a71b7242a8df94e4e16fcdff747e14d2314",
+      "blob_sha": "d229a152b2cddb603298419674784ffda42ececf",
+      "notes": "Previously pinned official witness names points fields price/currentIntensity/cumulativeLong/cumulativeShort and documents intensityUnit=modelIntensity. No further source retrieval was done for this package."
+    }
+  ],
+  "field_mapping": [
+    {
+      "source_fields": [
+        "data[].symbol",
+        "request.symbol"
+      ],
+      "current_adapter": "Validates full BINGX/USDT_M/contractId/base/asset/native-symbol tuple before dispatch, sends exact native_symbol, and requires one exact response row.",
+      "code": "pump-report/sources/bingx-liquidation-levels.mjs:5-20,211-218",
+      "sha": "a3281ea7b4d76eeab3b81aac674668ef14c43530",
+      "canonical_gap": "Envelope has instrument_id/asset_id/symbol/venue, but does not normalize a canonical zone market_id, quote-price proof, or zone evidence_ref."
+    },
+    {
+      "source_fields": [
+        "points[].price"
+      ],
+      "current_adapter": "Preserves each point unchanged under points and raw.liquidation_levels; no lower/upper bounds are produced.",
+      "code": "pump-report/sources/bingx-liquidation-levels.mjs:202-207",
+      "sha": "a3281ea7b4d76eeab3b81aac674668ef14c43530",
+      "unknown": "The reviewed schema does not define whether each scalar price is a band/rung boundary, a center, or how multiple points may be aggregated into an interval."
+    },
+    {
+      "source_fields": [
+        "points[].currentIntensity",
+        "points[].cumulativeLong",
+        "points[].cumulativeShort",
+        "intensityUnit"
+      ],
+      "current_adapter": "Copies raw points, retains model_intensity_unit, and emits absolute_magnitude_value=null, absolute_magnitude_unit=null, publishable=false, status=CAPTURED_UNQUALIFIED.",
+      "code": "pump-report/sources/bingx-liquidation-levels.mjs:175-190,202-207",
+      "sha": "a3281ea7b4d76eeab3b81aac674668ef14c43530",
+      "unknown": "modelIntensity has no documented USD/base scale or numeric large threshold. Field names alone do not prove an absolute amount, exact directional assignment per point, or aggregation rule."
+    },
+    {
+      "source_fields": [
+        "data.updateTime",
+        "data.refreshSeconds",
+        "broker.received_ts"
+      ],
+      "current_adapter": "Retains raw source update/refresh, parses updateTime to ms, calculates age and refresh window, and keeps candidate receipt/received_ts. No per-point event clock is emitted.",
+      "code": "pump-report/sources/bingx-liquidation-levels.mjs:164-172,193-200",
+      "sha": "a3281ea7b4d76eeab3b81aac674668ef14c43530",
+      "canonical_gap": "No canonical event_ts/expires_ts zone envelope is built."
+    },
+    {
+      "source_fields": [
+        "data.currentPrice"
+      ],
+      "current_adapter": "Preserves positive decimal string byte-for-byte as source_current_price; invalid/missing is null with reason.",
+      "code": "pump-report/sources/bingx-liquidation-levels.mjs:169-173,183-187",
+      "sha": "a3281ea7b4d76eeab3b81aac674668ef14c43530",
+      "limitation": "Source current price is not the report's independently checked P0 and does not qualify point price currency or magnitude."
+    },
+    {
+      "source_fields": [
+        "candidate receipt",
+        "raw parsed payload"
+      ],
+      "current_adapter": "Retains candidate_receipt, receipts, and parsed raw body; current broker does not expose exact wire bytes.",
+      "code": "pump-report/sources/bingx-liquidation-levels.mjs:191-207",
+      "sha": "a3281ea7b4d76eeab3b81aac674668ef14c43530",
+      "canonical_gap": "Receipt is not normalized into zone.evidence_ref or model/identity/mapping evidence refs."
+    }
+  ],
+  "contract_and_publication": [
+    {
+      "file": "pump-report/contracts/index.mjs",
+      "sha": "a9d9ee4f4140fad690a29a86299f4fa2a3ef6151",
+      "lines": "7, 67-76",
+      "finding": "MAP_STATUSES excludes CAPTURED_UNQUALIFIED and no MODEL_RELATIVE map status/type exists. Passing the adapter envelope as input.liquidations would fail assertInput; emptyMap has only status/reason/zones/checked_sources/coverage."
+    },
+    {
+      "file": "pump-report/analytics/zones.mjs",
+      "sha": "bbd8f7f76b99c80e339f7cc4822adf9719c6edb1",
+      "lines": "26-45, 65-90",
+      "finding": "selectZones reads canonical zones (not points) and requires usable identity/provenance, lower/upper, clocks/TTL, USDT price comparability, then magnitudeTier. magnitudeTier accepts only finite USD/USDT/USDC and labels >=100000 as large, >=1000000 as huge; relative intensity cannot pass. strengthComparable's RELATIVE_INTENSITY branch is unreachable past this earlier absolute tier gate."
+    },
+    {
+      "file": "pump-report/analytics/zones.mjs",
+      "sha": "bbd8f7f76b99c80e339f7cc4822adf9719c6edb1",
+      "lines": "108-149",
+      "finding": "assessPublicationMap requires WITH_MAP nonempty canonical zones, matching identity, lineage, live clocks and magnitudeTier for parent and components; no publishable boolean is read. The source's publishable=false is a source-envelope declaration, while the actual final gate is canonical-zone qualification."
+    },
+    {
+      "file": "pump-report/analytics/index.mjs",
+      "sha": "6116d246b9a85ba79ddb668c75873d0ec6834b77",
+      "lines": "116, 65-67",
+      "finding": "analyzePump sends input.liquidations to selectZones; renderPumpCard prints liquidation text only when map_mode=WITH_MAP."
+    }
+  ],
+  "callers_and_admission": [
+    {
+      "file": "pump-report/sources/index.mjs",
+      "sha": "46321e517136d72619d0f502e9eeaf6d04934949",
+      "lines": "1-12, 419-461",
+      "finding": "createPumpSources does not import/create the BingX levels adapter. getLiquidations selects configured Swole, Orderly, or Hyperliquid routes; otherwise returns NO_VERIFIED_LIQUIDATION_ROUTE."
+    },
+    {
+      "file": "pump-report/runtime/worker.mjs",
+      "sha": "ef460a5fa676807efaf82df915d3d2e21cc2071d",
+      "lines": "44-72",
+      "finding": "After publication preflight and plan recheck, worker calls only sources.getLiquidations and reanalyzes; invalid/too-short maps are omitted while the independent core signal may continue."
+    },
+    {
+      "file": "pump-report/runtime/runner.mjs",
+      "sha": "d585b7ab5b17862d1e3876eabebd3eb6065f0af8",
+      "lines": "164-171",
+      "finding": "Initial analysis starts with emptyMap; the map path is later in publication preparation."
+    },
+    {
+      "file": "pump-report/runtime/provider-policy.mjs",
+      "sha": "7270572633e57245c4b18ece98b7750172b919e2",
+      "lines": "23-25",
+      "finding": "Current BingX allowed_paths do not include /openApi/swap/v1/liquidation/levels; Swole's sole listed route is also a separate admitted path. The model-level adapter is not admitted or wired."
+    }
+  ],
+  "decision": {
+    "selected": "A",
+    "statement": "The current typed path supports this BingX response only as the private CAPTURED_UNQUALIFIED source envelope. It cannot enter canonical zones, select, or render as a map.",
+    "B": "A separate MODEL_RELATIVE non-publishable diagnostic would require a ROOT-owned explicit/versioned contract field and renderer rules. There is no existing typed slot; stuffing raw points into input.liquidations or zones would either fail status validation or evade canonical validation.",
+    "C": "No documented basis exists for a public absolute-size zone: point-to-band semantics, dollar/base magnitude, directional assignment/aggregation and independent calibration are unresolved."
+  },
+  "next_gate": "If desired, ROOT defines a separate typed diagnostic field outside canonical liquidation zones, with explicit model/source clocks and private/non-publishable rendering. Public map qualification remains blocked on a documented point/price/amount meaning plus independent absolute-scale evidence, exact symbol support, route admission/budget and applicable written-use rights.",
+  "verification": {
+    "method": "Static inspection of saved handoffs and exact main blobs only.",
+    "tests_run": 0,
+    "provider_market_io": 0,
+    "api_http_data_io": 0,
+    "sql_d1": 0,
+    "telegram": 0,
+    "production_writes": false
+  },
+  "authority": {
+    "owner": "CODEX:SOURCE_BINGX_MODEL_INTENSITY_FIELD_MAP_20261231:1798676732000",
+    "branch": "leases/report2-sources-bingx-model-intensity-fieldmap-20261231-1798676732000",
+    "own_acquire_path": "pump-report/handoffs/sources/BINGX_MODEL_INTENSITY_FIELD_MAP_20261231_V1/OWN_ACQUIRE_FULL.json",
+    "own_acquire_blob_sha": "866c232f2dfdf19fe892ebcc3c9586e75afba540",
+    "expected_main": "198e499419ddc94dd195ad2a934d25ccdb1bbb1f",
+    "all24": "PASS",
+    "all4": "PASS"
+  }
+}
