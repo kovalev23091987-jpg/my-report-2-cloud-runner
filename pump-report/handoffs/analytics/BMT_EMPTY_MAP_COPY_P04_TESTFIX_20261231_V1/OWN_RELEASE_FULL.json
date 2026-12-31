@@ -1,0 +1,50 @@
+{
+  "schema": "ANA_OWN_RELEASE_FULL_V1",
+  "status": "RELEASED",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "owner": "CODEX:OFFLINE_ANALYTICS_BMT_P04_TESTFIX_20261231:1798677220000",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-anomalies-bmt-p04-testfix-20261231-1798677126000",
+  "expected_main": "198e499419ddc94dd195ad2a934d25ccdb1bbb1f",
+  "acquire_commit": "da84d0a58535a19199acd9719bb174fc94e5894d",
+  "tested_source_commit": "2b661e97b5966f0058b7f68a6af7380a04f47c40",
+  "pre_release_head": "bbb1f47b89f1e4866a3f5e91215937deb22f997c",
+  "handoff": {
+    "path": "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_P04_TESTFIX_20261231_V1/HANDOFF.json",
+    "sha256": "915fefaffedbe9e7ff129d4fe929358c5d5aae119a875a41990c21e32c78c4de",
+    "github_blob_sha1": "d56e04bc8287ead365c88dc5c36e24daeebf7843"
+  },
+  "artifacts": [
+    {
+      "path": "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_P04_TESTFIX_20261231_V1/TEST_COMMAND.txt",
+      "sha256": "6ba755ed002e3bb30692108a929cbcfe437ee9e8f72cc732a8da639f8895ee20",
+      "github_blob_sha1": "8a62f67ca4b459f4ace2ebef94f1ec20808271bf"
+    },
+    {
+      "path": "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_P04_TESTFIX_20261231_V1/TEST_RESULT.log",
+      "sha256": "db66a928384ca622b2ef7a1b315a19bf4843ec3b1a0d0cc0ed4d2b5b343a0bad",
+      "github_blob_sha1": "21ae7fb9b624483a58d0d515cd9d64fa9d08963a"
+    }
+  ],
+  "source": {
+    "path": "pump-report/tests/analytics/concise-user-copy.test.mjs",
+    "sha256": "8bc7122957b9812f4cae8abdefd375e36e6f78e079e621b9857610133ec1e5f4",
+    "github_blob_sha1": "6a703fcb504ab03def3a912fdd08d6d90320e522",
+    "runtime_renderer_files_changed": false
+  },
+  "verification": {
+    "command": "node --test --test-name-pattern='P04 retained Unicode/native card keeps three entries' pump-report/tests/analytics/concise-user-copy.test.mjs",
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "git_diff_check": "PASS",
+    "remote_readback": "PASS: handoff, command, result, and test source content matched their local bytes; GitHub blob SHAs recorded above."
+  },
+  "scope_release": {
+    "released": true,
+    "main_changed": false,
+    "no_provider_or_market_io": true,
+    "sql_d1_cloudflare_telegram_deploy_io": 0
+  }
+}
