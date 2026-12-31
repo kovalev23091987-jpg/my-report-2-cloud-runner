@@ -1,0 +1,46 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL_STOPPED_BEFORE_TEST_AFTER_MAIN_ADVANCE",
+  "owner": "CODEX:OFFLINE_ANA_LIQUIDATION_EVENT_VALIDATOR_20261231:1798747261000",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-anomalies-liquidation-event-validator-20261231-1798747261000",
+  "source_commit": "5406545f2bc16bc99ebbf63cada7478973a33810",
+  "expected_main": "2d1689a22349a264dafbebb764ac7b17da66e9ad",
+  "remote_main_at_stop": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "acquired_ts": 1798747261000,
+  "released_ts": 1798748327000,
+  "expires_ts": 1798750861000,
+  "timely_release": true,
+  "FULL_before_expiry": true,
+  "acquire_full_path": "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_VALIDATOR_20261231_V1/OWN_ACQUIRE_FULL.json",
+  "acquire_full_sha256": "9549c46a56cb1d19d55ce0124ef4d028bf43c3e4a690c3938e7e6f9afcf62a1e",
+  "own_lease_path": "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_VALIDATOR_20261231_V1/OWN_LEASE.json",
+  "own_lease_sha256": "8fc6e1d4e50dc9a23fb6e839b1443029d8e77f84e769f6cc9f339bbaf2d680c8",
+  "full_checks": {
+    "main_unchanged_from_acquire": false,
+    "fresh_readback_at_acquire": "24/24 named Git blobs and all4 exact",
+    "newer_main_guard_delta": "Only six ROOT silent-delivery health handoff files were added at 2d05eef; then one ROOT OWN_RELEASE_FULL.json at 3fdefbb. ANA allowed paths and authority bytes were not changed.",
+    "scope_reused_after_advance": false,
+    "focused_test": "NOT RUN: stopped before test after remote main advanced",
+    "git_diff_check": "NOT RUN: stopped before validation after remote main advanced",
+    "provisional_files_committed_or_released": false
+  },
+  "allowed_scope": [
+    "pump-report/analytics/liquidation-event-label-audit.mjs",
+    "pump-report/tests/analytics/liquidation-event-label-audit.test.mjs",
+    "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_VALIDATOR_20261231_V1/**"
+  ],
+  "provisional_unvalidated_uncommitted_files": {
+    "pump-report/analytics/liquidation-event-label-audit.mjs": "d4f52d121bc054ae1d5f2787f78e9fe41aceb462e366986459452957d4042f68",
+    "pump-report/tests/analytics/liquidation-event-label-audit.test.mjs": "9c76d137b7076df40ec67472910807966b69ad3b726f156fb9e3e703c723e436"
+  },
+  "provider_calls": 0,
+  "market_calls": 0,
+  "sql_d1": 0,
+  "cloudflare_io": 0,
+  "telegram": 0,
+  "deployment": 0,
+  "trading_io": 0,
+  "production_runtime_changed": false
+}
