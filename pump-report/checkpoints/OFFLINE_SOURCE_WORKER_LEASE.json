@@ -5,8 +5,8 @@
   "expires_ts": 1798759923325,
   "internal_finish_deadline_ts": 1798759623325,
   "expected_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
-  "released": false,
-  "status": "ACTIVE_BOUNDED",
+  "released": true,
+  "status": "RELEASED_FULL",
   "lease_ref": "refs/heads/leases/report2-sources",
   "root_lease_status": "EXPIRED_UNRELEASED_NOT_REVIVED",
   "root_lease_owner": "CODEX:PUMP_ROOT_LIQUIDATION_COVERAGE_DIAGNOSTIC_20261231:1798706240587",
@@ -53,7 +53,7 @@
     "checkpoints/pump-report-20261025/COORDINATOR_PROGRESS.json": "5a4addf47309f16fdee16be09923b0c9b5bbe57c",
     "checkpoints/PUMP_REPORT_OWNER_RESUME_20261025.json": "5f3793840e45606e7905094dd3f33fddf311977b",
     "checkpoints/pump-report-20261025/PUMP_REPORT_UNIFIED_WORKING_SPEC_RU.md": "c3b2e866c59f901959dd4fd57a790c3a5f001923",
-    "checkpoints/pump-report-20261025/OWNER_UNIFIED_LAUNCH_AND_SOURCES_AMENDMENTS.json": "7500f72e1610fbe5b5ecd2db764dc5b5850d95fb",
+    "checkpoints/pump-report-20261025/OWNER_UNIFIED_LAUNCH_AND_SOURCES_AMENDMENTS.json": "7500f72f1610fbe5b5ecd2db764dc5b5850d95fb",
     "checkpoints/pump-report-20261025/OWNER_NO_MARKET_COMPARISON.json": "96f5022f74e45eefc056628aaf0d95df13426894",
     "checkpoints/pump-report-20261025/ROOT_BUSINESS_SCHEDULE_ADMISSION.json": "148165151c01ddc699789f0e9206580d1b46bdca",
     "checkpoints/REPORT2_OWNER_PAUSED_RESUME_HANDOFF_20261024.json": "e6a167a88084b7c2f1bc1238d1f2b8d3ad1e6f91",
@@ -65,18 +65,20 @@
     "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json": "5a4e71047f6e77ffde2297d0fd4b5576786b06c5",
     "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "2c262376549d031ee21d3ed4dbf44b8b50f8d629"
   },
-  "scope": "SOURCE-only run of exactly pump-report/tests/runtime/bingx-model-level-snapshot-bridge.test.mjs from immutable main 3fdefbb9244c868f2ec96c5f219b958a047e854f, then save test result and ROOT handoff under handoffs/sources only. No code change, provider/API/market, credentials, Worker/policy/budget, SQL/D1/Cloudflare/Telegram/deploy.",
-  "fresh_authority_checks": {
-    "main_remote": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
-    "all24_exact_git_blobs_and_bytes": "PASS; 24/24 server fetches at exact main SHA matched immutable Git blob IDs",
-    "all24_sha256": "PASS; exact-main SHA-256 computed for all 24 guard files",
-    "all4_current_and_consistent": "PASS",
-    "execution_lock": "INACTIVE",
-    "root_phase_fence": null,
-    "root_phase_lease_status": "EXPIRED_UNRELEASED_NOT_REVIVED",
-    "root_phase_lease_owner": "CODEX:PUMP_ROOT_LIQUIDATION_COVERAGE_DIAGNOSTIC_20261231:1798706240587",
-    "root_phase_lease_expires_ts": 1798709840587,
-    "prior_source_lease": "RELEASED_FULL; expired; not revived",
-    "own_bounded_cas": "PENDING; expected source ref 9e3f06a297531c9656f5172916e99b6248b28e9f; acquisition commit will be CAS-updated"
+  "released_ts": 1798756724000,
+  "release_record": {
+    "handoff_path": "pump-report/handoffs/sources/BINGX_MODEL_LEVEL_SNAPSHOT_BRIDGE_TEST_20261231_V1/HANDOFF.md",
+    "handoff_git_blob": "1b43f0cfbd8e627845908ca15f74c4be69a559ea",
+    "test_result_path": "pump-report/handoffs/sources/BINGX_MODEL_LEVEL_SNAPSHOT_BRIDGE_TEST_20261231_V1/TEST_RESULT.json",
+    "test_result_git_blob": "a0cf7027d0a0ff653d64f2db8cae67131e45dd0c",
+    "own_acquire_path": "pump-report/handoffs/sources/BINGX_MODEL_LEVEL_SNAPSHOT_BRIDGE_TEST_20261231_V1/OWN_ACQUIRE_FULL.json",
+    "own_acquire_git_blob": "f02c5a52a3e890c554767953bc4707404d6d34a6",
+    "all24_guards": "PASS; all exact main blobs re-read and equal acquisition manifest",
+    "all4": "PASS",
+    "main_changed": false,
+    "code_changed": false,
+    "provider_or_market_io": "NONE",
+    "tests": "Exactly one requested test; PASS 4/4",
+    "full_remote_readback": "REQUIRED_AFTER_RELEASE_RECORD_COMMIT"
   }
 }

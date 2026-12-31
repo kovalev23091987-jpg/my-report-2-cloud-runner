@@ -1,0 +1,17 @@
+{
+  "schema": "SOURCE_TARGETED_OFFLINE_TEST_RESULT_V1",
+  "recorded_utc": "2026-12-31T22:37:32Z",
+  "main_commit": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "worktree": "/tmp/pump-bingx-model-level-bridge-test-1798756323325",
+  "command": "node --test pump-report/tests/runtime/bingx-model-level-snapshot-bridge.test.mjs",
+  "test_path": "pump-report/tests/runtime/bingx-model-level-snapshot-bridge.test.mjs",
+  "test_git_blob": "cdb950e5abcd3783fb07cd74b4cdd562e244a232",
+  "exit_code": 0,
+  "tests": 4,
+  "pass": 4,
+  "fail": 0,
+  "duration_ms": 141.872041,
+  "stdout": "✔ model-only BingX response is retained privately and never enters liquidation zones or map coverage (36.743292ms)\n✔ optional model snapshot with unusable source clock is preserved as private original but omitted from feature learning (15.159208ms)\n✔ model capture without a complete HTTP receipt does not claim that a response was received (14.047ms)\n✔ model receipt received after the final signal timestamp is omitted without blocking the ordinary signal (14.477416ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 141.872041\n",
+  "scope": "Exactly this one Node test file in detached clean worktree at the pinned main. Synthetic in-memory source fixture; no real HTTP/provider/market/account/credential/Cloudflare/D1/Telegram/deploy activity.",
+  "code_changes": false
+}
