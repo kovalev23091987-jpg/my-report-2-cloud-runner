@@ -9,6 +9,7 @@ import {isExactSavedNonTargetDecision} from './saved-nontarget-decisions.mjs';
 import {parseRecentTrades, RECENT_TRADE_SEMANTICS} from './recent-trades.mjs';
 import {collectHyperliquidPositions} from './hyperliquid-observed-positions.mjs';
 import {collectOrderlyPositions, orderlyRouteConfigured} from './orderly-observed-positions.mjs';
+import {createBingxLiquidationLevelsAdapter} from './bingx-liquidation-levels.mjs';
 
 import {qualifyBingxFundingQuote} from './funding-qualification.mjs';
 export {BINGX_FUNDING_QUOTE_PROFILE_V1, qualifyBingxFundingQuote} from './funding-qualification.mjs';
@@ -37,9 +38,11 @@ function entriesOf(registry) {
   fail('INDEPENDENT_IDENTITY_REGISTRY_REQUIRED');
 }
 
-export function createPumpSources({broker, identityRegistry, clock = Date.now, profile = START_PROFILE, on_catalog_snapshot = null, candidate_cost_binding = null} = {}) {
+export function createPumpSources({broker, identityRegistry, clock = Date.now, profile = START_PROFILE, on_catalog_snapshot = null,
+  candidate_cost_binding = null, bingx_level_credentials = null} = {}) {
   if (typeof broker?.request !== 'function' || typeof clock !== 'function') fail('PUMP_SOURCE_DEPENDENCIES_REQUIRED');
   if (on_catalog_snapshot !== null && typeof on_catalog_snapshot !== 'function') fail('CATALOG_SNAPSHOT_CALLBACK_INVALID');
+  if (bingx_level_credentials !== null && !object(bingx_level_credentials)) fail('BINGX_LEVEL_CREDENTIALS_INVALID');
   const registry = new Map(), registryRejected = [], blockedIds = new Set(), blockedSymbols = new Set();
   function registerEntry(raw, repeat = false) {
     if (raw == null) return null;
@@ -72,6 +75,7 @@ export function createPumpSources({broker, identityRegistry, clock = Date.now, p
   // Reuse an already normalized fact from this same source invocation. Durable
   // cache, coalescing, backoff and expense accounting remain in ROOT's broker.
   const overviewPrices = new Map();
+  const bingxLevelAdapters = new Map();
   let catalogCoverage = {status: 'NOT_CHECKED', total: null, qualified: null, unqualified: null};
   const now = () => { const t = timestamp(clock()); if (t === null) fail('SOURCE_CLOCK_INVALID'); return t; };
   const resolve = input => {
@@ -80,6 +84,28 @@ export function createPumpSources({broker, identityRegistry, clock = Date.now, p
       venue: 'BINGX', market_type: 'PERPETUAL', quote: 'USDT', settle: 'USDT'});
     if (!entry || IDENTITY_KEYS.some(key => entry.instrument[key] !== input[key])) fail('INDEPENDENT_REGISTRY_IDENTITY_MISMATCH');
     return entry;
+  };
+  const exactBingxLevelCandidate = (entry, instrument) => {
+    const match = /^BINGX:USDT_M:([0-9]+):([A-Z0-9][A-Z0-9._-]{0,79})-USDT$/.exec(instrument?.instrument_id ?? '');
+    if (!match) return false;
+    const [, contractId, base] = match, id = entry.native_contract_id ?? instrument.native_contract_id;
+    return entry.family === 'USDT_M' && String(id ?? '') === contractId
+      && instrument.native_symbol === `${base}-USDT` && instrument.base === base
+      && instrument.asset_id === `BINGX_UNDERLYING:${base}` && instrument.venue === 'BINGX'
+      && instrument.market_type === 'PERPETUAL' && instrument.quote === 'USDT' && instrument.settle === 'USDT'
+      && (instrument.margin === undefined || instrument.margin === 'USDT')
+      && text(instrument.identity_evidence_ref);
+  };
+  const bingxLevelsForRun = (runId, deadline) => {
+    const at = now();
+    for (const [id, value] of bingxLevelAdapters) if (value.expires_ts <= at) bingxLevelAdapters.delete(id);
+    if (typeof runId !== 'string' || !/^[A-Za-z0-9._:-]{1,160}$/.test(runId)) return null;
+    const existing = bingxLevelAdapters.get(runId);
+    if (existing) return existing.adapter;
+    const adapter = createBingxLiquidationLevelsAdapter({broker, credentials: bingx_level_credentials,
+      clock, run_id: runId, run_expires_ts: deadline});
+    bingxLevelAdapters.set(runId, {adapter, expires_ts: deadline});
+    return adapter;
   };
   const note = (instrument, section, value) => {
     const row = coverageRows.get(instrument.instrument_id) ?? {instrument_id: instrument.instrument_id, asset_id: instrument.asset_id, native_symbol: instrument.native_symbol, overview: null, core: null, growth_24h: null, optional: null, liquidations: null};
@@ -420,7 +446,7 @@ export function createPumpSources({broker, identityRegistry, clock = Date.now, p
     return finish();
   }
 
-  async function getLiquidations({instrument, reference_price, deadline_ts} = {}) {
+  async function getLiquidations({instrument, reference_price, deadline_ts, run_id} = {}) {
     const entry = resolve(instrument), at = now(), deadline = Math.min(timestamp(deadline_ts) ?? at + profile.liquidation_deadline_ms, at + profile.liquidation_deadline_ms);
     const finish = result => { note(instrument, 'liquidations', {status: result.status, reason: result.reason, checked_sources: result.checked_sources,
       usable_zone_count: Array.isArray(result.zones) ? result.zones.filter(zone => zone.usable === true).length : 0, coverage: result.coverage}); return result; };
@@ -445,6 +471,15 @@ export function createPumpSources({broker, identityRegistry, clock = Date.now, p
           deadline_ts: deadline, route: postRoute})}));
       const dormantOrderly = routes.find(candidate => candidate?.provider === 'ORDERLY');
       if (dormantOrderly) return finish(await collectOrderly(dormantOrderly));
+      if (bingx_level_credentials !== null) {
+        if (!exactBingxLevelCandidate(entry, instrument)) {
+          return finish(emptyMap('NOT_CHECKED', 'BINGX_FULL_INSTRUMENT_BINDING_REQUIRED'));
+        }
+        const adapter = bingxLevelsForRun(run_id, deadline);
+        if (!adapter) return finish(emptyMap('NOT_CHECKED', 'BINGX_RUN_SCOPE_ID_REQUIRED_OR_MISMATCH'));
+        return finish(await adapter.read({instrument: entry.instrument, run_id,
+          deadline_ts: deadline, timeout_ms: profile.liquidation_deadline_ms}));
+      }
       return finish(emptyMap('NOT_CHECKED', 'NO_VERIFIED_LIQUIDATION_ROUTE'));
     }
     let response;
