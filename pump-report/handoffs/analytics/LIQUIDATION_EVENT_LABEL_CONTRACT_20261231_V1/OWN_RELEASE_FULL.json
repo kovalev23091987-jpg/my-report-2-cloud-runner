@@ -1,0 +1,42 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL",
+  "owner": "CODEX:OFFLINE_ANA_LIQUIDATION_EVENT_LABEL_HANDOFF_20261231:1798746636000",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-anomalies-liquidation-label-contract-20261231-1798746636000",
+  "source_commit": "8e63ef96865478dbed1f9f1bd969cd46c9f0d147",
+  "expected_main": "2d1689a22349a264dafbebb764ac7b17da66e9ad",
+  "remote_main_at_release": "2d1689a22349a264dafbebb764ac7b17da66e9ad",
+  "remote_own_lease_ref_before_release_proof": "8e63ef96865478dbed1f9f1bd969cd46c9f0d147",
+  "acquired_ts": 1798746636000,
+  "released_ts": 1798747097000,
+  "expires_ts": 1798748436000,
+  "timely_release": true,
+  "FULL_before_expiry": true,
+  "acquire_full_path": "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_CONTRACT_20261231_V1/OWN_ACQUIRE_FULL.json",
+  "acquire_full_sha256": "0a18cbc99e517af43c5702de45a7ad54c3e6a714447b7191d671cad0ad480155",
+  "own_lease_path": "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_CONTRACT_20261231_V1/OWN_LEASE.json",
+  "own_lease_sha256": "1dc70f7912fc334cdbaf16b1186d8d4d0bb761d4ed92cd42a48e386f01dfa49c",
+  "handoff_path": "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_CONTRACT_20261231_V1/HANDOFF.json",
+  "handoff_sha256": "5e907ebea97486094772b0fa3c1e7610dcbad2620913b06f0d71caa93ddd7cbe",
+  "full_checks": {
+    "remote_main": "still exact expected_main; main untouched",
+    "fresh_named_guard_readback": "24/24 unchanged; exact values recorded in OWN_ACQUIRE_FULL.json",
+    "all4": "4/4 exact SHA-256 match with OWN_ACQUIRE_FULL.json",
+    "own_scope": "handoff path only; no code or test paths changed",
+    "git_diff_check": "PASS"
+  },
+  "tests_run": 0,
+  "external_io": {
+    "provider_http": 0,
+    "market_io": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "main_mutated": false,
+  "production_claim": "NONE; design handoff only"
+}
