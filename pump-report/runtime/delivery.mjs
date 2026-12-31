@@ -92,11 +92,11 @@ export function createDelivery({store,send,recipient,clock=Date.now,revalidate,p
       fresh=await revalidate(card,{...(prepared?{prepared_input:prepared.input}:{}),native_stage});
     }catch{await finishRequired(card,{state:'ERROR',reason:'RECHECK_FAILED_BEFORE_SEND'});return {state:'ERROR',card_id};}
     if(!fresh?.valid){await finishRequired(card,{state:'STALE',reason:fresh?.reason??'SCENARIO_RECHECK_FAILED'});return {state:'STALE',card_id};}
-    const mapMode=card.analysis?.liquidations?.map_mode;
-    if(mapMode==='WITH_MAP'&&!(Number.isFinite(fresh.reference_price)&&fresh.reference_price>0)){
+    const mapDisplayed=typeof card.text==='string'&&(card.text.includes('Ликвидации сверху: ')||card.text.includes('Ликвидации снизу: '));
+    if(mapDisplayed&&!(Number.isFinite(fresh.reference_price)&&fresh.reference_price>0)){
       await finishRequired(card,{state:'STALE',reason:'MAP_REVALIDATION_PRICE_REQUIRED'});return {state:'STALE',card_id};
     }
-    if(mapMode==='WITH_MAP'&&(!Number.isSafeInteger(fresh.reference_price_expires_ts)||fresh.reference_price_expires_ts<=clock())){
+    if(mapDisplayed&&(!Number.isSafeInteger(fresh.reference_price_expires_ts)||fresh.reference_price_expires_ts<=clock())){
       await finishRequired(card,{state:'STALE',reason:'MAP_REVALIDATION_PRICE_EXPIRED'});return {state:'STALE',card_id};
     }
     if(await textHash(card.text)!==card.text_hash){await finishRequired(card,{state:'ERROR',reason:'SAVED_TEXT_HASH_MISMATCH'});throw new BudgetRefusal('SAVED_TEXT_HASH_MISMATCH');}

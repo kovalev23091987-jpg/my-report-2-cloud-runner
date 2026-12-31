@@ -180,7 +180,8 @@ export async function revalidatePumpCard({card,store,sources,clock=Date.now,prof
   // The text and selected zones are immutable after enqueue, but their 10%
   // geometry must still hold against the price observed by this final check.
   const reference_price=checked.reference_price;
-  const map=assessPublicationMap({...card.analysis,reference_price},{at:clock(),profile});
+  const displayedMap=typeof card.text==='string'&&(card.text.includes('Ликвидации сверху: ')||card.text.includes('Ликвидации снизу: '));
+  const map=displayedMap?assessPublicationMap({...card.analysis,reference_price},{at:clock(),profile}):{valid:true,reason:null};
   return {valid:publicationPlanMatches(card.analysis,checked,profile)&&map.valid,reason:map.valid?'PLAN_OR_PRICE_CHANGED':map.reason,
     reference_price,reference_price_expires_ts:facts.price.expires_ts};
 }

@@ -1,5 +1,6 @@
 import {automaticWindowOpen} from '../contracts/index.mjs';
 import {assessPublicationMap} from '../analytics/zones.mjs';
+import {renderPumpCard} from '../analytics/index.mjs';
 import {START_PROFILE} from '../profile/start-v1.mjs';
 export const TELEGRAM_HTTP_TIMEOUT_MS=15000;
 const refused=code=>Object.assign(Error(code),{code,send_attempted:false});
@@ -40,8 +41,10 @@ function displayedSideReason(text,heading,side,expectedCount,reference){
 function displayedMapReason(text,liquidations,reference){
   const p0=decimal(reference);
   if(!p0||p0.units<=0n)return 'PUBLICATION_MAP_REVALIDATION_PRICE_REQUIRED';
+  const body=String(text);
+  if(!body.includes('Ликвидации сверху: ')&&!body.includes('Ликвидации снизу: '))return null;
   for(const [side,heading,zones] of [['UP','Ликвидации сверху: ',liquidations?.zones_up],['DOWN','Ликвидации снизу: ',liquidations?.zones_down]]){
-    const reason=displayedSideReason(text,heading,side,Array.isArray(zones)?zones.length:0,p0);
+    const reason=displayedSideReason(body,heading,side,Array.isArray(zones)?zones.length:0,p0);
     if(reason)return reason;
   }
   return null;
@@ -49,9 +52,18 @@ function displayedMapReason(text,liquidations,reference){
 export async function sendSavedTelegram({budget,fetch_impl,token,recipient,text,card,clock=Date.now,profile=START_PROFILE,
   revalidated_reference_price=null,revalidated_reference_price_expires_ts=null,native_tail=null,native_stage=null}){
   const expired=()=>!Number.isSafeInteger(card?.expires_ts)||card.expires_ts<=clock()||card.mode==='AUTO'&&!automaticWindowOpen(clock());
+  const hasDisplayedMap=typeof text==='string'&&(text.includes('Ликвидации сверху: ')||text.includes('Ликвидации снизу: '));
+  const analysisHasMap=card?.analysis?.liquidations?.map_mode==='WITH_MAP';
+  if(hasDisplayedMap&&!analysisHasMap)throw refused('PUBLICATION_DISPLAYED_MAP_NOT_QUALIFIED');
+  if(analysisHasMap&&!hasDisplayedMap){
+    const map=card.analysis.liquidations,withoutMap={...card.analysis,liquidations:{...map,map_mode:'WITHOUT_MAP',zones_up:[],zones_down:[]}};
+    let canonical=false;try{canonical=renderPumpCard(withoutMap,profile)===text;}catch{}
+    if(!canonical)throw refused('PUBLICATION_MAP_OMISSION_NOT_CANONICAL');
+  }
+  const mapped=analysisHasMap&&hasDisplayedMap;
   const mapAt=at=>{
     if(card?.analysis?.kind==='DELIVERY_DIAGNOSTIC')return {valid:true,map_mode:'WITHOUT_MAP',effective_deadline_ts:null,components_checked:0};
-    const mapped=card?.analysis?.liquidations?.map_mode==='WITH_MAP';
+    if(!mapped)return {valid:true,map_mode:'WITHOUT_MAP',effective_deadline_ts:null,components_checked:0};
     if(mapped&&!(Number.isFinite(revalidated_reference_price)&&revalidated_reference_price>0))return {valid:false,reason:'PUBLICATION_MAP_REVALIDATION_PRICE_REQUIRED',map_mode:'WITH_MAP',effective_deadline_ts:null,components_checked:0};
     if(mapped&&(!Number.isSafeInteger(revalidated_reference_price_expires_ts)||revalidated_reference_price_expires_ts<=at))return {valid:false,reason:'PUBLICATION_MAP_REVALIDATION_PRICE_EXPIRED',map_mode:'WITH_MAP',effective_deadline_ts:null,components_checked:0};
     const analysis=mapped?{...card.analysis,reference_price:revalidated_reference_price}:card.analysis;
@@ -60,7 +72,6 @@ export async function sendSavedTelegram({budget,fetch_impl,token,recipient,text,
     const displayReason=displayedMapReason(text,card.analysis.liquidations,revalidated_reference_price);
     return displayReason?{...checked,valid:false,reason:displayReason,effective_deadline_ts:null}:checked;
   };
-  const mapped=card?.analysis?.liquidations?.map_mode==='WITH_MAP';
   const mapEnough=(m,at)=>m.valid&&(!mapped||Number.isSafeInteger(revalidated_reference_price_expires_ts)&&revalidated_reference_price_expires_ts>at)&&
     (m.effective_deadline_ts===null||m.effective_deadline_ts-at>=TELEGRAM_HTTP_TIMEOUT_MS);
   const mapRefusal=(m,at,fallback)=>m.reason??(mapped&&(!Number.isSafeInteger(revalidated_reference_price_expires_ts)||revalidated_reference_price_expires_ts<=at)
