@@ -1,9 +1,9 @@
 {
   "schema": "REPORT2_OFFLINE_SOURCE_WORKER_LEASE_V1",
-  "owner": "CODEX:SOURCES:BINGX_LEVELS_RIGHTS_FREE_20261231:NaN",
-  "acquired_ts": null,
-  "expires_ts": null,
-  "internal_finish_deadline_ts": null,
+  "owner": "CODEX:SOURCES:BINGX_LEVELS_RIGHTS_FREE_20261231:1798726249000",
+  "acquired_ts": 1798726249000,
+  "expires_ts": 1798729849000,
+  "internal_finish_deadline_ts": 1798729549000,
   "expected_main": "d80714371230750f1768972b9d414c319b245eaa",
   "released": false,
   "status": "ACTIVE_BOUNDED",
@@ -65,5 +65,17 @@
     "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json": "5a4e71047f6e77ffde2297d0fd4b5576786b06c5",
     "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "2c262376549d031ee21d3ed4dbf44b8b50f8d629"
   },
-  "scope": "SOURCE documentary-only BingX v1 liquidation levels auth, ongoing Free entitlement, and Customer Agreement data-use/Telegram clauses. No API/provider/market calls, signup, credentials, tests, code/runtime/policy/budget/Worker changes, SQL/D1/Telegram/Cloudflare/deploy."
+  "scope": "SOURCE documentary-only BingX v1 liquidation levels auth, ongoing Free entitlement, and Customer Agreement data-use/Telegram clauses. No API/provider/market calls, signup, credentials, tests, code/runtime/policy/budget/Worker changes, SQL/D1/Telegram/Cloudflare/deploy.",
+  "fresh_authority_checks": {
+    "main_remote": "d80714371230750f1768972b9d414c319b245eaa",
+    "all24_git_blobs": "24/24 exact current-main blob identities and full bytes read",
+    "all24_sha256": "24/24 SHA-256 verified from prior exact same Git blobs; re-read blobs match",
+    "all4_current_and_consistent": "PASS; AGENTS/CURRENT_STATUS/OWNER_RESUME/CLOUD_PHASE at one exact main",
+    "execution_lock": "INACTIVE",
+    "root_phase_fence": null,
+    "root_phase_lease": "EXPIRED_UNRELEASED_NOT_REVIVED",
+    "prior_source_lease": "RELEASED_FULL_ON_SOURCE_HEAD_0c435080d9569264f58f5ecdce7e19e0a89a786c",
+    "failed_acquire_attempt": "INVALID_TIMESTAMP_ARCHIVED_IN_THIS_COMMIT",
+    "provider_external_io": "NONE"
+  }
 }
