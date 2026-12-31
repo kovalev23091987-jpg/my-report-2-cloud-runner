@@ -8,7 +8,7 @@
 
 ## Проверка
 
-Запущена одна локальная группа: `node --test pump-report/tests/runtime/map-revalidation-price.test.mjs pump-report/tests/runtime/delivery.test.mjs pump-report/tests/runtime/telegram-http-expiry-connected.test.mjs`. Итог: 18 тестов пройдены, ошибок нет. Проверены цена из перепроверки, пересечение порога 10%, округлённая напечатанная граница, отсутствие цены, истечение перед HTTP и существующие ошибки/ACK отправки. `git diff --check` пройден.
+Запущена одна локальная группа: `node --test pump-report/tests/runtime/map-revalidation-price.test.mjs pump-report/tests/runtime/delivery.test.mjs pump-report/tests/runtime/telegram-http-expiry-connected.test.mjs`. Итог: 20 тестов пройдены, ошибок нет. Проверены цена из перепроверки, пересечение порога 10%, округлённая напечатанная граница и промежуток, одновременная проверка верхних и нижних зон, отсутствие цены, истечение перед HTTP и существующие ошибки/ACK отправки. `git diff --check` пройден.
 
 Все данные и transport в тестах искусственные. Provider HTTP, SQL/D1, Cloudflare, Telegram, выпуск Worker и сделки не выполнялись. Это локальный кандидат на scoped ветке; `main` и production не изменены.
 

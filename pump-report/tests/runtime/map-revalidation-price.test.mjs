@@ -58,6 +58,41 @@ test('rounded text boundary is checked against the fresh P0, not only the raw zo
   assert.equal(http,0);
 });
 
+test('printed spacing is checked exactly and a correctly spaced two-sided map may send',async()=>{
+  const p0=100,liquidations=selectZones({status:'USABLE',zones:[
+    zone('UP_NEAR',110,112,{venue:'BINGX',market_id:instrument.instrument_id,price_comparability:null}),
+    zone('UP_FAR',125,127,{venue:'BINGX',market_id:instrument.instrument_id,price_comparability:null}),
+    zone('DOWN_NEAR',85,90,{venue:'BINGX',market_id:instrument.instrument_id,price_comparability:null}),
+    zone('DOWN_FAR',73,75,{venue:'BINGX',market_id:instrument.instrument_id,price_comparability:null})
+  ]},instrument,p0,1,T,START_PROFILE);
+  assert.equal(liquidations.zones_up.length,2);assert.equal(liquidations.zones_down.length,2);
+  const analysis={...mappedAnalysis(p0,110),liquidations};let http=0,reserved=0;
+  const budget={reserve:async()=>{reserved++;return {state:'RESERVED'};},finalize:async r=>{r.state='CONFIRMED';}};
+  const text='Ликвидации сверху: 110–112 — большая, ARTIFICIAL; 125–127 — большая, ARTIFICIAL.\nЛиквидации снизу: 85–90 — большая, ARTIFICIAL; 73–75 — большая, ARTIFICIAL.\n';
+  const sent=await sendSavedTelegram({budget,token:'ARTIFICIAL',recipient:'ARTIFICIAL',text,clock:()=>T,
+    revalidated_reference_price:p0,revalidated_reference_price_expires_ts:T+30000,
+    card:{mode:'MANUAL',card_id:'ARTIFICIAL_TWO_SIDED_MAP',expires_ts:T+30000,analysis},
+    fetch_impl:async()=>{http++;return {ok:true,status:200,json:async()=>({ok:true,result:{message_id:1,chat:{id:'ARTIFICIAL'},text}})};}});
+  assert.equal(sent.ok,true);assert.equal(reserved,1);assert.equal(http,1);
+});
+
+test('printed adjacent gap fails even when both raw zones still pass at fresh P0',async()=>{
+  const p0=100.0000001,raw=[
+    zone('UP_NEAR',110.0000002,112.00000015,{venue:'BINGX',market_id:instrument.instrument_id,price_comparability:null}),
+    zone('UP_FAR',122.00000024,124,{venue:'BINGX',market_id:instrument.instrument_id,price_comparability:null})
+  ];
+  const liquidations=selectZones({status:'USABLE',zones:raw},instrument,p0,1,T,START_PROFILE);
+  assert.equal(liquidations.zones_up.length,2);
+  const analysis={...mappedAnalysis(p0,raw[0].lower),liquidations};let reservations=0,http=0;
+  const budget={reserve:async()=>{reservations++;return {state:'RESERVED'};},finalize:async()=>{}};
+  const text='Ликвидации сверху: 110.0000002–112.0000002 — большая, ARTIFICIAL; 122.0000002–124 — большая, ARTIFICIAL.\n';
+  await assert.rejects(()=>sendSavedTelegram({budget,token:'ARTIFICIAL',recipient:'ARTIFICIAL',text,clock:()=>T,
+    revalidated_reference_price:p0,revalidated_reference_price_expires_ts:T+30000,
+    card:{mode:'MANUAL',card_id:'ARTIFICIAL_ROUNDED_GAP',expires_ts:T+30000,analysis},
+    fetch_impl:async()=>{http++;throw Error('MUST_NOT_FETCH');}}),/PUBLICATION_MAP_DISPLAYED_SPACING_BELOW_10_PERCENT_P0/);
+  assert.equal(reservations,0);assert.equal(http,0);
+});
+
 test('revalidatePumpCard checks retained zones against its newly observed BingX price',async()=>{
   const check=async({lower})=>{
     const savedInput=input();
