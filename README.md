@@ -1,4 +1,64 @@
-# Памп-отчёт — текущее состояние
+# My Report 2
+
+My Report 2 processes cryptocurrency market data for automated reports. This repository contains data processing modules, tests and development records. The public branch contains only part of the deployed system. The example below runs independently of the reporting service.
+
+[Run the example](#check-archive-paths-locally) · [Source](runner/binance-cold-batch-layout.mjs) · [Tests](runner/binance-cold-batch-layout.test.mjs) · [Состояние проекта](#состояние-проекта)
+
+## Check archive paths locally
+
+A monthly archive for BTCUSDT and one for ETHUSDT can both land in `spot/2026-06`. The archive planner catches that collision before a writer touches either file. Choose `MARKET_SYMBOL_MONTH` to give each pair a separate directory.
+
+Run this example from the repository root with Node.js 24. It uses two sample records and requires no packages, network access, credentials or running services.
+
+```sh
+node --input-type=module <<'JS'
+import { resolveBinanceColdBatchDirectories as plan } from './runner/binance-cold-batch-layout.mjs'
+
+const archives = ['BTCUSDT', 'ETHUSDT'].map(symbol => ({
+  market: 'spot', symbol, month: '2026-06'
+}))
+
+console.log(plan({ storage_layout: 'MARKET_SYMBOL_MONTH', archives }).join('\n'))
+
+try {
+  plan({ archives })
+} catch (error) {
+  console.log(error.message)
+}
+JS
+```
+
+Expected output
+
+```text
+spot/BTCUSDT/2026-06
+spot/ETHUSDT/2026-06
+LEGACY_MULTI_SYMBOL_PATH_COLLISION
+```
+
+The last line comes from the second call. Omitting `storage_layout` selects the legacy layout, which permits only one symbol per market and month in a batch.
+
+### Input and failure modes
+
+| Input | Accepted values |
+| --- | --- |
+| `archives` | Array of up to 612 records. An empty array returns an empty array. |
+| `market` | `spot` or `usd_m_futures` |
+| `symbol` | 2–24 uppercase ASCII letters or digits followed by `USDT` |
+| `month` | `YYYY-MM` from `2000-01` through `2099-12` |
+| `storage_layout` | `MARKET_SYMBOL_MONTH` or `MARKET_MONTH_SINGLE_SYMBOL` (default) |
+
+The planner returns relative paths in input order. Both layouts reject duplicate market, symbol and month combinations. A failed check throws an error for the whole batch. Validation covers only the supplied batch. Callers must check existing files separately and verify that the exchange actually offers each pair.
+
+Run the regression tests locally with Node's built-in test runner.
+
+```sh
+node --test runner/binance-cold-batch-layout.test.mjs
+```
+
+## Состояние проекта
+
+### Памп-отчёт — текущее состояние
 
 Актуальная работающая сборка: **B105** в Cloudflare Worker `my-report-2-hub`.
 Проверено 6 ноября 2026: все 105 серверных модулей совпадают с сохранённым артефактом.
