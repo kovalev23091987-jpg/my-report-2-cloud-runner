@@ -1,0 +1,50 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_RELEASE_FULL_V1",
+  "at": "2026-12-31T08:40:57.545Z",
+  "owner": "CODEX:OFFLINE_ANALYTICS_BMT_P04_TEMP_OUTPUT_20261231:1798705474000",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "branch": "leases/report2-anomalies-bmt-p04-temp-output-20261231-1798680595000",
+  "source_commit": "81d5e9afafe626ff31bfcb138529c6b3a7d07cf1",
+  "expected_main": "b412a16b3a1264c9b03443727a37cfb50b4a1ff5",
+  "remote_main_at_release": "d10b77cad1eebdef5a2dd783a16d9450cbe1d94a",
+  "allowed_scope_file_unchanged_on_main_since_base": true,
+  "main_scope_test_blob_at_release": "205917cc9a15432a8f33417304a31e818d9fd1f6",
+  "acquire_full_path": "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_P04_TEMP_OUTPUT_20261231_V1/OWN_ACQUIRE_FULL.json",
+  "acquire_full_sha256": "9f17c624423ba9bb69d14f1320edc848a26b66cdf9a4e1eae62d6a6b23bb9553",
+  "acquire_full_git_blob_sha1": "6f0b279c0e2299f7173fd8aad0a0f6dbc424a9b0",
+  "acquired_ts": 1798705474000,
+  "released_ts": 1798706457545,
+  "expires_ts": 1798707574000,
+  "timely_release": true,
+  "FULL_before_expiry": true,
+  "source_files_sha256": {
+    "pump-report/tests/analytics/concise-user-copy.test.mjs": "60a3b9f21202b855cd101dbf1df9044398f4ef3424378494b8d838f3883156a3"
+  },
+  "handoff_files": {
+    "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_P04_TEMP_OUTPUT_20261231_V1/HANDOFF.json": {
+      "sha256": "28ce56dce7d9cc7047b1c9545a3b5f815ab98077ab5d4c4cc700cd44783f1258",
+      "git_blob_sha1": "fd2d469a85e3dde5671531f14bfb5cca141234e3"
+    },
+    "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_P04_TEMP_OUTPUT_20261231_V1/TEST_COMMAND.txt": {
+      "sha256": "5e7814c24d0084aaad20b3bc96271d2362bceccd6f760808800512e662d40a87",
+      "git_blob_sha1": "e3d893b503e388c4013bb9c16023d1ecd1e9a1bf"
+    },
+    "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_P04_TEMP_OUTPUT_20261231_V1/TEST_RESULT.log": {
+      "sha256": "4e55ba8ea2639cb0396eefb29ac5e4011a09ebd3c0c026b2c802a78fe4edcccc",
+      "git_blob_sha1": "ca5df71d0611708d48aabb9698f8a74be644a47a"
+    }
+  },
+  "focused_test": "node --test --test-name-pattern='P04 retained Unicode/native card keeps three entries' pump-report/tests/analytics/concise-user-copy.test.mjs",
+  "test_result": "1/1 PASS, 0 failures, 0 skipped, exit 0",
+  "git_diff_check": "PASS, no output",
+  "provider_calls": 0,
+  "market_calls": 0,
+  "d1_sql": 0,
+  "cloudflare_io": 0,
+  "telegram": 0,
+  "deploy": 0,
+  "production_runtime_changed": false,
+  "main_changed": false,
+  "synthetic_only": true,
+  "administrative_finalization_only": true
+}
