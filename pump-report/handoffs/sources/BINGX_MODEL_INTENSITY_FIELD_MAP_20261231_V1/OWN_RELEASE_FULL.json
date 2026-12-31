@@ -1,0 +1,42 @@
+{
+  "schema": "PUMP_REPORT_SOURCES_OFFLINE_OWN_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL_STATIC_REVIEW",
+  "owner": "CODEX:SOURCE_BINGX_MODEL_INTENSITY_FIELD_MAP_20261231:1798676732000",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-sources-bingx-model-intensity-fieldmap-20261231-1798676732000",
+  "expected_main": "198e499419ddc94dd195ad2a934d25ccdb1bbb1f",
+  "head_before_release": "5bd440f466b9d354aa51914d73dbdf323e627ca1",
+  "lease_acquire": {
+    "path": "pump-report/handoffs/sources/BINGX_MODEL_INTENSITY_FIELD_MAP_20261231_V1/OWN_ACQUIRE_FULL.json",
+    "blob_sha": "866c232f2dfdf19fe892ebcc3c9586e75afba540"
+  },
+  "handoff": {
+    "path": "pump-report/handoffs/sources/BINGX_MODEL_INTENSITY_FIELD_MAP_20261231_V1/HANDOFF.json",
+    "blob_sha": "8e1f24db49fc5c9ac5492caa55df745faca3b61e",
+    "classification": "A_CAPTURED_UNQUALIFIED_ONLY_IN_CURRENT_CONTRACT"
+  },
+  "release_at": "2026-12-31T00:30:48.478Z",
+  "released_ts": 1798677048478,
+  "bounded_lease_expiry_ts": 1798678532000,
+  "authority_readback": {
+    "main": "198e499419ddc94dd195ad2a934d25ccdb1bbb1f",
+    "all24": "PASS",
+    "all4": "PASS",
+    "phase_lease": null,
+    "execution_fence_active": false,
+    "main_unchanged": true
+  },
+  "full_readback": {
+    "acquisition_record": "OWN_ACQUIRE_FULL.json reread from branch; exact SHA matched 866c232f2dfdf19fe892ebcc3c9586e75afba540",
+    "handoff_record": "HANDOFF.json reread from branch; exact SHA matched 8e1f24db49fc5c9ac5492caa55df745faca3b61e",
+    "all_named_guards_read_again": true,
+    "files_outside_owned_prefix_changed": false,
+    "code_changed": false,
+    "tests_run": 0,
+    "provider_market_http": 0,
+    "sql_d1": 0,
+    "telegram": 0,
+    "deployment": 0
+  },
+  "next_step": "No runtime action under this lease. Any separate MODEL_RELATIVE diagnostic requires a new ROOT-owned contract scope; public mapping still requires independent amount/semantics and separate source admissions."
+}
