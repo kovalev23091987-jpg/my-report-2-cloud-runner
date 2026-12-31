@@ -170,7 +170,7 @@ test('V09 BingX model-level snapshot preserves exact parsed points and receipt, 
   assert.equal(snapshot.points[2].currentIntensity,'18.500');
   assert.equal(snapshot.analysis_key,analysis_key);assert.equal(snapshot.input_sha256,await capsuleDigest(sourceInput.input));
   assert.equal(snapshot.source_snapshot_sha256,await capsuleDigest(body));assert.equal(p.sha256,await capsuleDigest(p.capsule));
-  assert.deepEqual(read.model_level_snapshot,snapshot);assert.deepEqual(sourceInput.input,before);
+  assert.deepEqual(read.model_level_snapshot,snapshot);assert.equal(read.features.some(f=>f.name==='model_level_snapshot'),false);assert.deepEqual(sourceInput.input,before);
 
   for(const mutate of [s=>s.venue='OTHER',s=>s.model_intensity_unit='USD',
     s=>s.candidate_receipt.received_ts=T+6000,s=>s.points[2].currentIntensity=18.5,

@@ -1,0 +1,25 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_LEASE_V1",
+  "owner": "CODEX:OFFLINE_ANALYTICS_CAPSULE_READBACK_20261231:1798731010000",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "acquired_ts": 1798731010000,
+  "expires_ts": 1798733710000,
+  "expected_main": "02121708e33406d99c72020fcc79936e9d95b865",
+  "branch": "leases/report2-analytics-capsule-readback-20261231-1798730727000",
+  "status": "ACTIVE_BOUNDED",
+  "scope": "Offline ANA capsule readback repair only: preserve the separately typed model_level_snapshot through rebuildFeatureForAudit and inspectCapsuleRecord/capsule cohort audit while keeping it outside ordinary features and price/OI labels. Add only focused analytics tests for exact snapshot round-trip and exclusion from ordinary features. Preserve existing privacy, byte caps, clock validation and fail-closed behavior.",
+  "allowed_paths": [
+    "pump-report/analytics/capsule-version-reader.mjs",
+    "pump-report/analytics/cohort-audit.mjs",
+    "pump-report/tests/analytics/capsule-cohort-audit.test.mjs",
+    "pump-report/tests/analytics/feature-capsule.test.mjs",
+    "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_READBACK_20261231_V1/**"
+  ],
+  "prohibitions": [
+    "No provider/market/API/HTTP/WS calls, credentials, SQL/D1, Cloudflare, Telegram, deployment, trade, or data capture.",
+    "No runtime, source, route, publication, policy, budget, or ordinary card changes.",
+    "No changes to feature-capsule validation, privacy, size caps, clocks, or label semantics."
+  ],
+  "no_external_io": true,
+  "main_mutated": false
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "ROOT_BINGX_MODEL_SNAPSHOT_READBACK_INTEGRATION_HANDOFF_V1",
+  "status": "INTEGRATED_OFFLINE; NOT_DEPLOYED; LIVE_ROUTE_NOT_ADMITTED",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "base_main": "02121708e33406d99c72020fcc79936e9d95b865",
+  "source_analytics_handoff": {
+    "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+    "path": "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_READBACK_20261231_V1/HANDOFF.json",
+    "sha256": "e03c8f0183ffd6340f3bfb773dd8c0ad986f467021e59767798be94f43805d46",
+    "released_branch": "leases/report2-analytics-capsule-readback-20261231-1798730727000",
+    "branch_tip": "ad02ee29713205e8b260da643c45eed140facf12"
+  },
+  "change_summary": [
+    "The audit reader reconstructs the exact saved snapshot only for a captured record and retains its separate validated sidecar.",
+    "The cohort wave carries model_level_snapshot separately from ordinary features and price-response labels.",
+    "An invalid optional snapshot clock follows the retained writer fallback and does not invalidate the ordinary capsule."
+  ],
+  "guardrails": {
+    "modelIntensity_relative": true,
+    "absolute_magnitude_value": null,
+    "publishable": false,
+    "snapshot_is_liquidation_label": false,
+    "price_touch_is_liquidation_event": false,
+    "ordinary_card_changed": false,
+    "provider_policy_or_route_enabled": false,
+    "caps_budget_or_retention_changed": false,
+    "production_worker_deployed": false
+  },
+  "tests": "pump-report/handoffs/root/BINGX_MODEL_SNAPSHOT_READBACK_INTEGRATION_20261231_V1/TEST_RESULT.json",
+  "test_command": "pump-report/handoffs/root/BINGX_MODEL_SNAPSHOT_READBACK_INTEGRATION_20261231_V1/TEST_COMMAND.txt",
+  "limitations": [
+    "All added regressions are synthetic; no actual BingX response or independent liquidation label exists in this package.",
+    "This integration improves private audit readback only; it creates no live levels and no Telegram delivery."
+  ],
+  "external_io": {
+    "provider_http": 0,
+    "market_http": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "own_lease": {
+    "owner": "CODEX:PUMP_ROOT_BINGX_MODEL_SNAPSHOT_READBACK_INTEGRATION_20261231:1798733044920",
+    "branch": "leases/report2-root-bingx-snapshot-reader-integration-20261231-1798732875855",
+    "expected_main": "02121708e33406d99c72020fcc79936e9d95b865",
+    "acquired_ts": 1798733044920,
+    "expires_ts": 1798736644920,
+    "acquire_full_path": "pump-report/handoffs/root/BINGX_MODEL_SNAPSHOT_READBACK_INTEGRATION_20261231_V1/OWN_ACQUIRE_FULL.json"
+  },
+  "integrated_file_sha256": {
+    "pump-report/analytics/capsule-version-reader.mjs": "621a9198af4ab9cd085cf07c5098fa03898862c5f25cfb93c182d4233fb272d1",
+    "pump-report/analytics/cohort-audit.mjs": "70fc3c91d851bd2d6eec54d42e7bc55f789255f6bd418a36389050db1e31d8d3",
+    "pump-report/tests/analytics/capsule-cohort-audit.test.mjs": "83509c29a34536602f3b8dce01ff197038a5c3a8dcd3ba240a70edd4da1684e9",
+    "pump-report/tests/analytics/feature-capsule.test.mjs": "51f17c2520d4b59eb396830deef6cfa0971b2ac23a78a991cfc4ecc0b1ca0ade"
+  }
+}

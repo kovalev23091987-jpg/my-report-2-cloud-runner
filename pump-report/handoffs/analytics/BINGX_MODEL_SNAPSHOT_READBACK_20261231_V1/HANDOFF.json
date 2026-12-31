@@ -1,0 +1,66 @@
+{
+  "schema": "BINGX_MODEL_SNAPSHOT_READBACK_HANDOFF_V1",
+  "status": "RELEASED_FULL",
+  "owner": "CODEX:OFFLINE_ANALYTICS_CAPSULE_READBACK_20261231:1798731010000",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "branch": "leases/report2-analytics-capsule-readback-20261231-1798730727000",
+  "expected_main": "02121708e33406d99c72020fcc79936e9d95b865",
+  "acquired_ts": 1798731010000,
+  "released_ts": 1798732191000,
+  "expires_ts": 1798733710000,
+  "timely_release": true,
+  "acquire_full_path": "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_READBACK_20261231_V1/OWN_ACQUIRE_FULL.json",
+  "acquire_full_sha256": "52fdcb80f9522988fea4c19bbf62033bb0b71dd6dca0d70ea3fd859f7c563bc2",
+  "scope": {
+    "ownership": "analytics/**, tests/analytics/**, this handoff prefix only",
+    "changed_paths": [
+      "pump-report/analytics/capsule-version-reader.mjs",
+      "pump-report/analytics/cohort-audit.mjs",
+      "pump-report/tests/analytics/capsule-cohort-audit.test.mjs",
+      "pump-report/tests/analytics/feature-capsule.test.mjs"
+    ],
+    "main_changed": false,
+    "runtime_source_policy_publication_changed": false,
+    "external_io": 0
+  },
+  "change_summary": [
+    "rebuildFeatureForAudit now reuses the saved model snapshot source only for CAPTURED records and mirrors the retained writer's recorded_ts fallback, so the complete feature capsule can be rebuilt and digest-compared.",
+    "When the optional saved model snapshot fails the same qualification check and the original capsule has no snapshot field, readback mirrors the retained writer's fail-closed no-snapshot fallback; unrelated validation failures still propagate.",
+    "inspectCapsuleRecord now takes model_level_snapshot from the validated reader view as a sibling of features; the cohort audit wave carries that sibling forward separately.",
+    "Synthetic regressions confirm exact capsule/rebuild/inspection snapshot equality, no model_level_snapshot feature name, no OI value from this fixture, and no snapshot in the price-response outcome label; an invalid optional clock preserves the ordinary capsule and audit."
+  ],
+  "semantics_preserved": {
+    "model_intensity_is_relative": true,
+    "absolute_magnitude_value": null,
+    "publishable": false,
+    "price_touch_is_not_liquidation_event": true,
+    "snapshot_is_not_an_oi_or_liquidation_label": true,
+    "existing_caps_privacy_clocks_and_digest_validation_unchanged": true,
+    "model_fit_or_publication_enabled": false
+  },
+  "focused_test": {
+    "command_file": "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_READBACK_20261231_V1/TEST_COMMAND.txt",
+    "result_file": "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_READBACK_20261231_V1/TEST_RESULT.txt",
+    "tests": [
+      "W10 BingX model snapshot survives versioned audit readback as a separate non-label field",
+      "W11 invalid optional model snapshot clock falls back to the unchanged capsule without blocking audit",
+      "V09 BingX model-level snapshot preserves exact parsed points and receipt, rejects bad binding, and omits over-cap rows whole"
+    ],
+    "pass": 3,
+    "fail": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "git_diff_check": "PASS"
+  },
+  "file_sha256": {
+    "pump-report/analytics/capsule-version-reader.mjs": "621a9198af4ab9cd085cf07c5098fa03898862c5f25cfb93c182d4233fb272d1",
+    "pump-report/analytics/cohort-audit.mjs": "70fc3c91d851bd2d6eec54d42e7bc55f789255f6bd418a36389050db1e31d8d3",
+    "pump-report/tests/analytics/capsule-cohort-audit.test.mjs": "83509c29a34536602f3b8dce01ff197038a5c3a8dcd3ba240a70edd4da1684e9",
+    "pump-report/tests/analytics/feature-capsule.test.mjs": "51f17c2520d4b59eb396830deef6cfa0971b2ac23a78a991cfc4ecc0b1ca0ade"
+  },
+  "limitations": [
+    "Fixture is synthetic and provides no real liquidation label or evidence of predictive quality.",
+    "The BingX model snapshot remains private diagnostic input only; this handoff does not enable its provider route or Telegram publication."
+  ],
+  "release_proof_path": "pump-report/handoffs/analytics/BINGX_MODEL_SNAPSHOT_READBACK_20261231_V1/OWN_RELEASE_FULL.json"
+}

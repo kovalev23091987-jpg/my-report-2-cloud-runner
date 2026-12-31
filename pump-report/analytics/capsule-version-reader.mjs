@@ -24,10 +24,19 @@ export async function readFeatureForAudit(feature,projection_pointer=null){
   }
   return view;
 }
-export function rebuildFeatureForAudit(saved,c){
-  const d=capsuleDialect(c),args={analysis:saved.analysis,input:saved.input,analysis_key:c.analysis_key,
-    implementation_sha256:c.implementation_sha256,recorded_ts:saved.saved_ts,evidence_class:c.origin.evidence_class};
-  return d.revision?prepareFeatureCapsule({...args,projection_writer_implementation_sha256:c.projection_writer_implementation_sha256}):legacyV2.prepareFeatureCapsule(args);
+export async function rebuildFeatureForAudit(saved,c){
+  const d=capsuleDialect(c),modelRecord=saved.model_level_snapshot,
+    recorded_ts=Number.isSafeInteger(modelRecord?.recorded_ts)?modelRecord.recorded_ts:saved.saved_ts,
+    args={analysis:saved.analysis,input:saved.input,analysis_key:c.analysis_key,
+      implementation_sha256:c.implementation_sha256,recorded_ts,evidence_class:c.origin.evidence_class};
+  if(!d.revision)return legacyV2.prepareFeatureCapsule(args);
+  const projection={...args,projection_writer_implementation_sha256:c.projection_writer_implementation_sha256};
+  try{return await prepareFeatureCapsule({...projection,bingx_model_snapshot:modelRecord?.state==='CAPTURED'?modelRecord.source:null});}
+  catch(error){
+    if(modelRecord?.state==='CAPTURED'&&!Object.hasOwn(c,'model_level_snapshot')&&error?.message==='BINGX_MODEL_LEVEL_SNAPSHOT_QUALIFICATION_REQUIRED')
+      return prepareFeatureCapsule({...projection,bingx_model_snapshot:null});
+    throw error;
+  }
 }
 export function versionedSummaryLink(feature,outcome,record,protected_refs){
   const c=feature.capsule,d=capsuleDialect(c);
