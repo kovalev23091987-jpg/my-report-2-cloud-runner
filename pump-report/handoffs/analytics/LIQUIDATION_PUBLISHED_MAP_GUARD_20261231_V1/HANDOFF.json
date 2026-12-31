@@ -1,6 +1,6 @@
 {
   "schema": "ANA_LIQUIDATION_PUBLISHED_MAP_GUARD_HANDOFF_V1",
-  "status": "READY_FOR_OWN_RELEASE_FULL",
+  "status": "RELEASED_FULL",
   "scope_owner": "ANALYTICS",
   "branch": "leases/report2-analytics-map-text-guard-20261231-1798754478000",
   "base_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
@@ -17,8 +17,18 @@
   "test_result": "one named affected analytics test passed; git diff --check passed",
   "bmt_copy": "Current analytics output already omits TRADE_SAMPLE and TRADE_PRICE_RESPONSE narrative lines; map wording does not say 'Уровни предварительные'. Map headings are emitted only for WITH_MAP; map absence/rejection prints no liquidation section. Plan-specific 'предварительная область' and 'предварительная цель' wording remains unchanged. Internal trade facts/context remain in analysis.",
   "p0_runtime_seam": "Not changed: runtime/worker.mjs, runtime/delivery.mjs and runtime/telegram-send.mjs are ROOT-owned. For the late fresh-P0 check, the smallest shared API is assessPublicationMap(analysis,{at,profile,reference_price}), where optional reference_price overrides only the geometry anchor and defaults to analysis.reference_price. ROOT can pass checked.reference_price without mutating immutable card.analysis or saved text.",
-  "external_io": {"provider_market_http_ws": 0, "sql_d1": 0, "cloudflare": 0, "telegram": 0, "deploy": 0, "trade": 0},
+  "external_io": {
+    "provider_market_http_ws": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
   "main_mutated": false,
   "production_deployed": false,
-  "release_full_path": "pump-report/handoffs/analytics/LIQUIDATION_PUBLISHED_MAP_GUARD_20261231_V1/OWN_RELEASE_FULL.json"
+  "release_full_path": "pump-report/handoffs/analytics/LIQUIDATION_PUBLISHED_MAP_GUARD_20261231_V1/OWN_RELEASE_FULL.json",
+  "code_candidate_commit": "c3f5a8c2b41d777e057b7e32b6fa3b62ccf89741",
+  "own_release_full_sha256": "54adfb48f8b2107e351bf8bccddac439185ad123844336f2f4c9130697182179",
+  "released_ts": 1798755773000
 }
