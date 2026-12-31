@@ -1,0 +1,69 @@
+{
+  "schema": "PUMP_REPORT_SOURCE_BINGX_V2_LIQUIDATION_MAP_DOCS_V1",
+  "status": "ANNOUNCED_ROUTE_SCHEMA_AND_SMALL_SYMBOL_SUPPORT_HOLD",
+  "recorded_utc": "2026-12-31T20:45:00Z",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "expected_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "source_branch": "leases/report2-sources-bingx-v2-map-contract-1798749819000",
+  "scope": "Archive-first targeted review of official BingX V2 liquidationMap only; one bounded static search of current official OpenAPI. No data/API/market calls, accounts, keys, or code.",
+  "archive_review": {
+    "result": "The current root V1 integration handoff is the retained exact source for the V2 boundary. A separately named source V2 status handoff path did not read successfully from current main; this retrieval result alone is not proof that no other artifact exists.",
+    "accepted_handoffs": [
+      {
+        "path": "pump-report/handoffs/root/BINGX_V1_ABSOLUTE_ZONE_INTEGRATION_20261230_V1/HANDOFF.json",
+        "git_blob_sha": "691aaf5fca957ca1db7d673d677b1d0092c0380c",
+        "claim": "V2 announcement and latest-snapshot/gradual mainstream coverage are documented, but official API reference did not provide V2 schema/amount unit; small-symbol support unknown. V1 remains modelIntensity and not admitted/wired."
+      },
+      {
+        "path": "pump-report/handoffs/root/BINGX_MODEL_LEVELS_SOURCE_MAIN_INTEGRATION_20261229_V1/HANDOFF.json",
+        "git_blob_sha": "67129c62a5727905c1e2a87605cbe84292ab95f3",
+        "claim": "V1 exact endpoint/unit and offline adapter gates; not evidence for V2 wire schema."
+      }
+    ],
+    "attempted_source_path": "pump-report/handoffs/sources/BINGX_V2_OPENAPI_STATUS_20261230_V1/HANDOFF.json",
+    "attempted_source_path_result": "not successfully read at main 3fdefbb; do not infer absence from this fetch result"
+  },
+  "official_evidence": {
+    "product_notice": {
+      "url": "https://bingxservice.zendesk.com/hc/en-001/articles/18417651640079-BingX-Launches-Liquidation-Map-and-Trading-Data-with-Full-Support-on-App-Web-and-API",
+      "documented": "Announces GET /openApi/swap/v2/quote/liquidationMap; describes estimated liquidation volume at price levels; latest network-wide snapshot around once per minute; gradual support for mainstream perpetual pairs; signed access and a 1 request/second limit as described by the retained official notice evidence.",
+      "boundary": "Product announcement prose, not a complete executable request/response contract. It does not publish an amount denomination or exact fields in the saved review."
+    },
+    "current_developer_openapi": {
+      "url": "https://developers.bingx.com/openapi.json",
+      "observed": "Static official OpenAPI document; reader reports 21,117 lines.",
+      "exact_search": "Search for the exact string liquidationMap returned No matching text found.",
+      "byte_sha256": "NOT_EXPOSED_BY_DOCUMENT_READER",
+      "boundary": "The route is announced, but it is not documented in this current OpenAPI surface. This does not prove that the endpoint does not exist or cannot respond."
+    },
+    "v1_control": {
+      "endpoint": "GET /openApi/swap/v1/liquidation/levels",
+      "documented_unit": "modelIntensity; not absolute USD or USDT size",
+      "boundary": "Do not substitute V1 schema/semantics for V2."
+    }
+  },
+  "verdicts": {
+    "request_schema": "UNKNOWN: no documented query/path parameters, required symbol format, or exact request authentication headers found for V2 in the current API reference.",
+    "response_schema": "UNKNOWN: no published V2 JSON field names, side/price/time field definitions, or error/unsupported-symbol response contract in the reviewed API reference.",
+    "amount_semantics": "The product notice calls the result estimated liquidation volume by price; denomination, quote basis, scale, and whether a level amount is absolute USD/USDT are UNKNOWN. No large-zone threshold is documented in the reviewed V2 material.",
+    "history_and_clock": "Announcement describes latest snapshot only and approximately minute refresh. No historical/as-of parameter or exact wire timestamp field/clock semantics documented.",
+    "support_scope": "Announcement says mainstream perpetual pairs are being added gradually. No exact support list/preflight route or observed-symbol proof was obtained. Support for arbitrary or small fast-moving BingX perpetuals is NOT PROVEN.",
+    "auth_free_cost_and_limit": "Signed access and 1 request/second are described in the official notice. Whether access is permanently free, required account/key entitlements, monetary cost, quota scope/reset, and Cache-Control/cache policy are UNKNOWN.",
+    "candidate_request_count": "Exact symbol parameter is undocumented, so N calls for N final candidates is not contractually established. If a later documented implementation requires one map GET per candidate, the arithmetic is N calls (3–10 candidates => 3–10 calls) paced by the stated 1 request/second limit; this is conditional, not a verified dispatch cost.",
+    "rights": "The V2 notice/OpenAPI does not establish retention or Telegram-derived-output rights. Existing accepted BingX rights review leaves the specific Telegram use unresolved; no new terms or consent review was performed."
+  },
+  "decision": {
+    "future_map": "The announcement describes a projected future liquidation map, but the absence of response schema and amount units prevents qualifying it as an absolute large-zone source.",
+    "dynamic_small_caps": "No proof of broad exact-symbol coverage.",
+    "next_gate": "Obtain the official V2 parameter/response schema with units, timestamp/source semantics, and exact support behavior; separately verify free entitlement and rights, then obtain fresh provider/whole-budget and exact-candidate admissions before any single read. No runtime change or call from this handoff."
+  },
+  "no_io": {
+    "provider_or_market_api": 0,
+    "credentials_or_accounts": 0,
+    "terms_acceptance": 0,
+    "sql": 0,
+    "telegram": 0,
+    "worker_or_deploy": 0,
+    "tests": 0
+  }
+}
