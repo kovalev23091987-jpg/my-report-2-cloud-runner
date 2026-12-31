@@ -177,8 +177,12 @@ export async function revalidatePumpCard({card,store,sources,clock=Date.now,prof
   // The same engine qualifies the retained candle tail, including an honest
   // INCOMPLETE older path. Fresh price/book alone never make candles usable.
   const checked=analyzePump({...saved.input,facts,analysis_ts:clock(),previous_wave:card.analysis.next_wave??saved.input.previous_wave},profile);
-  const map=assessPublicationMap(card.analysis,{at:clock(),profile});
-  return {valid:publicationPlanMatches(card.analysis,checked,profile)&&map.valid,reason:map.valid?'PLAN_OR_PRICE_CHANGED':map.reason};
+  // The text and selected zones are immutable after enqueue, but their 10%
+  // geometry must still hold against the price observed by this final check.
+  const reference_price=checked.reference_price;
+  const map=assessPublicationMap({...card.analysis,reference_price},{at:clock(),profile});
+  return {valid:publicationPlanMatches(card.analysis,checked,profile)&&map.valid,reason:map.valid?'PLAN_OR_PRICE_CHANGED':map.reason,
+    reference_price,reference_price_expires_ts:facts.price.expires_ts};
 }
 
 const captureFailure=code=>Object.assign(Error(code),{code});
@@ -268,7 +272,7 @@ async function services(env,{run_id,mode,launch_capture=false,clock=Date.now,fet
   const delivery=createDelivery({store,clock,recipient:String(env.TELEGRAM_CHAT_ID??'UNCONFIGURED'),prepare:context=>preparePumpPublication({...context,sources,clock}),revalidate:async (card,context)=>{
     if(card.analysis.kind==='DELIVERY_DIAGNOSTIC')return {valid:mode==='DELIVERY_CHECK'&&card.analysis.diagnostic_id===TELEGRAM_DIAGNOSTIC_ID&&card.expires_ts>clock()&&card.text===TELEGRAM_DIAGNOSTIC_TEXT};
     return revalidatePumpCard({card,store:context?.native_stage?store.withStage(context.native_stage):store,sources,clock,prepared_input:context?.prepared_input??null});
-  },send:async ({text,recipient,card_id,native_stage=null})=>{
+  },send:async ({text,recipient,card_id,revalidated_reference_price=null,revalidated_reference_price_expires_ts=null,native_stage=null})=>{
     const requiredStore=native_stage?store.withStage(native_stage):store;
     const savedCard=await requiredStore.get('pump:card:'+card_id);
     const refusal=ownerPublicationRefusal(savedCard?.analysis);if(refusal&&savedCard?.analysis?.kind!=='DELIVERY_DIAGNOSTIC')throw Object.assign(Error(refusal),{code:refusal,send_attempted:false});
@@ -277,7 +281,8 @@ async function services(env,{run_id,mode,launch_capture=false,clock=Date.now,fet
     if(PROVIDER_STAGE==='MANUAL_ACCEPTANCE'&&mode==='MANUAL'&&run_id===MANUAL_ACCEPTANCE_ID){const card=await store.get('pump:card:'+card_id);acceptedManual=card?.mode==='MANUAL'&&card.analysis?.ready===true&&card.analysis.run_id===run_id&&card.analysis.instrument?.native_symbol===MANUAL_ACCEPTANCE_SYMBOL+'-USDT';}
     if(!diagnostic&&!acceptedManual&&(env.PUMP_REPORT_DELIVERY_ENABLED!=='1'||PROVIDER_STAGE!=='PRODUCTION_QUALIFIED'))throw Object.assign(Error('DELIVERY_NOT_ADMITTED'),{code:'DELIVERY_NOT_ADMITTED',send_attempted:false});
     const token=String(env.TELEGRAM_BOT_TOKEN??'');if(!token||!recipient||recipient==='UNCONFIGURED')throw Object.assign(Error('TELEGRAM_BINDING_MISSING'),{send_attempted:false});
-    return sendSavedTelegram({budget,fetch_impl,token,recipient,text,card:savedCard,clock,native_tail,native_stage});
+    return sendSavedTelegram({budget,fetch_impl,token,recipient,text,card:savedCard,clock,revalidated_reference_price,
+      revalidated_reference_price_expires_ts,native_tail,native_stage});
   }});
   const retained_features=createRetainedCapsuleWriter({store:native_tail?.projectionStore??store,projection_budget:native_tail?.projection_budget??null,implementation_sha256:IMPLEMENTATION_PIN.sha256,evidence_class:'OBSERVED'});
   const runner=createPumpRunner({store,sources,analyzePump,evaluateOutcome,budget,delivery,profile:START_PROFILE,clock,evidence_class:'OBSERVED',run_purpose,retained_features,native_tail,assess_source_evidence:createSourceEvidenceAdmission(identityRegistry),await_source_window:args=>broker.awaitProviderWindow(args)});

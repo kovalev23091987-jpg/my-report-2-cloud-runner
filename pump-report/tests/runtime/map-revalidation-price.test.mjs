@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {MemoryStore} from '../../runtime/store.mjs';
+import {createDelivery} from '../../runtime/delivery.mjs';
+import {sendSavedTelegram} from '../../runtime/telegram-send.mjs';
+import {revalidatePumpCard} from '../../runtime/worker.mjs';
+import {textHash} from '../../runtime/text-hash.mjs';
+import {analyzePump} from '../../analytics/index.mjs';
+import {selectZones} from '../../analytics/zones.mjs';
+import {START_PROFILE} from '../../profile/start-v1.mjs';
+import {fact,input,instrument,zone,T} from '../analytics/fixtures.mjs';
+
+function mappedAnalysis(reference_price=100,lower=110){
+  const raw=zone('UP',lower,lower+5,{venue:'BINGX',market_id:instrument.instrument_id,price_comparability:null});
+  const liquidations=selectZones({status:'USABLE',zones:[raw]},instrument,reference_price,1,T,START_PROFILE);
+  assert.equal(liquidations.map_mode,'WITH_MAP');
+  return {ready:true,automatic_eligible:true,wave_id:'ARTIFICIAL_MAP_REVALIDATION',instrument:{...instrument},reference_price,liquidations,
+    plan:{potential_pct:{minimum:10,maximum:20,basis:'GROSS_ENTRY_TO_EXIT_NOT_EXECUTED_PROFIT'}},card_text:'ARTIFICIAL MAP PRICE CASE'};
+}
+
+test('final revalidated P0 reaches the Telegram guard and blocks an immutable map that fell inside 10%',async()=>{
+  const now=T,original=mappedAnalysis(100,110),store=new MemoryStore();let reservations=0,http=0,passedPrice=null;
+  const budget={reserve:async()=>{reservations++;return {state:'RESERVED'};},finalize:async receipt=>{receipt.state='CONFIRMED';}};
+  const delivery=createDelivery({store,recipient:'ARTIFICIAL',clock:()=>now,
+    revalidate:async()=>({valid:true,reference_price:100.1,reference_price_expires_ts:now+20000}),
+    send:async args=>{passedPrice=args.revalidated_reference_price;return sendSavedTelegram({budget,token:'ARTIFICIAL',recipient:args.recipient,text:args.text,
+      card:await store.get('pump:card:'+args.card_id),clock:()=>now,revalidated_reference_price:args.revalidated_reference_price,
+      revalidated_reference_price_expires_ts:args.revalidated_reference_price_expires_ts,
+      fetch_impl:async()=>{http++;return {ok:true,status:200,json:async()=>({ok:true,result:{message_id:1,chat:{id:'ARTIFICIAL'},text:args.text}})};}});}});
+  const queued=await delivery.enqueue(original,{mode:'MANUAL',expires_ts:now+30000});
+  const result=await delivery.dispatch(queued.card_id),saved=await store.get('pump:card:'+queued.card_id);
+  assert.equal(passedPrice,100.1);
+  assert.equal(result.state,'ERROR');
+  assert.equal(saved.reason,'SEND_REFUSED_BEFORE_HTTP');
+  assert.equal(reservations,0);
+  assert.equal(http,0);
+});
+
+test('a mapped card refuses a missing revalidated P0 before any budget reservation',async()=>{
+  let reservations=0,http=0;
+  const budget={reserve:async()=>{reservations++;return {state:'RESERVED'};},finalize:async()=>{}};
+  await assert.rejects(()=>sendSavedTelegram({budget,token:'ARTIFICIAL',recipient:'ARTIFICIAL',text:'ARTIFICIAL',clock:()=>T,
+    card:{mode:'MANUAL',card_id:'ARTIFICIAL_MISSING_P0',expires_ts:T+30000,analysis:mappedAnalysis()},
+    fetch_impl:async()=>{http++;throw Error('MUST_NOT_FETCH');}}),/PUBLICATION_MAP_REVALIDATION_PRICE_REQUIRED/);
+  assert.equal(reservations,0);
+  assert.equal(http,0);
+});
+
+test('revalidatePumpCard checks retained zones against its newly observed BingX price',async()=>{
+  const check=async({lower})=>{
+    const savedInput=input();
+    savedInput.liquidations={status:'USABLE',zones:[zone('UP',lower,lower+1,{venue:'BINGX',market_id:instrument.instrument_id,price_comparability:null})],coverage:{status:'CONTROLLED'}};
+    const savedAnalysis=analyzePump(savedInput);assert.equal(savedAnalysis.ready,true);assert.equal(savedAnalysis.reference_price,112);
+    const key='pump:analysis:'+await textHash(JSON.stringify(savedAnalysis)),store=new MemoryStore();
+    await store.set(key,{analysis:savedAnalysis,input:savedInput});
+    const card={analysis:{...savedAnalysis,source_input_key:key},mode:'MANUAL',expires_ts:T+30000};
+    const now=T+1000,updatedFacts={price:fact('price',112.01,'USDT_PER_BASE',now),orderbook:fact('orderbook',savedInput.facts.orderbook.value,'USDT_PRICE_BASE_QUANTITY',now)};
+    return revalidatePumpCard({card,store,sources:{getCore:async()=>({facts:updatedFacts})},clock:()=>now});
+  };
+  const stale=await check({lower:123.2});
+  assert.equal(stale.valid,false);
+  assert.equal(stale.reference_price,112.01);
+  assert.equal(stale.reference_price_expires_ts,T+31000);
+  assert.equal(stale.reason,'PUBLICATION_MAP_MINIMUM_DISTANCE_BELOW_10_PERCENT_P0');
+  const stillValid=await check({lower:123.3});
+  assert.equal(stillValid.valid,true);
+  assert.equal(stillValid.reference_price,112.01);
+});
+
+test('a revalidated P0 that expires before actual Telegram HTTP blocks the send',async()=>{
+  let now=T,reserved=0,http=0,finalized=null;
+  const budget={reserve:async()=>{reserved++;now=T+50;return {state:'RESERVED'};},finalize:async(receipt,meta)=>{finalized=meta;receipt.state='FINALIZED';}};
+  await assert.rejects(()=>sendSavedTelegram({budget,token:'ARTIFICIAL',recipient:'ARTIFICIAL',text:'ARTIFICIAL',clock:()=>now,
+    revalidated_reference_price:100,revalidated_reference_price_expires_ts:T+100,
+    card:{mode:'MANUAL',card_id:'ARTIFICIAL_EXPIRED_P0',expires_ts:T+30000,analysis:mappedAnalysis()},
+    native_tail:{beforeTelegram:()=>{now+=51;}},
+    fetch_impl:async()=>{http++;throw Error('MUST_NOT_FETCH');}}),/PUBLICATION_MAP_REVALIDATION_PRICE_EXPIRED/);
+  assert.equal(reserved,1);
+  assert.equal(http,0);
+  assert.equal(finalized.network_attempted,false);
+});

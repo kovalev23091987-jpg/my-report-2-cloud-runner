@@ -92,11 +92,19 @@ export function createDelivery({store,send,recipient,clock=Date.now,revalidate,p
       fresh=await revalidate(card,{...(prepared?{prepared_input:prepared.input}:{}),native_stage});
     }catch{await finishRequired(card,{state:'ERROR',reason:'RECHECK_FAILED_BEFORE_SEND'});return {state:'ERROR',card_id};}
     if(!fresh?.valid){await finishRequired(card,{state:'STALE',reason:fresh?.reason??'SCENARIO_RECHECK_FAILED'});return {state:'STALE',card_id};}
+    const mapMode=card.analysis?.liquidations?.map_mode;
+    if(mapMode==='WITH_MAP'&&!(Number.isFinite(fresh.reference_price)&&fresh.reference_price>0)){
+      await finishRequired(card,{state:'STALE',reason:'MAP_REVALIDATION_PRICE_REQUIRED'});return {state:'STALE',card_id};
+    }
+    if(mapMode==='WITH_MAP'&&(!Number.isSafeInteger(fresh.reference_price_expires_ts)||fresh.reference_price_expires_ts<=clock())){
+      await finishRequired(card,{state:'STALE',reason:'MAP_REVALIDATION_PRICE_EXPIRED'});return {state:'STALE',card_id};
+    }
     if(await textHash(card.text)!==card.text_hash){await finishRequired(card,{state:'ERROR',reason:'SAVED_TEXT_HASH_MISMATCH'});throw new BudgetRefusal('SAVED_TEXT_HASH_MISMATCH');}
     if(card.expires_ts<=clock()||card.mode==='AUTO'&&!automaticWindowOpen(clock())){await finishRequired(card,{state:'STALE',reason:'PUBLICATION_WINDOW_CLOSED'});return {state:'STALE',card_id};}
     let reply;
     await db.atomic('pump:card:'+card.card_id,current=>{if(current?.state!=='SENDING'||current.owner!==card.owner)throw new BudgetRefusal('DELIVERY_CLAIM_NOT_OWNED');return {state:{...current,send_started_ts:clock()},result:true};});
-    try{reply=await send({text:card.text,recipient:card.recipient,card_id:card.card_id,text_hash:card.text_hash,native_stage});}
+    try{reply=await send({text:card.text,recipient:card.recipient,card_id:card.card_id,text_hash:card.text_hash,
+      revalidated_reference_price:fresh.reference_price??null,revalidated_reference_price_expires_ts:fresh.reference_price_expires_ts??null,native_stage});}
     catch(error){const before=error?.send_attempted===false;await finishRequired(card,{state:before?'ERROR':'UNKNOWN',reason:before?'SEND_REFUSED_BEFORE_HTTP':'TELEGRAM_ACK_UNKNOWN'});return {state:before?'ERROR':'UNKNOWN',card_id};}
     const message=reply?.body?.result,id=message?.message_id;
     if(reply?.ok===true&&reply.body?.ok===true&&positiveMessageId(id)&&String(message.chat?.id)===card.recipient&&(!Object.hasOwn(message,'text')||message.text===card.text)){

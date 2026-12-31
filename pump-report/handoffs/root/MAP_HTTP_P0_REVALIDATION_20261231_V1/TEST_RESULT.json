@@ -1,0 +1,32 @@
+{
+  "schema": "PUMP_REPORT_ROOT_MAP_HTTP_P0_REVALIDATION_TEST_V1",
+  "status": "PASS_LOCAL_ONLY",
+  "base_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "lease_branch": "leases/report2-root-map-http-p0-revalidation-20261231-1798755166000",
+  "test_command": "node --test pump-report/tests/runtime/map-revalidation-price.test.mjs pump-report/tests/runtime/delivery.test.mjs pump-report/tests/runtime/telegram-http-expiry-connected.test.mjs",
+  "result": {
+    "tests": 17,
+    "passed": 17,
+    "failed": 0,
+    "git_diff_check": "PASS"
+  },
+  "cases": [
+    "latest revalidated price is passed to the final Telegram map guard",
+    "an immutable map that falls below the 10% distance at fresh P0 is refused before budget reservation and HTTP",
+    "missing revalidated P0 is refused before budget reservation",
+    "revalidated P0 expiring before HTTP is refused after reservation and no Telegram HTTP is made",
+    "existing delivery, ACK and expiry behavior in the named connected group remains passing"
+  ],
+  "fixtures": "ARTIFICIAL_LOCAL_ONLY",
+  "external_io": {
+    "provider_market_http_ws": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "main_mutated": false,
+  "production_deployed": false,
+  "mapless_fallback_for_an_already_queued_map_card": "NOT_IMPLEMENTED_IN_THIS_SCOPE; the immutable card is refused if its map becomes invalid before send"
+}
