@@ -1,1 +1,513 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éí×Ž|Õ:-jZ.¶›­–)Þ³V–×÷'B¶76W'D–ç7G'VÖVçBÂ7&VFTf7BÂf7EW6&ÆRÂV×G”ÖÂ4ôåE$5EõdU%4”ôâÂ÷væW$–ç7G'VÖVçDW†6ÇVFVGÒg&öÒrââö6öçG&7G2ö–æFW‚æÖ§2s°¦–×÷'Bµ5D%Eõ$ôd”ÄWÒg&öÒrââ÷&öf–ÆR÷7F'B×cæÖ§2s°¦–×÷'B¶7&VFT6æF–FFU&÷WFT6÷7EV÷FW7Òg&öÒrâö6æF–FFR×&÷WFRÖ6÷7BæÖ§2s°¦–×÷'B¶ö&¦V7BÂFW‡BÂçVÖW&–2Â÷6—F—fRÂF–ÖW7F×Â&ööbÂf–ÂÂv—&U&÷w2Â6VÆV7E&÷rÂ&WVW7EW&ÂÀ¢'6U&–6RÂ'6T6æFÆW2Â'6T÷&FW&&öö²Â'6T÷Vä–çFW&W7BÂ'6TgVæF–æwÒg&öÒrâö&–æw‚æÖ§2s°¦–×÷'B·fW&–f–VE7vöÆU&÷WFRÂæ÷&ÖÆ—¦U7vöÆTÖÒg&öÒrâöÆ—V–FF–öç2æÖ§2s°¦–×÷'B¶7&VFTF”w&÷wF„ÆöFW'Òg&öÒrâöF’Öw&÷wF‚æÖ§2s°¦–×÷'B¶—4W†7E6fVDæöåF&vWDFV6—6–öçÒg&öÒrâ÷6fVBÖæöçF&vWBÖFV6—6–öç2æÖ§2s°¦–×÷'B·'6U&V6VçEG&FW2Â$T4TåEõE$DUõ4TÔåD”57Òg&öÒrâ÷&V6VçB×G&FW2æÖ§2s°¦–×÷'B¶6öÆÆV7D‡—W&Æ—V–E÷6—F–öç7Òg&öÒrâö‡—W&Æ—V–BÖö'6W'fVB×÷6—F–öç2æÖ§2s°¦–×÷'B¶6öÆÆV7D÷&FW&Ç•÷6—F–öç2Â÷&FW&Ç•&÷WFT6öæf–wW&VGÒg&öÒrâö÷&FW&Ç’Öö'6W'fVB×÷6—F–öç2æÖ§2s° ¦–×÷'B·VÆ–g”&–æw„gVæF–æuV÷FWÒg&öÒrâögVæF–ær×VÆ–f–6F–öâæÖ§2s°¦W‡÷'B´$”äu…ôeTäD”äuõTõDUõ$ôd”ÄUõcÂVÆ–g”&–æw„gVæF–æuV÷FWÒg&öÒrâögVæF–ær×VÆ–f–6F–öâæÖ§2s° ¦W‡÷'B6öç7B4õU$4UõdU%4”ôâÒwV××&W÷'B×6÷W&6W2×cs°¦W‡÷'B6öç7B4õU$4Uô…EEõÄâÒö&¦V7Bæg&VW¦R‡¶6FÆös¢Â÷fW'f–Wuö'VÆ³¢Â6÷&S¢2À¢6÷&U÷&–6UöfÆÆ&6µöÖƒ¢Â÷F–öæÅö÷Våö–çFW&W7C¢Â÷F–öæÅögVæF–æs¢À¢÷F–öæÅ÷G&FW3¢Â÷F–öæÅ÷F÷FÅöÖƒ¢"À¢6VÆV7FVEöFVÆ—fW'•÷&Vg&W6…öÖƒ¢"Â÷WF6öÖUö†—7F÷'•÷W%÷v–æF÷uöÖƒ¢ÂF•öw&÷wF…÷W%÷v–æF÷uöÖƒ¢À¢Æ—V–FF–öå÷7vöÆU÷W%ö6æF–FFS¢ÂÆ—V–FF–öåö‡—W&Æ—V–E÷W%ö6æF–FFUöÖƒ¢À¢Æ—V–FF–öåö÷&FW&Ç•÷6†&VE÷vUöÖƒ¢À¢WFöÖF–5÷&WG&–W3¢Â5Åö÷væVEö'•÷6÷W&6W3¢À¢7GVÅ÷&÷f–FW%öæEõ5Åö6÷7C¢çVÆÂÂ6—…öÖçVÅö6†V6·5÷&W6W'fVC¢fÇ6WÒ“°¦6öç7B”DTåD•E•ô´U•2Ò²v–ç7G'VÖVçEö–BrÂv76WEö–BrÂwfVçVRrÂvæF—fU÷7–Ö&öÂrÂvÖ&¶WE÷G—RrÂv&6RrÂwV÷FRrÂw6WGFÆRrÂv6Æ76–f–6F–öå÷7FGW2uÓ°¦6öç7B%TDtUEôU%$õ"Òô%TDtUGÅTõDÄDÔ•54”ôçÅ$U4U%dWÄU„„U5DTGÄ$4´ôdgÅ$DUôÄ”Ô•GÄäõEôDÔ•EDTGÄäõEôÔT5U$TGÄÅ$TE•õ$U4U%dTBó°¦6öç7B6fT6öFRÒW'&÷"Óâ²t&÷'DW'&÷"rÂuF–ÖV÷WDW'&÷"uÒæ–æ6ÇVFW2†W'&÷#òææÖR’òu4õU$4UõD”ÔTõUBp¢¢õå´Õ£Ó•ó¢âÕ×³ÃcÒBòçFW7B†W'&÷#òæ6öFRóòrr’òW'&÷"æ6öFR¢u4õU$4Uõ$UTU5Eôd”ÄTBs°¦6öç7BÆ–âÒfÇVRÓâ7G'V7GW&VD6ÆöæR‡fÇVR“°¦6öç7BFV6öFRÒ‡&W7öç6RÂ'6R’Óâ²G'’²&WGW&â'6R‚“²Ò6F6‚†W'&÷"’²W'&÷"ç&V6V—Eö–BÒ&W7öç6Rç&V6V—Eö–C²F‡&÷rW'&÷#²ÒÓ° ¦gVæ7F–öâVçG&–W4öb‡&Vv—7G'’’°¢–b‡&Vv—7G'’–ç7Fæ6VöbÖ’&WGW&â²ââç&Vv—7G'’çfÇVW2‚•Ó°¢–b„'&’æ—4'&’‡&Vv—7G'’’’&WGW&â&Vv—7G'“°¢–b„'&’æ—4'&’‡&Vv—7G'“òæ–ç7G'VÖVçG2’’&WGW&â&Vv—7G'’æ–ç7G'VÖVçG3°¢–b‡G—Vöb&Vv—7G'“òç&W6öÇfRÓÓÒvgVæ7F–öâr’&WGW&âµÓ°¢f–Â‚t”äDUTäDTåEô”DTåD•E•õ$Tt•5E%•õ$UT•$TBr“°§Ð ¦W‡÷'BgVæ7F–öâ7&VFUV×6÷W&6W2‡¶'&ö¶W"Â–FVçF—G•&Vv—7G'’Â6Æö6²ÒFFRææ÷rÂ&öf–ÆRÒ5D%Eõ$ôd”ÄRÂöåö6FÆöu÷6æ6†÷BÒçVÆÂÂ6æF–FFUö6÷7Eö&–æF–ærÒçVÆÇÒÒ·Ò’°¢–b‡G—Vöb'&ö¶W#òç&WVW7BÓÒvgVæ7F–öârÇÂG—Vöb6Æö6²ÓÒvgVæ7F–öâr’f–Â‚uTÕõ4õU$4UôDUTäDTä4”U5õ$UT•$TBr“°¢–b†öåö6FÆöu÷6æ6†÷BÓÒçVÆÂbbG—Vöböåö6FÆöu÷6æ6†÷BÓÒvgVæ7F–öâr’f–Â‚t4DÄôuõ4ä4„õEô4ÄÄ$4µô”ådÄ”Br“°¢6öç7B&Vv—7G'’ÒæWrÖ‚’Â&Vv—7G'•&V¦V7FVBÒµÒÂ&Æö6¶VD–G2ÒæWr6WB‚’Â&Æö6¶VE7–Ö&öÇ2ÒæWr6WB‚“°¢gVæ7F–öâ&Vv—7FW$VçG'’‡&rÂ&WVBÒfÇ6R’°¢–b‡&rÓÒçVÆÂ’&WGW&âçVÆÃ°¢–b‡G—Vöb&sòçF†VâÓÓÒvgVæ7F–öâr’f–Â‚u5”ä4…$ôäõU5ô”DTåD•E•õ$U4ôÅdU%õ$UT•$TBr“°¢6öç7BVçG'’ÒÆ–â‡&r’Â–ç7G'VÖVçBÒVçG'“òæ–ç7G'VÖVçBóòVçG'“°¢G'’°¢76W'D–ç7G'VÖVçB†–ç7G'VÖVçB“°¢–b‚FW‡B†–ç7G'VÖVçBæ–FVçF—G•öWf–FVæ6U÷&Vb’ÇÂFW‡B†VçG'’ææF—fUö6öçG&7Eö–Bóò–ç7G'VÖVçBææF—fUö6öçG&7Eö–B’’f–Â‚t”DTåD•E•ôUd”DTä4UôäEôäD•dUô4ôåE$5Eô”Eõ$UT•$TBr“°¢–b‚õåµåÇ2óòb5×³Ã#ÒÕU4EBBòçFW7B†–ç7G'VÖVçBææF—fU÷7–Ö&öÂ’’f–Â‚t$”äu…ôäD•dUõU4EEõ5”Ô$ôÅõ$UT•$TBr“°¢–b…²u„rrÂu„UBuÒæ–æ6ÇVFW2†–ç7G'VÖVçBæ&6RçFõWW$66R‚’’’f–Â‚tõtäU%ôU„4ÅTDU5ôtôÄEô$4´TEô54UE2r“°¢–b†–ç7G'VÖVçBæÖ&v–âÓÒVæFVf–æVBbb–ç7G'VÖVçBæÖ&v–âÓÒuU4EBrÇÂVçG'’æfÖ–Ç’ÓÒVæFVf–æVBbbVçG'’æfÖ–Ç’ÓÒuU4EEôÒr’f–Â‚täôåõU4EEôÔ$t”åôõ%ôdÔ”Å’r“°¢6öç7BW†—7F–ærÒ&Vv—7G'’ævWB†–ç7G'VÖVçBæ–ç7G'VÖVçEö–B“°¢–b‡&WVBbbW†—7F–ærbb¥4ôâç7G&–æv–g’†W†—7F–æræ–ç7G'VÖVçB’ÓÓÒ¥4ôâç7G&–æv–g’†–ç7G'VÖVçB¢bb7G&–ær†W†—7F–ærææF—fUö6öçG&7Eö–BóòW†—7F–æræ–ç7G'VÖVçBææF—fUö6öçG&7Eö–B’ÓÓÒ7G&–ær†VçG'’ææF—fUö6öçG&7Eö–Bóò–ç7G'VÖVçBææF—fUö6öçG&7Eö–B’’&WGW&âW†—7F–æs°¢6öç7B6öæfÆ–7G2Ò²ââç&Vv—7G'’çfÇVW2‚•Òæf–ÇFW"†RÓâRæ–ç7G'VÖVçBæ–ç7G'VÖVçEö–BÓÓÒ–ç7G'VÖVçBæ–ç7G'VÖVçEö–BÇÂRæ–ç7G'VÖVçBææF—fU÷7–Ö&öÂÓÓÒ–ç7G'VÖVçBææF—fU÷7–Ö&öÂ“°¢–b†6öæfÆ–7G2æÆVæwF‚ÇÂ&Æö6¶VD–G2æ†2†–ç7G'VÖVçBæ–ç7G'VÖVçEö–B’ÇÂ&Æö6¶VE7–Ö&öÇ2æ†2†–ç7G'VÖVçBææF—fU÷7–Ö&öÂ’’°¢&Æö6¶VD–G2æFB†–ç7G'VÖVçBæ–ç7G'VÖVçEö–B“²&Æö6¶VE7–Ö&öÇ2æFB†–ç7G'VÖVçBææF—fU÷7–Ö&öÂ“°¢f÷"†6öç7B6öæfÆ–7F–æröb6öæfÆ–7G2’²&Vv—7G'’æFVÆWFR†6öæfÆ–7F–æræ–ç7G'VÖVçBæ–ç7G'VÖVçEö–B“²&Æö6¶VD–G2æFB†6öæfÆ–7F–æræ–ç7G'VÖVçBæ–ç7G'VÖVçEö–B“²&Æö6¶VE7–Ö&öÇ2æFB†6öæfÆ–7F–æræ–ç7G'VÖVçBææF—fU÷7–Ö&öÂ“°¢&Vv—7G'•&V¦V7FVBçW6‚‡¶–ç7G'VÖVçEö–C¢6öæfÆ–7F–æræ–ç7G'VÖVçBæ–ç7G'VÖVçEö–BÂæF—fU÷7–Ö&öÃ¢6öæfÆ–7F–æræ–ç7G'VÖVçBææF—fU÷7–Ö&öÂÂ&V6öã¢tEUÄ”4DUõ$Tt•5E%•ô”DTåD•E’wÒ“²Ð¢f–Â‚tEUÄ”4DUõ$Tt•5E%•ô”DTåD•E’r“°¢Ð¢&Vv—7G'’ç6WB†–ç7G'VÖVçBæ–ç7G'VÖVçEö–BÂ²ââæVçG'’Â–ç7G'VÖVçBÂVÆ–f–6F–öç3¢VçG'’çVÆ–f–6F–öç2óò·×Ò“°¢&WGW&â&Vv—7G'’ævWB†–ç7G'VÖVçBæ–ç7G'VÖVçEö–B“°¢Ò6F6‚†W'&÷"’²&Vv—7G'•&V¦V7FVBçW6‚‡¶–ç7G'VÖVçEö–C¢–ç7G'VÖVçCòæ–ç7G'VÖVçEö–BóòçVÆÂÂæF—fU÷7–Ö&öÃ¢–ç7G'VÖVçCòææF—fU÷7–Ö&öÂóòçVÆÂÂ&V6öã¢6fT6öFR†W'&÷"—Ò“²Ð¢&WGW&âçVÆÃ°¢Ð¢f÷"†6öç7B&röbVçG&–W4öb†–FVçF—G•&Vv—7G'’’’&Vv—7FW$VçG'’‡&r“°¢6öç7BÆöö·WÒVW'’ÓâG—Vöb–FVçF—G•&Vv—7G'“òç&W6öÇfRÓÓÒvgVæ7F–öârò&Vv—7FW$VçG'’†–FVçF—G•&Vv—7G'’ç&W6öÇfR‡VW'’’ÂG'VR’¢çVÆÃ°¢6öç7B6÷fW&vU&÷w2ÒæWrÖ‚“°¢òò&WW6RâÇ&VG’æ÷&ÖÆ—¦VBf7Bg&öÒF†—26ÖR6÷W&6R–çfö6F–öââGW&&ÆP¢òò66†RÂ6öÆW66–ærÂ&6¶öfbæBW‡Vç6R66÷VçF–ær&VÖ–â–â$ôõBw2'&ö¶W"à¢6öç7B÷fW'f–Wu&–6W2ÒæWrÖ‚“°¢ÆWB6FÆöt6÷fW&vRÒ·7FGW3¢täõEô4„T4´TBrÂF÷FÃ¢çVÆÂÂVÆ–f–VC¢çVÆÂÂVçVÆ–f–VC¢çVÆÇÓ°¢6öç7Bæ÷rÒ‚’Óâ²6öç7BBÒF–ÖW7F×†6Æö6²‚’“²–b‡BÓÓÒçVÆÂ’f–Â‚u4õU$4Uô4Äô4µô”ådÄ”Br“²&WGW&âC²Ó°¢6öç7B&W6öÇfRÒ–çWBÓâ°¢76W'D–ç7G'VÖVçB†–çWB“°¢6öç7BVçG'’Ò&Vv—7G'’ævWB†–çWBæ–ç7G'VÖVçEö–B’óòÆöö·W‡¶–ç7G'VÖVçEö–C¢–çWBæ–ç7G'VÖVçEö–BÂæF—fU÷7–Ö&öÃ¢–çWBææF—fU÷7–Ö&öÂÀ¢fVçVS¢t$”äu‚rÂÖ&¶WE÷G—S¢uU%UETÂrÂV÷FS¢uU4EBrÂ6WGFÆS¢uU4EBwÒ“°¢–b‚VçG'’ÇÂ”DTåD•E•ô´U•2ç6öÖR†¶W’ÓâVçG'’æ–ç7G'VÖVçE¶¶W•ÒÓÒ–çWE¶¶W•Ò’’f–Â‚t”äDUTäDTåEõ$Tt•5E%•ô”DTåD•E•ôÔ•4ÔD4‚r“°¢&WGW&âVçG'“°¢Ó°¢6öç7Bæ÷FRÒ†–ç7G'VÖVçBÂ6V7F–öâÂfÇVR’Óâ°¢6öç7B&÷rÒ6÷fW&vU&÷w2ævWB†–ç7G'VÖVçBæ–ç7G'VÖVçEö–B’óò¶–ç7G'VÖVçEö–C¢–ç7G'VÖVçBæ–ç7G'VÖVçEö–BÂ76WEö–C¢–ç7G'VÖVçBæ76WEö–BÂæF—fU÷7–Ö&öÃ¢–ç7G'VÖVçBææF—fU÷7–Ö&öÂÂ÷fW'f–Ws¢çVÆÂÂ6÷&S¢çVÆÂÂw&÷wF…ó#Fƒ¢çVÆÂÂ÷F–öæÃ¢çVÆÂÂÆ—V–FF–öç3¢çVÆÇÓ°¢&÷u·6V7F–öåÒÒÆ–â‡fÇVR“²6÷fW&vU&÷w2ç6WB†–ç7G'VÖVçBæ–ç7G'VÖVçEö–BÂ&÷r“°¢Ó°¢6öç7B&WVW7BÒ7–æ2†¶–æBÂ¶–ç7G'VÖVçBÒçVÆÂÂ&×2Ò·ÒÂGFÅö×2ÒÂF–ÖV÷WEö×2ÒÂFVFÆ–æU÷G2ÒçVÆÂÂ&÷WFRÒçVÆÂÂW'÷6RÒt4õ$RwÒÒ·Ò’Óâ°¢6öç7BW&ÂÒ&÷WFSòçW&Âóò&WVW7EW&Â†¶–æBÂ²ââç&×2Ââââ†–ç7G'VÖVçBò·7–Ö&öÃ¢–ç7G'VÖVçBææF—fU÷7–Ö&öÇÒ¢·Ò—Ò“°¢6öç7B&÷f–FW"Ò&÷WFSòç&÷f–FW"óòt$”äu‚rÂfÖ–Ç’Ò&÷WFSòæfÖ–Ç’óòuU4EEôÒs°¢6öç7B&VÖ–æ–ærÒFVFÆ–æU÷G2ÓÓÒçVÆÂòF–ÖV÷WEö×2¢yó[h‘éì¶»§q«^uÐ½É‘•É±ä€ôÉ½ÕÑ•Ì¹™¥¹¡…¹‘¥‘…Ñ”€ôø…¹‘¥‘…Ñ”ü¹ÁÉ½Ù¥‘•È€ôôô€=II1dœ€˜˜½É‘•É±åI½ÕÑ•½¹™¥ÕÉ•¡…¹‘¥‘…Ñ”°¥¹ÍÑÉÕµ•¹Ð¤¤ì(€€€€€½¹ÍÐ½±±•Ñ=É‘•É±ä€ô…¹‘¥‘…Ñ”€ôø½±±•Ñ=É‘•É±åA½Í¥Ñ¥½¹Ì¡íÉ½ÕÑ”è…¹‘¥‘…Ñ”°¥¹ÍÑÉÕµ•¹Ð°¹½Ü°ÁÉ½™¥±”°‘•…‘±¥¹”°É•™•É•¹•}ÁÉ¥”°(€€€€€€€¡ÑÑÁ}±¥µ¥Ðè9Õµ‰•È¹¥ÍM…™•%¹Ñ••È¡ÁÉ½™¥±”¹µ…Á}¡ÑÑÁ}ÕÁÁ•É}‰½Õ¹¤€˜˜ÁÉ½™¥±”¹µ…Á}¡ÑÑÁ}ÕÁÁ•É}‰½Õ¹€øô€À(€€€€€€€€€€ü5…Ñ ¹µ¥¸¡ÁÉ½™¥±”¹µ…Á}¡ÑÑÁ}ÕÁÁ•É}‰½Õ¹°M=UI}!QQA}A18¹±¥ÅÕ¥‘…Ñ¥½¹}½É‘•É±å}Í¡…É•‘}Á…•}µ…à¤€è€À°(€€€€€€€É•ÅÕ•ÍÐèÁ½ÍÑI½ÕÑ”€ôøÉ•ÅÕ•ÍÐ ±¥ÅÕ¥‘…Ñ¥½¹Ìœ°í¥¹ÍÑÉÕµ•¹Ð°ÑÑ±}µÌèÁÉ½™¥±”¹™É•Í¡¹•ÍÍ}µÌ¹½‰Í•ÉÙ•‘}Á½Í¥Ñ¥½¹Ì°(€€€€€€€€€‘•…‘±¥¹•}ÑÌè‘•…‘±¥¹”°É½ÕÑ”èÁ½ÍÑI½ÕÑ•ô¥ô¤ì(€€€€€¥˜€¡½É‘•É±ä¤É•ÑÕÉ¸™¥¹¥Í ¡…Ý…¥Ð½±±•Ñ=É‘•É±ä¡½É‘•É±ä¤¤ì(€€€€€½¹ÍÐ¡åÁ•É±¥ÅÕ¥€ôÉ½ÕÑ•Ì¹™¥¹¡…¹‘¥‘…Ñ”€ôø…¹‘¥‘…Ñ”ü¹ÁÉ½Ù¥‘•È€ôôô€!eAI1%EU%œ¤ì(€€€€€¥˜€¡¡åÁ•É±¥ÅÕ¥¤É•ÑÕÉ¸™¥¹¥Í ¡…Ý…¥Ð½±±•Ñ!åÁ•É±¥ÅÕ¥‘A½Í¥Ñ¥½¹Ì¡íÉ½ÕÑ”è¡åÁ•É±¥ÅÕ¥°¥¹ÍÑÉÕµ•¹Ð°¹½Ü°ÁÉ½™¥±”°‘•…‘±¥¹”°(€€€€€€€É•™•É•¹•}ÁÉ¥”°¡ÑÑÁ}±¥µ¥Ðè9Õµ‰•È¹¥ÍM…™•%¹Ñ••È¡ÁÉ½™¥±”¹µ…Á}¡ÑÑÁ}ÕÁÁ•É}‰½Õ¹¤€˜˜ÁÉ½™¥±”¹µ…Á}¡ÑÑÁ}ÕÁÁ•É}‰½Õ¹€øô€À(€€€€€€€€€€ü5…Ñ ¹µ¥¸¡ÁÉ½™¥±”¹µ…Á}¡ÑÑÁ}ÕÁÁ•É}‰½Õ¹°M=UI}!QQA}A18¹±¥ÅÕ¥‘…Ñ¥½¹}¡åÁ•É±¥ÅÕ¥‘}Á•É}…¹‘¥‘…Ñ•}µ…à¤€è€À°(€€€€€€€É•ÅÕ•ÍÐèÁ½ÍÑI½ÕÑ”€ôøÉ•ÅÕ•ÍÐ ±¥ÅÕ¥‘…Ñ¥½¹Ìœ°í¥¹ÍÑÉÕµ•¹Ð°ÑÑ±}µÌèÁÉ½™¥±”¹™É•Í¡¹•ÍÍ}µÌ¹½‰Í•ÉÙ•‘}Á½Í¥Ñ¥½¹Ì°(€€€€€€€€€‘•…‘±¥¹•}ÑÌè‘•…‘±¥¹”°É½ÕÑ”èÁ½ÍÑI½ÕÑ•ô¥ô¤¤ì(€€€€€½¹ÍÐ‘½Éµ…¹Ñ=É‘•É±ä€ôÉ½ÕÑ•Ì¹™¥¹¡…¹‘¥‘…Ñ”€ôø…¹‘¥‘…Ñ”ü¹ÁÉ½Ù¥‘•È€ôôô€=II1dœ¤ì(€€€€€¥˜€¡‘½Éµ…¹Ñ=É‘•É±ä¤É•ÑÕÉ¸™¥¹¥Í ¡…Ý…¥Ð½±±•Ñ=É‘•É±ä¡‘½Éµ…¹Ñ=É‘•É±ä¤¤ì(€€€€€É•ÑÕÉ¸™¥¹¥Í ¡•µÁÑå5…À 9=Q}!-œ°€9=}YI%%}1%EU%Q%=9}I=UQœ¤¤ì(€€€ô(€€€±•ÐÉ•ÍÁ½¹Í”ì(€€€ÑÉäì(€€€€€É•ÍÁ½¹Í”€ô…Ý…¥ÐÉ•ÅÕ•ÍÐ ±¥ÅÕ¥‘…Ñ¥½¹Ìœ°í¥¹ÍÑÉÕµ•¹Ð°ÑÑ±}µÌèÁÉ½™¥±”¹™É•Í¡¹•ÍÍ}µÌ¹µ½‘•±}µ…À°‘•…‘±¥¹•}ÑÌè‘•…‘±¥¹”°(€€€€€€€É½ÕÑ”èíÁÉ½Ù¥‘•Èè€M]=1!IQLœ°™…µ¥±äè€1%EU%Q%=9Lœ°ÕÉ°è¡ÑÑÁÌè¼½ÍÝ½±•¡…ÉÑÌ¹½´½…Á¤½±¥ÅÕ¥‘…Ñ¥½¸µ±•Ù•±Ì¼‘í•¹½‘•UI%½µÁ½¹•¹Ð¡É½ÕÑ”¹Íåµ‰½°¥õõô¤ì(€€€€€¥˜€¡¹½Ü ¤€øô‘•…‘±¥¹”¤™…¥° M=UI}1%9}aA%Iœ¤ì(€€€€€½¹ÍÐÉ•ÍÕ±Ð€ô¹½Éµ…±¥é•MÝ½±•5…À¡É•ÍÁ½¹Í”¹‘…Ñ„°íÉ½ÕÑ”°¥¹ÍÑÉÕµ•¹Ð°É••¥Ù•‘}ÑÌèÉ•ÍÁ½¹Í”¹É••¥Ù•‘}ÑÌ°¹½Üè¹½Ü ¤°ÁÉ½™¥±”°É••¥ÁÑ}¥èÉ•ÍÁ½¹Í”¹É••¥ÁÑ}¥‘ô¤ì(€€€€€É•ÍÕ±Ð¹½Ù•É…”€ôì¸¸¹É•ÍÕ±Ð¹½Ù•É…”°É•ÍÁ½¹Í•}¡•­•èÑÉÕ”°•Ù¥‘•¹•}É•˜èÉ•ÍÁ½¹Í”¹É••¥ÁÑ}¥‘ôì(€€€€€É•ÑÕÉ¸™¥¹¥Í ¡É•ÍÕ±Ð¤ì(€€€ô…Ñ €¡•ÉÉ½È¤ì(€€€€€½¹ÍÐ½‘”€ôÍ…™•½‘”¡•ÉÉ½È¤°ÍÑ…ÑÕÌ€ô€½1%9ñQ%5=UP¼¹Ñ•ÍÐ¡½‘”¤€ü€Q%5=UPœ€è	UQ}II=H¹Ñ•ÍÐ¡½‘”¤€ü€9=Q}!-}	UPœ€è€II=Hœì(€€€€€½¹ÍÐ™…¥±•‘I••¥ÁÐ€ôÑ•áÐ¡•ÉÉ½Èü¹É••¥ÁÑ}¥¤€üíÉ••¥ÁÑ}¥é•ÉÉ½È¹É••¥ÁÑ}¥°(€€€€€€€É•ÅÕ•ÍÑ}ÍÑ…ÉÑ•‘}ÑÌéÑ¥µ•ÍÑ…µÀ¡•ÉÉ½Èü¹É•ÅÕ•ÍÑ}ÍÑ…ÉÑ•‘}ÑÌ¤±É••¥Ù•‘}ÑÌéÑ¥µ•ÍÑ…µÀ¡•ÉÉ½Èü¹É••¥Ù•‘}ÑÌ¤°(€€€€€€€¡ÑÑÁ}ÍÑ…ÑÕÌé9Õµ‰•È¹¥Í%¹Ñ••È¡•ÉÉ½Èü¹ÍÑ…ÑÕÌ¤ý•ÉÉ½È¹ÍÑ…ÑÕÌé¹Õ±°°(€€€€€€€‰½‘å}‰åÑ•Ìé9Õµ‰•È¹¥ÍM…™•%¹Ñ••È¡•ÉÉ½Èü¹‰½‘å}‰åÑ•Ì¤˜™•ÉÉ½È¹‰½‘å}‰åÑ•ÌøôÀý•ÉÉ½È¹‰½‘å}‰åÑ•Ìé¹Õ±°°(€€€€€€€…¡•}¡¥Ðé•ÉÉ½Èü¹…¡•}¡¥ÐôôõÑÉÕ•ô€è¹Õ±°ì(€€€€€É•ÑÕÉ¸™¥¹¥Í ¡ì¸¸¹•µÁÑå5…À¡ÍÑ…ÑÕÌ°½‘”¤°¡•­•‘}Í½ÕÉ•ÌèÍÑ…ÑÕÌ€ôôô€9=Q}!-}	UPœ€ümt€èlM]=1!IQLt°(€€€€€€€€¸¸¸¡™…¥±•‘I••¥ÁÐýíÉ••¥ÁÑÌém™…¥±•‘I••¥ÁÑuôéíô¤°(€€€€€€€½Ù•É…”èíÉ•ÅÕ•ÍÑ}½ÕÑ½µ”è½‘”°É•ÍÁ½¹Í•}¡•­•è	½½±•…¸¡É•ÍÁ½¹Í”¤°•Ù¥‘•¹•}É•˜èÉ•ÍÁ½¹Í”ü¹É••¥ÁÑ}¥€üü™…¥±•‘I••¥ÁÐü¹É••¥ÁÑ}¥€üü¹Õ±°°(€€€€€€€€€É••¥Ù•‘}ÑÌéÉ•ÍÁ½¹Í”ü¹É••¥Ù•‘}ÑÌüý™…¥±•‘I••¥ÁÐü¹É••¥Ù•‘}ÑÌüý¹Õ±°±¡ÑÑÁ}ÍÑ…ÑÕÌé™…¥±•‘I••¥ÁÐü¹¡ÑÑÁ}ÍÑ…ÑÕÌüý¹Õ±°°(€€€€€€€€€…ÑÕ…±}½ÍÑ}…ÕÑ¡½É¥Ñäè€	I=-Hœ°ÍÁ•¹Ñ}½É}Õ¹­¹½Ý¹}¹½Ñ}É•™Õ¹‘•èÑÉÕ•õô¤ì(€€€ô(€ô(€™Õ¹Ñ¥½¸•Ñ½Ù•É…”¡í¥¹±Õ‘•}Õ¹¥Ù•ÉÍ”õ™…±Í•ôõíô¤ì(€€€¥˜€¡ÑåÁ•½˜¥¹±Õ‘•}Õ¹¥Ù•ÉÍ”€„ôô€‰½½±•…¸œ¤™…¥° =YI}U9%YIM}1}	==19}IEU%Iœ¤ì(€€€½¹ÍÐ¥¹ÍÑÉÕµ•¹ÑÌ€ôl¸¸¹½Ù•É…•I½ÝÌ¹Ù…±Õ•Ì ¥t¹µ…À¡Á±…¥¸¤°µ…ÁÌ€ô¥¹ÍÑÉÕµ•¹ÑÌ¹µ…À¡É½Ü€ôøÉ½Ü¹±¥ÅÕ¥‘…Ñ¥½¹Ì¤¹™¥±Ñ•È¡	½½±•…¸¤ì(€€€½¹ÍÐ¡•­•€ôµ…ÁÌ¹™¥±Ñ•È¡µ…À€ôøµ…À¹½Ù•É…”ü¹É•ÍÁ½¹Í•}¡•­•€ôôôÑÉÕ”¤ì(€€€½¹ÍÐÑ…É•Ñ¡•­•€ô¡•­•¹™¥±Ñ•È¡µ…À€ôøµ…À¹½Ù•É…”ü¹Ñ…É•Ñ}¡•­•‘}¥¹}Ñ¡¥Í}Á…”€„ôô™…±Í”¤ì(€€€€¼¼¹Õµ•É…Ñ”±½…±±äÙ•É¥™¥•Í•±•Ñ•¥‘•¹Ñ¥Ñ¥•Ì°¥¹±Õ‘¥¹œÕ¹Ñ½Õ¡•É½ÝÌ¸(€€€€¼¼]¥É¥¹œ…¹…ÁÑÕÉ•ÍÑ…ÑÕÌÉ…¹Ð¹•¥Ñ¡•ÈÅÕ…±¥™¥…Ñ¥½¸¹½ÈÕÉÉ•¹Ð‘…Ñ„¸(€€€½¹ÍÐ…ÁÑÕÉ•€ôÙ…±Õ”€ôø€¡íÍÑ…ÑÕÍ}…Ñ}…ÁÑÕÉ”èÙ…±Õ”ü¹ÍÑ…ÑÕÌ€üü€9=Q}!-œ°(€€€€€É•…Í½¸èÙ…±Õ”ü¹É•…Í½¸€üü€¡Ù…±Õ”€ü¹Õ±°€è€9=}MY}=	MIYQ%=8œ¤°(€€€€€¹½Ñ}¡•­•è€…Ù…±Õ”ñð€½y9=Q}!- üé}ð¤¼¹Ñ•ÍÐ¡Ù…±Õ”¹ÍÑ…ÑÕÌ¤°ÕÉÉ•¹Ñ}™É•Í è¹Õ±±ô¤ì(€€€½¹ÍÐÍ•±•Ñ•‘I½ÝÌ€ô¥¹±Õ‘•}Õ¹¥Ù•ÉÍ”€ül¸¸¹É•¥ÍÑÉä¹Ù…±Õ•Ì ¥t¹™¥±Ñ•È¡•¹ÑÉä€ôø€…½Ý¹•É%¹ÍÑÉÕµ•¹Ñá±Õ‘•¡•¹ÑÉä¹¥¹ÍÑÉÕµ•¹Ð¤¤¹µ…À¡•¹ÑÉä€ôøì(€€€€€½¹ÍÐ¤€ô•¹ÑÉä¹¥¹ÍÑÉÕµ•¹Ð°É½Ü€ô½Ù•É…•I½ÝÌ¹•Ð¡¤¹¥¹ÍÑÉÕµ•¹Ñ}¥¤°½É”€ôÉ½Üü¹½É”ü¹™…ÑÌ€üüíô°½ÁÑ¥½¹…°€ôÉ½Üü¹½ÁÑ¥½¹…°€üüíôì(€€€€€É•ÑÕÉ¸í¥¹ÍÑÉÕµ•¹Ñ}¥è¤¹¥¹ÍÑÉÕµ•¹Ñ}¥°…ÍÍ•Ñ}¥è¤¹…ÍÍ•Ñ}¥°¹…Ñ¥Ù•}Íåµ‰½°è¤¹¹…Ñ¥Ù•}Íåµ‰½°°‰±½­Ìèì(€€€€€€€€ÄèíÁÉ½‘Õ•É}Ý¥É•èÑÉÕ”°™…ÑÌèíÁÉ¥”è…ÁÑÕÉ•¡½É”¹ÁÉ¥”€üüÉ½Üü¹½Ù•ÉÙ¥•Ü¤°…¹‘±•Ìè…ÁÑÕÉ•¡½É”¹…¹‘±•Ì¤°É½ÝÑ¡|ÈÑ è…ÁÑÕÉ•¡É½Üü¹É½ÝÑ¡|ÈÑ ¥õô°(€€€€€€€€ÈèíÁÉ½‘Õ•É}Ý¥É•èÑÉÕ”°™…ÑÌèíÑÉ…‘•Ìè…ÁÑÕÉ•¡½ÁÑ¥½¹…°¹ÑÉ…‘•Ì¥õô°(€€€€€€€€ÌèíÁÉ½‘Õ•É}Ý¥É•èÑÉÕ”°™…ÑÌèí½É‘•É‰½½¬è…ÁÑÕÉ•¡½É”¹½É‘•É‰½½¬¥õô°(€€€€€€€€ÐèíÁÉ½‘Õ•É}Ý¥É•èÑÉÕ”°™…ÑÌèí½Á•¹}¥¹Ñ•É•ÍÐè…ÁÑÕÉ•¡½ÁÑ¥½¹…°¹½Á•¹}¥¹Ñ•É•ÍÐ¤°™Õ¹‘¥¹œè…ÁÑÕÉ•¡½ÁÑ¥½¹…°¹™Õ¹‘¥¹œ¥õô°(€€€€€€€€ÔèíÁÉ½‘Õ•É}Ý¥É•è™…±Í”°ÍÑ…ÑÕÍ}…Ñ}…ÁÑÕÉ”è€I5=Y}	e}=]9Hœ°É•…Í½¸è€=]9I}I5=Y}5I-Q}=5AI%M=8ô°(€€€€€€€€ØèíÁÉ½‘Õ•É}Ý¥É•èÑÉÕ”°™…ÑÌèí±¥ÅÕ¥‘…Ñ¥½¹Ìè…ÁÑÕÉ•¡É½Üü¹±¥ÅÕ¥‘…Ñ¥½¹Ì¥ô°(€€€€€€€€€½¹™¥ÕÉ•‘}É½ÕÑ•}½Õ¹ÐèÉÉ…ä¹¥ÍÉÉ…ä¡•¹ÑÉä¹±¥ÅÕ¥‘…Ñ¥½¹Ìü¹É½ÕÑ•Ì¤€ü•¹ÑÉä¹±¥ÅÕ¥‘…Ñ¥½¹Ì¹É½ÕÑ•Ì¹±•¹Ñ €è€Áô(€€€€€õôì(€€€ô¤€è¹Õ±°ì(€€€É•ÑÕÉ¸íÙ•ÉÍ¥½¸èM=UI}YIM%=8°½¹ÑÉ…Ñ}Ù•ÉÍ¥½¸è=9QIQ}YIM%=8°…Ñ…±½œèÁ±…¥¸¡…Ñ…±½½Ù•É…”¤°¥¹ÍÑÉÕµ•¹ÑÌ°(€€€€€€¸¸¸¡¥¹±Õ‘•}Õ¹¥Ù•ÉÍ”€üíÍ•±•Ñ•‘}É•¥ÍÑÉå}½Ù•É…”èíÍ¡•µ„è€AU5A}M1Q}I%MQIe}	1=-}=YI}XÄœ°‘•¹½µ¥¹…Ñ½ÈèÍ•±•Ñ•‘I½ÝÌ¹±•¹Ñ °(€€€€€€€Í½Á”è€1=1}YI%%}M1Q}I%MQIe}9=Q}UII9Q}a!9}55	IM!%@œ°ÕÉÉ•¹Ñ}±½‰…±}ÉåÁÑ½}8è¹Õ±°°(€€€€€€€ÕÉÉ•¹Ñ}™Õ±±}=I}ÁÉ½Ù•¸è™…±Í”°½Ù•É…•}É…¹ÑÍ}%=}½É}ÅÕ…±¥™¥…Ñ¥½¸è™…±Í”°(€€€€€€€‰±½¬Ý}ÍÑ…Ñ”è€9=Q}Q%YQ}	e}Qhœ°É½ÝÌèÍ•±•Ñ•‘I½ÝÍõô€èíô¤°(€€€€€Ñ½Ñ…±ÌèíÉ•¥ÍÑÉå}Ù•É¥™¥•‘}¥¹ÍÑÉÕµ•¹ÑÌèÉ•¥ÍÑÉä¹Í¥é”°½É•}¡•­•è¥¹ÍÑÉÕµ•¹ÑÌ¹™¥±Ñ•È¡É½Ü€ôøÉ½Ü¹½É”€˜˜=‰©•Ð¹Ù…±Õ•Ì¡É½Ü¹½É”¹™…ÑÌ¤¹Í½µ”¡Ù…±Õ”€ôøÙ…±Õ”¹ÍÑ…ÑÕÌ€„ôô€9=Q}!-œ¤¤¹±•¹Ñ °(€€€€€€€½Ù•ÉÙ¥•Ý}ÁÉ¥•}ÕÍ…‰±”è¥¹ÍÑÉÕµ•¹ÑÌ¹™¥±Ñ•È¡É½Ü€ôøÉ½Ü¹½Ù•ÉÙ¥•Üü¹ÍÑ…ÑÕÌ€ôôô€UM	1œ¤¹±•¹Ñ °(€€€€€€€½É•}ÕÍ…‰±”è¥¹ÍÑÉÕµ•¹ÑÌ¹™¥±Ñ•È¡É½Ü€ôøÉ½Ü¹½É”ü¹ÍÑ…ÑÕÌ€ôôô€UM	1œ€˜˜É½Ü¹½É”¹Í•±•Ñ•‘}™…ÑÌü¹±•¹Ñ €ôôô€Ì¤¹±•¹Ñ °(€€€€€€€Í•±•Ñ•‘}½É•}ÕÍ…‰±”è¥¹ÍÑÉÕµ•¹ÑÌ¹™¥±Ñ•È¡É½Ü€ôøÉ½Ü¹½É”ü¹ÍÑ…ÑÕÌ€ôôô€UM	1œ¤¹±•¹Ñ °µ…Á}¡•­•èÑ…É•Ñ¡•­•¹±•¹Ñ °(€€€€€€€‘…å}É½ÝÑ¡}¡•­•è¥¹ÍÑÉÕµ•¹ÑÌ¹™¥±Ñ•È¡É½Ü€ôøÉ½Ü¹É½ÝÑ¡|ÈÑ €˜˜É½Ü¹É½ÝÑ¡|ÈÑ ¹ÍÑ…ÑÕÌ€„ôô€9=Q}!-œ¤¹±•¹Ñ °(€€€€€€€‘…å}É½ÝÑ¡}ÕÍ…‰±”è¥¹ÍÑÉÕµ•¹ÑÌ¹™¥±Ñ•È¡É½Ü€ôøÉ½Ü¹É½ÝÑ¡|ÈÑ ü¹ÍÑ…ÑÕÌ€ôôô€UM	1œ¤¹±•¹Ñ °(€€€€€€€µ…Á}ÕÍ…‰±”èµ…ÁÌ¹™¥±Ñ•È¡µ…À€ôøµ…À¹ÕÍ…‰±•}é½¹•}½Õ¹Ð€ø€À¤¹±•¹Ñ °(€€€€€€€µ…Á}¡•­•‘}Ý¥Ñ¡½ÕÑ}ÕÍ…‰±”èÑ…É•Ñ¡•­•¹™¥±Ñ•È¡µ…À€ôø€„¡µ…À¹ÕÍ…‰±•}é½¹•}½Õ¹Ð€ø€À¤¤¹±•¹Ñ °(€€€€€€€µ…Á}¹½Ñ}¡•­•èÉ•¥ÍÑÉä¹Í¥é”€´Ñ…É•Ñ¡•­•¹±•¹Ñ¡ô°(€€€€€•áÁ•¹Í•}±•‘•Èè€I==Q}	I=-I}=91dœ°…ÑÕ…±}ÁÉ½Ù¥‘•É}½ÍÐè¹Õ±°°…ÑÕ…±}ME1}½ÍÐè¹Õ±±ôì(€ô(€½¹ÍÐ…¹‘¥‘…Ñ•½ÍÑÌõÉ•…Ñ•…¹‘¥‘…Ñ•I½ÕÑ•½ÍÑEÕ½Ñ•Ì¡íÉ•Í½±Ù•}•¹ÑÉäéÉ•Í½±Ù”±‰¥¹‘¥¹œé…¹‘¥‘…Ñ•}½ÍÑ}‰¥¹‘¥¹ô¤ì(€É•ÑÕÉ¸í•Ñ…Ñ…±½œ°•Ñ=Ù•ÉÙ¥•Ü°•Ñ½É”°•Ñ…åÉ½ÝÑ °•Ñ=ÁÑ¥½¹…°°•Ñ1¥ÅÕ¥‘…Ñ¥½¹Ì°•Ñ=ÕÑ½µ•!¥ÍÑ½Éä°•Ñ½Ù•É…”°(€€€ÅÕ½Ñ•…¹‘¥‘…Ñ•I½ÕÑ•½ÍÐé…¹‘¥‘…Ñ•½ÍÑÌ¹¥ÍÍÕ”±Ù•É¥™å…¹‘¥‘…Ñ•I½ÕÑ•½ÍÑEÕ½Ñ”é…¹‘¥‘…Ñ•½ÍÑÌ¹Ù•É¥™ä±½µµ¥Ñ…¹‘¥‘…Ñ•I½ÕÑ•½ÍÑEÕ½Ñ”é…¹‘¥‘…Ñ•½ÍÑÌ¹½µµ¥Ñôì)ô(
+import {assertInstrument, createFact, factUsable, emptyMap, CONTRACT_VERSION, ownerInstrumentExcluded} from '../contracts/index.mjs';
+import {START_PROFILE} from '../profile/start-v1.mjs';
+import {createCandidateRouteCostQuotes} from './candidate-route-cost.mjs';
+import {object, text, numeric, positive, timestamp, proof, fail, wireRows, selectRow, requestUrl,
+  parsePrice, parseCandles, parseOrderbook, parseOpenInterest, parseFunding} from './bingx.mjs';
+import {verifiedSwoleRoute, normalizeSwoleMap} from './liquidations.mjs';
+import {createDayGrowthLoader} from './day-growth.mjs';
+import {isExactSavedNonTargetDecision} from './saved-nontarget-decisions.mjs';
+import {parseRecentTrades, RECENT_TRADE_SEMANTICS} from './recent-trades.mjs';
+import {collectHyperliquidPositions} from './hyperliquid-observed-positions.mjs';
+import {collectOrderlyPositions, orderlyRouteConfigured} from './orderly-observed-positions.mjs';
+
+import {qualifyBingxFundingQuote} from './funding-qualification.mjs';
+export {BINGX_FUNDING_QUOTE_PROFILE_V1, qualifyBingxFundingQuote} from './funding-qualification.mjs';
+
+export const SOURCE_VERSION = 'pump-report-sources-v1';
+export const SOURCE_HTTP_PLAN = Object.freeze({catalog: 1, overview_bulk: 1, core: 3,
+  core_price_fallback_max: 1, optional_open_interest: 1, optional_funding: 1,
+  optional_trades: 1, optional_total_max: 2,
+  selected_delivery_refresh_max: 2, outcome_history_per_window_max: 1, day_growth_per_window_max: 1,
+  liquidation_swole_per_candidate: 1, liquidation_hyperliquid_per_candidate_max: 1,
+  liquidation_orderly_shared_page_max: 1,
+  automatic_retries: 0, SQL_owned_by_sources: 0,
+  actual_provider_and_SQL_cost: null, six_manual_checks_reserved: false});
+const IDENTITY_KEYS = ['instrument_id', 'asset_id', 'venue', 'native_symbol', 'market_type', 'base', 'quote', 'settle', 'classification_status'];
+const BUDGET_ERROR = /BUDGET|QUOTA|ADMISSION|RESERVE|EXHAUSTED|BACKOFF|RATE_LIMIT|NOT_ADMITTED|NOT_MEASURED|ALREADY_RESERVED/;
+const safeCode = error => ['AbortError', 'TimeoutError'].includes(error?.name) ? 'SOURCE_TIMEOUT'
+  : /^[A-Z0-9_:.-]{1,160}$/.test(error?.code ?? '') ? error.code : 'SOURCE_REQUEST_FAILED';
+const plain = value => structuredClone(value);
+const decode = (response, parse) => { try { return parse(); } catch (error) { error.receipt_id = response.receipt_id; throw error; } };
+
+function entriesOf(registry) {
+  if (registry instanceof Map) return [...registry.values()];
+  if (Array.isArray(registry)) return registry;
+  if (Array.isArray(registry?.instruments)) return registry.instruments;
+  if (typeof registry?.resolve === 'function') return [];
+  fail('INDEPENDENT_IDENTITY_REGISTRY_REQUIRED');
+}
+
+export function createPumpSources({broker, identityRegistry, clock = Date.now, profile = START_PROFILE, on_catalog_snapshot = null, candidate_cost_binding = null} = {}) {
+  if (typeof broker?.request !== 'function' || typeof clock !== 'function') fail('PUMP_SOURCE_DEPENDENCIES_REQUIRED');
+  if (on_catalog_snapshot !== null && typeof on_catalog_snapshot !== 'function') fail('CATALOG_SNAPSHOT_CALLBACK_INVALID');
+  const registry = new Map(), registryRejected = [], blockedIds = new Set(), blockedSymbols = new Set();
+  function registerEntry(raw, repeat = false) {
+    if (raw == null) return null;
+    if (typeof raw?.then === 'function') fail('SYNCHRONOUS_IDENTITY_RESOLVER_REQUIRED');
+    const entry = plain(raw), instrument = entry?.instrument ?? entry;
+    try {
+      assertInstrument(instrument);
+      if (!text(instrument.identity_evidence_ref) || !text(entry.native_contract_id ?? instrument.native_contract_id)) fail('IDENTITY_EVIDENCE_AND_NATIVE_CONTRACT_ID_REQUIRED');
+      if (!/^[^\s/?&#]{1,120}-USDT$/.test(instrument.native_symbol)) fail('BINGX_NATIVE_USDT_SYMBOL_REQUIRED');
+      if (['PAXG', 'XAUT'].includes(instrument.base.toUpperCase())) fail('OWNER_EXCLUDES_GOLD_BACKED_ASSETS');
+      if (instrument.margin !== undefined && instrument.margin !== 'USDT' || entry.family !== undefined && entry.family !== 'USDT_M') fail('NON_USDT_MARGIN_OR_FAMILY');
+      const existing = registry.get(instrument.instrument_id);
+      if (repeat && existing && JSON.stringify(existing.instrument) === JSON.stringify(instrument)
+        && String(existing.native_contract_id ?? existing.instrument.native_contract_id) === String(entry.native_contract_id ?? instrument.native_contract_id)) return existing;
+      const conflicts = [...registry.values()].filter(e => e.instrument.instrument_id === instrument.instrument_id || e.instrument.native_symbol === instrument.native_symbol);
+      if (conflicts.length || blockedIds.has(instrument.instrument_id) || blockedSymbols.has(instrument.native_symbol)) {
+        blockedIds.add(instrument.instrument_id); blockedSymbols.add(instrument.native_symbol);
+        for (const conflicting of conflicts) { registry.delete(conflicting.instrument.instrument_id); blockedIds.add(conflicting.instrument.instrument_id); blockedSymbols.add(conflicting.instrument.native_symbol);
+          registryRejected.push({instrument_id: conflicting.instrument.instrument_id, native_symbol: conflicting.instrument.native_symbol, reason: 'DUPLICATE_REGISTRY_IDENTITY'}); }
+        fail('DUPLICATE_REGISTRY_IDENTITY');
+      }
+      registry.set(instrument.instrument_id, {...entry, instrument, qualifications: entry.qualifications ?? {}});
+      return registry.get(instrument.instrument_id);
+    } catch (error) { registryRejected.push({instrument_id: instrument?.instrument_id ?? null, native_symbol: instrument?.native_symbol ?? null, reason: safeCode(error)}); }
+    return null;
+  }
+  for (const raw of entriesOf(identityRegistry)) registerEntry(raw);
+  const lookup = query => typeof identityRegistry?.resolve === 'function' ? registerEntry(identityRegistry.resolve(query), true) : null;
+  const coverageRows = new Map();
+  // Reuse an already normalized fact from this same source invocation. Durable
+  // cache, coalescing, backoff and expense accounting remain in ROOT's broker.
+  const overviewPrices = new Map();
+  let catalogCoverage = {status: 'NOT_CHECKED', total: null, qualified: null, unqualified: null};
+  const now = () => { const t = timestamp(clock()); if (t === null) fail('SOURCE_CLOCK_INVALID'); return t; };
+  const resolve = input => {
+    assertInstrument(input);
+    const entry = registry.get(input.instrument_id) ?? lookup({instrument_id: input.instrument_id, native_symbol: input.native_symbol,
+      venue: 'BINGX', market_type: 'PERPETUAL', quote: 'USDT', settle: 'USDT'});
+    if (!entry || IDENTITY_KEYS.some(key => entry.instrument[key] !== input[key])) fail('INDEPENDENT_REGISTRY_IDENTITY_MISMATCH');
+    return entry;
+  };
+  const note = (instrument, section, value) => {
+    const row = coverageRows.get(instrument.instrument_id) ?? {instrument_id: instrument.instrument_id, asset_id: instrument.asset_id, native_symbol: instrument.native_symbol, overview: null, core: null, growth_24h: null, optional: null, liquidations: null};
+    row[section] = plain(value); coverageRows.set(instrument.instrument_id, row);
+  };
+  const request = async (kind, {instrument = null, params = {}, ttl_ms = 0, timeout_ms = 10000, deadline_ts = null, route = null, purpose = 'CORE'} = {}) => {
+    const url = route?.url ?? requestUrl(kind, {...params, ...(instrument ? {symbol: instrument.native_symbol} : {})});
+    const provider = route?.provider ?? 'BINGX', family = route?.family ?? 'USDT_M';
+    const remaining = deadline_ts === null ? timeout_ms : Math.min(timeout_ms, deadline_ts - now());
+    if (remaining <= 0) fail('SOURCE_DEADLINE_EXPIRED');
+    const method = route?.method ?? 'GET';
+    if (!['GET', 'POST'].includes(method)) fail('SOURCE_READONLY_METHOD_REQUIRED');
+    // ROOT adds the canonical body SHA to POST cache/coalescing keys and checks
+    // exact read-only templates. This wrapper creates no provider admission.
+    const result = await broker.request({provider, family, purpose, cache_key: `${SOURCE_VERSION}:${provider}:${family}:${url}`,
+      url, method, ...(method === 'POST' ? {json_body: route.json_body} : {}),
+      timeout_ms: remaining, ...(deadline_ts === null ? {} : {deadline_ts}),
+      ttl_ms, candidate_id: instrument?.instrument_id ?? null, estimated_cost: {http: 1}});
+    // The broker owns pacing, abort and finalization. Await that work instead
+    // of returning from a local timer while the admitted request keeps running.
+    if (deadline_ts !== null && now() >= deadline_ts) throw Object.assign(new Error('SOURCE_DEADLINE_EXPIRED'),
+      {code: 'SOURCE_DEADLINE_EXPIRED', receipt_id: result?.receipt_id ?? null, request_started_ts: result?.request_started_ts ?? null,
+        received_ts: result?.received_ts ?? null, status: result?.status ?? null, body_bytes: result?.body_bytes ?? null,
+        cache_hit: result?.cache_hit === true});
+    if (!object(result) || result.ok !== true || result.status !== 200) {
+      const code = result?.status === 429 ? 'SOURCE_RATE_LIMITED' : [401, 403, 451].includes(result?.status) ? 'SOURCE_ACCESS_BLOCKED' : `SOURCE_HTTP_${Number.isInteger(result?.status) ? result.status : 'UNKNOWN'}`;
+      throw Object.assign(new Error(code), {code, receipt_id: result?.receipt_id ?? null,
+        request_started_ts: result?.request_started_ts ?? null, received_ts: result?.received_ts ?? null,
+        status: result?.status ?? null, body_bytes: result?.body_bytes ?? null, cache_hit: result?.cache_hit === true});
+    }
+    if (timestamp(result.received_ts) === null || result.received_ts > now()) fail('BROKER_ORIGINAL_RECEIPT_CLOCK_INVALID');
+    if (!text(result.receipt_id)) fail('BROKER_RECEIPT_ID_REQUIRED');
+    return result;
+  };
+  function fact(entry, kind, value, unit, event_ts, response, {qualified = true, reason = null, coverage = null, origin = 'OBSERVED', extra = {}} = {}) {
+    const at = now(), received = response?.received_ts ?? at;
+    const ttl = profile.freshness_ms[kind === 'ticker_24h' ? 'price' : kind];
+    if (!Number.isSafeInteger(ttl) || ttl <= 0) fail('FACT_FRESHNESS_PROFILE_REQUIRED');
+    let status = qualified ? 'USABLE' : 'INCOMPLETE';
+    if (event_ts === null) { status = 'INCOMPLETE'; reason ??= 'SOURCE_EVENT_CLOCK_UNKNOWN'; }
+    if (event_ts !== null && (event_ts > received || event_ts > at)) { status = 'ERROR'; reason = 'SOURCE_EVENT_CLOCK_FUTURE'; value = null; event_ts = null; }
+    const expires_ts = event_ts === null ? null : event_ts + ttl;
+    if (status === 'USABLE' && expires_ts < at) { status = 'STALE'; reason = 'SOURCE_FACT_STALE'; }
+    return createFact({fact_id: `${SOURCE_VERSION}:${entry.instrument.instrument_id}:${kind}:${response?.receipt_id ?? 'NO_RECEIPT'}`,
+      instrument_id: entry.instrument.instrument_id, kind, value, unit, event_ts, received_ts: received, expires_ts,
+      asset_id: entry.instrument.asset_id, market_type: 'PERPETUAL', quote: 'USDT', settle: 'USDT',
+      source: 'BINGX_OFFICIAL_PUBLIC_API', primary_provider: 'BINGX', venue: 'BINGX', status, origin, coverage, reason,
+      evidence_ref: response?.receipt_id ?? null, cache_hit: response?.cache_hit === true,
+      identity_evidence_ref: entry.instrument.identity_evidence_ref, ...extra});
+  }
+  const absent = (entry, kind, reason, status = 'ABSENT') => createFact({fact_id: `${SOURCE_VERSION}:${entry.instrument.instrument_id}:${kind}:${reason}`,
+    instrument_id: entry.instrument.instrument_id, kind, received_ts: now(), source: 'BINGX_OFFICIAL_PUBLIC_API', primary_provider: 'BINGX',
+    asset_id: entry.instrument.asset_id, market_type: 'PERPETUAL', quote: 'USDT', settle: 'USDT',
+    status, reason, coverage: {checked: status !== 'NOT_CHECKED'}, evidence_ref: null});
+  const failed = (entry, kind, error) => { const code = safeCode(error); return {...absent(entry, kind, code, BUDGET_ERROR.test(code) ? 'NOT_CHECKED' : 'ERROR'),
+    evidence_ref: text(error?.receipt_id) ? error.receipt_id : null}; };
+  const reusablePrice = (value, entry) => object(value) && factUsable(value, now()) && value.kind === 'price'
+    && value.instrument_id === entry.instrument.instrument_id && value.unit === 'USDT_PER_BASE'
+    && typeof value.value === 'number' && positive(value.value) !== null && value.venue === 'BINGX'
+    && value.primary_provider === 'BINGX' && value.source === 'BINGX_OFFICIAL_PUBLIC_API'
+    && value.identity_evidence_ref === entry.instrument.identity_evidence_ref && text(value.evidence_ref)
+    && value.event_ts <= value.received_ts && now() - value.event_ts <= profile.freshness_ms.price
+    && value.expires_ts <= value.event_ts + profile.freshness_ms.price;
+  async function price(entry, {force_refresh = false, existing_fact = null, purpose = 'CORE'} = {}) {
+    if (!force_refresh && reusablePrice(existing_fact, entry)) return {...plain(existing_fact), reused_from_existing_facts: true};
+    const observed = overviewPrices.get(entry.instrument.instrument_id);
+    if (!force_refresh && reusablePrice(observed, entry)) return {...plain(observed), reused_from_overview: true};
+    let first;
+    try {
+      const response = await request('price', {instrument: entry.instrument, ttl_ms: force_refresh ? 0 : profile.freshness_ms.price, purpose});
+      const parsed = decode(response, () => parsePrice(response.data, entry.instrument));
+      first = fact(entry, 'price', parsed.value, 'USDT_PER_BASE', parsed.event_ts, response);
+      if (force_refresh || first.status === 'USABLE' || first.status === 'ERROR') return first;
+    } catch (error) {
+      first = failed(entry, 'price', error);
+      if (force_refresh || first.status === 'NOT_CHECKED' || /SYMBOL|IDENTITY|ACCESS_BLOCKED|CLOCK_MISMATCH/.test(first.reason)) return first;
+    }
+    try {
+      const response = await request('ticker', {instrument: entry.instrument, ttl_ms: profile.freshness_ms.price, purpose});
+      const parsed = decode(response, () => parsePrice(response.data, entry.instrument, 'ticker'));
+      return fact(entry, 'price', parsed.value, 'USDT_PER_BASE', parsed.event_ts, response,
+        {extra: {fallback_from_fact_id: first.fact_id, fallback_reason: first.reason,
+          attempt_receipt_ids: [first.evidence_ref, response.receipt_id].filter(Boolean)}});
+    } catch (error) { const result = failed(entry, 'price', error); return {...result, primary_failure_reason: first.reason,
+      attempt_receipt_ids: [first.evidence_ref, result.evidence_ref].filter(Boolean)}; }
+  }
+  async function candles(entry, {force_refresh = false, purpose = 'CORE'} = {}) {
+    const step = profile.candle_interval_ms;
+    if (step !== 60000) fail('PACKAGE_A_ONE_MINUTE_INTERVAL_REQUIRED');
+    // The oldest searched impulse needs its own preceding full baseline:
+    // Configured search + impulse + preceding baseline; no extra HTTP request.
+    const durations = [profile.wave_search_ms, profile.impulse_window_ms, profile.volume_baseline_ms,
+      ...profile.automatic_growth.short_windows_ms];
+    if (durations.some(ms => !Number.isSafeInteger(ms) || ms <= 0)) fail('CORE_CANDLE_WINDOW_PROFILE_INVALID');
+    const count = Math.ceil(Math.max(Math.max(...profile.automatic_growth.short_windows_ms),
+      profile.wave_search_ms + profile.impulse_window_ms + profile.volume_baseline_ms) / step);
+    if (count > 1440) fail('BINGX_CANDLE_WINDOW_EXCEEDS_REQUEST_LIMIT');
+    const end = Math.floor(now() / step) * step, start = end - count * step;
+    try {
+      const response = await request('candles', {instrument: entry.instrument, params: {interval: '1m', startTime: start, endTime: end - 1, limit: count}, ttl_ms: force_refresh ? 0 : profile.freshness_ms.candles, purpose});
+      const parsed = decode(response, () => parseCandles(response.data, {start, end, interval_ms: step, received_ts: response.received_ts,
+        instrument: entry.instrument, windows_ms: profile.automatic_growth.short_windows_ms, qualification: entry.qualifications.candles}));
+      return fact(entry, 'candles', parsed.value, parsed.unit, parsed.event_ts, response,
+        {qualified: parsed.qualified, reason: parsed.reason, coverage: parsed.coverage});
+    } catch (error) { return failed(entry, 'candles', error); }
+  }
+  async function orderbook(entry, {force_refresh = false, purpose = 'CORE'} = {}) {
+    try {
+      const response = await request('orderbook', {instrument: entry.instrument, params: {limit: 1000}, ttl_ms: force_refresh ? 0 : profile.freshness_ms.orderbook, purpose});
+      const parsed = decode(response, () => parseOrderbook(response.data, entry.qualifications.orderbook));
+      return fact(entry, 'orderbook', parsed.value, parsed.qualified ? 'USDT_PRICE_BASE_QUANTITY' : null, parsed.event_ts, response,
+        {qualified: parsed.qualified, reason: parsed.reason, coverage: parsed.coverage});
+    } catch (error) { return failed(entry, 'orderbook', error); }
+  }
+  async function getCatalog({purpose = 'CORE'} = {}) {
+    let snapshotCallbackFailed = false;
+    try {
+      const response = await request('catalog', {purpose});
+      if (!Array.isArray(response.data?.data)) fail('BINGX_CATALOG_ARRAY_REQUIRED');
+      const rows = decode(response, () => wireRows(response.data)), instruments = [], unqualified = [], seen = new Set();
+      if (on_catalog_snapshot !== null) {
+        try {
+          await on_catalog_snapshot({schema: 'PUMP_CATALOG_INGRESS_V1', provider: 'BINGX', family: 'USDT_M',
+            route: '/openApi/swap/v2/quote/contracts', received_ts: response.received_ts,
+            receipt_id: response.receipt_id, body: response.data});
+        } catch (error) { snapshotCallbackFailed = true; throw error; }
+      }
+      for (const row of rows) {
+        if (!object(row)) { unqualified.push({native_symbol: null, reason: 'INVALID_CATALOG_ROW'}); continue; }
+        const symbol = typeof row.symbol === 'string' ? row.symbol : null;
+        let entry = [...registry.values()].find(item => item.instrument.native_symbol === symbol);
+        if (!entry && typeof identityRegistry?.resolve === 'function' && symbol?.endsWith('-USDT') && row.currency === 'USDT') {
+          try { entry = lookup({native_symbol: symbol, native_contract_id: String(row.contractId ?? ''), venue: 'BINGX', market_type: 'PERPETUAL', quote: 'USDT', settle: 'USDT'}); }
+          catch { entry = null; }
+        }
+        let catalogDecision = null;
+        if (typeof identityRegistry?.resolveCatalogDecision === 'function') {
+          try { catalogDecision = identityRegistry.resolveCatalogDecision(row); }
+          catch { catalogDecision = {decision: 'INVALID_CATALOG_DECISION'}; }
+        }
+        const knownNonTarget = isExactSavedNonTargetDecision(catalogDecision, row);
+        let reason = null;
+        if (!symbol || seen.has(symbol)) reason = 'MISSING_OR_DUPLICATE_NATIVE_SYMBOL';
+        else if (!symbol.endsWith('-USDT') || row.currency !== 'USDT') reason = 'NON_USDT_SETTLEMENT';
+        else if (row.status !== 1) reason = 'INSTRUMENT_NOT_ONLINE';
+        else if (['PAXG', 'XAUT'].includes(String(row.asset ?? '').toUpperCase())
+          || ['PAXG-USDT', 'XAUT-USDT'].includes(symbol)) reason = 'OWNER_EXCLUDED_GOLD_BACKED_ASSET';
+        else if (catalogDecision && (!knownNonTarget || entry)) reason = 'CATALOG_REGISTRY_IDENTITY_MISMATCH';
+        else if (knownNonTarget) reason = 'KNOWN_NON_TARGET_EXACT_SAVED_TUPLE';
+        else if (!entry) reason = 'CRYPTO_ASSET_IDENTITY_UNQUALIFIED';
+        else if (String(row.contractId ?? '') !== String(entry.native_contract_id ?? entry.instrument.native_contract_id)
+          || row.asset !== (entry.native_base ?? entry.instrument.base)) reason = 'CATALOG_REGISTRY_IDENTITY_MISMATCH';
+        if (symbol) seen.add(symbol);
+        if (reason) unqualified.push({native_symbol: symbol, reason});
+        else instruments.push(plain(entry.instrument));
+      }
+      // A duplicate invalidates every occurrence, including an earlier accepted row.
+      const duplicates = new Set(unqualified.filter(row => row.reason === 'MISSING_OR_DUPLICATE_NATIVE_SYMBOL').map(row => row.native_symbol));
+      for (const item of instruments) if (duplicates.has(item.native_symbol)) unqualified.push({native_symbol: item.native_symbol, reason: 'MISSING_OR_DUPLICATE_NATIVE_SYMBOL'});
+      const qualified = instruments.filter(item => !duplicates.has(item.native_symbol));
+      catalogCoverage = {status: 'CHECKED', total: rows.length, qualified: qualified.length, unqualified: rows.length - qualified.length,
+        registry_rejected: registryRejected, registry_missing_from_catalog: [...registry.values()].filter(item => !seen.has(item.instrument.native_symbol)).map(item => item.instrument.instrument_id),
+        evidence_ref: response.receipt_id, received_ts: response.received_ts, qualified_count_is_not_status1_count: true};
+      return {instruments: qualified, unqualified, coverage: plain(catalogCoverage)};
+    } catch (error) { if (snapshotCallbackFailed) throw error;
+      catalogCoverage = {status: BUDGET_ERROR.test(safeCode(error)) ? 'NOT_CHECKED' : 'ERROR', reason: safeCode(error), total: null, qualified: null, unqualified: null};
+      return {instruments: [], unqualified: [], coverage: plain(catalogCoverage)}; }
+  }
+  async function getOverview({instruments = [], purpose = 'CORE'} = {}) {
+    if (!Array.isArray(instruments)) fail('OVERVIEW_INSTRUMENTS_REQUIRED');
+    const entries = instruments.map(resolve);
+    if (!entries.length) return {observations: [], coverage: {status: 'NOT_CHECKED', reason: 'EMPTY_VERIFIED_UNIVERSE', expected: 0, checked: 0}};
+    let response;
+    try { response = await request('ticker', {ttl_ms: profile.freshness_ms.price, purpose}); wireRows(response.data); }
+    catch (error) { for (const entry of entries) note(entry.instrument, 'overview', {status: 'NOT_CHECKED', reason: safeCode(error)});
+      return {observations: entries.map(entry => ({instrument: plain(entry.instrument), facts: {ticker_24h: failed(entry, 'ticker_24h', error)}})),
+      coverage: {status: 'INCOMPLETE', expected: entries.length, checked: 0, reason: safeCode(error)}}; }
+    const observations = entries.map(entry => {
+      try {
+        const row = selectRow(response.data, entry.instrument.native_symbol), p = parsePrice(response.data, entry.instrument, 'ticker');
+        const qualified = proof(entry.qualifications.ticker_24h) && entry.qualifications.ticker_24h.window === 'ROLLING_24H';
+        const open = positive(row.openPrice), reported = numeric(row.priceChangePercent), turn = numeric(row.quoteVolume);
+        const value = {last: p.value, open: qualified ? open : null, change_pct: qualified && open !== null ? (p.value / open - 1) * 100 : null,
+          turnover_quote: turn !== null && turn >= 0 ? turn : null, volume_base: null};
+        return {instrument: plain(entry.instrument), preliminary: true, reported_change_pct: reported,
+          facts: {price: fact(entry, 'price', p.value, 'USDT_PER_BASE', p.event_ts, response),
+            ticker_24h: fact(entry, 'ticker_24h', value, 'USDT_ROLLING_24H', p.event_ts, response,
+              {qualified: qualified && open !== null, reason: qualified && open !== null ? null : 'ROLLING_24H_OPEN_UNQUALIFIED'})}};
+      } catch (error) { return {instrument: plain(entry.instrument), facts: {ticker_24h: failed(entry, 'ticker_24h', error)}}; }
+    });
+    for (const observation of observations) {
+      if (factUsable(observation.facts.price, now())) overviewPrices.set(observation.instrument.instrument_id, plain(observation.facts.price));
+      note(observation.instrument, 'overview', {status: observation.facts.price?.status ?? observation.facts.ticker_24h.status,
+        reason: observation.facts.price?.reason ?? observation.facts.ticker_24h.reason, evidence_ref: response.receipt_id});
+    }
+    return {observations, coverage: {status: observations.every(item => item.facts.price?.status === 'USABLE') ? 'CHECKED' : 'INCOMPLETE',
+      expected: entries.length, checked: observations.filter(item => item.facts.price).length,
+      invalid_response_rows: wireRows(response.data).filter(row => !object(row)).length, evidence_ref: response.receipt_id}};
+  }
+  async function getCore({instrument, force_refresh = false, only_facts = ['price', 'candles', 'orderbook'], existing_facts = {}, purpose = 'CORE'} = {}) {
+    if (typeof force_refresh !== 'boolean' || !Array.isArray(only_facts) || !only_facts.length
+      || new Set(only_facts).size !== only_facts.length || only_facts.some(kind => !['price', 'candles', 'orderbook'].includes(kind))) fail('INVALID_CORE_FACT_SELECTION');
+    if (!['CORE', 'DELIVERY'].includes(purpose)) fail('INVALID_CORE_REQUEST_PURPOSE');
+    const entry = resolve(instrument), loaders = {price, candles, orderbook};
+    const values = await Promise.all(only_facts.map(kind => loaders[kind](entry, {force_refresh, existing_fact: kind === 'price' ? existing_facts?.price : null, purpose})));
+    const facts = Object.fromEntries(values.map(value => [value.kind, value]));
+    const coverage = {status: values.every(value => value.status === 'USABLE') ? 'USABLE' : 'INCOMPLETE',
+      selected_facts: [...only_facts], force_refresh,
+      facts: Object.fromEntries(values.map(value => [value.kind, {status: value.status, reason: value.reason, coverage: value.coverage}])),
+      cost_authority: 'BROKER', receipt_ids: [...new Set(values.flatMap(value => value.attempt_receipt_ids ?? [value.evidence_ref]).filter(Boolean))]};
+    note(instrument, 'core', coverage); return {facts, coverage};
+  }
+  let dayGrowthLoader = null;
+  async function getDayGrowth({instrument, force_refresh = false} = {}) {
+    dayGrowthLoader ??= createDayGrowthLoader({broker, resolveEntry: resolve, clock, profile});
+    const result = await dayGrowthLoader.getDayGrowth({instrument, force_refresh});
+    note(instrument, 'growth_24h', result.coverage);
+    return result;
+  }
+  async function getOutcomeHistory({instrument, start_ts, end_ts} = {}) {
+    const entry = resolve(instrument), step = profile.candle_interval_ms;
+    if (step !== 60000 || timestamp(start_ts) === null || timestamp(end_ts) === null || start_ts >= end_ts) fail('INVALID_OUTCOME_WINDOW');
+    const start = Math.floor(start_ts / step) * step, end = Math.ceil(end_ts / step) * step, count = (end - start) / step;
+    if (count > 1440) fail('OUTCOME_WINDOW_EXCEEDS_1440_BARS');
+    const at = now(), queryEnd = Math.min(end, Math.floor(at / step) * step);
+    const finish = (candles, coverage) => { note(instrument, 'outcome_history', coverage); return {facts: {candles}, coverage}; };
+    if (queryEnd <= start) return finish(absent(entry, 'candles', 'OUTCOME_PERIOD_NOT_STARTED', 'NOT_CHECKED'),
+      {purpose: 'HISTORICAL_OUTCOME', complete: false, period_finished: false, start_ts, end_ts, window_start: start, window_end: end});
+    let response;
+    try {
+      response = await request('candles', {instrument, params: {interval: '1m', startTime: start, endTime: queryEnd, limit: Math.min(1440, count + 1)},
+        ttl_ms: profile.freshness_ms.candles});
+      const parsed = decode(response, () => parseCandles(response.data, {start, end, interval_ms: step, received_ts: response.received_ts,
+        instrument: entry.instrument, preserve_disjoint_closed_rows: true, qualification: entry.qualifications.candles}));
+      const qualified = parsed.coverage.time_qualified && parsed.value.length > 0;
+      const value = parsed.value.map(candle => ({...candle,
+        outcome_boundary: {overlaps_start: candle.open_ts !== null && candle.open_ts < start_ts,
+          overlaps_end: candle.close_ts !== null && candle.close_ts > end_ts},
+        high_is_exact_period_hit_eligible: candle.closed && candle.open_ts >= start_ts && candle.close_ts <= end_ts}));
+      const coverage = {...parsed.coverage, purpose: 'HISTORICAL_OUTCOME', start_ts, end_ts,
+        query_end: queryEnd, period_finished: at >= end_ts,
+        complete: parsed.coverage.time_qualified && parsed.coverage.complete && at >= end_ts,
+        boundary_ambiguity: start_ts !== start || end_ts !== end,
+        boundary_candles: value.filter(candle => candle.outcome_boundary.overlaps_start || candle.outcome_boundary.overlaps_end)
+          .map(candle => ({open_ts: candle.open_ts, close_ts: candle.close_ts})),
+        cost_authority: 'BROKER', receipt_ids: [response.receipt_id]};
+      // Historical close clocks stay historical. No live-price freshness or
+      // refreshed source age is asserted; generic factUsable deliberately
+      // cannot feed this no-expiry history fact into a current core decision.
+      const history = createFact({fact_id: `${SOURCE_VERSION}:${instrument.instrument_id}:outcome:${start_ts}:${end_ts}:${response.receipt_id}`,
+        instrument_id: instrument.instrument_id, asset_id: instrument.asset_id, kind: 'candles', value, unit: 'OHLC_USDT',
+        event_ts: parsed.event_ts, received_ts: response.received_ts, expires_ts: null,
+        source: 'BINGX_OFFICIAL_PUBLIC_API', primary_provider: 'BINGX', venue: 'BINGX', market_type: 'PERPETUAL', settle: 'USDT',
+        status: qualified ? 'USABLE' : 'INCOMPLETE', origin: 'OBSERVED', purpose: 'HISTORICAL_OUTCOME', coverage,
+        reason: !qualified ? 'HISTORICAL_CLOSED_TIME_UNQUALIFIED' : !coverage.complete ? 'OUTCOME_COVERAGE_INCOMPLETE' : 'HISTORICAL_WINDOW_NOT_LIVE_FRESHNESS',
+        evidence_ref: response.receipt_id, cache_hit: response.cache_hit === true});
+      return finish(history, coverage);
+    } catch (error) { return finish(failed(entry, 'candles', error), {purpose: 'HISTORICAL_OUTCOME', complete: false,
+      start_ts, end_ts, reason: safeCode(error), evidence_ref: response?.receipt_id ?? null}); }
+  }
+  async function getOptional({instrument, deadline_ts, requested_kinds} = {}) {
+    const entry = resolve(instrument), facts = {}, at = now();
+    const allKinds = ['trades', 'open_interest', 'funding'];
+    if (requested_kinds !== undefined && (!Array.isArray(requested_kinds)
+      || requested_kinds.length > SOURCE_HTTP_PLAN.optional_total_max
+      || requested_kinds.some(kind => !allKinds.includes(kind))
+      || new Set(requested_kinds).size !== requested_kinds.length)) fail('OPTIONAL_KIND_SELECTION_INVALID');
+    const kinds = requested_kinds === undefined ? allKinds : [...requested_kinds];
+    if (!Number.isSafeInteger(profile.liquidation_deadline_ms) || profile.liquidation_deadline_ms <= 0) fail('OPTIONAL_DEADLINE_PROFILE_INVALID');
+    const validDeadline = deadline_ts === undefined || typeof deadline_ts === 'number' && timestamp(deadline_ts) !== null;
+    const deadline = validDeadline ? Math.min(deadline_ts ?? at + profile.liquidation_deadline_ms, at + profile.liquidation_deadline_ms) : null;
+    let timedOut = false;
+    const exhausted = () => timedOut || deadline !== null && now() >= deadline;
+    const optionalFailure = (kind, error) => {
+      const result = failed(entry, kind, error);
+      if (/DEADLINE|TIMEOUT/.test(result.reason)) {
+        timedOut = true;
+        return {...result, status: 'NOT_CHECKED', coverage: {...result.coverage, deadline_status: 'TIMEOUT', spent_or_unknown_not_refunded: true}};
+      }
+      return result;
+    };
+    const upper = profile.optional_http_upper_bound;
+    if (!Number.isSafeInteger(upper) || upper < 0 || upper > SOURCE_HTTP_PLAN.optional_total_max) fail('OPTIONAL_BUDGET_PROFILE_INVALID');
+    const finish = () => {
+      const coverage = Object.fromEntries(Object.entries(facts).map(([kind, value]) => [kind,
+        {status: value.status, reason: value.reason, ...(value.coverage ? {coverage: value.coverage} : {})}]));
+      note(instrument, 'optional', coverage);
+      return {facts, coverage, deadline_ts: deadline, deadline_status: !validDeadline ? 'INVALID' : exhausted() ? 'TIMEOUT' : 'WITHIN_BOUND'};
+    };
+    if (ownerInstrumentExcluded(instrument)) {
+      for (const kind of allKinds) facts[kind] = absent(entry, kind, 'OWNER_ASSET_DELIVERY_EXCLUDED', 'NOT_CHECKED');
+      return finish();
+    }
+    if (!validDeadline || exhausted()) {
+      for (const kind of allKinds) facts[kind] = absent(entry, kind,
+        validDeadline ? 'OPTIONAL_STAGE_DEADLINE_EXPIRED' : 'INVALID_OPTIONAL_DEADLINE', 'NOT_CHECKED');
+      return finish();
+    }
+    for (const kind of allKinds) if (!kinds.includes(kind)) facts[kind] = absent(entry, kind, 'OPTIONAL_KIND_NOT_REQUESTED', 'NOT_CHECKED');
+    // Attempts consume slots even on failure/denial. Selected kinds remain
+    // alternatives within the unchanged upper2; unqualified facts cost no HTTP.
+    let attempts = 0;
+    for (const kind of kinds) {
+      if (exhausted()) { facts[kind] = absent(entry, kind, 'OPTIONAL_STAGE_DEADLINE_EXPIRED', 'NOT_CHECKED'); continue; }
+      const qualification = entry.qualifications[kind];
+      const fundingProof = kind === 'funding' ? qualifyBingxFundingQuote(qualification, instrument) : null;
+      const usableQualification = kind === 'trades' || (kind === 'funding' ? fundingProof.qualified
+        : proof(qualification) && ['CONTRACTS', 'BASE_ASSET', 'USDT'].includes(qualification.unit));
+      if (!usableQualification) {
+        facts[kind] = absent(entry, kind, kind === 'funding' ? fundingProof.reason : 'OPEN_INTEREST_UNIT_UNQUALIFIED', 'NOT_CHECKED');
+        continue;
+      }
+      if (attempts >= upper) { facts[kind] = absent(entry, kind, 'OPTIONAL_BUDGET_SLOT_NOT_AVAILABLE', 'NOT_CHECKED'); continue; }
+      attempts++;
+      try {
+        const response = await request(kind, {instrument,
+          ...(kind === 'trades' ? {params: {limit: RECENT_TRADE_SEMANTICS.limit}} : {}),
+          ttl_ms: profile.freshness_ms[kind], deadline_ts: deadline});
+        if (kind === 'trades') {
+          const parsed = decode(response, () => parseRecentTrades(response.data, {instrument: entry.instrument, received_ts: response.received_ts}));
+          facts.trades = fact(entry, kind, parsed.value, parsed.unit, parsed.event_ts, response,
+            {qualified: parsed.qualified, reason: parsed.reason, coverage: parsed.coverage,
+              extra: {unit_evidence_ref: RECENT_TRADE_SEMANTICS.evidence_ref, base_quantity_qualified: false}});
+        } else {
+          const parse = kind === 'funding' ? parseFunding : parseOpenInterest;
+          const parsed = decode(response, () => parse(response.data, instrument, qualification));
+          facts[kind] = fact(entry, kind, parsed.value, parsed.unit, parsed.event_ts, response,
+            {qualified: parsed.qualified, reason: parsed.reason, coverage: parsed.coverage ?? null,
+              extra: {unit_evidence_ref: parsed.unit_evidence_ref ?? (proof(qualification) ? qualification.evidence_ref : null),
+                native_value_decimal: parsed.native_value_decimal ?? null,
+                native_metadata_update_ts: parsed.native_metadata_update_ts ?? null,
+                ...(kind === 'funding' ? {native_rate_quote_update_ts: parsed.native_rate_quote_update_ts,
+                  funding_quote_kind: parsed.funding_quote_kind, clock_semantics: parsed.clock_semantics,
+                  funding_payment_event_ts: null, unit_qualification_basis: parsed.unit_qualification_basis} : {})}});
+        }
+      } catch (error) { facts[kind] = optionalFailure(kind, error); }
+    }
+    return finish();
+  }
+
+  async function getLiquidations({instrument, reference_price, deadline_ts} = {}) {
+    const entry = resolve(instrument), at = now(), deadline = Math.min(timestamp(deadline_ts) ?? at + profile.liquidation_deadline_ms, at + profile.liquidation_deadline_ms);
+    const finish = result => { note(instrument, 'liquidations', {status: result.status, reason: result.reason, checked_sources: result.checked_sources,
+      usable_zone_count: Array.isArray(result.zones) ? result.zones.filter(zone => zone.usable === true).length : 0, coverage: result.coverage}); return result; };
+    if (positive(reference_price) === null) return finish(emptyMap('NOT_CHECKED', 'REFERENCE_PRICE_REQUIRED'));
+    if (deadline_ts !== undefined && timestamp(deadline_ts) === null) return finish(emptyMap('NOT_CHECKED', 'INVALID_LIQUIDATION_DEADLINE'));
+    if (deadline <= at) return finish(emptyMap('TIMEOUT', 'LIQUIDATION_DEADLINE_EXPIRED'));
+    const routes = Array.isArray(entry.liquidations?.routes) ? entry.liquidations.routes : [];
+    const route = routes.find(candidate => verifiedSwoleRoute(candidate, instrument));
+    if (!route) {
+      const orderly = routes.find(candidate => candidate?.provider === 'ORDERLY' && orderlyRouteConfigured(candidate, instrument));
+      const collectOrderly = candidate => collectOrderlyPositions({route: candidate, instrument, now, profile, deadline, reference_price,
+        http_limit: Number.isSafeInteger(profile.map_http_upper_bound) && profile.map_http_upper_bound >= 0
+          ? Math.min(profile.map_http_upper_bound, SOURCE_HTTP_PLAN.liquidation_orderly_shared_page_max) : 0,
+        request: postRoute => request('liquidations', {instrument, ttl_ms: profile.freshness_ms.observed_positions,
+          deadline_ts: deadline, route: postRoute})});
+      if (orderly) return finish(await collectOrderly(orderly));
+      const hyperliquid = routes.find(candidate => candidate?.provider === 'HYPERLIQUID');
+      if (hyperliquid) return finish(await collectHyperliquidPositions({route: hyperliquid, instrument, now, profile, deadline,
+        reference_price, http_limit: Number.isSafeInteger(profile.map_http_upper_bound) && profile.map_http_upper_bound >= 0
+          ? Math.min(profile.map_http_upper_bound, SOURCE_HTTP_PLAN.liquidation_hyperliquid_per_candidate_max) : 0,
+        request: postRoute => request('liquidations', {instrument, ttl_ms: profile.freshness_ms.observed_positions,
+          deadline_ts: deadline, route: postRoute})}));
+      const dormantOrderly = routes.find(candidate => candidate?.provider === 'ORDERLY');
+      if (dormantOrderly) return finish(await collectOrderly(dormantOrderly));
+      return finish(emptyMap('NOT_CHECKED', 'NO_VERIFIED_LIQUIDATION_ROUTE'));
+    }
+    let response;
+    try {
+      response = await request('liquidations', {instrument, ttl_ms: profile.freshness_ms.model_map, deadline_ts: deadline,
+        route: {provider: 'SWOLECHARTS', family: 'LIQUIDATIONS', url: `https://swolecharts.com/api/liquidation-levels/${encodeURIComponent(route.symbol)}`}});
+      if (now() >= deadline) fail('SOURCE_DEADLINE_EXPIRED');
+      const result = normalizeSwoleMap(response.data, {route, instrument, received_ts: response.received_ts, now: now(), profile, receipt_id: response.receipt_id});
+      result.coverage = {...result.coverage, response_checked: true, evidence_ref: response.receipt_id};
+      return finish(result);
+    } catch (error) {
+      const code = safeCode(error), status = /DEADLINE|TIMEOUT/.test(code) ? 'TIMEOUT' : BUDGET_ERROR.test(code) ? 'NOT_CHECKED_BUDGET' : 'ERROR';
+      const failedReceipt = text(error?.receipt_id) ? {receipt_id:error.receipt_id,
+        request_started_ts:timestamp(error?.request_started_ts),received_ts:timestamp(error?.received_ts),
+        http_status:Number.isInteger(error?.status)?error.status:null,
+        body_bytes:Number.isSafeInteger(error?.body_bytes)&&error.body_bytes>=0?error.body_bytes:null,
+        cache_hit:error?.cache_hit===true} : null;
+      return finish({...emptyMap(status, code), checked_sources: status === 'NOT_CHECKED_BUDGET' ? [] : ['SWOLECHARTS'],
+        ...(failedReceipt?{receipts:[failedReceipt]}:{}),
+        coverage: {request_outcome: code, response_checked: Boolean(response), evidence_ref: response?.receipt_id ?? failedReceipt?.receipt_id ?? null,
+          received_ts:response?.received_ts??failedReceipt?.received_ts??null,http_status:failedReceipt?.http_status??null,
+          actual_cost_authority: 'BROKER', spent_or_unknown_not_refunded: true}});
+    }
+  }
+  function getCoverage({include_universe=false}={}) {
+    if (typeof include_universe !== 'boolean') fail('COVERAGE_UNIVERSE_FLAG_BOOLEAN_REQUIRED');
+    const instruments = [...coverageRows.values()].map(plain), maps = instruments.map(row => row.liquidations).filter(Boolean);
+    const checked = maps.filter(map => map.coverage?.response_checked === true);
+    const targetChecked = checked.filter(map => map.coverage?.target_checked_in_this_page !== false);
+    // Enumerate locally verified selected identities, including untouched rows.
+    // Wiring and captured status grant neither qualification nor current data.
+    const captured = value => ({status_at_capture: value?.status ?? 'NOT_CHECKED',
+      reason: value?.reason ?? (value ? null : 'NO_SAVED_OBSERVATION'),
+      not_checked: !value || /^NOT_CHECKED(?:_|$)/.test(value.status), current_fresh: null});
+    const selectedRows = include_universe ? [...registry.values()].filter(entry => !ownerInstrumentExcluded(entry.instrument)).map(entry => {
+      const i = entry.instrument, row = coverageRows.get(i.instrument_id), core = row?.core?.facts ?? {}, optional = row?.optional ?? {};
+      return {instrument_id: i.instrument_id, asset_id: i.asset_id, native_symbol: i.native_symbol, blocks: {
+        1: {producer_wired: true, facts: {price: captured(core.price ?? row?.overview), candles: captured(core.candles), growth_24h: captured(row?.growth_24h)}},
+        2: {producer_wired: true, facts: {trades: captured(optional.trades)}},
+        3: {producer_wired: true, facts: {orderbook: captured(core.orderbook)}},
+        4: {producer_wired: true, facts: {open_interest: captured(optional.open_interest), funding: captured(optional.funding)}},
+        5: {producer_wired: false, status_at_capture: 'REMOVED_BY_OWNER', reason: 'OWNER_REMOVED_MARKET_COMPARISON'},
+        6: {producer_wired: true, facts: {liquidations: captured(row?.liquidations)},
+          configured_route_count: Array.isArray(entry.liquidations?.routes) ? entry.liquidations.routes.length : 0}
+      }};
+    }) : null;
+    return {version: SOURCE_VERSION, contract_version: CONTRACT_VERSION, catalog: plain(catalogCoverage), instruments,
+      ...(include_universe ? {selected_registry_coverage: {schema: 'PUMP_SELECTED_REGISTRY_BLOCK_COVERAGE_V1', denominator: selectedRows.length,
+        scope: 'LOCAL_VERIFIED_SELECTED_REGISTRY_NOT_CURRENT_EXCHANGE_MEMBERSHIP', current_global_crypto_N: null,
+        current_full_CORE_proven: false, coverage_grants_IO_or_qualification: false,
+        block7_state: 'NOT_ACTIVATED_BY_TZ', rows: selectedRows}} : {}),
+      totals: {registry_verified_instruments: registry.size, core_checked: instruments.filter(row => row.core && Object.values(row.core.facts).some(value => value.status !== 'NOT_CHECKED')).length,
+        overview_price_usable: instruments.filter(row => row.overview?.status === 'USABLE').length,
+        core_usable: instruments.filter(row => row.core?.status === 'USABLE' && row.core.selected_facts?.length === 3).length,
+        selected_core_usable: instruments.filter(row => row.core?.status === 'USABLE').length, map_checked: targetChecked.length,
+        day_growth_checked: instruments.filter(row => row.growth_24h && row.growth_24h.status !== 'NOT_CHECKED').length,
+        day_growth_usable: instruments.filter(row => row.growth_24h?.status === 'USABLE').length,
+        map_usable: maps.filter(map => map.usable_zone_count > 0).length,
+        map_checked_without_usable: targetChecked.filter(map => !(map.usable_zone_count > 0)).length,
+        map_not_checked: registry.size - targetChecked.length},
+      expense_ledger: 'ROOT_BROKER_ONLY', actual_provider_cost: null, actual_SQL_cost: null};
+  }
+  const candidateCosts=createCandidateRouteCostQuotes({resolve_entry:resolve,binding:candidate_cost_binding});
+  return {getCatalog, getOverview, getCore, getDayGrowth, getOptional, getLiquidations, getOutcomeHistory, getCoverage,
+    quoteCandidateRouteCost:candidateCosts.issue,verifyCandidateRouteCostQuote:candidateCosts.verify,commitCandidateRouteCostQuote:candidateCosts.commit};
+}

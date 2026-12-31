@@ -1,74 +1,182 @@
-Y™Áäx-ÆÈ‹j◊ù¢Îi∫⁄+äßj[hëÈ‹¢ÈÌÁ≠8NãZñã≠¶Îeäw¨’•µ¡Ω…–Å—ïÕ–Åô…Ω¥ÄùπΩëîÈ—ïÕ–úÏ)•µ¡Ω…–ÅÖÕÕï…–Åô…Ω¥ÄùπΩëîÈÖÕÕï…–ΩÕ—…•ç–úÏ)•µ¡Ω…–ÅÌ•π¡’–±P±•πÕ—…’µïπ–±ÈΩπïÙÅô…Ω¥Äú∏∏ΩÖπÖ±Â—•çÃΩô•·—’…ïÃπµ©ÃúÏ)•µ¡Ω…–ÅÌÖπÖ±ÂÈïA’µ¿±ïŸÖ±’Ö—ï=’—çΩµïÙÅô…Ω¥Äú∏∏º∏∏ΩÖπÖ±Â—•çÃΩ•πëï‡πµ©ÃúÏ)•µ¡Ω…–ÅÌïµ¡—Â5Ö¡ÙÅô…Ω¥Äú∏∏º∏∏ΩçΩπ—…Öç—ÃΩ•πëï‡πµ©ÃúÏ)•µ¡Ω…–ÅÌ5ïµΩ…ÂM—Ω…ïÙÅô…Ω¥Äú∏∏º∏∏Ω…’π—•µîΩÕ—Ω…îπµ©ÃúÏ)•µ¡Ω…–ÅÌç…ïÖ—ïï±•Ÿï…‰±—ï·—!ÖÕ°ÙÅô…Ω¥Äú∏∏º∏∏Ω…’π—•µîΩëï±•Ÿï…‰πµ©ÃúÏ)•µ¡Ω…–ÅÌç…ïÖ—ïA’µ¡I’ππï…ÙÅô…Ω¥Äú∏∏º∏∏Ω…’π—•µîΩ…’ππï»πµ©ÃúÏ)•µ¡Ω…–ÅÌ¡…ï¡Ö…ïA’µ¡A’â±•çÖ—•Ω∏±…ïŸÖ±•ëÖ—ïA’µ¡Ö…ëÙÅô…Ω¥Äú∏∏º∏∏Ω…’π—•µîΩ›Ω…≠ï»πµ©ÃúÏ)•µ¡Ω…–ÅÌMQIQ}AI=%1ÙÅô…Ω¥Äú∏∏º∏∏Ω¡…Ωô•±îΩÕ—Ö…–µÿƒπµ©ÃúÏ((ººÅ…—•ô•ç•Ö∞Å¡…•çïÃÅÖπêÅç±Ωç¨ÅΩπ±‰∏Å·ï…ç•ÕîÅ—°îÅ…ïÖ∞Å…’ππï»∞Åïπù•πî∞Å•µµ’—Öâ±î(ººÅΩ’—âΩ‡ÅÖπêÅ¡’â±•çÖ—•Ω∏Å…ïç°ïç¨ÏÅπºÅ¡…ΩŸ•ëï»∞ÅπÖ—•ŸîÅME0ÅΩ»ÅQï±ïù…Ö¥Å%<∏)—ïÕ–†ùµÖ¿ÅôΩ±±Ω›ÃÅΩ¡—•ΩπÖ∞Åïπ…•ç°µïπ–ÅÖπêÅô…ïÕ†Å¡’â±•çÖ—•Ω∏Å¡…ïô±•ù°–ú±ÖÕÂπå†§Ù˘Ï(ÄÅôΩ»°çΩπÕ–ÅµÖ¡Ö•±ÃÅΩòÅmôÖ±Õî±—…’ït•Ï(ÄÄÄÅ±ï–ÅπΩ‹ıP±±ÖÕ—…ïÕ°Öç—Ãıπ’±∞±µÖ¡Ö±±ÃÙ¿±ù’Ö…ë°ïç≠ÃÙ¿ÌçΩπÕ–ÅΩ…•ù•πÖ∞ı•π¡’–†§±Õ—Ω…îıπï‹Å5ïµΩ…ÂM—Ω…î†§±ïŸïπ—Ãımt±Õïπ–ımtÏ(ÄÄÄÅçΩπÕ–ÅÕΩ’…çïÃıÏ(ÄÄÄÄÄÅÖÕÂπåÅùï—=Ÿï…Ÿ•ï‹†•Ì…ï—’…∏ÅÌΩâÕï…ŸÖ—•ΩπÃÈmÌ•πÕ—…’µïπ–±ôÖç—ÃÈÌ¡…•çîÈÕ—…’ç—’…ïë±Ωπî°Ω…•ù•πÖ∞πôÖç—Ãπ¡…•çî•ııuÙÌÙ∞(ÄÄÄÄÄÅÖÕÂπåÅùï—Ω…î°Ö…ùÃ•Ï(ÄÄÄÄÄÄÄÅçΩπÕ–ÅôÖç—ÃıÕ—…’ç—’…ïë±Ωπî°Ω…•ù•πÖ∞πôÖç—Ã§Ï(ÄÄÄÄÄÄÄÅ•ò°Ö…ùÃπôΩ…çï}…ïô…ïÕ†•ÌïŸïπ—Ãπ¡’Õ††ùI!,ú§ÌπΩ‹¨Ù»¿¿¿ÌôÖç—Ãπ¡…•çîπŸÖ±’î¨Ù¿∏ƒÌôΩ»°çΩπÕ–Å≠ï‰ÅΩòÅlù¡…•çîú∞ùΩ…ëï…âΩΩ¨ùt•ÌôÖç—Õm≠ïÂtπïŸïπ—}—ÃıπΩ‹ÌôÖç—Õm≠ïÂtπ…ïçï•Ÿïë}—ÃıπΩ‹ÌôÖç—Õm≠ïÂtπï·¡•…ïÕ}—ÃıπΩ‹≠MQIQ}AI=%1πô…ïÕ°πïÕÕ}µÕm≠ïÂtÌı±ÖÕ—…ïÕ°Öç—ÃıÌ¡…•çîÈôÖç—Ãπ¡…•çî±Ω…ëï…âΩΩ¨ÈôÖç—ÃπΩ…ëï…âΩΩ¨±çÖπë±ïÃÈôÖç—ÃπçÖπë±ïÕÙÌ…ï—’…∏ÅÌôÖç—ÃÈÌ¡…•çîÈôÖç—Ãπ¡…•çî±Ω…ëï…âΩΩ¨ÈôÖç—ÃπΩ…ëï…âΩΩ≠ıÙÌÙ(ÄÄÄÄÄÄÄÅ…ï—’…∏ÅÌôÖç—Ã±çΩŸï…ÖùîÈÌÕ—Ö—’ÃËùUM	1ùıÙÏ(ÄÄÄÄÄÅÙ∞(ÄÄÄÄÄÅÖÕÂπåÅùï—1•≈’•ëÖ—•ΩπÃ°Ö…ùÃ•ÌïŸïπ—Ãπ¡’Õ††ù5@ú§ÌµÖ¡Ö±±Ã¨¨ÌÖÕÕï…–πï≈’Ö∞°ù’Ö…ë°ïç≠Ã∞‘∞ùï·ïç’—•Ω∏ÅôïπçîÅ›ÖÃÅç°ïç≠ïêÅ•µµïë•Ö—ï±‰ÅâïôΩ…îÅµÖ¿ú§ÌçΩπÕ–ÅÖ–ıπΩ‹±µÖπëÖ—Ω…ÂUπ—•∞ı5Ö—†πµ•∏†∏∏πlù¡…•çîú∞ùΩ…ëï…âΩΩ¨ú∞ùçÖπë±ïÃùtπµÖ¿°≠ï‰Ù˘±ÖÕ—…ïÕ°Öç—Õm≠ïÂt¸πï·¡•…ïÕ}—Ã¸¸¿§§ÌÖÕÕï…–πï≈’Ö∞°Ö…ùÃπ…ïôï…ïπçï}¡…•çî±±ÖÕ—…ïÕ°Öç—Ãπ¡…•çîπŸÖ±’î§ÌÖÕÕï…–πï≈’Ö∞°Ö…ùÃπëïÖë±•πï}—Ã±5Ö—†πµ•∏°Ö–≠MQIQ}AI=%1π±•≈’•ëÖ—•Ωπ}ëïÖë±•πï}µÃ±Ö–≠5Ö—†πµÖ‡†¿±5Ö—†πô±ΩΩ»†°µÖπëÖ—Ω…ÂUπ—•∞µÖ–§º»§§§§ÌπΩ‹ıÖ…ùÃπëïÖë±•πï}—ÃÌ•ò°µÖ¡Ö•±Ã•—°…Ω‹Å=â©ïç–πÖÕÕ•ù∏°……Ω»†ùIQ%%%1}Q%5=UPú§±ÌçΩëîËùM=UI}1%9}aA%IùÙ§Ì…ï—’…∏Åïµ¡—Â5Ö¿†ùQ%5=UPú∞ùIQ%%%1}Q%5=UPú§ÌÙ∞(ÄÄÄÄÄÅÖÕÂπåÅùï—=¡—•ΩπÖ∞°Ö…ùÃ•ÌïŸïπ—Ãπ¡’Õ††ù=AQ%=90ú§ÌÖÕÕï…–πï≈’Ö∞°Ö…ùÃπëïÖë±•πï}—Ã±P¨‹‘¿¿§ÌπΩ‹ıÖ…ùÃπëïÖë±•πï}—ÃÌ…ï—’…∏ÅÌôÖç—ÃÈÌÙ±çΩŸï…ÖùîÈÌÕ—Ö—’ÃËù9=Q}!-ú±…ïÖÕΩ∏ËùM=UI}1%9}aA%IùıÙÌÙ(ÄÄÄÅÙÏ(ÄÄÄÅçΩπÕ–Åâ’ëùï–ıÌÕï—5Ωëî†•ÌÙ±Õ’µµÖ…‰†•Ì—°…Ω‹Å……Ω»†ùU9aAQ}]!=1}IU8ú§ÌıÙÏ(ÄÄÄÅçΩπÕ–Åëï±•Ÿï…‰ıç…ïÖ—ïï±•Ÿï…‰°ÌÕ—Ω…î±ç±Ωç¨Ë†§Ù˘πΩ‹±…ïç•¡•ïπ–ËùIQ%%%0ú±¡…ï¡Ö…îÈÖ…ùÃÙ˘¡…ï¡Ö…ïA’µ¡A’â±•çÖ—•Ω∏°Ï∏∏πÖ…ùÃ±ÕΩ’…çïÃ±ç±Ωç¨Ë†§Ù˘πΩ›Ù§±…ïŸÖ±•ëÖ—îË°çÖ…ê±çΩπ—ï·–§Ù˘…ïŸÖ±•ëÖ—ïA’µ¡Ö…ê°ÌçÖ…ê±Õ—Ω…î±ÕΩ’…çïÃ±ç±Ωç¨Ë†§Ù˘πΩ‹±¡…ï¡Ö…ïë}•π¡’–ÈçΩπ—ï·–¸π¡…ï¡Ö…ïë}•π¡’–¸˝π’±±Ù§±ÕïπêÈÖÕÂπåÅ¡ÖÂ±ΩÖêÙ˘ÌÕïπ–π¡’Õ†°¡ÖÂ±ΩÖê§Ì…ï—’…∏ÅÌΩ¨È—…’î±Õ—Ö—’ÃË»¿¿±âΩë‰ÈÌΩ¨È—…’î±…ïÕ’±–ÈÌµïÕÕÖùï}•êË‡‹ÿ±ç°Ö–ÈÌ•êËùIQ%%%0ùıııÙÌıÙ§Ï(ÄÄÄÅçΩπÕ–Å…’ππï»ıç…ïÖ—ïA’µ¡I’ππï»°ÌÕ—Ω…î±ÕΩ’…çïÃ±ÖπÖ±ÂÈïA’µ¿±ïŸÖ±’Ö—ï=’—çΩµî±â’ëùï–±ëï±•Ÿï…‰±ç±Ωç¨Ë†§Ù˘πΩ›Ù§Ï(ÄÄÄÅçΩπÕ–Å…ïÕ’±–ıÖ›Ö•–Å…’ππï»πç°ïç≠%πÕ—…’µïπ–°•πÕ—…’µïπ–±Ì…’π}•êËùIQ%%%1}=AQ%=91}	=U9|ú≠µÖ¡Ö•±Ã±µΩëîËù59U0ú±¡’â±•Õ†È—…’î±ÖÕÕï…—}ï·ïç’—•Ω∏ÈÖÕÂπå†§Ù˘Ìù’Ö…ë°ïç≠Ã¨¨ÌıÙ§Ï(ÄÄÄÅÖÕÕï…–πï≈’Ö∞°…ïÕ’±–πÖπÖ±ÂÕ•Ãπ…ïÖë‰±—…’î±)M=8πÕ—…•πù•ô‰°…ïÕ’±–πÖπÖ±ÂÕ•Ãπ…ïÖÕΩπÃ§§ÌÖÕÕï…–πï≈’Ö∞°…ïÕ’±–πÖπÖ±ÂÕ•Ãπ…ïôï…ïπçï}¡…•çî±±ÖÕ—…ïÕ°Öç—Ãπ¡…•çîπŸÖ±’î§ÌÖÕÕï…–πï≈’Ö∞°…ïÕ’±–πëï±•Ÿï…‰πÕ—Ö—î∞ùM9Pú§Ï(ÄÄÄÅÖÕÕï…–πï≈’Ö∞°…ïÕ’±–πÕΩ’…çï}çΩŸï…Öùîπ±•≈’•ëÖ—•ΩπÃπÕ—Ö—’Ã∞ùQ%5=UPú§Ï(ÄÄÄÅÖÕÕï…–πï≈’Ö∞°…ïÕ’±–πÕΩ’…çï}çΩŸï…Öùîπ±•≈’•ëÖ—•ΩπÃπ…ï≈’ïÕ—}Õ—Ö—î±µÖ¡Ö•±Ã¸ùQQI}II=HúËùQQI}IQUI9ú§Ï(ÄÄÄÅÖÕÕï…–πï≈’Ö∞°…ïÕ’±–πÕΩ’…çï}çΩŸï…Öùîπ±•≈’•ëÖ—•ΩπÃπ…ïÖÕΩ∏±µÖ¡Ö•±Ã¸ùM=UI}1%9}aA%IúËùIQ%%%1}Q%5=UPú§Ï(ÄÄÄÅÖÕÕï…–πï≈’Ö∞°…ïÕ’±–πÕΩ’…çï}çΩŸï…Öùîπ±•≈’•ëÖ—•ΩπÃπ…Ω›}Õ—Ö—î∞ù9=Q}!-ú§Ï(ÄÄÄÅÖÕÕï…–πï≈’Ö∞°…ïÕ’±–πÕΩ’…çï}çΩŸï…Öùîπ±•≈’•ëÖ—•ΩπÃπΩ’—çΩµî∞ù9=Q}!-ú§Ï(ÄÄÄÅÖÕÕï…–πï≈’Ö∞°…ïÕ’±–πÕΩ’…çï}çΩŸï…Öùîπ±•≈’•ëÖ—•ΩπÃπ…’π}•ê∞ùIQ%%%1}=AQ%=91}	=U9|ú≠µÖ¡Ö•±Ã§Ï(ÄÄÄÅÖÕÕï…–πï≈’Ö∞°…ïÕ’±–πÕΩ’…çï}çΩŸï…Öùîπ±•≈’•ëÖ—•ΩπÃπÖπÖ±ÂÕ•Õ}≠ï‰±…ïÕ’±–πÖπÖ±ÂÕ•Õ}≠ï‰§Ï(ÄÄÄÅÖÕÕï…–πï≈’Ö∞°…ïÕ’±–πÕΩ’…çï}çΩŸï…Öùîπ±•≈’•ëÖ—•ΩπÃπ•πÕ—…’µïπ—}•ê±•πÕ—…’µïπ–π•πÕ—…’µïπ—}•ê§Ï(ÄÄÄÅÖÕÕï…–πµÖ—ç†°…ïÕ’±–πÕΩ’…çï}çΩŸï…Öùîπ±•≈’•ëÖ—•ΩπÃπ…Ω›}•ê∞ΩymÑµò¿¥ÂuÏÿ—Ùêº§Ï(ÄÄÄÅÖÕÕï…–πëïï¡≈’Ö∞°ïŸïπ—Ã±lù=AQ%=90ú∞ùI!,ú∞ù5@ùt§ÌÖÕÕï…–πï≈’Ö∞°µÖ¡Ö±±Ã∞ƒ§ÌÖÕÕï…–πï≈’Ö∞°Õïπ–π±ïπù—†∞ƒ§ÌÖÕÕï…–πΩ¨°πΩ‹Ò±ÖÕ—…ïÕ°Öç—ÃπΩ…ëï…âΩΩ¨πï·¡•…ïÕ}—Ã§Ï(ÄÄÄÅçΩπÕ–ÅÕÖŸïêıÖ›Ö•–ÅÕ—Ω…îπùï–†ù¡’µ¿ÈçÖ…êËú≠…ïÕ’±–πëï±•Ÿï…‰πçÖ…ë}•ê§ÌÖÕÕï…–πï≈’Ö∞°ÕÖŸïêπ—ï·–±Õïπ—l¡tπ—ï·–§ÌÖÕÕï…–πï≈’Ö∞°ÕÖŸïêπ…ïçï•¡–π—ï·—}°ÖÕ†±ÕÖŸïêπ—ï·—}°ÖÕ†§ÌÖÕÕï…–πï≈’Ö∞°ÕÖŸïêπ…ïçï•¡–πµïÕÕÖùï}•ê∞ú‡‹ÿú§Ï(ÄÄÄÅçΩπÕ–Å…ïçΩ…ëïêıÖ›Ö•–ÅÕ—Ω…îπùï–°…ïÕ’±–πÖπÖ±ÂÕ•Õ}≠ï‰§ÌÖÕÕï…–πï≈’Ö∞°…ïçΩ…ëïêπ•π¡’–πôÖç—Ãπ¡…•çîπŸÖ±’î∞ƒƒ»∏ƒ§ÌÖÕÕï…–πï≈’Ö∞°…ïçΩ…ëïêπ•π¡’–πôÖç—ÃπΩ…ëï…âΩΩ¨πïŸïπ—}—Ã±±ÖÕ—…ïÕ°Öç—ÃπΩ…ëï…âΩΩ¨πïŸïπ—}—Ã§ÌÖÕÕï…–πï≈’Ö∞°…ïçΩ…ëïêπ•π¡’–πôÖç—ÃπΩ…ëï…âΩΩ¨πï·¡•…ïÕ}—Ã±±ÖÕ—…ïÕ°Öç—ÃπΩ…ëï…âΩΩ¨πï·¡•…ïÕ}—Ã§ÌÖÕÕï…–πï≈’Ö∞°Ω…•ù•πÖ∞πôÖç—Ãπ¡…•çîπŸÖ±’î∞ƒƒ»∞ùô•·—’…îÅ¡…•çîÅ›ÖÃÅπΩ–Åç°Öπùïêú§ÌÖÕÕï…–πï≈’Ö∞°Ω…•ù•πÖ∞πôÖç—ÃπΩ…ëï…âΩΩ¨πïŸïπ—}—Ã±P∞ùô•·—’…îÅç±Ωç≠ÃÅ›ï…îÅπΩ–Åç°Öπùïêú§ÌÖÕÕï…–πï≈’Ö∞°Ω…•ù•πÖ∞πôÖç—ÃπΩ…ëï…âΩΩ¨πï·¡•…ïÕ}—Ã±P¨ƒ‘¿¿¿§Ï(ÄÄÄÅÖÕÕï…–πï≈’Ö∞°…ïÕ’±–πÕΩ’…çï}çΩŸï…Öùîπ±•≈’•ëÖ—•ΩπÃπΩ…•ù•πÖ±}•π¡’—}Õ°Ñ»‘ÿ±Ö›Ö•–Å—ï·—!ÖÕ†°)M=8πÕ—…•πù•ô‰°…ïçΩ…ëïêπ•π¡’–§§§Ï(ÄÄÄÅÖÕÕï…–πï≈’Ö∞°…ïçΩ…ëïêπ•π¡’–π±•≈’•ëÖ—•Ωπ}µÖ¡}ë•ÖùπΩÕ—•åπÕ—Ö—î±…ïÕ’±–πÕΩ’…çï}çΩŸï…Öùîπ±•≈’•ëÖ—•ΩπÃπ…ï≈’ïÕ—}Õ—Ö—î§Ï(ÄÄÄÅÖÕÕï…–πï≈’Ö∞°…ïçΩ…ëïêπ•π¡’–π±•≈’•ëÖ—•Ωπ}µÖ¡}ë•ÖùπΩÕ—•åπ…ïÖÕΩ∏±…ïÕ’±–πÕΩ’…çï}çΩŸï…Öùîπ±•≈’•ëÖ—•ΩπÃπ…ïÖÕΩ∏§Ï(ÄÄÄÅÖÕÕï…–πëΩïÕ9Ω—5Ö—ç†°Õïπ—l¡tπ—ï·–∞ΩIQ%%%1}Q%5=UQÒM=UI}1%9}aA%Iº§Ï(ÄÅÙ)Ù§Ï()—ïÕ–†ùµÖ¿Å…ï≈’ïÕ–Å•ÃÅÕ≠•¡¡ïêÅ›°ï∏Å¡’â±•çÖ—•Ω∏Å¡…ïô±•ù°–Å…ïô…ïÕ†ÅôÖ•±Ãú±ÖÕÂπå†§Ù˘Ï(ÄÅçΩπÕ–ÅÕΩ’…çï%π¡’–ı•π¡’–†§±ÖπÖ±ÂÕ•ÃıÖπÖ±ÂÈïA’µ¿°ÕΩ’…çï%π¡’–§Ì±ï–ÅµÖ¡Ö±±ÃÙ¿Ï(ÄÅÖ›Ö•–ÅÖÕÕï…–π…ï©ïç—Ã††§Ù˘¡…ï¡Ö…ïA’µ¡A’â±•çÖ—•Ω∏°ÌÖπÖ±ÂÕ•Ã±•π¡’–ÈÕΩ’…çï%π¡’–±ç±Ωç¨Ë†§Ù˘P±ÕΩ’…çïÃÈÏ(ÄÄÄÅÖÕÂπåÅùï—Ω…î†•Ì—°…Ω‹Å=â©ïç–πÖÕÕ•ù∏°……Ω»†ùIQ%%%1}IIM!}%1ú§±ÌçΩëîËùIQ%%%1}IIM!}%1ùÙ§ÌÙ∞(ÄÄÄÅÖÕÂπåÅùï—1•≈’•ëÖ—•ΩπÃ†•ÌµÖ¡Ö±±Ã¨¨Ì…ï—’…∏Åïµ¡—Â5Ö¿†§ÌÙ(ÄÅıÙ§∞ΩIQ%%%1}IIM!}%1º§Ï(ÄÅÖÕÕï…–πï≈’Ö∞°µÖ¡Ö±±Ã∞¿§Ï)Ù§Ï()—ïÕ–†ùµÖ¿Å…ï≈’ïÕ–Å•ÃÅÕ≠•¡¡ïêÅ›°ï∏Å…ïô…ïÕ°ïêÅ¡…•çîÅç°ÖπùïÃÅ—°îÅ¡’â±•çÖ—•Ω∏Å¡±Ö∏ú±ÖÕÂπå†§Ù˘Ï(ÄÅçΩπÕ–ÅÕΩ’…çï%π¡’–ı•π¡’–†§±ÖπÖ±ÂÕ•ÃıÖπÖ±ÂÈïA’µ¿°ÕΩ’…çï%π¡’–§Ì±ï–ÅµÖ¡Ö±±ÃÙ¿Ï(ÄÅçΩπÕ–Åç°ÖπùïêıÕ—…’ç—’…ïë±Ωπî°ÕΩ’…çï%π¡’–πôÖç—Ãπ¡…•çî§Ìç°ÖπùïêπŸÖ±’î®Ùƒ∏‘Ï(ÄÅçΩπÕ–Å…ïÕ’±–ıÖ›Ö•–Å¡…ï¡Ö…ïA’µ¡A’â±•çÖ—•Ω∏°ÌÖπÖ±ÂÕ•Ã±•π¡’–ÈÕΩ’…çï%π¡’–±ç±Ωç¨Ë†§Ù˘P±ÕΩ’…çïÃÈÏ(ÄÄÄÅÖÕÂπåÅùï—Ω…î†•Ì…ï—’…∏ÅÌôÖç—ÃÈÌ¡…•çîÈç°Öπùïê±Ω…ëï…âΩΩ¨ÈÕΩ’…çï%π¡’–πôÖç—ÃπΩ…ëï…âΩΩ≠ıÙÌÙ∞(ÄÄÄÅÖÕÂπåÅùï—1•≈’•ëÖ—•ΩπÃ†•ÌµÖ¡Ö±±Ã¨¨Ì…ï—’…∏Åïµ¡—Â5Ö¿†§ÌÙ(ÄÅıÙ§Ï(ÄÅÖÕÕï…–πï≈’Ö∞°…ïÕ’±–πÖççï¡—ïê±ôÖ±Õî§ÌÖÕÕï…–πï≈’Ö∞°µÖ¡Ö±±Ã∞¿§Ï)Ù§Ï()—ïÕ–†ùµÖ¿ÅëïÖë±•πîÅï·°Ö’Õ—•Ω∏Å•ÃÅë’…Öâ±‰Å…ïçΩ…ëïêÅ›•—°Ω’–ÅÑÅÕΩ’…çîÅ…ï≈’ïÕ–ú±ÖÕÂπå†§Ù˘Ï(ÄÅçΩπÕ–ÅÕΩ’…çï%π¡’–ı•π¡’–†§±ÖπÖ±ÂÕ•ÃıÖπÖ±ÂÈïA’µ¿°ÕΩ’…çï%π¡’–§Ì±ï–ÅµÖ¡Ö±±ÃÙ¿Ï(ÄÅçΩπÕ–ÅôÖç—ÃıÕ—…’ç—’…ïë±Ωπî°ÕΩ’…çï%π¡’–πôÖç—Ã§ÌôÖç—Ãπ¡…•çîπï·¡•…ïÕ}—ÃıPÌôÖç—ÃπΩ…ëï…âΩΩ¨πï·¡•…ïÕ}—ÃıPÏ(ÄÅçΩπÕ–Å…ïÕ’±–ıÖ›Ö•–Å¡…ï¡Ö…ïA’µ¡A’â±•çÖ—•Ω∏°ÌÖπÖ±ÂÕ•Ã±•π¡’–ÈÕΩ’…çï%π¡’–±ç±Ωç¨Ë†§Ù˘P±ÕΩ’…çïÃÈÏ(ÄÄÄÅÖÕÂπåÅùï—Ω…î†•Ì…ï—’…∏ÅÌôÖç—ÃÈÌ¡…•çîÈôÖç—Ãπ¡…•çî±Ω…ëï…âΩΩ¨ÈôÖç—ÃπΩ…ëï…âΩΩ≠ıÙÌÙ∞(ÄÄÄÅÖÕÂπåÅùï—1•≈’•ëÖ—•ΩπÃ†•ÌµÖ¡Ö±±Ã¨¨Ì…ï—’…∏Åïµ¡—Â5Ö¿†ùQ%5=UPú∞ùM!=U1}9=Q}IU8ú§ÌÙ(ÄÅıÙ§Ï(ÄÅÖÕÕï…–πï≈’Ö∞°…ïÕ’±–πÖççï¡—ïê±—…’î§ÌÖÕÕï…–πï≈’Ö∞°µÖ¡Ö±±Ã∞¿§Ï(ÄÅÖÕÕï…–πëïï¡≈’Ö∞°…ïÕ’±–π•π¡’–π±•≈’•ëÖ—•Ωπ}µÖ¡}ë•ÖùπΩÕ—•å±ÌÕ—Ö—îËù9=Q}IEUMQú±Õ—ÖùîËùAU	1%Q%=9}AI1%!Pú±…ïÖÕΩ∏Ëù1%EU%Q%=9}1%9}U9Y%1	1ú±…ïÕ¡ΩπÕï}ç°ïç≠ïêÈôÖ±Õî±ïŸ•ëïπçï}…ïòÈπ’±±Ù§Ï)Ù§Ï()—ïÕ–†ù¡’â±•Õ†ÈôÖ±ÕîÅ±ïÖŸïÃÅ—°îÉ≠8∂âûÀk∫wµÁ[€ú 
-^€X\ÿ[  Œ⁄YäX\ô\›[[ú›[òŸ[Ÿà\úõ‹ä]õ›»X\ô\›[‹ô]\õà›ùX›\ôY€€ôJX\ô\›[
-NﬂBàN¬à€€ú›[]ô\ûOX‹ôX]Q[]ô\ûJ‹›‹ôK€ÿ⁄Œõõ›ÀôX⁄\Y[ùâ–TïQíP“PS	Àô\\ôNò\ô‹œOúô\\ôT[\XõXÿ][€äÀããò\ô‹À€›\òŸ\À€ÿ⁄Œõõ›ﬂJKàô]ò[Y]Näÿ\ô€€ù^
-OOúô]ò[Y]T[\ÿ\ô
-ÿÿ\ô›‹ôK€›\òŸ\À€ÿ⁄Œõõ›Àô\\ôY⁄[ú]ò€€ù^Àúô\\ôY⁄[ú]œ€ù[JKàŸ[ôò\ﬁ[ò»^[ÿYOû‹Ÿ[ùú\⁄
-^[ÿY
-N‹ô]\õà€⁄ŒùùYK›]\ŒååõŸNû€⁄ŒùùYKô\›[û€Y\‹ÿYŸW⁄YéÕã⁄]û⁄Yâ–TïQíP“PS	ﬂ___Nﬂ_JN¬à€€ú›ùYŸ]^‹Ÿ][ŸJ
-^ﬂK›[[X\ûJ
-^‹ô]\õà››[å[ŸNâ”PSïPS	À[ô\Œû⁄›å›]\›X‹ŒåK[Z]Œû⁄‹\ó‹ù[éåMç[ô\Œû⁄›åMçKX[ùX[⁄‹ù[ó‹ô\Ÿ\ùôNåﬂ_Nﬂ_N¬à€€ú›ù[õô\èX‹ôX]T[\ù[õô\ä‹›‹ôK€›\òŸ\À[ò[^ôT[\]ò[X]S›]€€YKùYŸ][]ô\ûK€ÿ⁄Œõõ›ﬂJN¬à€€ú›ô\›[X]ÿZ]ù[õô\ãô^X›]J€[ŸNâ”PSïPS	Àﬁ[Xõ€ö[ú›ù[Y[ùõò]]ôW‹ﬁ[Xõ€ù[ó⁄Yô\]Y\›⁄Yâ‘÷SïUP◊‘ëTUQT’… ‹ù[ó⁄YXõ\⁄ùùY_JN¬àô]\õà‹ô\›[ÿ]ôYò]ÿZ]›‹ôKôŸ]
-	‹[\úù[éâ ‹ù[ó⁄Y
-K›‹ôKX\ÿ[ÀŸ[ùN¬üBÇù\›
-	Ÿö[ò[ù[àô]Z[ú»^X›\ãXÿ[ôY]HX\õ›»õ‹à⁄X⁄ŸY[\KõÀ\õ›]H[ôY[ù]KY\úõ‹à›]€€Y\…À\ﬁ[ò 
-OOû¬à€€ú›⁄X⁄ŸY^‹›]\Œâ–Pî—Sï	ÀôX\€€éâ‘”’Tê—W‘ëT‘ï◊”ì◊”PT	Àõ€ô\Œñ◊K⁄X⁄ŸY‹€›\òŸ\Œñ…–íSë÷	◊K€›ô\òYŸNû‹ô\‹€úŸWÿ⁄X⁄ŸYùùYKà]öY[òŸW‹ôYéâ‘÷SïUP◊—STW”PT‘ëP—RT	À€›\òŸW›ŒïLL]ô[ù›ŒïLLôXŸZ]ôY›Œï^\ô\◊›Œï
-Õå_N¬à€€ú›OX]ÿZ]ù[ê€›ô\òYŸPÿ[ôY]J‹ù[ó⁄Yâ‘÷SïUP◊–”’ëTêQ—W–IÀX\ô\›[ò⁄X⁄ŸYJN¬à€€ú›èX]ÿZ]ù[ê€›ô\òYŸPÿ[ôY]J‹ù[ó⁄Yâ‘÷SïUP◊–”’ëTêQ—W–IÀX\ô\›[ò⁄X⁄ŸYJN¬à€€ú›õ›œXKúÿ]ôYõX[ùX[ÃKúô\›[ú€›\òŸWÿ€›ô\òYŸKõ\]ZY][€úŒ¬à\‹Ÿ\ùô\]X[
-KõX\ÿ[ÀJNÿ\‹Ÿ\ùô\]X[
-KúŸ[ùõ[ô›JNÿ\‹Ÿ\ùô\]X[
-Kúÿ]ôYú›]\À	–””TUI N¬à\‹Ÿ\ùô\]X[
-õ›Àúõ›◊‹›]K	–“P“—Q	 Nÿ\‹Ÿ\ùô\]X[
-õ›Àõ›]€€YK	”ì◊’T–PìW÷ì”ëI Nÿ\‹Ÿ\ùô\]X[
-õ›Àú›]\À	–Pî—Sï	 N¬à\‹Ÿ\ùô\]X[
-õ›Àúù[ó⁄Y	‘÷SïUP◊–”’ëTêQ—W–I Nÿ\‹Ÿ\ùô\]X[
-õ›Àö[ú›ù[Y[ù⁄Y[ú›ù[Y[ùö[ú›ù[Y[ù⁄Y
-N¬à\‹Ÿ\ùô\]X[
-õ›Àô]öY[òŸW‹ôYã	‘÷SïUP◊—STW”PT‘ëP—RT	 Nÿ\‹Ÿ\ùôY\\]X[
-õ›Àò⁄X⁄ŸY‹€›\òŸ\À…–íSë÷	◊JN¬à\‹Ÿ\ùôY\\]X[
-õ›Àú€›\òŸWÿ€ÿ⁄‹À‹€›\òŸW›ŒïLL]ô[ù›ŒïLLôXŸZ]ôY›Œï^\ô\◊›Œï
-Õå€›\òŸW›\]W›[YW€\Œõù[JN¬à\‹Ÿ\ùô\]X[
-õ›Àù\ÿXõWﬁõ€ôWÿ€›[ù
-Nÿ\‹Ÿ\ùô\]X[
-õ›ÀúŸ[X›Yﬁõ€ôWÿ€›[ù
-N¬à\‹Ÿ\ùô\]X[
-õ›Àõ‹öY⁄[ò[⁄[ú]‹⁄LçMã]ÿZ]^\⁄
-î””ãú›ö[ô⁄YûJ
-]ÿZ]Kú›‹ôKôŸ]
-õ›Àò[ò[\⁄\◊⁄Ÿ^JJKö[ú]
-JJN¬à\‹Ÿ\ùô\]X[
-õ›Àúõ›◊⁄Yãúÿ]ôYõX[ùX[ÃKúô\›[ú€›\òŸWÿ€›ô\òYŸKõ\]ZY][€úÀúõ›◊⁄Y	‹ÿ[YH^X›ù[à[ô‹öY⁄[ò[\ôHY[\›[ùHY[ùYöYY	 N¬à\‹Ÿ\ùôŸ\”õ›X]⁄
-KúŸ[ùÃKù^‘”’Tê—W‘ëT‘ï◊”ì◊”PT N¬Çà€€ú››\îù[èX]ÿZ]ù[ê€›ô\òYŸPÿ[ôY]J‹ù[ó⁄Yâ‘÷SïUP◊–”’ëTêQ—W–âÀX\ô\›[ò⁄X⁄ŸYJN¬à\‹Ÿ\ùõõ›\]X[
-õ›Àúõ›◊⁄Y›\îù[ãúÿ]ôYõX[ùX[ÃKúô\›[ú€›\òŸWÿ€›ô\òYŸKõ\]ZY][€úÀúõ›◊⁄Y	ŸYôô\ô[ùù[ú»›^HŸ\\ò]I N¬Çà€€ú›õ‘õ›]OX]ÿZ]ù[ê€›ô\òYŸPÿ[ôY]J‹ù[ó⁄Yâ‘÷SïUP◊–”’ëTêQ—W”ì◊‘ì’UIÀX\ô\›[û‹›]\Œâ”ì’–“P“—Q	ÀôX\€€éâ”ì◊’ëTíQíQQ”TURQUS”ó‘ì’UIÀõ€ô\Œñ◊K⁄X⁄ŸY‹€›\òŸ\Œñ◊__JN¬à€€ú›õ‘õ›]Tõ›œ[õ‘õ›]Kúÿ]ôYõX[ùX[ÃKúô\›[ú€›\òŸWÿ€›ô\òYŸKõ\]ZY][€úŒ¬à\‹Ÿ\ùô\]X[
-õ‘õ›]Tõ›Àúõ›◊‹›]K	”ì’–“P“—Q	 Nÿ\‹Ÿ\ùô\]X[
-õ‘õ›]Tõ›Àõ›]€€YK	”ì’–“P“—Q	 N¬à\‹Ÿ\ùô\]X[
-õ‘õ›]Tõ›ÀúôX\€€ã	”ì◊’ëTíQíQQ”TURQUS”ó‘ì’UI Nÿ\‹Ÿ\ùô\]X[
-õ‘õ›]Tõ›Àú›]\À	”ì’–“P“—Q	 N¬à\‹Ÿ\ùõõ›\]X[
-õ‘õ›]Tõ›Àú›]\À	’Sî’T‘ïQ	 Nÿ\‹Ÿ\ùô\]X[
-õ‘õ›]Tõ›Àúô\‹€úŸW‹ôXŸZ]ôYò[ŸJNÿ\‹Ÿ\ùôY\\]X[
-õ‘õ›]Tõ›ÀúôXŸZ\À◊JN¬Çà€€ú›œX]ÿZ]ù[ê€›ô\òYŸPÿ[ôY]J‹ù[ó⁄Yâ‘÷SïUP◊–”’ëTêQ—WÕ…ÀX\ô\›[û‹›]\Œâ”ì’–“P“—Q	ÀôX\€€éâ–íSë÷“Õ◊—ì‘êíQSâÀà⁄X⁄ŸY‹€›\òŸ\Œñ…–íSë÷	◊KôXŸZ\Œñﬁ‹ôXŸZ\⁄Yâ‘÷SïUP◊Õ◊‘ëP—RT	Àô\]Y\›‹›\ùY›ŒïLåôXŸZ]ôY›Œï‹›]\ŒçÀõŸWÿû]\ŒéLKÿX⁄W⁄]ôò[ŸKŸX‹ô]â”ëUëTó–”‘IﬂW__JN¬à€€ú›‘õ›œZÀúÿ]ôYõX[ùX[ÃKúô\›[ú€›\òŸWÿ€›ô\òYŸKõ\]ZY][€úŒ¬à\‹Ÿ\ùô\]X[
-‘õ›Àúõ›◊‹›]K	”ì’–“P“—Q	 Nÿ\‹Ÿ\ùô\]X[
-‘õ›ÀúôX\€€ã	–íSë÷“Õ◊—ì‘êíQSâ N¬à\‹Ÿ\ùô\]X[
-‘õ›Àúô\‹€úŸW‹ôXŸZ]ôYùYJNÿ\‹Ÿ\ùô\]X[
-‘õ›Àúô\‹€úŸWÿ⁄X⁄ŸYò[ŸJN¬à\‹Ÿ\ùô\]X[
-‘õ›Àô]öY[òŸW‹ôYã	‘÷SïUP◊Õ◊‘ëP—RT	 N¬à\‹Ÿ\ùôY\\]X[
-‘õ›ÀúôXŸZ\Àﬁ‹ôXŸZ\⁄Yâ‘÷SïUP◊Õ◊‘ëP—RT	Àô\]Y\›‹›\ùY›ŒïLåôXŸZ]ôY›Œï‹›]\ŒçÀõŸWÿû]\ŒéLKÿX⁄W⁄]ôò[Ÿ_WJN¬à\‹Ÿ\ùôŸ\”õ›X]⁄
-ÀúŸ[ùÃKù^–íSë÷“Õ◊—ì‘êíQSã N¬Çà€€ú›Y[ù]OX]ÿZ]ù[ê€›ô\òYŸPÿ[ôY]J‹ù[ó⁄Yâ‘÷SïUP◊–”’ëTêQ—W“QSïUIÀX\ô\›[ìÿöôX›ò\‹⁄Y€ä\úõ‹ä	–TïQíP“PS“QSïUW‘ëRëP’S”â Kÿ€ŸNâ”TURQUS”ó–T‘—U”PTSë◊’SîUPSQíQQ	ﬂJ_JN¬à€€ú›Y[ù]Tõ›œZY[ù]Kúÿ]ôYõX[ùX[ÃKúô\›[ú€›\òŸWÿ€›ô\òYŸKõ\]ZY][€úŒ¬à\‹Ÿ\ùô\]X[
-Y[ù]Tõ›Àúõ›◊‹›]K	”ì’–“P“—Q	 Nÿ\‹Ÿ\ùô\]X[
-Y[ù]Tõ›ÀúôX\€€ã	”TURQUS”ó–T‘—U”PTSë◊’SîUPSQíQQ	 N¬à\‹Ÿ\ùô\]X[
-Y[ù]Tõ›Àúô\‹€úŸW‹ôXŸZ]ôYò[ŸJNÿ\‹Ÿ\ùô\]X[
-Y[ù]Tõ›Àúô\‹€úŸWÿ⁄X⁄ŸYò[ŸJN¬à\‹Ÿ\ùôŸ\”õ›X]⁄
-Y[ù]KúŸ[ùÃKù^”TURQUS”ó–T‘—U”PTSë◊’SîUPSQíQQ N¬Çà€€ú›õ›€èX]ÿZ]ù[ê€›ô\òYŸPÿ[ôY]J‹ù[ó⁄Yâ‘÷SïUP◊–”’ëTêQ—W’ì’”ó“	ÀX\ô\›[ìÿöôX›ò\‹⁄Y€ä\úõ‹ä	–TïQíP“PS“Õ… K¬à€ŸNâ–íSë÷“Õ◊—ì‘êíQSâÀôXŸZ\⁄Yâ‘÷SïUP◊’ì’”ó‘ëP—RT	Àô\]Y\›‹›\ùY›ŒïLåKôXŸZ]ôY›Œïà›]\ŒçÀõŸWÿû]\ŒéLãÿX⁄W⁄]ôò[Ÿ_J_JN¬à€€ú›õ›€îõ›œ]õ›€ãúÿ]ôYõX[ùX[ÃKúô\›[ú€›\òŸWÿ€›ô\òYŸKõ\]ZY][€úŒ¬à\‹Ÿ\ùô\]X[
-õ›€îõ›Àúô\‹€úŸW‹ôXŸZ]ôYùYJNÿ\‹Ÿ\ùô\]X[
-õ›€îõ›Àúô\‹€úŸWÿ⁄X⁄ŸYò[ŸJN¬à\‹Ÿ\ùô\]X[
-õ›€îõ›Àô]öY[òŸW‹ôYã	‘÷SïUP◊’ì’”ó‘ëP—RT	 N¬à\‹Ÿ\ùôY\\]X[
-õ›€îõ›ÀúôXŸZ\Àﬁ‹ôXŸZ\⁄Yâ‘÷SïUP◊’ì’”ó‘ëP—RT	Àô\]Y\›‹›\ùY›ŒïLåKôXŸZ]ôY›Œïà‹›]\ŒçÀõŸWÿû]\ŒéLãÿX⁄W⁄]ôò[Ÿ_WJN¬Çà€€ú›€Z]YX\^‹›]\Œâ’T–PìIÀôX\€€éõù[⁄X⁄ŸY‹€›\òŸ\Œñ…–íSë÷	◊K€›ô\òYŸNû‹ô\‹€úŸWÿ⁄X⁄ŸYùùYKà]öY[òŸW‹ôYéâ‘÷SïUP◊””RUQ‘ëP—RT	À€›\òŸW›Œï]ô[ù›ŒïôXŸZ]ôY›Œï^\ô\◊›Œï
-ÃLKàõ€ô\Œñﬁõ€ôJ	‘÷SïUP◊””RUQ÷ì”ëIÀLÃLÃKÿ\‹Ÿ]⁄Yö[ú›ù[Y[ùò\‹Ÿ]⁄Yô[ùYNâ–íSë÷	ÀX\öŸ]⁄Yö[ú›ù[Y[ùö[ú›ù[Y[ù⁄Yà€›\òŸNâ–íSë÷”S—S	Àö[X\ûW‹õ›öY\éâ–íSë÷	À[Ÿ[⁄Yâ‘÷SïUP◊”S—S	À[Ÿ[›ô\ú⁄[€éâÃIÀ]ô[ù›ŒïôXŸZ]ôY›Œïà^\ô\◊›Œï
-ÃLöXŸWÿ›\úô[òﬁNâ’T—	ﬂJW_N¬à€€ú›€Z]YX]ÿZ]ù[ê€›ô\òYŸPÿ[ôY]J‹ù[ó⁄Yâ‘÷SïUP◊–”’ëTêQ—W””RUQ	ÀX\ô\›[õ€Z]YX\JN¬à€€ú›€Z]Yõ›œ[€Z]Yúÿ]ôYõX[ùX[ÃKúô\›[ú€›\òŸWÿ€›ô\òYŸKõ\]ZY][€úŒ¬à\‹Ÿ\ùô\]X[
-€Z]Yõ›Àúõ›◊‹›]K	–“P“—Q	 Nÿ\‹Ÿ\ùô\]X[
-€Z]Yõ›Àõ›]€€YK	””RUQ–QïTó‘ëTUQT’	 N¬à\‹Ÿ\ùô\]X[
-€Z]Yõ›Àú€›\òŸW€X\‹›]\À	’T–PìI Nÿ\‹Ÿ\ùô\]X[
-€Z]Yõ›Àù\ÿXõWﬁõ€ôWÿ€›[ùJN¬à\‹Ÿ\ùô\]X[
-€Z]Yõ›ÀúŸ[X›Yﬁõ€ôWÿ€›[ùJNÿ\‹Ÿ\ùô\]X[
-€Z]Yõ›Àô]öY[òŸW‹ôYã	‘÷SïUP◊””RUQ‘ëP—RT	 N¬à\‹Ÿ\ùô\]X[
-€Z]Yúÿ]ôYõX[ùX[ÃKúô\›[ò[ò[\⁄\Àõ\]ZY][€úÀõX\€[ŸK	’“U’U”PT	 N¬Çà€€ú›€€ôõX›X]ÿZ]ù[ê€›ô\òYŸPÿ[ôY]J‹ù[ó⁄Yâ‘÷SïUP◊–”’ëTêQ—W‘ëP—RT–””ëìP’	ÀX\ô\›[û‹›]\Œâ–Pî—Sï	ÀàôX\€€éâ‘”’Tê—W‘ëT‘ï◊”ì◊”PT	Àõ€ô\Œñ◊K⁄X⁄ŸY‹€›\òŸ\Œñ…–íSë÷	◊K€›ô\òYŸNû‹ô\‹€úŸWÿ⁄X⁄ŸYùùY_KàôXŸZ\Œñﬁ‹ôXŸZ\⁄Yâ‘÷SïUP◊–””ëìP’‘ëP—RT	Àô\]Y\›‹›\ùY›ŒïLåôXŸZ]ôY›Œï‹›]\ŒååõŸWÿû]\ŒçLÿX⁄W⁄]ôò[Ÿ_WKàÿ[ôY]W‹ôXŸZ\û‹ôXŸZ\⁄Yâ‘÷SïUP◊–””ëìP’‘ëP—RT	Àô\]Y\›‹›\ùY›ŒïLåôXŸZ]ôY›Œï
-ÃK‹›]\ŒååõŸWÿû]\ŒçLÿX⁄W⁄]ôò[Ÿ___JN¬à€€ú›€€ôõX›õ›œX€€ôõX›úÿ]ôYõX[ùX[ÃKúô\›[ú€›\òŸWÿ€›ô\òYŸKõ\]ZY][€úŒ¬à\‹Ÿ\ùô\]X[
-€€ôõX›õ›ÀúôXŸZ\⁄Yÿ€€ôõX›ùYJNÿ\‹Ÿ\ùô\]X[
-€€ôõX›õ›ÀúôXŸZ\Àõ[ô›äN¬üJN¬
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {input,T,instrument,zone} from '../analytics/fixtures.mjs';
+import {analyzePump,evaluateOutcome} from '../../analytics/index.mjs';
+import {emptyMap} from '../../contracts/index.mjs';
+import {MemoryStore} from '../../runtime/store.mjs';
+import {createDelivery,textHash} from '../../runtime/delivery.mjs';
+import {createPumpRunner} from '../../runtime/runner.mjs';
+import {preparePumpPublication,revalidatePumpCard} from '../../runtime/worker.mjs';
+import {START_PROFILE} from '../../profile/start-v1.mjs';
+
+// Artificial prices and clock only. Exercise the real runner, engine, immutable
+// outbox and publication recheck; no provider, native SQL or Telegram IO.
+test('map follows optional enrichment and fresh publication preflight',async()=>{
+  for(const mapFails of [false,true]){
+    let now=T,lastFreshFacts=null,mapCalls=0,guardChecks=0;const original=input(),store=new MemoryStore(),events=[],sent=[];
+    const sources={
+      async getOverview(){return {observations:[{instrument,facts:{price:structuredClone(original.facts.price)}}]};},
+      async getCore(args){
+        const facts=structuredClone(original.facts);
+        if(args.force_refresh){events.push('RECHECK');now+=2000;facts.price.value+=0.1;for(const key of ['price','orderbook']){facts[key].event_ts=now;facts[key].received_ts=now;facts[key].expires_ts=now+START_PROFILE.freshness_ms[key];}lastFreshFacts={price:facts.price,orderbook:facts.orderbook,candles:facts.candles};return {facts:{price:facts.price,orderbook:facts.orderbook}};}
+        return {facts,coverage:{status:'USABLE'}};
+      },
+      async getLiquidations(args){events.push('MAP');mapCalls++;assert.equal(guardChecks,5,'execution fence was checked immediately before map');const at=now,mandatoryUntil=Math.min(...['price','orderbook','candles'].map(key=>lastFreshFacts[key]?.expires_ts??0));assert.equal(args.reference_price,lastFreshFacts.price.value);assert.equal(args.deadline_ts,Math.min(at+START_PROFILE.liquidation_deadline_ms,at+Math.max(0,Math.floor((mandatoryUntil-at)/2))));now=args.deadline_ts;if(mapFails)throw Object.assign(Error('ARTIFICIAL_TIMEOUT'),{code:'SOURCE_DEADLINE_EXPIRED'});return emptyMap('TIMEOUT','ARTIFICIAL_TIMEOUT');},
+      async getOptional(args){events.push('OPTIONAL');assert.equal(args.deadline_ts,T+7500);now=args.deadline_ts;return {facts:{},coverage:{status:'NOT_CHECKED',reason:'SOURCE_DEADLINE_EXPIRED'}};}
+    };
+    const budget={setMode(){},summary(){throw Error('UNEXPECTED_WHOLE_RUN');}};
+    const delivery=createDelivery({store,clock:()=>now,recipient:'ARTIFICIAL',prepare:args=>preparePumpPublication({...args,sources,clock:()=>now}),revalidate:(card,context)=>revalidatePumpCard({card,store,sources,clock:()=>now,prepared_input:context?.prepared_input??null}),send:async payload=>{sent.push(payload);return {ok:true,status:200,body:{ok:true,result:{message_id:876,chat:{id:'ARTIFICIAL'}}}};}});
+    const runner=createPumpRunner({store,sources,analyzePump,evaluateOutcome,budget,delivery,clock:()=>now});
+    const result=await runner.checkInstrument(instrument,{run_id:'ARTIFICIAL_OPTIONAL_BOUND_'+mapFails,mode:'MANUAL',publish:true,assert_execution:async()=>{guardChecks++;}});
+    assert.equal(result.analysis.ready,true,JSON.stringify(result.analysis.reasons));assert.equal(result.analysis.reference_price,lastFreshFacts.price.value);assert.equal(result.delivery.state,'SENT');
+    assert.equal(result.source_coverage.liquidations.status,'TIMEOUT');
+    assert.equal(result.source_coverage.liquidations.request_state,mapFails?'GETTER_ERROR':'GETTER_RETURNED');
+    assert.equal(result.source_coverage.liquidations.reason,mapFails?'SOURCE_DEADLINE_EXPIRED':'ARTIFICIAL_TIMEOUT');
+    assert.equal(result.source_coverage.liquidations.row_state,'NOT_CHECKED');
+    assert.equal(result.source_coverage.liquidations.outcome,'NOT_CHECKED');
+    assert.equal(result.source_coverage.liquidations.run_id,'ARTIFICIAL_OPTIONAL_BOUND_'+mapFails);
+    assert.equal(result.source_coverage.liquidations.analysis_key,result.analysis_key);
+    assert.equal(result.source_coverage.liquidations.instrument_id,instrument.instrument_id);
+    assert.match(result.source_coverage.liquidations.row_id,/^[a-f0-9]{64}$/);
+    assert.deepEqual(events,['OPTIONAL','RECHECK','MAP']);assert.equal(mapCalls,1);assert.equal(sent.length,1);assert.ok(now<lastFreshFacts.orderbook.expires_ts);
+    const saved=await store.get('pump:card:'+result.delivery.card_id);assert.equal(saved.text,sent[0].text);assert.equal(saved.receipt.text_hash,saved.text_hash);assert.equal(saved.receipt.message_id,'876');
+    const recorded=await store.get(result.analysis_key);assert.equal(recorded.input.facts.price.value,112.1);assert.equal(recorded.input.facts.orderbook.event_ts,lastFreshFacts.orderbook.event_ts);assert.equal(recorded.input.facts.orderbook.expires_ts,lastFreshFacts.orderbook.expires_ts);assert.equal(original.facts.price.value,112,'fixture price was not changed');assert.equal(original.facts.orderbook.event_ts,T,'fixture clocks were not changed');assert.equal(original.facts.orderbook.expires_ts,T+15000);
+    assert.equal(result.source_coverage.liquidations.original_input_sha256,await textHash(JSON.stringify(recorded.input)));
+    assert.equal(recorded.input.liquidation_map_diagnostic.state,result.source_coverage.liquidations.request_state);
+    assert.equal(recorded.input.liquidation_map_diagnostic.reason,result.source_coverage.liquidations.reason);
+    assert.doesNotMatch(sent[0].text,/ARTIFICIAL_TIMEOUT|SOURCE_DEADLINE_EXPIRED/);
+  }
+});
+
+test('map request is skipped when publication preflight refresh fails',async()=>{
+  const sourceInput=input(),analysis=analyzePump(sourceInput);let mapCalls=0;
+  await assert.rejects(()=>preparePumpPublication({analysis,input:sourceInput,clock:()=>T,sources:{
+    async getCore(){throw Object.assign(Error('ARTIFICIAL_REFRESH_FAILED'),{code:'ARTIFICIAL_REFRESH_FAILED'});},
+    async getLiquidations(){mapCalls++;return emptyMap();}
+  }}),/ARTIFICIAL_REFRESH_FAILED/);
+  assert.equal(mapCalls,0);
+});
+
+test('map request is skipped when refreshed price changes the publication plan',async()=>{
+  const sourceInput=input(),analysis=analyzePump(sourceInput);let mapCalls=0;
+  const changed=structuredClone(sourceInput.facts.price);changed.value*=1.5;
+  const result=await preparePumpPublication({analysis,input:sourceInput,clock:()=>T,sources:{
+    async getCore(){return {facts:{price:changed,orderbook:sourceInput.facts.orderbook}};},
+    async getLiquidations(){mapCalls++;return emptyMap();}
+  }});
+  assert.equal(result.accepted,false);assert.equal(mapCalls,0);
+});
+
+test('map deadline exhaustion is durably recorded without a source request',async()=>{
+  const sourceInput=input(),analysis=analyzePump(sourceInput);let mapCalls=0;
+  const facts=structuredClone(sourceInput.facts);facts.price.expires_ts=T;facts.orderbook.expires_ts=T;
+  const result=await preparePumpPublication({analysis,input:sourceInput,clock:()=>T,sources:{
+    async getCore(){return {facts:{price:facts.price,orderbook:facts.orderbook}};},
+    async getLiquidations(){mapCalls++;return emptyMap('TIMEOUT','SHOULD_NOT_RUN');}
+  }});
+  assert.equal(result.accepted,true);assert.equal(mapCalls,0);
+  assert.deepEqual(result.input.liquidation_map_diagnostic,{state:'NOT_REQUESTED',stage:'PUBLICATION_PREFLIGHT',reason:'LIQUIDATION_DEADLINE_UNAVAILABLE',response_checked:false,evidence_ref:null});
+});
+
+test('publish:false leaves the candidate ready without requesting a map',async()=>{
+  const sourceInput=input();let mapCalls=0,now=T;
+  const sources={
+    async getOverview(){return {observations:[{instrument,facts:{price:sourceInput.facts.price}}]};},
+    async getCore(){return {facts:sourceInput.facts,coverage:{status:'USABLE'}};},
+    async getOptional(){return {facts:{},coverage:{status:'NOT_CHECKED'}};},
+    async getLiquidations(){mapCalls++;return emptyMap('TIMEOUT','ARTIFICIAL_TIMEOUT');}
+  };
+  const store=new MemoryStore(),delivery=createDelivery({store,clock:()=>now,recipient:'ARTIFICIAL',prepare:args=>preparePumpPublication({...args,sources,clock:()=>now}),revalidate:card=>revalidatePumpCard({card,store,sources,clock:()=>now}),send:async()=>{throw Error('UNEXPECTED_SEND');}});
+  const runner=createPumpRunner({store,sources,analyzePump,evaluateOutcome,budget:{setMode(){},summary(){return {total:0};}},delivery,clock:()=>now});
+  const result=await runner.checkInstrument(instrument,{run_id:'ARTIFICIAL_PUBLISH_FALSE_MAP',mode:'MANUAL',publish:false});
+  assert.equal(result.analysis.ready,true);assert.equal(mapCalls,0);
+  assert.equal(result.source_coverage.liquidations.row_state,'NOT_CHECKED');
+  assert.equal(result.source_coverage.liquidations.reason,'PUBLICATION_DISABLED');
+});
+
+async function runCoverageCandidate({run_id,mapResult}){
+  const now=()=>T,sourceInput=input(),store=new MemoryStore(),sent=[];let mapCalls=0;
+  const sources={
+    async getCatalog(){return {instruments:[instrument],coverage:{status:'USABLE'}};},
+    async getOverview(){return {observations:[{instrument,facts:{price:sourceInput.facts.price}}]};},
+    async getCore(){return {facts:sourceInput.facts,coverage:{status:'USABLE'}};},
+    async getOptional(){return {facts:{},coverage:{status:'NOT_CHECKED'}};},
+    async getLiquidations(){mapCalls++;if(mapResult instanceof Error)throw mapResult;return structuredClone(mapResult);}
+  };
+  const delivery=createDelivery({store,clock:now,recipient:'ARTIFICIAL',prepare:args=>preparePumpPublication({...args,sources,clock:now}),
+    revalidate:(card,context)=>revalidatePumpCard({card,store,sources,clock:now,prepared_input:context?.prepared_input??null}),
+    send:async payload=>{sent.push(payload);return {ok:true,status:200,body:{ok:true,result:{message_id:876,chat:{id:'ARTIFICIAL'}}}};}});
+  const budget={setMode(){},summary(){return {total:0,mode:'MANUAL',lanes:{hot:0,statistics:0},limits:{http_per_run:164,lanes:{hot:164},manual_http_run_reserve:3}};}};
+  const runner=createPumpRunner({store,sources,analyzePump,evaluateOutcome,budget,delivery,clock:now});
+  const result=await runner.execute({mode:'MANUAL',symbol:instrument.native_symbol,run_id,request_id:'SYNTHETIC_REQUEST_'+run_id,publish:true});
+  return {result,saved:await store.get('pump:run:'+run_id),store,mapCalls,sent};
+}
+
+test('final run retains exact per-candidate map row for checked empty, no-route and identity-error outcomes',async()=>{
+  const checked={status:'ABSENT',reason:'SOURCE_REPORTS_NO_MAP',zones:[],checked_sources:['BINGX'],coverage:{response_checked:true,
+    evidence_ref:'SYNTHETIC_EMPTY_MAP_RECEIPT',source_ts:T-1000,event_ts:T-1000,received_ts:T,expires_ts:T+60000}};
+  const a=await runCoverageCandidate({run_id:'SYNTHETIC_COVERAGE_A',mapResult:checked});
+  const b=await runCoverageCandidate({run_id:'SYNTHETIC_COVERAGE_A',mapResult:checked});
+  const row=a.saved.manual[0].result.source_coverage.liquidations;
+  assert.equal(a.mapCalls,1);assert.equal(a.sent.length,1);assert.equal(a.saved.status,'COMPLETE');
+  assert.equal(row.row_state,'CHECKED');assert.equal(row.outcome,'NO_USABLE_ZONE');assert.equal(row.status,'ABSENT');
+  assert.equal(row.run_id,'SYNTHETIC_COVERAGE_A');assert.equal(row.instrument_id,instrument.instrument_id);
+  assert.equal(row.evidence_ref,'SYNTHETIC_EMPTY_MAP_RECEIPT');assert.deepEqual(row.checked_sources,['BINGX']);
+  assert.deepEqual(row.source_clocks,{source_ts:T-1000,event_ts:T-1000,received_ts:T,expires_ts:T+60000,source_update_time_ms:null});
+  assert.equal(row.usable_zone_count,0);assert.equal(row.selected_zone_count,0);
+  assert.equal(row.original_input_sha256,await textHash(JSON.stringify((await a.store.get(row.analysis_key)).input)));
+  assert.equal(row.row_id,b.saved.manual[0].result.source_coverage.liquidations.row_id,'same exact run and original are idempotently identified');
+  assert.doesNotMatch(a.sent[0].text,/SOURCE_REPORTS_NO_MAP/);
+
+  const otherRun=await runCoverageCandidate({run_id:'SYNTHETIC_COVERAGE_B',mapResult:checked});
+  assert.notEqual(row.row_id,otherRun.saved.manual[0].result.source_coverage.liquidations.row_id,'different runs stay separate');
+
+  const noRoute=await runCoverageCandidate({run_id:'SYNTHETIC_COVERAGE_NO_ROUTE',mapResult:{status:'NOT_CHECKED',reason:'NO_VERIFIED_LIQUIDATION_ROUTE',zones:[],checked_sources:[]}});
+  const noRouteRow=noRoute.saved.manual[0].result.source_coverage.liquidations;
+  assert.equal(noRouteRow.row_state,'NOT_CHECKED');assert.equal(noRouteRow.outcome,'NOT_CHECKED');
+  assert.equal(noRouteRow.reason,'NO_VERIFIED_LIQUIDATION_ROUTE');assert.equal(noRouteRow.status,'NOT_CHECKED');
+  assert.notEqual(noRouteRow.status,'UNSUPPORTED');assert.equal(noRouteRow.response_received,false);assert.deepEqual(noRouteRow.receipts,[]);
+
+  const http403=await runCoverageCandidate({run_id:'SYNTHETIC_COVERAGE_403',mapResult:{status:'NOT_CHECKED',reason:'BINGX_HTTP_403_FORBIDDEN',
+    checked_sources:['BINGX'],receipts:[{receipt_id:'SYNTHETIC_403_RECEIPT',request_started_ts:T-20,received_ts:T,http_status:403,body_bytes:91,cache_hit:false,secret:'NEVER_COPY'}]}});
+  const http403Row=http403.saved.manual[0].result.source_coverage.liquidations;
+  assert.equal(http403Row.row_state,'NOT_CHECKED');assert.equal(http403Row.reason,'BINGX_HTTP_403_FORBIDDEN');
+  assert.equal(http403Row.response_received,true);assert.equal(http403Row.response_checked,false);
+  assert.equal(http403Row.evidence_ref,'SYNTHETIC_403_RECEIPT');
+  assert.deepEqual(http403Row.receipts,[{receipt_id:'SYNTHETIC_403_RECEIPT',request_started_ts:T-20,received_ts:T,http_status:403,body_bytes:91,cache_hit:false}]);
+  assert.doesNotMatch(http403.sent[0].text,/BINGX_HTTP_403_FORBIDDEN/);
+
+  const identity=await runCoverageCandidate({run_id:'SYNTHETIC_COVERAGE_IDENTITY',mapResult:Object.assign(Error('ARTIFICIAL_IDENTITY_REJECTION'),{code:'LIQUIDATION_ASSET_MAPPING_UNQUALIFIED'})});
+  const identityRow=identity.saved.manual[0].result.source_coverage.liquidations;
+  assert.equal(identityRow.row_state,'NOT_CHECKED');assert.equal(identityRow.reason,'LIQUIDATION_ASSET_MAPPING_UNQUALIFIED');
+  assert.equal(identityRow.response_received,false);assert.equal(identityRow.response_checked,false);
+  assert.doesNotMatch(identity.sent[0].text,/LIQUIDATION_ASSET_MAPPING_UNQUALIFIED/);
+
+  const thrown=await runCoverageCandidate({run_id:'SYNTHETIC_COVERAGE_THROWN_HTTP',mapResult:Object.assign(Error('ARTIFICIAL_HTTP_403'),{
+    code:'BINGX_HTTP_403_FORBIDDEN',receipt_id:'SYNTHETIC_THROWN_RECEIPT',request_started_ts:T-21,received_ts:T,
+    status:403,body_bytes:92,cache_hit:false})});
+  const thrownRow=thrown.saved.manual[0].result.source_coverage.liquidations;
+  assert.equal(thrownRow.response_received,true);assert.equal(thrownRow.response_checked,false);
+  assert.equal(thrownRow.evidence_ref,'SYNTHETIC_THROWN_RECEIPT');
+  assert.deepEqual(thrownRow.receipts,[{receipt_id:'SYNTHETIC_THROWN_RECEIPT',request_started_ts:T-21,received_ts:T,
+    http_status:403,body_bytes:92,cache_hit:false}]);
+
+  const omittedMap={status:'USABLE',reason:null,checked_sources:['BINGX'],coverage:{response_checked:true,
+    evidence_ref:'SYNTHETIC_OMITTED_RECEIPT',source_ts:T,event_ts:T,received_ts:T,expires_ts:T+10000},
+    zones:[zone('SYNTHETIC_OMITTED_ZONE',130,131,{asset_id:instrument.asset_id,venue:'BINGX',market_id:instrument.instrument_id,
+      source:'BINGX_MODEL',primary_provider:'BINGX',model_id:'SYNTHETIC_MODEL',model_version:'1',event_ts:T,received_ts:T,
+      expires_ts:T+10000,price_currency:'USDT'})]};
+  const omitted=await runCoverageCandidate({run_id:'SYNTHETIC_COVERAGE_OMITTED',mapResult:omittedMap});
+  const omittedRow=omitted.saved.manual[0].result.source_coverage.liquidations;
+  assert.equal(omittedRow.row_state,'CHECKED');assert.equal(omittedRow.outcome,'OMITTED_AFTER_REQUEST');
+  assert.equal(omittedRow.source_map_status,'USABLE');assert.equal(omittedRow.usable_zone_count,1);
+  assert.equal(omittedRow.selected_zone_count,1);assert.equal(omittedRow.evidence_ref,'SYNTHETIC_OMITTED_RECEIPT');
+  assert.equal(omitted.saved.manual[0].result.analysis.liquidations.map_mode,'WITHOUT_MAP');
+
+  const conflict=await runCoverageCandidate({run_id:'SYNTHETIC_COVERAGE_RECEIPT_CONFLICT',mapResult:{status:'ABSENT',
+    reason:'SOURCE_REPORTS_NO_MAP',zones:[],checked_sources:['BINGX'],coverage:{response_checked:true},
+    receipts:[{receipt_id:'SYNTHETIC_CONFLICT_RECEIPT',request_started_ts:T-20,received_ts:T,http_status:200,body_bytes:500,cache_hit:false}],
+    candidate_receipt:{receipt_id:'SYNTHETIC_CONFLICT_RECEIPT',request_started_ts:T-20,received_ts:T+1,http_status:200,body_bytes:500,cache_hit:false}}});
+  const conflictRow=conflict.saved.manual[0].result.source_coverage.liquidations;
+  assert.equal(conflictRow.receipt_id_conflict,true);assert.equal(conflictRow.receipts.length,2);
+});
