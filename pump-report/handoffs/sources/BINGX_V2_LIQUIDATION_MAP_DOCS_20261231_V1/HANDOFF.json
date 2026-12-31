@@ -1,0 +1,66 @@
+{
+  "schema": "PUMP_REPORT_SOURCE_BINGX_V2_LIQUIDATION_MAP_DOCS_V1",
+  "status": "V2_ROUTE_ANNOUNCED; EXACT_API_SCHEMA_AND_VOLUME_UNIT_UNKNOWN; NO_RUNTIME_ROUTE",
+  "recorded_utc": "2026-12-31T21:40:00Z",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "expected_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "source_branch": "leases/report2-sources-bingx-v2-map-docs-1798753160000",
+  "scope": "Two current official static reads only (OpenAPI JSON and product notice), compared with current-main BingX V1 source files and accepted V1/V2 handoffs. No BingX market/API data request, credential/account action, code/test/runtime/policy/budget change, or main update.",
+  "official_reads": [
+    {
+      "url": "https://developers.bingx.com/openapi.json",
+      "observed": "OpenAPI 3.0.3; info.version 3.0.0; reader reports 21,117 lines. Readable excerpt includes global authenticated-request convention: X-BX-APIKEY, timestamp in milliseconds, HMAC-SHA256 signature.",
+      "route_result": "The returned excerpt did not include the liquidationMap operation. No full exact-path search was performed in this two-document pass; current OpenAPI route presence/absence and route-specific schema remain UNKNOWN.",
+      "boundary": "Do not interpret the missing route from the returned excerpt as proof that the endpoint does not exist."
+    },
+    {
+      "url": "https://bingxservice.zendesk.com/hc/en-001/articles/18417651640079-BingX-Launches-Liquidation-Map-and-Trading-Data-with-Full-Support-on-App-Web-and-API",
+      "page_date": "2026-11-30 15:08",
+      "documented": {
+        "endpoint": "GET /openApi/swap/v2/quote/liquidationMap",
+        "semantics": "The map estimates potential liquidation volume at each price from positions and leverage; it is a network-wide aggregate snapshot, updated approximately once per minute.",
+        "history": "API returns only the latest snapshot; historical queries are not supported.",
+        "authentication": "Signature verification required.",
+        "rate_limit": "1 request per second in the announcement.",
+        "support": "Perpetual contracts only; mainstream pairs are being added gradually. The announcement says an unsupported-pair notice appears in the UI."
+      },
+      "not_documented": "Required parameters, JSON response fields/types, volume denomination/units, exact response timestamp, response/cache TTL, API-level unsupported-symbol behavior, or a supported-symbol endpoint."
+    }
+  ],
+  "code_comparison": {
+    "main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+    "pump-report/sources/bingx-liquidation-levels.mjs": {
+      "blob_sha": "12c626313d3431df0b89f58ce501acb30d4c87be",
+      "fact": "Only route constant is /openApi/swap/v1/liquidation/levels; adapter builds one signed exact-symbol V1 read. No V2 path or V2 parser."
+    },
+    "pump-report/sources/index.mjs": {
+      "blob_sha": "eb230304df0945de90c74dd9015e951bdcac8b44",
+      "fact": "createPumpSources accepts optional bingx_level_credentials (default null) and passes them to the V1 levels adapter only. No V2 branch."
+    }
+  },
+  "saved_project_boundary": {
+    "prior_exact_v1_witness": {
+      "path": "pump-report/handoffs/sources/BINGX_V1_API_REFERENCE_WITNESS_20261231_V1/HANDOFF.json",
+      "blob_sha": "69cbb69555ab7838a0be836fba8b689a2261eafb",
+      "fact": "Its pinned 862-line API reference (BingX API repo commit 373c1a71b7242a8df94e4e16fcdff747e14d2314, blob d229a152b2cddb603298419674784ffda42ececf) had no exact liquidationMap string; this is prior saved evidence, not re-read here."
+    },
+    "v1_chart_support": "That saved V1 reference documents chartSupport.liquidationLevels for the V1 levels route. No evidence maps that flag to the distinct V2 map route.",
+    "runtime": "The accepted V1 integration handoff states V1 route admission is absent. This review adds no V2 runtime path, admission, key or live coverage claim."
+  },
+  "decision": {
+    "exact_v2_response_schema": "UNKNOWN",
+    "estimated_volume_unit": "UNKNOWN; announcement uses the word volume without denomination. Do not label USD/USDT or absolute notional.",
+    "current_or_historical_state": "Only latest snapshot documented; approximate network refresh is around one minute. Exact response timestamp and TTL UNKNOWN.",
+    "exact_pair_support": "Mainstream perpetual rollout is gradual. Small-pair support and any chartSymbols relationship are UNKNOWN.",
+    "auth_rate": "Announcement documents signature required and 1 request/second. OpenAPI top-level convention names X-BX-APIKEY plus timestamp/signature; route-specific auth shape is not exposed by the returned excerpt.",
+    "v1_vs_v2": "V1 adapter remains V1-only and yields modelIntensity. V2 announcement describes estimated potential volume, but no documented schema/units were found in this pass."
+  },
+  "next_gate": "Keep V2 HOLD. Require a readable official V2 endpoint reference/OpenAPI operation with parameters, response example/schema, units, timestamp/support behavior. Do not infer fields from V1 modelIntensity or the product announcement.",
+  "activity_counts": {
+    "official_document_reads": 2,
+    "provider_data_requests": 0,
+    "credentials_or_account_actions": 0,
+    "tests": 0,
+    "code_runtime_policy_or_budget_changes": 0
+  }
+}
