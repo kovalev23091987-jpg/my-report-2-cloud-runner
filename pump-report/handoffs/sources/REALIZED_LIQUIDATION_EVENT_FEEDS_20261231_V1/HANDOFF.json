@@ -1,0 +1,129 @@
+{
+  "schema": "PUMP_REPORT_SOURCE_REALIZED_LIQUIDATION_EVENT_DOCS_HANDOFF_V1",
+  "status": "HOLD_INTERNAL_EVENT_LABELS",
+  "recorded_utc": "2026-12-31 19:53:35 UTC",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "expected_main": "2d1689a22349a264dafbebb764ac7b17da66e9ad",
+  "source_branch": "leases/report2-sources-realized-liquidation-event-feeds-20261231-1798746622000",
+  "scope": "Durable copy of the already completed official-document review of retrospective liquidation-event feeds. No provider/data/API/WS calls were made for this handoff. No new source research is added.",
+  "prior_archive_context": {
+    "f579_paths": [
+      {
+        "path": "pump-report/handoffs/sources/F579_OPTIONAL_PUBLIC_FEEDS_FIELD_UNIT_TIME_COVERAGE_V1.json",
+        "sha256": "45d33c24c1498a226ddc43b41190c72ea7ab9522e856f80c0619b897f492758a"
+      },
+      {
+        "path": "pump-report/handoffs/sources/PACKAGE_F579_NEW_OPTIONAL_FEEDS_DOC_RESULT_FINAL_V1.json",
+        "sha256": "cf08104dc8cdfe6c06172183a482cd9b5c554d42eb4ccc0900bb72bf290b8fb3"
+      },
+      {
+        "path": "pump-report/handoffs/sources/F579_NEW_OPTIONAL_FEEDS_DOC_ATTEMPTS_V1.json",
+        "sha256": "07417aca1f613b832c4fed2d0080463f77272f27ebff81e50669a7493124b5ef"
+      }
+    ],
+    "use": "F579 is prior optional-feed context, not a complete liquidation-event-feed review. No F579 measurements are reasserted here."
+  },
+  "candidates": [
+    {
+      "venue": "HTX linear USDT-margined swap",
+      "decision": "BEST_TECHNICAL_CANDIDATE; HOLD",
+      "official_docs": [
+        "https://huobiapi.github.io/docs/usdt_swap/v1/en/"
+      ],
+      "route": "GET /linear-swap-api/v1/swap_liquidation_orders",
+      "documented": {
+        "access": "Official API access table marks the REST route public/no-auth.",
+        "query": "contract_code or pair; create_date options 7 or 90 days; page_size max 50; paginated result.",
+        "events": "trade_type=0 denotes fully filled liquidated orders.",
+        "fields": "contract_code, symbol, direction, volume (contracts), amount (token), price (bankruptcy price), trade_turnover (quote-token turnover), created_at (event time), response ts.",
+        "limit": "General HTX public REST market-data limit is documented as 800 requests/second/IP; route-specific rate is not specified."
+      },
+      "unknown": [
+        "Exact support/availability of each small BingX finalist.",
+        "Exact BingX↔HTX contract crosswalk; ticker equality is insufficient.",
+        "Timestamp units/semantics for created_at and direction-to-liquidated-position-side mapping in v1.",
+        "Completeness/retention guarantees beyond documented query options.",
+        "Positive permission to retain records for internal training; price/recurring entitlement is not explicitly stated by the cited route page."
+      ]
+    },
+    {
+      "venue": "Binance USDⓈ-M Futures",
+      "decision": "PUBLIC TECHNICAL FEED; INCOMPLETE EVENT TAPE; HOLD",
+      "official_docs": [
+        "https://developers.binance.com/docs/derivatives/usds-margined-futures/websocket-market-streams/All-Market-Liquidation-Order-Streams"
+      ],
+      "route": "WebSocket !forceOrder@arr (all symbols).",
+      "documented": {
+        "selection": "At most the largest force-order event per symbol per 1000 ms window; no message is sent when there is no event in that interval.",
+        "fields": "o.s symbol, o.S order side, o.q original quantity, o.p price, o.ap average price, o.X status, o.l last filled quantity, o.z accumulated filled quantity; outer e/E and o.T expose event/trade time fields.",
+        "access": "Public market WebSocket stream; subscribe example does not require an API key."
+      },
+      "unknown": [
+        "Quantity denomination and timestamp units are not explicitly defined on the reviewed stream page.",
+        "No historical replay/retention route was established in this review.",
+        "Exact BingX contract crosswalk, small-contract coverage, and internal-retention/training rights."
+      ]
+    },
+    {
+      "venue": "Bybit",
+      "decision": "SYMBOL-SCOPED PUBLIC EVENT FEED; HOLD",
+      "official_docs": [
+        "https://bybit-exchange.github.io/docs/v5/websocket/public/all-liquidation",
+        "https://www.bybit.com/common-static/compliance/legal/BYBIT/df1923006718fbba8ba70d7d762b9866.pdf"
+      ],
+      "route": "Public WebSocket topic allLiquidation.{symbol}, for USDT/USDC/inverse contracts; documented 500 ms updates.",
+      "documented": {
+        "fields": "ts and T timestamps in milliseconds; s symbol; S position side (Buy means long liquidated, Sell means short); v executed size; p bankruptcy price.",
+        "access": "Public topics; official WebSocket guidance lists a connection limit of 500 connections per 5 minutes per WS domain."
+      },
+      "unknown": [
+        "v denomination and notional conversion are not documented in the reviewed topic.",
+        "No historical replay was established.",
+        "Exact support and BingX contract crosswalk for small candidates.",
+        "Terms provide a limited API license and restrict repackaging/resale/commercial exploitation; they do not positively establish internal event retention/training rights."
+      ]
+    },
+    {
+      "venue": "OKX",
+      "decision": "PUBLIC SWAP EVENT FEED; DOCUMENTED INCOMPLETE; HOLD",
+      "official_docs": [
+        "https://www.okx.com/docs-v5/en/",
+        "https://www.okx.com/en-eu/help/okx-api-agreement"
+      ],
+      "route": "Public WebSocket channel liquidation-orders; instType=SWAP can select swap contracts.",
+      "documented": {
+        "completeness": "Docs state this data does not represent the total number of liquidations on OKX.",
+        "fields": "instId, instType, uly; details include side, posSide (long/short/net), bkPx, sz (SWAP contracts), bkLoss and ts (liquidation time in milliseconds).",
+        "limits": "General public WS limits include 3 requests/second/IP and 480 subscribe/unsubscribe/login requests per connection per hour."
+      },
+      "unknown": [
+        "No historical replay was established.",
+        "Exact small-contract support and BingX crosswalk.",
+        "USD notional/contract conversion for sz in the reviewed event schema.",
+        "API Agreement §9.4 narrows Market Data use and bars third-party display without prior written consent; no positive project-specific internal-training permission is established."
+      ]
+    }
+  ],
+  "interpretation_boundary": {
+    "observed_events": "These feeds describe liquidation orders/events that have already occurred (and some streams are explicitly incomplete or sampled). They are retrospective labels only.",
+    "future_zones": "None of these event feeds supplies future liquidation-price zones or a position-entry/leverage distribution. Do not present an event feed as a future liquidation map.",
+    "publication": "This handoff concerns internal-learning qualification only. Public/no-key access is not a storage, training, or Telegram redistribution license."
+  },
+  "decision": {
+    "best_candidate": "HTX REST swap_liquidation_orders is the closest technical candidate for retrospective labels because its official v1 docs expose a queryable filled-event history and quote-turnover field.",
+    "status": "HOLD. No source is admitted for internal capture/training from this documentary review.",
+    "exact_blockers": [
+      "No positively documented permission for persistent internal retention/training in the reviewed source terms.",
+      "No exact BingX-native contract crosswalk and no evidence that a selected small contract is supported on HTX.",
+      "For HTX v1, event timestamp unit and direction-to-position-side semantics remain undocumented; route-specific rate and event-history completeness are also unknown."
+    ],
+    "next_gate": "Before any capture, obtain an exact documented contract mapping/support witness for one naturally selected BingX instrument and a written or otherwise explicit issuer permission for internal retention/training; separately establish source-clock/side semantics and route-level limits. Only then request a distinct capture admission."
+  },
+  "source_io": {
+    "provider_or_market_calls": 0,
+    "websocket_connections": 0,
+    "account_or_key_actions": 0,
+    "files_or_runtime_code_changed": 0,
+    "tests_run": 0
+  }
+}
