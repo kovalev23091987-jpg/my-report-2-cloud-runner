@@ -2,13 +2,20 @@
   "schema": "OWN_BOUNDED_OFFLINE_SCOPE_V1",
   "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
   "owner": "CODEX:OFFLINE_ANALYTICS_BMT_P04_TEMP_OUTPUT_20261231:1798705474000",
-  "status": "ACQUIRED",
-  "released": false,
+  "status": "RELEASED_FULL",
+  "released": true,
   "acquired_ts": 1798705474000,
   "expires_ts": 1798707574000,
   "working_deadline_ts": 1798707274000,
   "FULL_release_hard_deadline_ts": 1798707574000,
   "minimum_FULL_margin_ms": 300000,
+  "released_ts": 1798706457545,
+  "release_proof": {
+    "path": "pump-report/handoffs/analytics/BMT_EMPTY_MAP_COPY_P04_TEMP_OUTPUT_20261231_V1/OWN_RELEASE_FULL.json",
+    "sha256": "446e676838de1b7a1a8cd45193feb0db80c1fcd1b249322f2fd7a7b96c6e247b",
+    "git_blob_sha1": "f9bc43a1487bff4d9a21724a1777800021110f53",
+    "commit": "b070eb948aed0923df578bbff0fbb1dbff956897"
+  },
   "expected_main": "b412a16b3a1264c9b03443727a37cfb50b4a1ff5",
   "scope": {
     "scope": "ANA test-only fixture repair: route P04 test output to a fresh OS temp directory so the targeted test passes on a clean checkout. Preserve the previously released P04 copy/geometry assertions; no renderer/runtime/source changes.",
