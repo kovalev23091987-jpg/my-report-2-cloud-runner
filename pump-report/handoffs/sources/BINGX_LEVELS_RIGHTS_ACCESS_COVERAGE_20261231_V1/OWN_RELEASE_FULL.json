@@ -14,8 +14,6 @@
     "path": "pump-report/handoffs/sources/BINGX_LEVELS_RIGHTS_ACCESS_COVERAGE_20261231_V1/HANDOFF.json",
     "blob_sha": "7cf4490882a53858702ae1bd68aba779992ae26c"
   },
-  "release_at": "2026-12-31T00:52:00Z",
-  "released_ts": 1798678320000,
   "bounded_lease_expiry_ts": 1798680022000,
   "authority_readback": {
     "current_main": "198e499419ddc94dd195ad2a934d25ccdb1bbb1f",
@@ -30,8 +28,8 @@
   "full_readback": {
     "acquisition_record": "reread from exact branch, SHA matched 1884a8fd1cdfa78bd33317708fdf936fa8950398",
     "handoff_record": "reread from exact branch after final evidence update, SHA matched 7cf4490882a53858702ae1bd68aba779992ae26c",
-    "release_record": "this record; verify its server blob SHA in the final readback",
-    "branch_delta": "3 commits ahead of exact main; only OWN_ACQUIRE_FULL.json, HANDOFF.json, and OWN_RELEASE_FULL.json in the owned SOURCE handoff directory",
+    "release_record": "Final readback of this exact file is required after its commit; report its returned blob SHA and GitHub commit created_at.",
+    "branch_delta": "4 commits ahead of exact main at release; only OWN_ACQUIRE_FULL.json, HANDOFF.json, and OWN_RELEASE_FULL.json in the owned SOURCE handoff directory.",
     "files_outside_owned_prefix_changed": false,
     "code_changed": false,
     "tests_run": 0,
@@ -42,5 +40,6 @@
     "deployment": 0
   },
   "conclusion": "Signed Read-key route is documented; no paid-plan requirement is stated but permanent Free is not promised. Agreement requires prior written consent for listed storage/derivative/publication uses; private owner-only Telegram applicability is unresolved. API docs provide a per-symbol support flag, not an all-active-USDT-M guarantee. modelIntensity is relative and does not establish absolute size or a money-qualified zone.",
-  "next_gate": "Obtain written Company consent for exact automated storage/transformation/private-Telegram use, then separately establish authorized Read-key availability, provider+whole-budget admission, and exact candidate chartSupport.liquidationLevels before any candidate data call. This package did none of those."
+  "next_gate": "Obtain written Company consent for exact automated storage/transformation/private-Telegram use, then separately establish authorized Read-key availability, provider+whole-budget admission, and exact candidate chartSupport.liquidationLevels before any candidate data call. This package did none of those.",
+  "release_timestamp_source": "Use the GitHub commit metadata for the final OWN_RELEASE_FULL.json commit; this record does not self-assert a timestamp."
 }
