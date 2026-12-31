@@ -1,0 +1,70 @@
+{
+  "schema": "PUMP_REPORT_SOURCE_SWOLE_LEVELS_SMALLCAP_COVERAGE_V1",
+  "status": "DOCUMENTED_MODEL_ROUTE_SMALLCAP_COVERAGE_UNKNOWN",
+  "recorded_utc": "2026-12-31T20:28:00Z",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "expected_main": "3fdefbb9244c868f2ec96c5f219b958a047e854f",
+  "source_branch": "leases/report2-sources-swole-level-coverage-1798748817000",
+  "scope": "Targeted static coverage review only. Uses the three saved Swole evidence files and one official OpenAPI document read. No route activation or provider/data endpoint call.",
+  "saved_inputs": [
+    {
+      "path": "pump-report/handoffs/sources/SWOLE_BTC_ONE_PROBE_PLAN_V2.json",
+      "blob_sha": "e3aad3f523e09b3f35e42054cf2459d386e5c2b4"
+    },
+    {
+      "path": "pump-report/handoffs/sources/SWOLE_ONE_PROBE_RU.md",
+      "blob_sha": "7df781c3829076c6d70fa4e32a72fc529ba51c69"
+    },
+    {
+      "path": "pump-report/handoffs/sources/DOCS_REGISTRY_RU.md",
+      "blob_sha": "a91e0072feccf26c6707eaaddc9df47027f25f31"
+    }
+  ],
+  "static_official_read": {
+    "url": "https://swolecharts.com/openapi.json",
+    "reader_reference": "turn709view0, in-document route excerpt turn710view1",
+    "retrieved_utc": "2026-12-31T20:22Z",
+    "openapi_version": "3.1.0",
+    "document_info_version": "2026-10-22",
+    "byte_sha256": "NOT_EXPOSED_BY_DOCUMENT_READER",
+    "route_lines": "148-150"
+  },
+  "findings": {
+    "route_and_selectors": {
+      "documented": "GET /api/liquidation-levels/{coin}; coin is a path string, example BTC, with no published enum or canonical selector grammar. range is restricted to 12h, 24h, 3d, 7d, 30d. OpenAPI says unknown coin -> 404, bad range -> 400, still-building -> 503 plus Retry-After.",
+      "unknown": "Which coin strings are accepted, whether case/aliases normalize, and which coin bases actually have map data. A generic string parameter does not prove arbitrary-symbol support."
+    },
+    "supported_asset_catalog": {
+      "documented": "OpenAPI separately documents /api/markets as a spot/perpetual market snapshot with coin base and nested perp venue, venue-native symbol, and quote. It describes the tracked markets returned by that endpoint.",
+      "unknown": "No documented join or completeness guarantee says /api/markets is the supported universe for /api/liquidation-levels/{coin}, or that every listed perpetual has a usable map. This is not a map-support catalog."
+    },
+    "identity_mapping": {
+      "documented": "The map path selects a coin/base string and has no venue, native contract symbol, quote, contract ID, or exchange selector.",
+      "saved_evidence": "The prior one-probe plan contains only a BTC-scoped BingX underlying binding BINGX:USDT_M:100:BTC-USDT; it expressly has no cross-venue executable-price equivalence and no native map response.",
+      "unknown": "Any BingX small-cap exact tuple -> Swole coin/base mapping, and route-specific support for that mapped base. The saved BTC evidence cannot establish long-tail coverage."
+    },
+    "model_clock_and_venue": {
+      "documented": "The route is described as a model estimate; response field names include estimated, model_version, as_of, price, bin_width, levels, max_pain, totals and links. as_of is epoch milliseconds. The description labels price, bin_width and levels in USD.",
+      "boundary": "These are model outputs, not observed liquidation positions or realized liquidations. Saved methodology evidence classifies nominal size/intensity as modeled and says the distribution is reused across assets/venues; do not promote a field named USD into observed absolute position mass.",
+      "unknown": "No response-level source venue/composition, source-market identity, source event clock/age guarantee, coverage flag or per-venue availability is documented in the route schema. No current payload was read."
+    },
+    "cache_attribution_repeats": {
+      "saved_official_docs": "The previously retained Developers evidence says attribution/link to Swole or source page, honor Cache-Control, no SLA, and no resale/raw-feed repackaging. Reused from SWOLE_BTC_ONE_PROBE_PLAN_V2 and DOCS_REGISTRY_RU; not re-researched here.",
+      "current_openapi": "No Cache-Control, TTL, rate-limit, or repeat-request header/policy is specified for the liquidation-level route in the current OpenAPI section.",
+      "unknown": "The route's actual Cache-Control directive/value, repeated-call quota/cadence, freshness refresh behavior, and guaranteed repeat access. Do not infer unmetered use from the public/key-optional wording or transfer limits from other endpoints."
+    }
+  },
+  "verdict": {
+    "arbitrary_small_cap_coverage": "NOT_PROVEN",
+    "current_route_status": "DOCUMENTED_PUBLIC_MODEL_ROUTE; NO_CURRENT_MAP_SUPPORT PROVEN FOR ANY SMALL CAP",
+    "safe_conclusion": "The route is a model-estimate candidate selected by base coin string. Existing saved evidence qualifies only a one-off BTC planning target, not a dynamic arbitrary BingX small-cap universe. Missing/404/has_data=false cannot be recast as permanent unsupported or zero.",
+    "next_gate": "Before any separately admitted probe, provide an exact naturally selected BingX small-cap tuple plus independent Swole canonical-base crosswalk and confirm its returned map-support status through an explicitly admitted single request. A single response can qualify only that exact base at that time; recurring coverage requires documented quota/cache behavior and repeated evidence."
+  },
+  "no_io": {
+    "api_or_market_requests": 0,
+    "account_or_key_actions": 0,
+    "signup_or_terms_acceptance": 0,
+    "route_activation": 0,
+    "code_or_tests": 0
+  }
+}
