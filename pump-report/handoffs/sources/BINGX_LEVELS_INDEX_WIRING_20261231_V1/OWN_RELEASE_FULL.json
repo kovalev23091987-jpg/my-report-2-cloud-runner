@@ -1,0 +1,35 @@
+{
+  "schema": "PUMP_REPORT_SOURCES_OFFLINE_BOUNDED_RELEASE_FULL_V1",
+  "recorded_utc": "2026-12-31T13:43:08Z",
+  "owner": "CODEX:SOURCES:BINGX_LEVELS_INDEX_WIRING_20261231:1798723116000",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "branch": "refs/heads/leases/report2-sources",
+  "expected_main": "d80714371230750f1768972b9d414c319b245eaa",
+  "acquire_commit": "412faf1f8dedae7685de17b7fb577b9446865fe2",
+  "acquire_lease_blob": "0ed5e5ba24e473b0c75b153eb7cd947da2d65a89",
+  "acquired_ts": 1798723116000,
+  "released_ts": 1798724588000,
+  "expires_ts": 1798726716000,
+  "timely_release": true,
+  "FULL_before_expiry": true,
+  "code_candidate_commit": "4d92c26fe05073993e2f51947342d90f1de35934",
+  "release_boundary": "source lease marked RELEASED_FULL in the release-record commit whose exact remote ref/readback is recorded in the final completion message",
+  "all4": "PASS",
+  "fresh_named_guard_git_blobs": "24/24 exact; 24/24 SHA-256 verified at acquire; current main remained the same exact d807143... pin before release",
+  "runtime_git_blobs": {
+    "pump-report/sources/index.mjs": "eb230304df0945de90c74dd9015e951bdcac8b44",
+    "pump-report/tests/sources/bingx-liquidation-levels-index.test.mjs": "f052208c6d05c8ac9f629ba36ae1189a23af242e"
+  },
+  "sha256": {
+    "pump-report/sources/index.mjs": "1db18eae299b216dd011af10dc85b285de70298303c92beadd87b97790c3478f",
+    "pump-report/tests/sources/bingx-liquidation-levels-index.test.mjs": "86de4d7330101d2c68778954b2c14851263ec6879f870ea9f182a21778f0dc5c"
+  },
+  "handoff_path": "pump-report/handoffs/sources/BINGX_LEVELS_INDEX_WIRING_20261231_V1/HANDOFF.md",
+  "test_command": "node --test pump-report/tests/sources/bingx-liquidation-levels-index.test.mjs pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+  "test_result": "8/8 PASS; git diff --check PASS; synthetic fake broker only",
+  "no_provider_or_market_io": true,
+  "main_changed": false,
+  "worker_or_route_wiring_changed": false,
+  "policy_budget_admission_changed": false,
+  "full_remote_readback_required_before_completion": true
+}

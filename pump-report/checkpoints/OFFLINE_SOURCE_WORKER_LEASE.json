@@ -5,8 +5,8 @@
   "expires_ts": 1798726716000,
   "internal_finish_deadline_ts": 1798726416000,
   "expected_main": "d80714371230750f1768972b9d414c319b245eaa",
-  "released": false,
-  "status": "OWNED",
+  "released": true,
+  "status": "RELEASED_FULL",
   "lease_ref": "refs/heads/leases/report2-sources",
   "root_lease_status": "EXPIRED_UNRELEASED_NOT_REVIVED",
   "root_lease_owner": "CODEX:PUMP_ROOT_LIQUIDATION_COVERAGE_DIAGNOSTIC_20261231:1798706240587",
@@ -65,7 +65,7 @@
     "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json": "5a4e71047f6e77ffde2297d0fd4b5576786b06c5",
     "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "2c262376549d031ee21d3ed4dbf44b8b50f8d629"
   },
-  "scope": "SOURCE-only integration of the existing BingX v1 liquidation levels adapter behind an explicit exact per-entry route and optional injected credentials. Offline fake broker only. No worker/provider-policy/registry/profile/runtime changes, provider or market calls, credentials access, SQL/D1/Cloudflare/Telegram/deploy or trade. Preserve CAPTURED_UNQUALIFIED, modelIntensity, absolute magnitude null, publishable false; default-off.",
+  "scope": "SOURCE-only direct BingX v1 levels integration selected from a fully verified BingX USDT-M tuple plus run scope, gated by optional credentials defaulting null. Offline synthetic broker tests only. No Worker/runtime/provider-policy/profile/registry/budget/SQL/D1/Cloudflare/Telegram/deploy or provider/market IO. Preserve CAPTURED_UNQUALIFIED, modelIntensity, absolute magnitude null, publishable false.",
   "fresh_authority_checks": {
     "main_remote": "d80714371230750f1768972b9d414c319b245eaa",
     "all24_git_blobs": "24/24 exact current-main blob identities and full bytes read",
@@ -75,5 +75,22 @@
     "prior_source_lease": "EXPIRED_UNRELEASED_PRESERVED_AT_SOURCE_REF_47f61a73283528b72b5f803c96c7837bb07253eb",
     "root_lease": "EXPIRED_UNRELEASED_NOT_REVIVED",
     "provider_external_io": "NONE"
+  },
+  "released_ts": 1798724588000,
+  "release_record": {
+    "code_candidate_commit": "4d92c26fe05073993e2f51947342d90f1de35934",
+    "branch_head_before_release_record": "4d92c26fe05073993e2f51947342d90f1de35934",
+    "handoff_path": "pump-report/handoffs/sources/BINGX_LEVELS_INDEX_WIRING_20261231_V1/HANDOFF.md",
+    "own_acquire_path": "pump-report/handoffs/sources/BINGX_LEVELS_INDEX_WIRING_20261231_V1/OWN_ACQUIRE_FULL.json",
+    "own_release_path": "pump-report/handoffs/sources/BINGX_LEVELS_INDEX_WIRING_20261231_V1/OWN_RELEASE_FULL.json",
+    "affected_test_command": "node --test pump-report/tests/sources/bingx-liquidation-levels-index.test.mjs pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+    "affected_test_result": "8/8 PASS; git diff --check PASS",
+    "all24_guards": "PASS; exact current-main blobs and SHA-256 from own acquire full readback",
+    "all4_authority": "PASS",
+    "main_changed": false,
+    "worker_or_runtime_changed": false,
+    "provider_policy_or_admission_changed": false,
+    "provider_or_market_io": "NONE",
+    "post_record_full_readback": "REQUIRED_BEFORE_FINAL_COMPLETION_CLAIM"
   }
 }
