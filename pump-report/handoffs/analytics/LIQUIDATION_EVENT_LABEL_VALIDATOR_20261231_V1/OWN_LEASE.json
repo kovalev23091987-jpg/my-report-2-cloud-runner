@@ -1,0 +1,25 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_LEASE_V1",
+  "owner": "CODEX:OFFLINE_ANA_LIQUIDATION_EVENT_VALIDATOR_20261231:1798747261000",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "acquired_ts": 1798747261000,
+  "expires_ts": 1798750861000,
+  "expected_main": "2d1689a22349a264dafbebb764ac7b17da66e9ad",
+  "branch": "leases/report2-anomalies-liquidation-event-validator-20261231-1798747261000",
+  "status": "ACTIVE_BOUNDED",
+  "scope": "Add a pure local analytics diagnostic validator for independently observed actual liquidation event labels and one focused synthetic test file. Keep price-response, estimated OI, and model outputs separate; no runtime or publication wiring.",
+  "allowed_paths": [
+    "pump-report/analytics/liquidation-event-label-audit.mjs",
+    "pump-report/tests/analytics/liquidation-event-label-audit.test.mjs",
+    "pump-report/handoffs/analytics/LIQUIDATION_EVENT_LABEL_VALIDATOR_20261231_V1/**"
+  ],
+  "prohibitions": [
+    "No runtime, source, route, budget, profile, AUTO, Telegram, publication, pin, deployment, or storage changes.",
+    "No provider/market/network data calls, SQL/D1, Cloudflare, Telegram, credentials, data capture, or trading.",
+    "No new size/large threshold, liquidation horizon, grouping width, or owner-policy change.",
+    "No interpreting OHLC, price touch, estimated OI, modelIntensity, or projected maps as executed liquidation labels."
+  ],
+  "no_external_io": true,
+  "main_mutated": false
+}
