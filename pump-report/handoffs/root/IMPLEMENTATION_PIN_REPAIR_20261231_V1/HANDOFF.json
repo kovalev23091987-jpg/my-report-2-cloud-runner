@@ -1,6 +1,6 @@
 {
   "schema": "PUMP_ROOT_IMPLEMENTATION_PIN_REPAIR_V1",
-  "status": "VALIDATED_CANDIDATE_PENDING_FULL_RELEASE",
+  "status": "INDEPENDENTLY_REVIEWED_CANDIDATE_PENDING_FULL_RELEASE",
   "owner": "CODEX:PUMP_ROOT_PIN_MANIFEST_ALIGNMENT_20261231:1798745375880",
   "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
   "base_main": "3b83a33375605ef4eb986d1998cd1803fcbfc188",
@@ -38,6 +38,14 @@
   },
   "test_result_path": "pump-report/handoffs/root/IMPLEMENTATION_PIN_REPAIR_20261231_V1/TEST_RESULT.json",
   "test_result_sha256": "2ac5eb41902d94d212b334ba769e45efa51ed3381c05556324991c7635c3d0d7",
+  "independent_review": {
+    "chat": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+    "status": "PASS_STATIC_REVIEW",
+    "reviewed_pin_sha256": "e0540198ec8ec3ecaac4fc647f776e213fb4a52215c8a7e1914faa4693f6ecfe",
+    "reviewed_test_sha256": "2865276cb863ae307cb72614596e4b9590be61f3c18f6a5fc2ede3e29ab48c88",
+    "tests_run_by_reviewer": 0,
+    "finding": "The regression compares static pin hashes with generated bundle hashes, checks exact module-key membership, catches the three stale entries, and does not claim verification of the external legacy-worker bytes or production behavior."
+  },
   "changed_file_sha256": {
     "pump-report/runtime/implementation-pin.mjs": "e0540198ec8ec3ecaac4fc647f776e213fb4a52215c8a7e1914faa4693f6ecfe",
     "pump-report/tests/runtime/implementation-pin-consistency.test.mjs": "2865276cb863ae307cb72614596e4b9590be61f3c18f6a5fc2ede3e29ab48c88"
