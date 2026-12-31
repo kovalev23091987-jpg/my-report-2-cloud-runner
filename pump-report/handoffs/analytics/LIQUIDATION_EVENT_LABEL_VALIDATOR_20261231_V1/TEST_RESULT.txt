@@ -1,0 +1,6 @@
+Focused new synthetic group only: 5 tests, 5 passed, 0 failed, 0 skipped.
+Command: node --test pump-report/tests/analytics/liquidation-event-label-audit.test.mjs
+The first run after adding the source-notional fixture exposed a stale assertion: the fixture still retained a valid notional-unit proof after its quantity proof was removed. The test input was corrected to remove both evidence paths. Final run passed 5/5. No existing suites were rerun.
+Fixtures are ARTIFICIAL_ONLY and do not count as labels or update any shadow register.
+git diff --cached --check: PASS.
+No provider, market, SQL/D1, Cloudflare, Telegram, deployment, or trading I/O.
