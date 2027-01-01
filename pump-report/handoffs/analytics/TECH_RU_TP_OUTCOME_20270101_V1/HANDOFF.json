@@ -1,0 +1,90 @@
+{
+  "schema": "ANA_TECH_RU_TP_OUTCOME_HANDOFF_V1",
+  "status": "READY_FOR_OWN_RELEASE_FULL",
+  "owner": "CODEX:OFFLINE_ANALYTICS_TECH_RU_REVIEW_20270101:1798762652756",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-analytics-tech-review-20270101-1798762652756",
+  "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "own_acquire_full_path": "pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/OWN_ACQUIRE_FULL.json",
+  "own_lease_path": "pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/OWN_LEASE.json",
+  "scope": "Only analytics/movement.mjs, analytics/outcome.mjs, tests/analytics/movement-details.test.mjs, tests/analytics/outcome.test.mjs and this handoff prefix. No main, runtime, provider, market, SQL/D1, Cloudflare, Telegram, deployment or trading changes.",
+  "changes": [
+    {
+      "path": "pump-report/analytics/movement.mjs",
+      "sha256": "6b429ae113d317a0c9a2216b292ac427ecde145637bfa5417fec48d671837e1d",
+      "summary": "Every TP reduction now retains the rejected prior target, exact blocking HIGH, blocker status, low-before/low-after pivots and a reason code in target_assessment.target_reductions. The reference set includes all retained pivots. Selection, target math and numeric policy are unchanged. Final plan explanation distinguishes material lower-low/rebreach from unconfirmed continuation."
+    },
+    {
+      "path": "pump-report/analytics/outcome.mjs",
+      "sha256": "f3847f6c9b729c3879ec96d40af58dd68d665b82c786c1b972824d7db74125a5",
+      "summary": "Price-only scenario confirmation now rejects exit-after-cancel and cancel-before-entry ordering; strict price-below invalidation is used, same-candle/order ambiguity remains null. Existing status, hit_after_invalidation and execution_proven:false semantics remain. No separate invalidation_order output was added."
+    },
+    {
+      "path": "pump-report/tests/analytics/movement-details.test.mjs",
+      "sha256": "de3dde547b66c3ac454dd5b311f7ccd1815948e0db77ef93b6f90afb29d8ee99",
+      "summary": "AF09 synthetic case covers preserved rejected target, blocker HIGH, low-before/after and timestamps, material vs unresolved reason, and propagation to constructPlanDecision and rendered planExitLines. Output artifact is written only under this new handoff prefix."
+    },
+    {
+      "path": "pump-report/tests/analytics/outcome.test.mjs",
+      "sha256": "7e0afd1239ce9a7a2b0dec5e0e04049774c7e066c910959c65c56741fdbf1b09",
+      "summary": "Artificial cases cover cancel→entry→exit, entry→cancel→exit, entry→exit→cancel, equality with K, same-candle ambiguity, and preserve the independent +10% outcome status."
+    },
+    {
+      "path": "pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/new-qualification-cases.json",
+      "sha256": "f54ad020b69678dbb5cc81528f2c4a7b77627997d2ab0936501efcb3f162e413",
+      "summary": "Generated AF09 artificial-only result; not market evidence or a label."
+    }
+  ],
+  "saved_outcome_boundary": {
+    "finding": "The journal summary record stores the full outcome object, while retained outcome capsules keep original_outcome_sha256 plus a whitelist projection. v2 and v3 scenario projections include entry_then_exit_confirmed and intrabar_order_unknown but not a new cancellation reason field.",
+    "response": "No capsule schema was changed. The new causal semantics flow through the already projected boolean/null and ambiguity fields. Distinguishing cancel-before-entry from cancel-between-entry-and-exit is not retained in the capsule projection.",
+    "read_only_main_blobs": {
+      "pump-report/runtime/outcome-journal.mjs": "0906825108540bd522bb4c1b2cb8f58e717ab1c6",
+      "pump-report/analytics/feature-capsule.mjs": "90c1e1c8f34a939ff65bd4a22841e8d2d7afc778",
+      "pump-report/analytics/feature-capsule-v2.mjs": "eda6cd0271fa301803f9527ba98832faa88d7fca"
+    }
+  },
+  "additional_static_checks": {
+    "user_copy": "Accepted BMT copy handoffs already cover removal of the sampled buys/sells line and 'Уровни предварительные'; no new copy change or old suite rerun.",
+    "map_render_and_late_p0": "Separate ROOT candidate commit 457ef8755cf81d66d3440302fd5ddb1b85b8ef54 has the prior 23/23 targeted proof but is not in this main or production. This ANA package did not touch runtime map validation.",
+    "manual_repeat": "On the pinned main, repeating a completed MANUAL request_id returns the saved result; conflicting request parameters are rejected. A distinct request_id performs a new analysis. If a candidate-queue row already exists, MANUAL indexAnalysis refreshes its check/active-wave fields; this runtime behavior was not changed in the ANA lease.",
+    "oi": "The pinned runner requests trades and funding, not OI. Unrequested OI is NOT_CHECKED/OPTIONAL_KIND_NOT_REQUESTED; an OI unit without qualification is NOT_CHECKED/OPEN_INTEREST_UNIT_UNQUALIFIED. No OI request or status change was made.",
+    "read_only_main_blobs": {
+      "pump-report/runtime/runner.mjs": "b0471fb54ee34346680b6c695a6853f2b2a6483d",
+      "pump-report/sources/index.mjs": "eb230304df0945de90c74dd9015e951bdcac8b44",
+      "pump-report/runtime/candidate-priority.mjs": "1e65860d2862982bdfc1cb0087169257f6a91b11"
+    }
+  },
+  "test_result_path": "pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/TEST_RESULT.txt",
+  "test_command_path": "pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/TEST_COMMAND.txt",
+  "readme_path": "pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/README_RU.md",
+  "tests": {
+    "AF09": {"pass": 1, "fail": 0},
+    "outcome_named_cases": {"pass": 3, "fail": 0},
+    "git_diff_check": "PASS",
+    "broad_suite": "NOT_RUN"
+  },
+  "external_io": {"provider": 0, "market": 0, "sql_d1": 0, "cloudflare": 0, "telegram": 0, "deployment": 0, "trading": 0},
+  "production_changed": false,
+  "own_release_full_created": false,
+  "release_attempt": {
+    "command": "git ls-remote origin refs/heads/main refs/heads/leases/report2-analytics-tech-review-20270101-1798762652756",
+    "server_bytes_received": false,
+    "waited_approximately_seconds": 90,
+    "terminated_with": "Ctrl-C",
+    "exit_code": 130,
+    "blind_retry": false,
+    "github_rest_read_only_ref_readback": {
+      "method": "GitHub connector GET /repos/kovalev23091987-jpg/my-report-2-cloud-runner/branches/{branch}",
+      "main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+      "own_branch": "7ea103f90806cb2717eb81644244e51b4f3252dc",
+      "lease_blob": "f1302f5d9792d6e681244ae1e68884117dda9adf",
+      "acquire_full_blob": "31057a00c3cda746d4f8e766904d637dd77a0edd",
+      "lease_and_acquire_full_exact_local_blob_match": true,
+      "push_attempted": false
+    },
+    "current_main_and_branch_server_readback": "VERIFIED_BEFORE_OWN_RELEASE_PUSH"
+  },
+  "release_proof_path": "pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/OWN_RELEASE_FULL.json"
+}

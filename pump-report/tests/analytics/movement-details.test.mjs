@@ -1,19 +1,20 @@
 import test,{after} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {analyzePump,RULES_VERSION} from '../../analytics/index.mjs';
-import {describeMovementDetails,MOVEMENT_DETAILS_VERSION} from '../../analytics/movement.mjs';
-import {movementDetailFindings,selectUserNarrative,movementStateText} from '../../analytics/presentation.mjs';
+import {constructPlanDecision,describeMovementDetails,selectJustifiedPlanTarget,MOVEMENT_DETAILS_VERSION} from '../../analytics/movement.mjs';
+import {movementDetailFindings,planExitLines,selectUserNarrative,movementStateText} from '../../analytics/presentation.mjs';
 import {START_PROFILE} from '../../profile/start-v1.mjs';
 import {INPUT_SCHEMA,createFact,emptyMap,CANDLE_NATIVE_RELATIVE_UNIT,CANDLE_NATIVE_RELATIVE_KIND,CANDLE_CCXT_TIME_BASIS,candleNativeComparisonKey} from '../../contracts/index.mjs';
 
-const T=1800180000000,M=60000,clone=structuredClone,proof=[],out=new URL('../../handoffs/analytics/package-af/',import.meta.url);
+const T=1800180000000,M=60000,clone=structuredClone,proof=[],snapshots=new URL('../../handoffs/analytics/package-af/',import.meta.url),
+  out=new URL('../../handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/',import.meta.url);
 const absolute=(raw,name)=>raw.replace(/from\s*'([^']+)'/g,(all,p)=>p.startsWith('.')?"from '"+pathToFileURL(resolve(dirname(name),p)).href+"'":all);
-const oldModule=async(name)=>'data:text/javascript;base64,'+Buffer.from(absolute(await readFile(new URL(name+'.before.mjs.txt',out),'utf8'),resolve('pump-report/analytics',name))).toString('base64');
+const oldModule=async(name)=>'data:text/javascript;base64,'+Buffer.from(absolute(await readFile(new URL(name+'.before.mjs.txt',snapshots),'utf8'),resolve('pump-report/analytics',name))).toString('base64');
 const oldMovement=await oldModule('movement.mjs'),oldPresentation=await oldModule('presentation.mjs');
-const oldIndex=absolute(await readFile(new URL('index.mjs.before.mjs.txt',out),'utf8'),resolve('pump-report/analytics/index.mjs'))
+const oldIndex=absolute(await readFile(new URL('index.mjs.before.mjs.txt',snapshots),'utf8'),resolve('pump-report/analytics/index.mjs'))
   .replace(pathToFileURL(resolve('pump-report/analytics/movement.mjs')).href,oldMovement).replace(pathToFileURL(resolve('pump-report/analytics/presentation.mjs')).href,oldPresentation);
 const {analyzePump:before}=await import('data:text/javascript;base64,'+Buffer.from(oldIndex).toString('base64'));
 const instrument={instrument_id:'ARTIFICIAL:AF:币🚀-USDT',asset_id:'ARTIFICIAL:AF:币🚀',native_symbol:'币🚀-USDT',base:'币🚀',quote:'USDT',settle:'USDT',venue:'BINGX',market_type:'PERPETUAL',
@@ -107,4 +108,30 @@ test('AF08 absent observation evidence or profile is explicit and cannot create 
   const b=coreFrame();b.facts.candles.received_ts=T+1;const d=measurement(b);assert.equal(d.status,'UNAVAILABLE');assert.equal(d.activity_windows.length,0);safeNumbers(a);safeNumbers(q);
   proof.push({case:'AF08',unbound_observation_does_not_publish_new_fact:true,missing_profile_not_new_signal_gate:true,new_thresholds:0});
 });
-after(async()=>{await writeFile(new URL('new-qualification-cases.json',out),JSON.stringify({schema:'AF_NEW_AFFECTED_QUALIFICATION_V1',evidence:'NEW_ARTIFICIAL_ONLY_NOT_NATIVE_OR_A_REAL_SIGNAL',old_tests_replayed:false,native_HTTP:0,SQL:0,Telegram:0,results:proof},null,2)+'\n');});
+test('AF09 reduced target retains the rejected target and exact limiting evidence with its reason',()=>{
+  const targetRows=()=>Array.from({length:24},(_,i)=>({open_ts:T-24*M+i*M,close_ts:T-23*M+i*M,closed:true,open:100,high:i===8?110:i===16?120:101,
+    low:i===4?99:i===12?98:100,close:100,volume_base:1,turnover_quote:null}));
+  const select=rows=>selectJustifiedPlanTarget({active:true,impulse:{start_ts:T-24*M},next_wave:{created_ts:T-2*M,expires_ts:T+10*M,state:'ACTIVE_WAVE',invalidation_price:90},
+    target_context:{core_qualified:true,core_fact:{fact_id:'ARTIFICIAL_AF_TARGET_ROWS',status:'USABLE',event_ts:T,received_ts:T,expires_ts:T+10*M},core_rows:rows}},100,1,START_PROFILE,T);
+  const material=select(targetRows()),reduction=material.evidence.target_reductions[0];
+  assert.equal(material.allowed,true);assert.equal(material.kind,'NEARER_STRUCTURAL_BARRIER');assert.equal(material.pivot.price,110);
+  assert.equal(reduction.reason_code,'MATERIAL_LOWER_LOW_OR_REBREACH');assert.equal(reduction.rejected_target.pivot.price,120);
+  assert.equal(reduction.limiting_obstacle.high.price,110);assert.equal(reduction.limiting_obstacle.status,'MATERIAL_LOWER_LOW_OR_REBREACH');
+  assert.equal(reduction.limiting_obstacle.low_before.price,99);assert.equal(reduction.limiting_obstacle.low_after.price,98);
+  assert.ok(reduction.limiting_obstacle.high.event_ts<=reduction.limiting_obstacle.low_after.known_ts);
+  assert.equal(reduction.rejected_target.pivot.fact_id,'ARTIFICIAL_AF_TARGET_ROWS');
+  assert.match(material.explanation,/подтверждён более низкий минимум/);
+  const unresolved=select(targetRows().map((r,i)=>i===12?{...r,low:100}:r)),unknownReduction=unresolved.evidence.target_reductions[0];
+  assert.equal(unknownReduction.reason_code,'CONTINUATION_NOT_CONFIRMED');assert.equal(unknownReduction.rejected_target.pivot.price,120);
+  assert.equal(unknownReduction.limiting_obstacle.low_after,null);assert.match(unresolved.explanation,/пока не подтверждено/);
+  const movement={active:true,impulse:{start_ts:T-24*M},next_wave:{created_ts:T-2*M,expires_ts:T+10*M,state:'ACTIVE_WAVE',invalidation_price:90},normal_range:10,
+    pivots:[{kind:'LOW',price:95,event_ts:T-10*M,known_ts:T-8*M,fact_id:'ARTIFICIAL_AF_SUPPORT'}],
+    target_context:{core_qualified:true,core_fact:{fact_id:'ARTIFICIAL_AF_TARGET_ROWS',status:'USABLE',event_ts:T,received_ts:T,expires_ts:T+10*M},core_rows:targetRows()}};
+  const decision=constructPlanDecision(movement,100,{position_limit_usdt:10000},'ARTIFICIAL_AF_CANDLES',0.01,START_PROFILE,T);
+  assert.ok(decision.plan);assert.equal(decision.plan.exit_zone.basis_level.price,110);
+  assert.deepEqual(decision.plan.exit_zone.target_assessment.target_reductions[0],reduction);
+  assert.match(decision.plan.exit_zone.explanation,/подтверждён более низкий минимум/);
+  assert.match(planExitLines(decision.plan)[0],/подтверждён более низкий минимум/);
+  proof.push({case:'AF09',rejected_target_and_blocker_preserved:true,material_vs_unresolved_reason_distinct:true,synthetic_only:true});
+});
+after(async()=>{await mkdir(out,{recursive:true});await writeFile(new URL('new-qualification-cases.json',out),JSON.stringify({schema:'AF_NEW_AFFECTED_QUALIFICATION_V1',evidence:'NEW_ARTIFICIAL_ONLY_NOT_NATIVE_OR_A_REAL_SIGNAL',old_tests_replayed:false,native_HTTP:0,SQL:0,Telegram:0,results:proof},null,2)+'\n');});

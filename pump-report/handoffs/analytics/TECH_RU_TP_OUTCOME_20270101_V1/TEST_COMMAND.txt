@@ -1,0 +1,6 @@
+Targeted artificial-only tests from worktree root:
+node --test --test-name-pattern='AF09' pump-report/tests/analytics/movement-details.test.mjs
+node --test --test-name-pattern='target after plan cancellation|entry and exit inside one candle|cancellation before entry' pump-report/tests/analytics/outcome.test.mjs
+git diff --check
+
+No broad analytics suite or provider/market/SQL/D1/Cloudflare/Telegram/deployment command was run.

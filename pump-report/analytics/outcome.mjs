@@ -46,10 +46,32 @@ function scenario(plan,rows,points,complete,context){
   const first=Math.min(...touched.map(r=>r.open_ts),...entryPoints.map(p=>p.event_ts));
   const knownBy=Math.min(...touched.map(r=>r.close_ts),...entryPoints.map(p=>p.event_ts));
   const later=rows.filter(r=>r.open_ts>=knownBy),laterPoints=points.filter(p=>p.event_ts>=knownBy);
-  const exited=later.some(r=>touch(r,plan.exit_zone))||laterPoints.some(p=>p.price>=plan.exit_zone.lower&&p.price<=plan.exit_zone.upper);
-  const ambiguous=touched.some(r=>touch(r,plan.exit_zone));
+  const exitRows=later.filter(r=>touch(r,plan.exit_zone)),exitPoints=laterPoints.filter(p=>p.price>=plan.exit_zone.lower&&p.price<=plan.exit_zone.upper);
+  const exitEvents=[...exitRows.map(r=>({kind:'CANDLE',start:r.open_ts,end:r.close_ts})),...exitPoints.map(p=>({kind:'POINT',start:p.event_ts,end:p.event_ts}))]
+    .sort((a,b)=>a.start-b.start||a.end-b.end);
+  const exited=exitEvents.length>0;
+  const ambiguousRows=touched.filter(r=>touch(r,plan.exit_zone)),ambiguous=ambiguousRows.length>0;
+  const invalidation=plan.invalidation,hasInvalidation=invalidation?.kind==='PRICE_BELOW'&&positive(invalidation.price);
+  let invalidationBlocksExit=false,invalidationOrderUnknown=false;
+  if(hasInvalidation&&Number.isFinite(first)&&(exited||ambiguous)){
+    const entryEvents=[...touched.map(r=>({kind:'CANDLE',start:r.open_ts,end:r.close_ts})),...entryPoints.map(p=>({kind:'POINT',start:p.event_ts,end:p.event_ts}))]
+      .sort((a,b)=>a.start-b.start||a.end-b.end);
+    const entryEvent=entryEvents[0],exitEvent=[...exitEvents,...ambiguousRows.map(r=>({kind:'CANDLE',start:r.open_ts,end:r.close_ts}))]
+      .sort((a,b)=>a.start-b.start||a.end-b.end)[0];
+    const cancellations=[...rows.filter(r=>r.low<invalidation.price).map(r=>({kind:'CANDLE',start:r.open_ts,end:r.close_ts})),
+      ...points.filter(p=>p.price<invalidation.price).map(p=>({kind:'POINT',start:p.event_ts,end:p.event_ts}))]
+      .sort((a,b)=>a.start-b.start||a.end-b.end);
+    // Consecutive closed candles establish order at their shared boundary.
+    // Equal-time point samples or a point at a candle boundary stay ambiguous.
+    const before=(a,b)=>a.end<b.start||a.end===b.start&&a.kind==='CANDLE'&&b.kind==='CANDLE';
+    const orders=cancellations.map(c=>before(c,entryEvent)?'BEFORE_ENTRY':before(entryEvent,c)&&before(c,exitEvent)?'BETWEEN_ENTRY_AND_EXIT':
+      before(exitEvent,c)?'AFTER_EXIT':'AMBIGUOUS');
+    if(orders.includes('BEFORE_ENTRY')||orders.includes('BETWEEN_ENTRY_AND_EXIT'))invalidationBlocksExit=true;
+    else if(orders.includes('AMBIGUOUS'))invalidationOrderUnknown=true;
+  }
   return {status:'PRICE_SCENARIO_ONLY',entry_touched:Number.isFinite(first)?true:complete?false:null,exit_touched:exited?true:ambiguous?null:complete&&Number.isFinite(first)?false:null,
-    entry_then_exit_confirmed:exited?true:ambiguous?null:complete?false:null,intrabar_order_unknown:ambiguous&&!exited,
+    entry_then_exit_confirmed:invalidationBlocksExit?false:invalidationOrderUnknown?null:exited?true:ambiguous?null:complete?false:null,
+    intrabar_order_unknown:ambiguous&&!exited||invalidationOrderUnknown,
     execution_proven:false,user_profit:null,entry_first_interval:touched.length?{start_ts:touched[0].open_ts,end_ts:touched[0].close_ts}:null,entry_area_excursion:excursion};
 }
 export function evaluateOutcome({signal,price_points=[],candles=[],as_of_ts}={}) {

@@ -30,8 +30,10 @@ test('decimal target is not rounded down to a price tick',()=>{
   for(const [price,status] of [[3.33,'UNKNOWN'],[3.34,'HIT']]){const a=evaluateOutcome({signal:signal({reference_price:3.03}),price_points:[{event_ts:T+MINUTE,price}],as_of_ts:end});assert.equal(a.status,status);assert.equal(a.target_price,3.333);}
 });
 test('target after plan cancellation remains a hit and is flagged separately',()=>{
-  const s=signal({plan:{entry_zones:[{lower:95,upper:96}],exit_zone:{lower:108,upper:109},invalidation:{kind:'PRICE_BELOW',price:90}}});
-  const a=evaluateOutcome({signal:s,price_points:[{event_ts:T+MINUTE,price:80},{event_ts:T+2*MINUTE,price:110}],as_of_ts:end});assert.equal(a.status,'HIT');assert.equal(a.hit_after_invalidation,true);assert.equal(a.scenario_outcome.execution_proven,false);
+  const s=signal({plan:{entry_zones:[{lower:95,upper:96}],exit_zone:{lower:108,upper:111},invalidation:{kind:'PRICE_BELOW',price:90}}});
+  const a=evaluateOutcome({signal:s,price_points:[{event_ts:T+MINUTE,price:95},{event_ts:T+2*MINUTE,price:80},{event_ts:T+3*MINUTE,price:110}],as_of_ts:end});
+  assert.equal(a.status,'HIT');assert.equal(a.hit_after_invalidation,true);assert.equal(a.scenario_outcome.entry_then_exit_confirmed,false);
+  assert.equal(a.scenario_outcome.execution_proven,false);
 });
 test('wave identity and original target are preserved across report modes and versions',()=>{
   const a=evaluateOutcome({signal:signal(),as_of_ts:end}),b=evaluateOutcome({signal:signal({signal_id:'UPDATE',rules_version:'NEW',map_mode:'WITH_MAP',mode:'MANUAL'}),as_of_ts:end});
@@ -43,9 +45,19 @@ test('an independent positive price proof is not erased by a malformed history s
   assert.equal(a.status,'HIT');assert.equal(a.drawdown_total_pct,null);assert.ok(a.reasons.includes('INVALID_CANDLE'));
 });
 test('entry and exit inside one candle do not prove their ordering or a user fill',()=>{
-  const s=signal({plan:{entry_zones:[{lower:95,upper:96}],exit_zone:{lower:108,upper:109},invalidation:{kind:'PRICE_BELOW',price:90}}}),candles=path();candles[20].low=95;
-  const a=evaluateOutcome({signal:s,candles,as_of_ts:end});assert.equal(a.scenario_outcome.entry_then_exit_confirmed,true);
+  const s=signal({plan:{entry_zones:[{lower:95,upper:96}],exit_zone:{lower:108,upper:109},invalidation:{kind:'PRICE_BELOW',price:90}}}),candles=path();candles[20].low=85;candles[20].high=110;
+  const a=evaluateOutcome({signal:s,candles,as_of_ts:end});assert.equal(a.scenario_outcome.entry_then_exit_confirmed,null);
+  assert.equal(a.scenario_outcome.intrabar_order_unknown,true);
   const b=evaluateOutcome({signal:s,candles:candles.slice(0,21),as_of_ts:T+21*MINUTE});assert.equal(b.scenario_outcome.entry_then_exit_confirmed,null);assert.equal(b.scenario_outcome.intrabar_order_unknown,true);
+});
+test('cancellation before entry blocks a later exit while exit before cancellation remains ordered',()=>{
+  const s=signal({plan:{entry_zones:[{lower:95,upper:96}],exit_zone:{lower:108,upper:111},invalidation:{kind:'PRICE_BELOW',price:90}}});
+  const before=evaluateOutcome({signal:s,price_points:[{event_ts:T+MINUTE,price:80},{event_ts:T+2*MINUTE,price:95},{event_ts:T+3*MINUTE,price:110}],as_of_ts:end});
+  assert.equal(before.scenario_outcome.entry_then_exit_confirmed,false);
+  const after=evaluateOutcome({signal:s,price_points:[{event_ts:T+MINUTE,price:95},{event_ts:T+2*MINUTE,price:110},{event_ts:T+3*MINUTE,price:80}],as_of_ts:end});
+  assert.equal(after.status,'HIT');assert.equal(after.scenario_outcome.entry_then_exit_confirmed,true);
+  const equality=evaluateOutcome({signal:s,price_points:[{event_ts:T+MINUTE,price:95},{event_ts:T+2*MINUTE,price:90},{event_ts:T+3*MINUTE,price:110}],as_of_ts:end});
+  assert.equal(equality.scenario_outcome.entry_then_exit_confirmed,true);
 });
 test('an earlier candle hit cannot be relabelled after a later cancellation and later repeated target',()=>{
   const s=signal({plan:{entry_zones:[{lower:95,upper:96}],exit_zone:{lower:108,upper:109},invalidation:{kind:'PRICE_BELOW',price:90}}}),candles=path();candles[30].high=111;

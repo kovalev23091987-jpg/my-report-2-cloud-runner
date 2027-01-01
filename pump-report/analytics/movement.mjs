@@ -305,29 +305,39 @@ export function selectJustifiedPlanTarget(movement,price,halfWidth,profile,as_of
     const minor=after.price>=before.price&&intact(before)&&intact(after);
     return {high:p,status:minor?'MINOR_HIGHER_LOW_REACTION':'MATERIAL_LOWER_LOW_OR_REBREACH',blocking:!minor,low_before:before,low_after:after};
   };
-  let chosen=candidates[0],obstacles=[];
+  let chosen=candidates[0],obstacles=[];const targetReductions=[];
   for(let iteration=0;iteration<=highs.length;iteration++){
     obstacles=highs.filter(p=>p.price>base+halfWidth&&p.price+halfWidth<chosen.pivot.price-halfWidth)
       .sort((a,b)=>a.price-b.price||a.known_ts-b.known_ts).map(assess);
     const blocker=obstacles.find(o=>o.blocking);
     if(!blocker)break;
+    targetReductions.push({
+      rejected_target:{kind:chosen.kind,pivot:chosen.pivot},
+      limiting_obstacle:{high:blocker.high,status:blocker.status,low_before:blocker.low_before,low_after:blocker.low_after},
+      reason_code:blocker.status==='UNRESOLVED_STRUCTURE'?'CONTINUATION_NOT_CONFIRMED':'MATERIAL_LOWER_LOW_OR_REBREACH'
+    });
     chosen={kind:'NEARER_STRUCTURAL_BARRIER',pivot:blocker.high};
     if(iteration===highs.length)return fail('TARGET_OBSTACLE_REDUCTION_UNBOUND');
   }
   const refs=[...new Set([chosen.pivot.fact_id,...(chosen.kind.startsWith('HISTORICAL_')&&floor?[floor.fact_id]:[]),
-    ...obstacles.flatMap(o=>[o.high.fact_id,o.low_before?.fact_id,o.low_after?.fact_id]).filter(Boolean)])];
+    ...obstacles.flatMap(o=>[o.high.fact_id,o.low_before?.fact_id,o.low_after?.fact_id]),
+    ...targetReductions.flatMap(r=>[r.rejected_target.pivot.fact_id,r.limiting_obstacle.high.fact_id,
+      r.limiting_obstacle.low_before?.fact_id,r.limiting_obstacle.low_after?.fact_id])].filter(Boolean))];
   const evidence={version:'JUSTIFIED_TARGETS_V1',selected_kind:chosen.kind,selected:chosen.pivot,
     historical_floor:chosen.kind.startsWith('HISTORICAL_')?floor:null,history_fact_id:history?.fact_id??null,
     historical_role_bound:floorBound,qualified_historical_ceilings:outer.length,
     candidates:candidates.map(c=>({kind:c.kind,pivot:c.pivot})),obstacle_count:obstacles.length,
     current_above_count:obstacles.filter(o=>o.status==='CURRENT_PRICE_ABOVE').length,
     minor_reaction_count:obstacles.filter(o=>o.status==='MINOR_HIGHER_LOW_REACTION').length,
+    target_reductions:targetReductions,
     minor_is_not_passed_or_guaranteed:true,selection_before_entry_and_potential:true};
   const intermediate=obstacles.map(o=>({...o.high,obstacle_status:o.status,low_before:o.low_before,low_after:o.low_after}));
   if(refs.length>16||new TextEncoder().encode(JSON.stringify({evidence,intermediate,refs})).byteLength>65536)return fail('TARGET_EVIDENCE_BOUND_EXCEEDED');
+  const limitingReason=targetReductions.at(-1)?.reason_code;
   const explanation=chosen.kind.startsWith('HISTORICAL_')?'Возврат к подтверждённой верхней границе связанного прежнего диапазона; защищённое основание сохранено.':
     chosen.kind==='CURRENT_WAVE_CEILING'?'Возврат к подтверждённой вершине текущей волны после будущего входа.':
-    chosen.kind==='NEARER_STRUCTURAL_BARRIER'?'Более дальняя цель ограничена подтверждённым сопротивлением: структура за ним не доказана.':'Ближайшее подтверждённое сопротивление выше текущей цены.';
+    chosen.kind==='NEARER_STRUCTURAL_BARRIER'&&limitingReason==='MATERIAL_LOWER_LOW_OR_REBREACH'?'Дальняя цель снижена: после сопротивления подтверждён более низкий минимум или повторное нарушение уровня.':
+    chosen.kind==='NEARER_STRUCTURAL_BARRIER'?'Дальняя цель снижена: продолжение за сопротивлением пока не подтверждено.':'Ближайшее подтверждённое сопротивление выше текущей цены.';
   return {allowed:true,pivot:chosen.pivot,kind:chosen.kind,refs,intermediate,evidence,explanation};
 }
 

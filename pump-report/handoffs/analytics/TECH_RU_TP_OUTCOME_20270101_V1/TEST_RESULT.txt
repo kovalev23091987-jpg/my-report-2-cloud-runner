@@ -1,0 +1,11 @@
+PASS, 2027-01-01 UTC, final test bytes checked before 00:37:45 UTC, branch leases/report2-analytics-tech-review-20270101-1798762652756, base main 4877f6f65d73a083da996bdbcb293712faf4170d.
+
+AF09 reduced target retains the rejected target and exact limiting evidence with its reason: 1 passed, 0 failed.
+target after plan cancellation remains a hit and is flagged separately: 1 passed, 0 failed.
+entry and exit inside one candle do not prove their ordering or a user fill: 1 passed, 0 failed.
+cancellation before entry blocks a later exit while exit before cancellation remains ordered: 1 passed, 0 failed.
+Total targeted tests: 4 passed, 0 failed. Latest focused outputs were recorded immediately before 00:37:45 UTC; no source or test bytes changed after these passes. git diff --check: PASS.
+
+One first invocation from inside pump-report failed before test execution: the legacy AF test loader resolved pump-report/pump-report/contracts/index.mjs and raised ERR_MODULE_NOT_FOUND. Re-running the same exact AF09 selector from the worktree root passed. No source/artifact was changed by the failed invocation; the regression output is under this new owned handoff prefix.
+
+Release status at this checkpoint: git ls-remote for main and this lease branch returned no server bytes after approximately 90 seconds; it was stopped with Ctrl-C (exit 130) and not retried. The read-only GitHub REST connector then confirmed main=4877f6f65d73a083da996bdbcb293712faf4170d and this branch=7ea103f90806cb2717eb81644244e51b4f3252dc. REST contents readback for OWN_LEASE.json and OWN_ACQUIRE_FULL.json matched the local Git blob SHAs exactly (f1302f5d9792d6e681244ae1e68884117dda9adf and 31057a00c3cda746d4f8e766904d637dd77a0edd). No release push has occurred yet; OWN_RELEASE_FULL remains pending until the scoped branch commit and all changed bytes are read back.
