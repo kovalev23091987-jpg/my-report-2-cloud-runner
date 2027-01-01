@@ -1,0 +1,70 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_LEARN_T03_T05_CAUSAL_REPLAY_HANDOFF_V1",
+  "status": "READY_FOR_OWN_RELEASE_FULL",
+  "owner": "CODEX:OFFLINE_ANALYTICS_LEARN_T03_T05_20270101:1798765965737",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "branch": "leases/report2-analytics-learn-t03t05-20270101-1798765965737",
+  "scope": "Offline T-03/T-05 replay plus first-availability fail-closed regression. No model fit/update, no independent labels invented, no runtime or publication change.",
+  "input_replay": {
+    "path": "outputs/pump-audit-20261221/learning-v1",
+    "checksum_result": "sha256sum -c SHA256SUMS: 8/8 OK; input files unchanged",
+    "result_path": "pump-report/handoffs/analytics/LEARN_T03_T05_CAUSAL_REPLAY_20270101_V1/REPLAY_RESULT.json",
+    "result_sha256": "70f34967452e69d23cce15571f0d863319a294653207f573d6fe6ab3930b4b12"
+  },
+  "code_change": {
+    "pump-report/analytics/learning-window-diagnostic.mjs": {
+      "sha256": "e1128482849f66d41651b566506d5e3b742566b271d6aa4462a3fbf8bdb9decf",
+      "change": "Missing/unproven first availability, invalid received/first-available order, and feature availability after cutoff now block raw price-response label output. Label stays null with issue reason."
+    },
+    "pump-report/tests/analytics/learning-window-diagnostic.test.mjs": {
+      "sha256": "685216ca2579c10d10ac436482c6ad27112412199fe1e2c402332680d9370dee",
+      "change": "Five availability cases plus OI feature-blindness regression."
+    }
+  },
+  "package_artifacts_sha256": {
+    "README_RU.md": "bf03527250be0fee9a226303f95a62d2f4ca6a7afbf427d93cfbe4b9f7992c3e",
+    "REPLAY_RESULT.json": "70f34967452e69d23cce15571f0d863319a294653207f573d6fe6ab3930b4b12",
+    "TEST_COMMAND.txt": "bdd4a6910a7dc6f15bdf2c9313490542dadf179f8085c55a3a45f4998dcba420",
+    "TEST_RESULT.txt": "b9b254379b61b852b2e13e616f9026b3ff1e4faf0bcee8306d00fe8240aceb58",
+    "OWN_LEASE.json": "f96294d740bb5488d4434834f8c6dade64a6fef2a4704233f1c1eea4babe9aac",
+    "OWN_ACQUIRE_FULL.json": "85070e7533fe9f249bd5001d5b1f15dad46f6119163d83e15ae34ca74da58919"
+  },
+  "checks": {
+    "targeted_test_result_path": "pump-report/handoffs/analytics/LEARN_T03_T05_CAUSAL_REPLAY_20270101_V1/TEST_RESULT.txt",
+    "targeted_tests": "2/2 PASS",
+    "git_diff_check": "PASS",
+    "broad_suite": "NOT_RUN",
+    "python_replays": "audit_windows.py and check_cases.py; exact 43/71 replay, 0.31s + 0.50s wall, no external I/O"
+  },
+  "acceptance": {
+    "AC03": "PARTIAL: 43/71 historical development replay reproduced; not a causal live prediction cohort because first-availability is unproven on saved originals.",
+    "AC04": "BLOCKED: 0 qualified OI pairs; synthetic hidden-OI blindness only; no OI model fit or label substitution.",
+    "AC05": "BLOCKED: no independent size/position evidence; hidden-margin counterexample remains MASS_UNPROVEN and unpublished.",
+    "AC06": "BLOCKED: 0 independent actual liquidation event labels; price response is kept distinct.",
+    "AC07": "BLOCKED: no new mature prospective response after frozen cutoff; only 0 real T05 predictions.",
+    "AC08": "INCONCLUSIVE: frozen T05 holdout remains separate and unevaluated; no development-to-holdout contamination.",
+    "AC09": "PASS_FOR_SCOPE: offline diagnostics do not change runtime, selection, card, publication, or model activation.",
+    "AC10": "NOT_ESTABLISHED: no production integration or owner promotion claim."
+  },
+  "learning_boundary": {
+    "training_target": "development PRICE_RESPONSE only",
+    "verified_independent_liquidation_labels": 0,
+    "qualified_oi_pairs": 0,
+    "real_future_predictions": 0,
+    "model_fit_or_update": false,
+    "t05_state": "PROSPECTIVE_DIAGNOSTIC_FROZEN_NOT_EVALUATED / INCONCLUSIVE",
+    "shadow_register_changed": false,
+    "release_or_production_claim": false
+  },
+  "external_io": {
+    "provider_market_http_ws": 0,
+    "ai_model": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "main_mutated": false
+}

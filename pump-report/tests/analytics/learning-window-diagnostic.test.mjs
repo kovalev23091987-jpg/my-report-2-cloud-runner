@@ -53,6 +53,33 @@ test('fragments, expired features and future replies cannot yield eligible label
   const q=audit([future]);assert.ok(q.windows[0].issues.includes('TARGET_RECEIVED_AFTER_AS_OF'));assert.ok(q.windows[0].issues.includes('TARGET_FIRST_AVAILABLE_AFTER_AS_OF'));assert.equal(q.windows[0].label,null);
 });
 
+test('missing, late or inconsistent first-availability clocks censor price-response labels',()=>{
+  const cases=[
+    {name:'feature unavailable proof',make:w=>{delete w.feature.first_available_ms;return 'FEATURE_FIRST_AVAILABLE_UNPROVEN';}},
+    {name:'feature invalid availability order',make:w=>{w.feature.first_available_ms=w.feature.received_ts-1;return 'FEATURE_AVAILABILITY_CLOCK_INVALID';}},
+    {name:'feature first available after decision',make:w=>{w.feature.first_available_ms=w.cutoff_ms+1;return 'FEATURE_NOT_AVAILABLE_AT_CUTOFF';}},
+    {name:'target unavailable proof',make:w=>{delete w.target.first_available_ms;return 'TARGET_FIRST_AVAILABLE_UNPROVEN';}},
+    {name:'target invalid availability order',make:w=>{w.target.first_available_ms=w.target.received_ts-1;return 'TARGET_AVAILABILITY_CLOCK_INVALID';}}
+  ];
+  for(const entry of cases){
+    const w=windowRow(),expected=entry.make(w),q=audit([w]);
+    assert.equal(q.windows[0].label,null,entry.name);
+    assert.ok(q.windows[0].issues.includes(expected),`${entry.name}: ${q.windows[0].issues.join(',')}`);
+    assert.equal(q.clock_qualified_price_response_windows,0,entry.name);
+  }
+  assert.equal(audit([windowRow()]).windows[0].label,'CONTINUATION');
+});
+
+test('changing hidden OI changes only OI diagnostics, never the price-response target or liquidation-label count',()=>{
+  const unknown=windowRow(),measured=structuredClone(unknown);measured.oi=verifiedOi(500,C,measured.identity.base);
+  const a0=audit([unknown]),a1=audit([measured]);
+  assert.equal(a0.windows[0].label,a1.windows[0].label);
+  assert.equal(a0.windows[0].feature_fingerprint,a1.windows[0].feature_fingerprint);
+  assert.equal(a0.liquidation_labels,0);assert.equal(a1.liquidation_labels,0);
+  assert.equal(a0.model_fit_performed,false);assert.equal(a1.model_fit_performed,false);
+  assert.equal(a0.windows[0].oi.state,'UNKNOWN');assert.equal(a1.windows[0].oi.state,'VERIFIED_VALUE');
+});
+
 test('NOT_CHECKED OI is UNKNOWN; only clocked observed zero with unit proof remains verified zero',()=>{
   const unknown=windowRow(),zero=windowRow({wave:'W2',cutoff:C+30*MINUTE_MS});zero.oi=verifiedOi(0,zero.cutoff_ms,zero.identity.base);
   const q=audit([unknown,zero],C+50*MINUTE_MS,C+50*MINUTE_MS);assert.equal(q.windows[0].oi.state,'UNKNOWN');assert.equal(q.windows[1].oi.state,'VERIFIED_ZERO',JSON.stringify({oi:q.windows[1].oi,identity:q.windows[1].identity,cutoff:q.windows[1].cutoff_ms,asOf:q.as_of_ms,fact:zero.oi}));

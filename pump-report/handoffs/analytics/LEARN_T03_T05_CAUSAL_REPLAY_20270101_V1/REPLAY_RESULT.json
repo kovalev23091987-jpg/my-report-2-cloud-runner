@@ -1,0 +1,74 @@
+{
+  "schema": "PUMP_REPORT_LEARNING_V1_OFFLINE_REPLAY_RESULT_V1",
+  "status": "DEVELOPMENT_REPLAY_ONLY",
+  "input": {
+    "path": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/outputs/pump-audit-20261221/learning-v1",
+    "sha256sums_sha256": "f4ec33b13804d98cd52dc86e1a87fbdde125ce95b65bc869d5c35fa8a9fada8f",
+    "checksum_command": "sha256sum -c SHA256SUMS",
+    "checksum_result": "8/8 OK",
+    "source0_sha256": "7478ffb290858535823127f80343c8e73af46ec47891aad8ee12e00ebf17e1c8",
+    "source3_sha256": "b096724fdc579c0b5d6fe46538f971a54143d630381a632d670c306bcba06149",
+    "source6_sha256": "0c89865eb07d79e8583243be51d76fe0fdb48a6391c83e9d69b98ff3ebf1a12b",
+    "input_files_modified": false
+  },
+  "commands": {
+    "replay": "/usr/bin/time -p python3 -B audit_windows.py",
+    "cases": "/usr/bin/time -p python3 -B check_cases.py",
+    "replay_real_seconds": 0.31,
+    "cases_real_seconds": 0.50,
+    "external_io": 0
+  },
+  "replay": {
+    "train_windows": 43,
+    "train_assets": 3,
+    "train_day_msk": "2026-12-19",
+    "compare_windows": 71,
+    "compare_assets": 5,
+    "compare_day_msk": "2026-12-20",
+    "repeated_ticker_excluded": "SKYAI-USDT",
+    "aligned_minute_offset_cases": 2,
+    "aligned_minute_count_each": 304,
+    "class_counts_train": {"0": 10, "1": 22, "2": 11},
+    "class_counts_compare": {"0": 12, "1": 37, "2": 22},
+    "brier_mean_per_asset_lower_is_better": {
+      "M0_class_frequency_baseline": 0.60957,
+      "M1_abs_displacement_over_R0": 0.60036456,
+      "M2_price_features": 0.60896524,
+      "M3_price_plus_relative_volume": 0.60889706
+    },
+    "volume_helped_compare_assets": 3,
+    "real_future_predictions": 0,
+    "verified_liquidation_labels": 0,
+    "oi_statuses": {"NOT_CHECKED": 9},
+    "funding_statuses": {"STALE": 9},
+    "map_modes": {"WITHOUT_MAP": 9},
+    "eligible_for_activation": false
+  },
+  "case_checks": {
+    "replay_exact": true,
+    "future_perturbations": 9,
+    "rejected_cases": ["price_conflict", "not_yet_available", "time_shift", "wrong_market", "source_missing"],
+    "inventory_examples": 6,
+    "same_tape_different_hidden_margin": "MASS_UNPROVEN; publishable=false",
+    "model_fit_or_update": false
+  },
+  "separate_saved_original_audit": {
+    "source": "pump-report/handoffs/analytics/LEARN_T03_T05_20261229_V1/FROZEN_REPLAY.json",
+    "source_sha256": "f7f2a3a90639f43caff7d5d3a375248fb89ef59798d875091dbfe69ce8169742",
+    "records": 9,
+    "common_minute_matches": 2743,
+    "duplicate_replays": 0,
+    "conflicting_keys": 0,
+    "contract_switches": 0,
+    "shared_minute_conflicts": 0,
+    "missing_proven_first_available": "9/9",
+    "qualified_oi_pairs": 0,
+    "verified_liquidation_labels": 0
+  },
+  "interpretation": {
+    "target": "PRICE_RESPONSE only; not OI change, position mass, forced liquidation, a liquidation band, or trading utility",
+    "independent_holdout": "not present in this historical development package",
+    "t05": "existing prospective register remains frozen and unevaluated; no development row was added to it; no prediction or holdout fit",
+    "model_quality": "descriptive historical replay only; no promotion, causal live prediction claim, independent confidence interval, or activation"
+  }
+}

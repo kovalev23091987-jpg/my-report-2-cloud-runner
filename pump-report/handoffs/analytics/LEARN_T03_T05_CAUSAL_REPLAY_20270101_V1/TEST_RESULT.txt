@@ -1,0 +1,5 @@
+PASS 2/2 targeted analytics regression cases.
+1. Missing, later-than-cutoff, or invalid first-availability evidence returns label=null and is excluded from clock_qualified_price_response_windows; a fully available synthetic price window still returns PRICE_RESPONSE.
+2. Changing only hidden OI changes OI diagnostics, not the price-response label/fingerprint; liquidation_labels remains 0 and model_fit_performed remains false.
+git diff --check: PASS.
+No broad test suite run.
