@@ -1,6 +1,6 @@
 {
   "schema": "PUMP_REPORT_ROOT_SAVED_ANALYSIS_AUDIT_BYTE_BOUND_HANDOFF_V1",
-  "status": "PASS_OFFLINE_INTEGRATED_SOURCE_PENDING_MAIN_RELEASE",
+  "status": "PASS_SOURCE_MAIN_RELEASED_WORKER_NOT_DEPLOYED",
   "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
   "root_branch": "leases/report2-root-analysis-read-bound-20270101-1798771911045",
   "root_owner": "CODEX:PUMP_ROOT_SAVED_ANALYSIS_AUDIT_BYTE_BOUND_20270101:1798771911045",
@@ -34,9 +34,11 @@
   "limitations": {
     "real_d1_read": false,
     "worker_or_telegram_behavior": false,
-    "main_mutated": false,
+    "main_mutated": true,
     "production_deployed": false,
     "liquidation_coverage_proven": false
   },
-  "next": "Finish ROOT branch full readback, then use a fresh exact-main CAS only for source release. Worker deployment and real D1 use need their own current admissions."
+  "next": "Worker deployment and real D1 use need their own current admissions. This change does not add liquidation levels or prove Telegram delivery.",
+  "main_source_release_commit": "70b902f37850fe68a5e2c68b27350fe4ea07a2df",
+  "main_source_release_tree": "f0d871de35cdd99d6e95f263418f0ba982263cf1"
 }

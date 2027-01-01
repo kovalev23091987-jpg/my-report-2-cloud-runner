@@ -1,6 +1,6 @@
 {
   "schema": "PUMP_REPORT_ROOT_SAVED_ANALYSIS_AUDIT_BYTE_BOUND_TEST_V1",
-  "status": "PASS_INTEGRATED_LOCAL_RELEASE_PENDING",
+  "status": "PASS_SOURCE_MAIN_RELEASED_WORKER_NOT_DEPLOYED",
   "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
   "branch": "leases/report2-root-analysis-read-bound-20270101-1798771911045",
   "root_runtime_source_commit": "05e2c5585ae13f75667abe59a6f3b55954434180",
@@ -43,8 +43,13 @@
     "deployment": 0,
     "trade": 0,
     "github_own_lease_branch_write": 1,
-    "github_exact_readback": 1
+    "github_exact_readback": 1,
+    "github_own_lease_branch_cas": 1,
+    "github_source_main_cas": 1,
+    "github_exact_changed_file_readbacks": 10
   },
-  "main_mutated": false,
-  "production_acceptance": false
+  "main_mutated": true,
+  "production_acceptance": false,
+  "main_source_release_commit": "70b902f37850fe68a5e2c68b27350fe4ea07a2df",
+  "main_source_release_tree": "f0d871de35cdd99d6e95f263418f0ba982263cf1"
 }
