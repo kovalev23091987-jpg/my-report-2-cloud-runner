@@ -1,54 +1,67 @@
 {
   "schema": "ANA_RUNTIME_ACCEPTANCE_SUMMARY_FIX_HANDOFF_V1",
-  "status": "READY_FOR_OWN_RELEASE_FULL",
+  "status": "RELEASED_FULL",
   "owner": "CODEX:ANALYTICS_RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101:1798779854000",
   "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
   "branch": "leases/report2-analytics-runtime-acceptance-summary-fix-20270101-1798779854000",
   "base_main": "0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce",
+  "code_candidate_commit": "8f8a94f1ddd3b8c8a737614495f8bf93de6ba9c0",
   "scope": [
     "pump-report/tests/analytics/runtime-acceptance.test.mjs",
     "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/**"
   ],
   "changes": [
-    "E01/E02/E03/E04/E06/E07/E09/E10 summaries assert that UNCLASSIFIED synthetic rows have zero production waves, no production cohorts/publication counts, and a positive UNCLASSIFIED exclusion counter; the substantive runner/card/send/original/UNKNOWN assertions remain.",
-    "E02 replaces the scaled weak fixture with the baseline structural fixture, low reported growth, and a small artificial pre-tail baseline adjustment plus a stitched transition candle. Existing plan/threshold logic is unchanged; the test exercises threshold=false, auto=false, ready=true, SENT.",
-    "E09 uses createOutcomeWorkIndex and textHash to assert append-only head/member persistence and the DONE exclusion receipt for the unclassified synthetic signal; it no longer expects pump:outcomes-pending as the runtime output."
+    "E01/E02/E03/E04/E06/E07/E09/E10 summaries assert that UNCLASSIFIED synthetic rows have zero production waves, no production cohorts or publication counts, and a positive UNCLASSIFIED exclusion counter; substantive runner/card/send/original/UNKNOWN assertions remain.",
+    "E02 uses low reported growth and a synthetic candle adjustment that keeps the pullback structure qualified while making every automatic window fail. Core gates are unchanged; the group verifies current_threshold_passed=false, automatic_eligible=false, ready=true, delivery SENT.",
+    "E09 uses createOutcomeWorkIndex plus textHash to check the append-only outcome work head/member and the explicit exclusion evidence. The actual key namespace is pump:work-index:v1:outcomes:*; it no longer expects pump:outcomes-pending as the runtime output."
   ],
-  "exact_work_index_namespace": "pump:work-index:v1:outcomes:*",
-  "production_filter_unchanged": true,
-  "test_result": {
-    "path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/TEST_RESULT.json",
-    "sha256": "6278bb087bc9999e03f95e9560c1f4a471b8fdfab531b26e4f5cc00f9ea2a5ab",
-    "git_blob_sha1": "3100b072778f65f60a479b658e24176e5b189d41",
-    "summary": "only runtime-acceptance.test.mjs; 11/11 pass; exit 0"
-  },
-  "test_source": {
+  "production_filters_changed": false,
+  "runtime_changed": false,
+  "test": {
     "path": "pump-report/tests/analytics/runtime-acceptance.test.mjs",
     "sha256": "fb9b080d3a4702b9056a25c78e87d41a039fe507a11ae9a81d236e9d352f0293",
     "bytes": 17609,
-    "git_blob_sha1": "848d45c1c0939f22cdf86d4cd5e53cef411cb56a"
+    "git_blob_sha1": "848d45c1c0939f22cdf86d4cd5e53cef411cb56a",
+    "result_path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/TEST_RESULT.json",
+    "result_sha256": "6278bb087bc9999e03f95e9560c1f4a471b8fdfab531b26e4f5cc00f9ea2a5ab",
+    "result_git_blob_sha1": "3100b072778f65f60a479b658e24176e5b189d41",
+    "tap_path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/TAP.txt",
+    "tap_sha256": "437b777b93d82becccc8a1fa6a1bfdf58d93b52554b33d655ed02e30da1d47f7",
+    "tap_git_blob_sha1": "5b5dd7b633a797b150b477e524d03657b0153bff",
+    "stderr_path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/STDERR.txt",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0,
+    "command_note": "Exact edited test module executed through node:test TAP runner over stdin because local filesystem returned ENOSPC; only relative import specifiers were resolved to file URLs. The transformed executed module SHA256 is recorded in TEST_RESULT. All imported module blobs matched current main."
   },
-  "artifacts": [
-    {
-      "path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/TAP.txt",
-      "sha256": "437b777b93d82becccc8a1fa6a1bfdf58d93b52554b33d655ed02e30da1d47f7",
-      "bytes": 2891,
-      "git_blob_sha1": "5b5dd7b633a797b150b477e524d03657b0153bff"
-    },
-    {
-      "path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/STDERR.txt",
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "bytes": 0,
-      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
-    },
-    {
-      "path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/README_RU.md",
-      "git_blob_sha1": "7ee120dd4ccb6f6d4225741af9a4c300d2b01a51"
-    }
-  ],
-  "execution_limitations": {
-    "local_disk": "filesystem returned ENOSPC for file/worktree creation; no existing files were removed.",
-    "executed_module": "patched test contents were passed through stdin; only relative import specifiers were changed to file URLs. All imported module Git blob SHA values match exact main 0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce.",
+  "test_result_summary": {
+    "exit_code": 0,
+    "tests": 11,
+    "pass": 11,
+    "fail": 0
+  },
+  "lease": {
+    "path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/OWN_LEASE.json",
+    "status": "RELEASED_FULL",
+    "released_ts": 1798781475000,
+    "expires_ts": 1798785309000
+  },
+  "acquire_full": {
+    "path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/OWN_ACQUIRE_FULL.json",
+    "git_blob_sha1": "ba84bf6bfbaf9360a3eb76592a50bf3cb5d99950"
+  },
+  "main": {
+    "remote_ref_at_release": "0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce",
+    "unchanged": true,
+    "all24_guard_record": "OWN_ACQUIRE_FULL.json",
+    "all4_exact": true
+  },
+  "release_proof_path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/OWN_RELEASE_FULL.json",
+  "release_proof_status": "RELEASED_FULL_EVIDENCE_ONLY",
+  "readback_note": "Candidate commit package was read back from GitHub with exact content before release metadata commit. After release metadata commit, exact branch ref and all package file blobs were read back again; final branch head is reported in the chat result.",
+  "limitations": {
+    "local_disk": "ENOSPC prevented writing a local worktree copy; no user or project files were deleted.",
+    "scope": "test-only; no runtime, policy, source, caps, SQL/D1, provider, Telegram or deploy changes.",
     "production_claims": false
   },
   "external_io": {
@@ -59,6 +72,5 @@
     "telegram": 0,
     "deploy": 0,
     "trade": 0
-  },
-  "next": "Read back the candidate package blobs on this scoped branch, then record OWN_RELEASE_FULL and final branch ref readback. ROOT integration remains separate."
+  }
 }

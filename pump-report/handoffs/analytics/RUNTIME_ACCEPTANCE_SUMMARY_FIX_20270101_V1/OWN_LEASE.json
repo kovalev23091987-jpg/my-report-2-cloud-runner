@@ -1,15 +1,18 @@
 {
   "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_LEASE_V1",
-  "status": "ACTIVE",
+  "status": "RELEASED_FULL",
   "owner": "CODEX:ANALYTICS_RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101:1798779854000",
   "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
   "acquired_ts": 1798779909000,
+  "released_ts": 1798781475000,
   "expires_ts": 1798785309000,
   "expected_main": "0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce",
+  "branch": "leases/report2-analytics-runtime-acceptance-summary-fix-20270101-1798779854000",
+  "release_commit": "8f8a94f1ddd3b8c8a737614495f8bf93de6ba9c0",
+  "release_proof_path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/OWN_RELEASE_FULL.json",
   "scope": [
     "pump-report/tests/analytics/runtime-acceptance.test.mjs",
     "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/**"
   ],
-  "purpose": "Test-only correction of the exact artificial acceptance fixture/summary/work-index assertions, then run only this one file. No production code, policy, source, SQL/D1, HTTP, Telegram or deploy changes.",
-  "branch": "leases/report2-analytics-runtime-acceptance-summary-fix-20270101-1798779854000"
+  "release_reason": "Targeted test-only correction completed; 11/11 pass; no production files changed; own scoped branch readback performed."
 }
