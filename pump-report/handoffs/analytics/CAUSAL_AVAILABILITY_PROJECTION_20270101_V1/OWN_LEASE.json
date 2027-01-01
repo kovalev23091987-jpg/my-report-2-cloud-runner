@@ -7,15 +7,13 @@
   "expected_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
   "branch": "leases/report2-analytics-causal-availability-20270101-1798769985862",
   "status": "ACTIVE_BOUNDED",
-  "scope": "Add causal first-availability projection to active analytics feature capsules using only authenticated saved receipt timestamps. Preserve event/receive/expiry distinctions; unknown provenance stays null with reason. For derived features use max of all verified source first-available times. BingX snapshot availability derives only from original receipt receive time, remains private MODEL_INPUT_ONLY with publishable=false and absolute magnitude=null. Preserve prior capsule revisions/readback and CAPSULE_BOUNDS. Add only focused analytics tests and own handoff. Preserve saved-capsule audit compatibility for existing v3 r1 links/outcomes while enabling r2; do not raise saved-audit read limits.",
+  "scope": "Add causal first-availability projection to active analytics feature capsules using only authenticated saved receipt timestamps. Preserve event/receive/expiry distinctions; unknown provenance stays null with reason. For derived features use max of all verified source first-available times. BingX snapshot availability derives only from original receipt receive time, remains private MODEL_INPUT_ONLY with publishable=false and absolute magnitude=null. Preserve prior capsule revisions/readback and CAPSULE_BOUNDS. Add only focused analytics tests and own handoff.",
   "allowed_paths": [
     "pump-report/analytics/feature-capsule.mjs",
     "pump-report/analytics/capsule-version-reader.mjs",
     "pump-report/tests/analytics/feature-capsule.test.mjs",
     "pump-report/tests/analytics/capsule-cohort-audit.test.mjs",
-    "pump-report/handoffs/analytics/CAUSAL_AVAILABILITY_PROJECTION_20270101_V1/**",
-    "pump-report/analytics/saved-capsule-audit.mjs",
-    "pump-report/tests/analytics/saved-capsule-audit.test.mjs"
+    "pump-report/handoffs/analytics/CAUSAL_AVAILABILITY_PROJECTION_20270101_V1/**"
   ],
   "prohibitions": [
     "No provider/market/API/HTTP/WS calls, credentials, SQL/D1, Cloudflare, Telegram, deployment, trade or data capture.",
