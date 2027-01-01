@@ -1,0 +1,67 @@
+{
+  "schema": "PUMP_REPORT_SOURCES_OFFLINE_OWN_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL_STATIC_REVIEW",
+  "owner": "CODEX:SOURCE_BINGX_V2_LIQMAP_SCHEMA_20270101:1798764817877",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-sources-bingx-v2-liqmap-schema-20270101-1798764817877",
+  "expected_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "acquired_ts": 1798764817877,
+  "expires_ts": 1798766617877,
+  "released_ts": 1798765138744,
+  "released_utc": "2027-01-01T00:58:58.744Z",
+  "scope": "One bounded static-document pass against official BingX current OpenAPI JSON only. No market/data/API endpoint call, no other docs/search, no accounts, keys, code, tests, SQL/D1, Telegram, Cloudflare, deployment, provider-policy, budget/cap or rights changes.",
+  "static_document_pin": {
+    "url": "https://developers.bingx.com/openapi.json",
+    "status": 200,
+    "openapi": "3.0.3",
+    "info_version": "3.0.0",
+    "last_modified": "Thu, 31 Dec 2026 01:28:29 GMT",
+    "etag": "W/\"6b35afbd-a3a8e\"",
+    "bytes": 670350,
+    "sha256": "34412874cf6df4401d3d3c3da7a6ec39c3704b0ccdbb19337d0ebe0807cf5ee1",
+    "exact_v2_operation_present": false,
+    "case_insensitive_matches": [],
+    "checked_liquidation_paths": [
+      "/openApi/swap/v1/liquidation/heatmap",
+      "/openApi/swap/v1/liquidation/levels",
+      "/openApi/swap/v1/liquidation/statistics"
+    ]
+  },
+  "acquire": {
+    "path": "pump-report/handoffs/sources/BINGX_V2_LIQMAP_SCHEMA_20270101_V1/OWN_ACQUIRE_FULL.json",
+    "blob_sha": "b7c43af23e2bdb9d687d90c00d7ce05e95e5c732"
+  },
+  "handoff_json": {
+    "path": "pump-report/handoffs/sources/BINGX_V2_LIQMAP_SCHEMA_20270101_V1/HANDOFF.json",
+    "blob_sha": "fab9f80ed15d2df95fde6585f0d2bf26b5d192e1",
+    "main_basis": "4877f6f65d73a083da996bdbcb293712faf4170d"
+  },
+  "handoff_ru": {
+    "path": "pump-report/handoffs/sources/BINGX_V2_LIQMAP_SCHEMA_20270101_V1/HANDOFF_RU.md",
+    "blob_sha": "e8ec9d74190265236ea5bd0c910ee99b09a3e553",
+    "main_basis": "4877f6f65d73a083da996bdbcb293712faf4170d"
+  },
+  "authority_readback": {
+    "current_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+    "main_unchanged": true,
+    "all24": "PASS; all 24 guards read at exact current main",
+    "all4": "PASS; four SHA256 values match exact main",
+    "phase_lease": "Expired separate ROOT lease observed; not revived.",
+    "execution_fence_active": false
+  },
+  "full_readback": {
+    "acquire": "reread at exact branch; blob SHA matched b7c43af23e2bdb9d687d90c00d7ce05e95e5c732",
+    "handoff_json": "reread at exact branch; valid JSON; blob SHA matched fab9f80ed15d2df95fde6585f0d2bf26b5d192e1",
+    "handoff_ru": "reread at exact branch; blob SHA matched e8ec9d74190265236ea5bd0c910ee99b09a3e553",
+    "release_record": "final readback of this exact file is required after its commit; report returned blob SHA and GitHub commit created_at."
+  },
+  "branch_delta": "Only OWN_ACQUIRE_FULL.json, HANDOFF.json, HANDOFF_RU.md and OWN_RELEASE_FULL.json created in this package directory on a separate branch from current main.",
+  "files_outside_owned_prefix_changed": false,
+  "official_document_reads": 1,
+  "market_or_provider_io": 0,
+  "other_official_pages_read": 0,
+  "tests_run": 0,
+  "production_code_changed": false,
+  "conclusion": "The full official OpenAPI body has no exact or case-insensitive liquidationMap path. This establishes only a documentation gap in that document, not that the announced endpoint is inoperable. No route-specific params/response/unit/symbol support/auth/rate can be established.",
+  "next_gate": "Wait for or obtain a published official V2 operation schema; do not infer a wire contract from an announcement."
+}
