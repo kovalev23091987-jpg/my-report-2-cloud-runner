@@ -1,0 +1,28 @@
+{
+  "schema": "PUMP_REPORT_ROOT_BOUNDED_LEASE_V1",
+  "owner": "CODEX:PUMP_ROOT_SAVED_ANALYSIS_AUDIT_BYTE_BOUND_20270101:1798771911045",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "acquired_ts": 1798771911045,
+  "expires_ts": 1798775511045,
+  "expected_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "scope": "Offline ROOT correction to bounded saved-audit point reads: allow up to 1,200,000 UTF-8 bytes only for an exact pump:analysis:<64 lowercase hex> key; keep every other point at or below 524,288 bytes; preserve the SQL-side length gate before JSON parsing. Run only a focused synthetic runtime regression. The analytics-owned total read cap remains 2,000,000 bytes. No native SQL/D1 execution, provider/market HTTP or WS, credentials, Cloudflare, Telegram, deployment, trade, admission, budget/cap change, or live route enablement.",
+  "branch": "leases/report2-root-analysis-read-bound-20270101-1798771911045",
+  "status": "ACTIVE_BOUNDED",
+  "fresh_main_readback": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "fresh_readback_24_named_files": true,
+  "all4_fresh": true,
+  "previous_lease": {
+    "owner": "CODEX:PUMP_ROOT_LIQUIDATION_COVERAGE_DIAGNOSTIC_20261231:1798706240587",
+    "expires_ts": 1798709840587,
+    "status": "EXPIRED; expected_main was superseded"
+  },
+  "external_io": {
+    "provider_http": 0,
+    "market_http": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  }
+}
