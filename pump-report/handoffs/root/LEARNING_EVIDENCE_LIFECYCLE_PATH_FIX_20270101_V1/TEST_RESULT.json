@@ -1,0 +1,30 @@
+{
+  "schema": "PUMP_ROOT_T04_PATH_FIX_TEST_RESULT_V1",
+  "status": "PASS",
+  "test_path": "pump-report/tests/runtime/learning-evidence-lifecycle.test.mjs",
+  "test_sha256": "d80da227edaadaeda3597070a4e09bba4d8b0a70398fab0e1080fc627957aa21",
+  "command": "node --test pump-report/tests/runtime/learning-evidence-lifecycle.test.mjs",
+  "run_from": "repository root",
+  "result": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "duration_ms": 67.8115
+  },
+  "cases": [
+    "Two answer batches, exact replay, stop before atomic fold, restart, and maturity preserve one deterministic accepted wave.",
+    "Conflicting origin for an existing wave stops before changing the accepted cursor and wave."
+  ],
+  "continuous_vs_resumed_final_sha256": "9dd627bee62a01cc69efc755e9421da24ca43f2a85c2b574bd41824d58025ad4",
+  "git_diff_check": "PASS",
+  "runtime_code_changed": false,
+  "external_io": {
+    "provider_market_http_ws": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "limits": "Local MemoryStore lifecycle proof only; not a D1-capacity, prospective-learning, independent-label, liquidation-accuracy, live-card, or production-delivery proof."
+}

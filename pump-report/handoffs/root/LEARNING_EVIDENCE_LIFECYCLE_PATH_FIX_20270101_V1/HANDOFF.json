@@ -1,0 +1,61 @@
+{
+  "schema": "PUMP_ROOT_T04_PACKAGE_PATH_FIX_HANDOFF_V1",
+  "status": "LOCAL_TEST_COMPLETE_RELEASE_READBACK_PENDING",
+  "task": "T-04: correct the ROOT evidence lifecycle test/package location after discovering the previous remote-path mismatch.",
+  "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "scope_branch": "leases/report2-root-t04-package-pathfix-20270101-1798767615619",
+  "work_branch": "work/report2-root-t04-package-pathfix-20270101-1798767615619",
+  "previous_release": {
+    "branch": "leases/report2-root-learning-evidence-lifecycle-20270101-1798765348000",
+    "release_commit": "245243078087b5b3628609c8f336db7ff85322a6",
+    "status": "PRESERVED_AS_HISTORY; SUPERSEDED_FOR_PACKAGE_PATH",
+    "observed_remote_paths": [
+      "tests/runtime/learning-evidence-lifecycle.test.mjs",
+      "handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_20270101_V1/HANDOFF.json",
+      "handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_20270101_V1/OWN_RELEASE_FULL.json"
+    ],
+    "expected_project_paths_absent_on_previous_commit": [
+      "pump-report/tests/runtime/learning-evidence-lifecycle.test.mjs",
+      "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_20270101_V1/HANDOFF.json"
+    ],
+    "evidence": "GitHub raw/API reads at the exact previous release commit; root tests path exists, nested project path returns 404."
+  },
+  "corrected_files": {
+    "pump-report/tests/runtime/learning-evidence-lifecycle.test.mjs": {
+      "sha256": "d80da227edaadaeda3597070a4e09bba4d8b0a70398fab0e1080fc627957aa21",
+      "change": "Exact focused lifecycle test bytes are placed under the project prefix."
+    },
+    "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_PATH_FIX_20270101_V1/TEST_RESULT.json": {
+      "change": "Records the one affected focused run from repository root."
+    },
+    "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_PATH_FIX_20270101_V1/README_RU.md": {
+      "change": "Explains prior mismatch, correction, and claim limits."
+    },
+    "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_PATH_FIX_20270101_V1/HANDOFF.json": {
+      "change": "Records exact package path and prior release boundary."
+    }
+  },
+  "test": {
+    "command": "node --test pump-report/tests/runtime/learning-evidence-lifecycle.test.mjs",
+    "result": "2/2 PASS; git diff --check PASS",
+    "continuous_vs_resumed_final_sha256": "9dd627bee62a01cc69efc755e9421da24ca43f2a85c2b574bd41824d58025ad4",
+    "runtime_changed": false
+  },
+  "learning_boundary": {
+    "independent_liquidation_labels": 0,
+    "qualified_oi_pairs": 0,
+    "model_fit_or_update": false,
+    "t05": "FROZEN_NOT_EVALUATED",
+    "production_changed": false,
+    "live_liquidation_map_confirmed": false
+  },
+  "external_io": {
+    "provider_market_http_ws": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "release_proof_path": "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_PATH_FIX_20270101_V1/OWN_RELEASE_FULL.json"
+}
