@@ -1,0 +1,42 @@
+{
+  "schema": "PUMP_REPORT_ROOT_SAVED_ANALYSIS_AUDIT_BYTE_BOUND_HANDOFF_V1",
+  "status": "PASS_OFFLINE_INTEGRATED_SOURCE_PENDING_MAIN_RELEASE",
+  "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "root_branch": "leases/report2-root-analysis-read-bound-20270101-1798771911045",
+  "root_owner": "CODEX:PUMP_ROOT_SAVED_ANALYSIS_AUDIT_BYTE_BOUND_20270101:1798771911045",
+  "analytics_branch": "leases/report2-analytics-saved-audit-limit-20270101-1798772543000",
+  "analytics_release_commit": "9f49cdb30a9bf9ec0ab36db2d81572a46ac25b6f",
+  "analytics_handoff_path": "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/HANDOFF.json",
+  "analytics_handoff_blob_sha1": "d6ecf1bc0453eb1b2afbd7b74ac45d1fa6f86380",
+  "analytics_release_full_blob_sha1": "afd937d788581a8920883155838ed2ebaf08e498",
+  "change": {
+    "analysis_key": "exact pump:analysis:<64 lowercase hex>",
+    "analysis_value_byte_limit": 1200000,
+    "other_value_byte_limit": 524288,
+    "aggregate_read_byte_limit": 2000000,
+    "sql_size_gate_before_json_parse": true,
+    "overflow_behavior": "fail closed; no partial success, skipped records or cursor changes"
+  },
+  "files": {
+    "pump-report/runtime/saved-statistics-audit.mjs": "dd9706e63b80622d49485e3c1823f6609dbad3bd6372950c49f24415f4ff16dc",
+    "pump-report/tests/runtime/saved-statistics-audit-connected.test.mjs": "1effbd8a61b2b01a11d03b203a104ef2ccd68e86b3374874d46bb73c328a1862",
+    "pump-report/analytics/saved-capsule-audit.mjs": "f90c3cc2ae62fbe4dc5ae31f48043ccede3fc8996ae685bfa8f8930518bec265",
+    "pump-report/tests/analytics/saved-capsule-audit.test.mjs": "a909e6b0503e4e0e438bcdacd286aa6ca1902fbc464541bb9dd81871beef936d"
+  },
+  "verification": {
+    "command": "node --test --test-name-pattern='^(prospective expiry terminal|audit source pages are read-only bounded|publication arriving before first-anchor CAS|Z09 only exact analysis values)' pump-report/tests/runtime/saved-statistics-audit-connected.test.mjs pump-report/tests/analytics/saved-capsule-audit.test.mjs",
+    "node": "v24.24.0",
+    "passed": 4,
+    "failed": 0,
+    "git_diff_check": "PASS",
+    "test_storage": "synthetic MemoryStore and query mocks"
+  },
+  "limitations": {
+    "real_d1_read": false,
+    "worker_or_telegram_behavior": false,
+    "main_mutated": false,
+    "production_deployed": false,
+    "liquidation_coverage_proven": false
+  },
+  "next": "Finish ROOT branch full readback, then use a fresh exact-main CAS only for source release. Worker deployment and real D1 use need their own current admissions."
+}

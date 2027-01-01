@@ -1,11 +1,13 @@
 {
   "schema": "ANA_SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_HANDOFF_V1",
-  "status": "READY_FOR_OWN_RELEASE_FULL",
+  "status": "RELEASED_FULL",
   "owner": "CODEX:ANALYTICS_SAVED_CAPSULE_AUDIT_LIMIT_20270101:1798772543000",
   "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
   "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
   "branch": "leases/report2-analytics-saved-audit-limit-20270101-1798772543000",
-  "candidate_commit": null,
+  "candidate_commit": "9f49cdb30a9bf9ec0ab36db2d81572a46ac25b6f",
+  "local_candidate_commit_same_tree": "712a981c703bc417d9db91880b514b1255171064",
+  "tree_sha": "08ee229fd988cf290c04ea9e37e009e286108ee6",
   "scope": [
     "pump-report/analytics/saved-capsule-audit.mjs",
     "pump-report/tests/analytics/saved-capsule-audit.test.mjs",
@@ -32,6 +34,8 @@
   "test_result_path": "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/TEST_RESULT.json",
   "readme_path": "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/README_RU.md",
   "acquire_full_path": "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/OWN_ACQUIRE_FULL.json",
+  "release_proof_path": "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/OWN_RELEASE_FULL.json",
+  "released_ts": "2027-01-01T03:18:24Z",
   "focused_test": {
     "name": "Z09 only exact analysis values get 1200000 bytes while other keys and aggregate reads keep existing caps",
     "command": "node --test --test-name-pattern='Z09 only exact analysis values' pump-report/tests/analytics/saved-capsule-audit.test.mjs",

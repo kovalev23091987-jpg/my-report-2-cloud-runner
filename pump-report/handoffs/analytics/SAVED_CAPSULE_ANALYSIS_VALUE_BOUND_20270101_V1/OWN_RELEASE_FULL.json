@@ -1,0 +1,96 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL",
+  "owner": "CODEX:ANALYTICS_SAVED_CAPSULE_AUDIT_LIMIT_20270101:1798772543000",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-analytics-saved-audit-limit-20270101-1798772543000",
+  "source_commit": "9f49cdb30a9bf9ec0ab36db2d81572a46ac25b6f",
+  "local_candidate_commit_same_tree": "712a981c703bc417d9db91880b514b1255171064",
+  "tree_sha": "08ee229fd988cf290c04ea9e37e009e286108ee6",
+  "expected_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "remote_main_at_release": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "acquired_ts": 1798772697000,
+  "released_ts": 1798773504000,
+  "expires_ts": 1798778097000,
+  "timely_release": true,
+  "FULL_before_expiry": true,
+  "acquire_full_path": "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/OWN_ACQUIRE_FULL.json",
+  "acquire_full_sha256": "57f7268be959a9079445789d140141c43c1f47369cae7ff59580401cc9a48154",
+  "acquire_full_git_blob_sha1": "fdbc5c6f71761858470ee7eec2e2b4c3a6b72b47",
+  "own_lease_path": "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/OWN_LEASE.json",
+  "own_lease_sha256": "2a8483c83c8e12c4dbb2f76aadc20a414b65639186be75df85477c2ce257060b",
+  "own_lease_git_blob_sha1": "e050713408ba8ecd97388b23d10f92643dcc6deb",
+  "full_checks": {
+    "fresh_readback_24_named_files": "24/24 exact main blob matches",
+    "all4_sha256": "4/4 exact match",
+    "execution_fence_active": false,
+    "expired_embedded_phase_lease": "Old ROOT phase lease expected b412a16b3a1264c9b03443727a37cfb50b4a1ff5 and was not revived.",
+    "branch_server_readback": "All seven source/acquisition/handoff files fetched from the exact branch ref; returned Git blob SHAs matched the local objects.",
+    "main_changed": false
+  },
+  "cas_method": {
+    "kind": "GitHub Git Data API exact branch CAS",
+    "previous_branch_head": "b87a854e713211d5132793cddb0a97273bf94418",
+    "tree_sha": "08ee229fd988cf290c04ea9e37e009e286108ee6",
+    "ref_update_expected_sha": "b87a854e713211d5132793cddb0a97273bf94418",
+    "force": false,
+    "result_branch_head": "9f49cdb30a9bf9ec0ab36db2d81572a46ac25b6f",
+    "local_candidate_tree_exact": true
+  },
+  "allowed_scope": [
+    "pump-report/analytics/saved-capsule-audit.mjs",
+    "pump-report/tests/analytics/saved-capsule-audit.test.mjs",
+    "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/**"
+  ],
+  "source_files_sha256": {
+    "pump-report/analytics/saved-capsule-audit.mjs": "f90c3cc2ae62fbe4dc5ae31f48043ccede3fc8996ae685bfa8f8930518bec265",
+    "pump-report/tests/analytics/saved-capsule-audit.test.mjs": "a909e6b0503e4e0e438bcdacd286aa6ca1902fbc464541bb9dd81871beef936d"
+  },
+  "server_byte_readback_at_source_commit": {
+    "ref": "leases/report2-analytics-saved-audit-limit-20270101-1798772543000",
+    "source_commit": "9f49cdb30a9bf9ec0ab36db2d81572a46ac25b6f",
+    "method": "GitHub contents API fetch_file encoding=base64; each returned blob SHA matched local Git object SHA.",
+    "paths": {
+      "pump-report/analytics/saved-capsule-audit.mjs": "297120863a87f67d94050adf273202a87d750761",
+      "pump-report/tests/analytics/saved-capsule-audit.test.mjs": "87334f99ebba460bb115c87e527a6a8cd59e6f30",
+      "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/HANDOFF.json": "6243cfd9ec433f88fb05d2a4cc0e941bc945baab",
+      "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/README_RU.md": "dc259ed1a0f085896ea0d199ef8ff38324ebadb4",
+      "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/TEST_RESULT.json": "a4fd51023923d538c1228ca85fffcb4316fc738c",
+      "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/OWN_LEASE.json": "e050713408ba8ecd97388b23d10f92643dcc6deb",
+      "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/OWN_ACQUIRE_FULL.json": "fdbc5c6f71761858470ee7eec2e2b4c3a6b72b47"
+    },
+    "exact": true
+  },
+  "handoff_files": {
+    "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/HANDOFF.json": {
+      "sha256": "e93a66fe30bd7c0bcdfda2d90ff28ffa440320a5c65cef95955b7734b648b176",
+      "git_blob_sha1": "d6ecf1bc0453eb1b2afbd7b74ac45d1fa6f86380"
+    },
+    "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/README_RU.md": {
+      "sha256": "eec29498c4c6b637eef2a0a12edd72f2ba7116e3da6cba3475305047a4d8da6e",
+      "git_blob_sha1": "dc259ed1a0f085896ea0d199ef8ff38324ebadb4"
+    },
+    "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/TEST_RESULT.json": {
+      "sha256": "a8c0afa8a314d2a893d6597c75f9963d86db8ed2bb4a1fbad89145c39178c284",
+      "git_blob_sha1": "a4fd51023923d538c1228ca85fffcb4316fc738c"
+    }
+  },
+  "focused_test": {
+    "command": "node --test --test-name-pattern='Z09 only exact analysis values' pump-report/tests/analytics/saved-capsule-audit.test.mjs",
+    "named_case": "Z09 only exact analysis values get 1200000 bytes while other keys and aggregate reads keep existing caps",
+    "pass": 1,
+    "fail": 0,
+    "exit_code": 0,
+    "node_check": "PASS",
+    "git_diff_check": "PASS",
+    "runtime_group": "not run by ANA; ROOT owns the separate runtime test group"
+  },
+  "provider_calls": 0,
+  "market_calls": 0,
+  "native_store_or_sql_d1": 0,
+  "cloudflare_io": 0,
+  "telegram": 0,
+  "deployment": 0,
+  "production_runtime_changed": false
+}
