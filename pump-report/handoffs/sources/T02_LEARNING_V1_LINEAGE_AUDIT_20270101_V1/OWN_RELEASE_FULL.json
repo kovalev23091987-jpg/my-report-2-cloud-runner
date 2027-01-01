@@ -1,0 +1,55 @@
+{
+  "schema": "PUMP_REPORT_SOURCES_OFFLINE_OWN_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL_OFFLINE_NO_PRODUCTION_IO",
+  "owner": "CODEX:SOURCE_T02_LEARNING_V1_LINEAGE_AUDIT_20270101:1798766470000",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-sources-t02-learning-audit-20270101-1798766470000",
+  "expected_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "acquired_ts": 1798766470000,
+  "expires_ts": 1798768270000,
+  "released_ts": 1798768063000,
+  "released_utc": "2027-01-01T01:47:43Z",
+  "acquire_artifact": {
+    "path": "pump-report/handoffs/sources/T02_LEARNING_V1_LINEAGE_AUDIT_20270101_V1/OWN_ACQUIRE_FULL.json",
+    "blob_sha": "c0db8d113f2ff3ff206be4f5007cfa3c08c03253"
+  },
+  "outputs": [
+    {
+      "path": "pump-report/handoffs/sources/T02_LEARNING_V1_LINEAGE_AUDIT_20270101_V1/HANDOFF.json",
+      "blob_sha": "d9af9b2b43cbe28163be6a258f831a26e99c0567"
+    },
+    {
+      "path": "pump-report/handoffs/sources/T02_LEARNING_V1_LINEAGE_AUDIT_20270101_V1/HANDOFF_RU.md",
+      "blob_sha": "006cc57baa7a93dd4aada54d8acbb554f343c472"
+    }
+  ],
+  "authority_readback_before_release": {
+    "main_sha": "4877f6f65d73a083da996bdbcb293712faf4170d",
+    "readback_utc": "2027-01-01T01:34:23Z",
+    "all24_guard_count": 24,
+    "all24_missing": 0,
+    "all24_match": true,
+    "all4_match": true,
+    "execution_lock_active": false
+  },
+  "work_summary": {
+    "scope": "Read-only audit of existing learning-v1 package and saved SOURCE0/SOURCE3/SOURCE6 parents; preserve inputs and runtime.",
+    "source_snapshots": 9,
+    "price_windows": {"train": 43, "compare": 71, "total": 114, "individual_rows_persisted": false},
+    "qualified_oi_pairs": 0,
+    "first_available_proofs": 0,
+    "independent_liquidation_or_size_labels": 0,
+    "scripts_or_tests_executed": 0,
+    "provider_market_api_calls": 0,
+    "sql_d1": 0,
+    "telegram_cloudflare_deploy": 0,
+    "main_mutated": false,
+    "production_or_model_effect": false
+  },
+  "full_release": {
+    "only_own_lease_released": true,
+    "branch_tip_contains_acquire_and_both_handoffs": true,
+    "post_commit_readback_required": true,
+    "post_commit_readback_completed_after_commit": "Verify final branch head, all three record blobs, release blob and release commit created_at; report exact remote values."
+  }
+}
