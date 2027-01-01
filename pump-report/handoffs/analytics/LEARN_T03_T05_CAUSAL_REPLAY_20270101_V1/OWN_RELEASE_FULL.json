@@ -1,0 +1,65 @@
+{
+  "schema": "ANA_OWN_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL",
+  "at": "2027-01-01 01:14 UTC",
+  "owner": "CODEX:OFFLINE_ANALYTICS_LEARN_T03_T05_20270101:1798765965737",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-analytics-learn-t03t05-20270101-1798765965737",
+  "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "candidate_commit": "58880a314b3db52d0746f9094a6ff9d7b104a7e3",
+  "release_ref_readback": {
+    "method": "GitHub REST read-only branch and contents GET",
+    "main_sha": "4877f6f65d73a083da996bdbcb293712faf4170d",
+    "candidate_branch_sha": "58880a314b3db52d0746f9094a6ff9d7b104a7e3",
+    "branch_matches_candidate": true,
+    "main_mutated": false
+  },
+  "server_byte_readback": {
+    "exact": true,
+    "candidate_package_files": "9/9 exact Git blob SHA matches at candidate_commit",
+    "lease_and_acquire_full": "2/2 exact Git blob SHA matches at candidate_commit",
+    "files": [
+      {"path":"pump-report/analytics/learning-window-diagnostic.mjs","git_blob_sha":"d05d1b83dcf713a15f69ea3504f228434747b1ed","sha256":"e1128482849f66d41651b566506d5e3b742566b271d6aa4462a3fbf8bdb9decf"},
+      {"path":"pump-report/tests/analytics/learning-window-diagnostic.test.mjs","git_blob_sha":"32f6b9996d8ad55105727bb4283529cd8fab6dea","sha256":"685216ca2579c10d10ac436482c6ad27112412199fe1e2c402332680d9370dee"},
+      {"path":"pump-report/handoffs/analytics/LEARN_T03_T05_CAUSAL_REPLAY_20270101_V1/HANDOFF.json","git_blob_sha":"59ed1c60e8f18d50ca2e6b2c85065b67b2297b92","sha256":"82967d8505139b81a6403dfb01ca46cb2c058a70897103fb68e459631b4860fc"},
+      {"path":"pump-report/handoffs/analytics/LEARN_T03_T05_CAUSAL_REPLAY_20270101_V1/README_RU.md","git_blob_sha":"252474f962e7db6e29f06a3d3de468cc2c1da5b8","sha256":"bf03527250be0fee9a226303f95a62d2f4ca6a7afbf427d93cfbe4b9f7992c3e"},
+      {"path":"pump-report/handoffs/analytics/LEARN_T03_T05_CAUSAL_REPLAY_20270101_V1/REPLAY_RESULT.json","git_blob_sha":"6140eaa0138bb0f58dc92d60de1b103ba94bd0ec","sha256":"70f34967452e69d23cce15571f0d863319a294653207f573d6fe6ab3930b4b12"},
+      {"path":"pump-report/handoffs/analytics/LEARN_T03_T05_CAUSAL_REPLAY_20270101_V1/TEST_COMMAND.txt","git_blob_sha":"aaa5c258e243c1b868297a02d16fe5649b1ebf90","sha256":"bdd4a6910a7dc6f15bdf2c9313490542dadf179f8085c55a3a45f4998dcba420"},
+      {"path":"pump-report/handoffs/analytics/LEARN_T03_T05_CAUSAL_REPLAY_20270101_V1/TEST_RESULT.txt","git_blob_sha":"f9cdf705245124ba7ac393047c60eb24bc4d0aff","sha256":"b9b254379b61b852b2e13e616f9026b3ff1e4faf0bcee8306d00fe8240aceb58"},
+      {"path":"pump-report/handoffs/analytics/LEARN_T03_T05_CAUSAL_REPLAY_20270101_V1/OWN_LEASE.json","git_blob_sha":"0d5d187e20d76e8261989e4ea3c73e956838f5e6","sha256":"f96294d740bb5488d4434834f8c6dade64a6fef2a4704233f1c1eea4babe9aac"},
+      {"path":"pump-report/handoffs/analytics/LEARN_T03_T05_CAUSAL_REPLAY_20270101_V1/OWN_ACQUIRE_FULL.json","git_blob_sha":"2f5bbfe88b22cb0805e2dc17fc9759ec23190d68","sha256":"85070e7533fe9f249bd5001d5b1f15dad46f6119163d83e15ae34ca74da58919"}
+    ]
+  },
+  "final_release_metadata": {
+    "handoff_status": "RELEASED_FULL",
+    "handoff_sha256": "28f197185588462d2b738c18dce65a9280b56a47ff02a289e94ae6da090af8f9",
+    "handoff_git_blob_sha": "a3c4cddfe8fda897320755b981f7f97da860cca2",
+    "release_proof_self_hash": "verified separately by exact GitHub contents readback after metadata commit"
+  },
+  "authority": {
+    "acquire_full_path": "pump-report/handoffs/analytics/LEARN_T03_T05_CAUSAL_REPLAY_20270101_V1/OWN_ACQUIRE_FULL.json",
+    "all4": true,
+    "required_24_match": "24/24 exact at base_main",
+    "own_lease_expires_ts": 1798769565737,
+    "own_scope_only_released": true,
+    "stale_root_phase_lease": "preserved; expired and mismatched; not renewed or removed"
+  },
+  "tests": {
+    "targeted_new_cases": {"passed":2,"failed":0},
+    "git_diff_check": "PASS",
+    "python_replay": "43/71 exact; audit_windows.py 0.31s wall; check_cases.py 0.50s wall",
+    "broad_suite": "NOT_RUN",
+    "code_and_test_bytes_unchanged_after_targeted_pass": true
+  },
+  "learning_boundary": {
+    "price_response_only": true,
+    "independent_liquidation_labels": 0,
+    "qualified_oi_pairs": 0,
+    "model_fit_or_update": false,
+    "t05": "FROZEN_NOT_EVALUATED; INCONCLUSIVE; separate from SHADOW_REGISTER",
+    "production_changed": false,
+    "main_changed": false
+  },
+  "external_io": {"provider":0,"market":0,"ai_model":0,"sql_d1":0,"cloudflare":0,"telegram":0,"deployment":0,"trading":0}
+}
