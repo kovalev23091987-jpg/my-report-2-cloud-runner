@@ -4,7 +4,7 @@ import {createHmac} from 'node:crypto';
 import {buildBingxSignedReadRequest, createBingxLiquidationLevelsAdapter} from '../../sources/bingx-liquidation-levels.mjs';
 
 const T=1798529163000, RUN='SYNTHETIC_RUN_A', NEXT='SYNTHETIC_RUN_B', KEY='SYNTHETIC_KEY', SECRET='SYNTHETIC_SECRET';
-const symbol='ESPORTS-USDT', path='/openApi/swap/v1/liquidation/levels';
+const symbol='ESPORTS-USDT', path='/openApi/swap/v1/liquidation/levels', chartPath='/openApi/swap/v1/quote/chartSymbols';
 const instrument={instrument_id:'BINGX:USDT_M:101444:ESPORTS-USDT',asset_id:'BINGX_UNDERLYING:ESPORTS',
   native_symbol:symbol,native_contract_id:'101444',venue:'BINGX',market_type:'PERPETUAL',
   base:'ESPORTS',quote:'USDT',settle:'USDT',margin:'USDT'};
@@ -20,11 +20,18 @@ function setup(fetchImpl,run=RUN,clock=()=>T,credential=true){
     calls.push(req);
     assert.equal(req.provider,'BINGX'); assert.equal(req.family,'LIQUIDATIONS');
     assert.equal(req.purpose,'CORE'); assert.equal(req.estimated_cost.http,1);
-    assert.equal(req.ttl_ms,0); assert.equal(req.candidate_id,instrument.instrument_id);
-    assert.equal(req.run_id,run); assert.equal(req.method,'GET');
+    assert.equal(req.ttl_ms,0); assert.equal(req.run_id,run); assert.equal(req.method,'GET');
+    const url=new URL(req.url);
+    if(url.pathname===chartPath){
+      assert.equal(req.candidate_id,null); assert.equal(url.searchParams.has('symbol'),false);
+      const res=response({code:0,data:[{symbol,chartSupport:{liquidationLevels:true}}]});
+      return {ok:res.ok,status:res.status,data:await res.json(),receipt_id:'CHART_RECEIPT',
+        request_started_ts:T-20,received_ts:T,body_bytes:128,cache_hit:false};
+    }
+    assert.equal(url.pathname,path); assert.equal(req.candidate_id,instrument.instrument_id);
     const res=await fetchImpl(req.url,{method:req.method,headers:req.headers});
     let data; try{data=await res.json();}catch{data=null;}
-    return {ok:res.ok,status:res.status,data,receipt_id:'RECEIPT_'+calls.length,
+    return {ok:res.ok,status:res.status,data,receipt_id:'LEVEL_RECEIPT_'+calls.length,
       request_started_ts:T-20,received_ts:T,body_bytes:JSON.stringify(data).length,cache_hit:false};
   }};
   const adapter=createBingxLiquidationLevelsAdapter({broker,clock,run_id:run,run_expires_ts:expires,
@@ -32,7 +39,7 @@ function setup(fetchImpl,run=RUN,clock=()=>T,credential=true){
   return {adapter,calls};
 }
 
-test('direct exact-symbol request: one dispatch, no preflight, same-run coalescing, fresh instance rechecks',async()=>{
+test('one shared capability preflight then direct exact-symbol request; same-run coalescing, fresh instance rechecks',async()=>{
   const {adapter,calls}=setup(async url=>{
     const u=new URL(url); assert.equal(u.hostname,'open-api.bingx.com'); assert.equal(u.pathname,path);
     assert.equal(u.searchParams.get('symbol'),symbol); assert.equal(u.searchParams.get('timestamp'),String(T));
@@ -42,30 +49,38 @@ test('direct exact-symbol request: one dispatch, no preflight, same-run coalesci
   });
   const a=await adapter.read({instrument,run_id:RUN,deadline_ts:T+5000});
   const b=await adapter.read({instrument,run_id:RUN,deadline_ts:T+5000});
-  assert.equal(calls.length,1); assert.equal(a.candidate_receipt.receipt_id,b.candidate_receipt.receipt_id);
-  assert.equal(calls[0].headers['X-BX-APIKEY'],KEY);
-  assert.equal(calls[0].headers['X-SOURCE-KEY'],'BX-AI-SKILL');
-  assert.equal(calls[0].cache_key.includes(KEY),false); assert.equal(calls[0].cache_key.includes(SECRET),false);
-  assert.equal(calls[0].cache_key.includes(new URL(calls[0].url).searchParams.get('signature')),false);
+  assert.equal(calls.length,2); assert.equal(new URL(calls[0].url).pathname,chartPath);
+  assert.equal(new URL(calls[1].url).pathname,path); assert.equal(a.candidate_receipt.receipt_id,b.candidate_receipt.receipt_id);
+  const levelCall=calls[1];
+  assert.equal(levelCall.headers['X-BX-APIKEY'],KEY); assert.equal(levelCall.headers['X-SOURCE-KEY'],'BX-AI-SKILL');
+  assert.equal(levelCall.cache_key.includes(KEY),false); assert.equal(levelCall.cache_key.includes(SECRET),false);
+  assert.equal(levelCall.cache_key.includes(new URL(levelCall.url).searchParams.get('signature')),false);
   assert.equal(a.status,'CAPTURED_UNQUALIFIED'); assert.equal(a.reason,'MODEL_INTENSITY_NOT_ABSOLUTE_USD_SIZE');
   assert.equal(a.model_intensity_unit,'modelIntensity'); assert.equal(a.source_current_price,'0.1700');
   assert.equal(a.absolute_magnitude_value,null); assert.equal(a.absolute_magnitude_unit,null);
   assert.equal(a.publishable,false); assert.deepEqual(a.points,row.points);
-  assert.deepEqual(a.coverage,{response_checked:true,evidence_ref:a.candidate_receipt.receipt_id});
+  assert.equal(a.coverage.response_checked,true); assert.equal(a.capability.status,'SUPPORTED');
   assert.equal(a.source_clock.update_time_ms,T-1000); assert.equal(a.source_clock.inside_source_refresh_window,true);
   const next=setup(async()=>response(body),NEXT);
   const c=await next.adapter.read({instrument,run_id:NEXT,deadline_ts:T+5000});
-  assert.equal(c.status,'CAPTURED_UNQUALIFIED'); assert.equal(next.calls.length,1);
+  assert.equal(c.status,'CAPTURED_UNQUALIFIED'); assert.equal(next.calls.length,2);
+  assert.equal(new URL(next.calls[0].url).pathname,chartPath);
 });
 
-test('direct builder signs symbol and timestamp; chartSymbols is not part of this adapter',async()=>{
+test('builder signs global chartSymbols timestamp and direct levels symbol plus timestamp',async()=>{
   const request=await buildBingxSignedReadRequest({kind:'liquidation_levels',symbol,timestamp:T,apiKey:KEY,apiSecret:SECRET});
   const u=new URL(request.url); assert.equal(u.pathname,path); assert.equal(u.searchParams.get('symbol'),symbol);
   const sig=u.searchParams.get('signature'); u.searchParams.delete('signature');
   const query=[...u.searchParams.entries()].sort(([a],[b])=>a.localeCompare(b))
     .map(([k,v])=>encodeURIComponent(k)+'='+encodeURIComponent(v)).join('&');
   assert.equal(sig,createHmac('sha256',SECRET).update(query).digest('hex'));
-  await assert.rejects(()=>buildBingxSignedReadRequest({kind:'chart_symbols',timestamp:T,apiKey:KEY,apiSecret:SECRET}),
+  const global=await buildBingxSignedReadRequest({kind:'chart_symbols',timestamp:T,apiKey:KEY,apiSecret:SECRET});
+  const globalUrl=new URL(global.url); assert.equal(globalUrl.pathname,chartPath);
+  assert.equal(globalUrl.searchParams.has('symbol'),false);
+  assert.deepEqual(global.signing.signed_query_fields,['timestamp']);
+  const globalSignature=globalUrl.searchParams.get('signature'); globalUrl.searchParams.delete('signature');
+  assert.equal(globalSignature,createHmac('sha256',SECRET).update(globalUrl.searchParams.toString()).digest('hex'));
+  await assert.rejects(()=>buildBingxSignedReadRequest({kind:'unknown',symbol,timestamp:T,apiKey:KEY,apiSecret:SECRET}),
     e=>e.code==='BINGX_SIGNED_ROUTE_NOT_ALLOWLISTED');
 });
 
@@ -74,7 +89,7 @@ test('source price and clock stay exact or unknown without becoming publication 
     const data={...row}; if(price!==undefined)data.currentPrice=price; else delete data.currentPrice;
     const {adapter,calls}=setup(async()=>response({code:0,data}));
     const result=await adapter.read({instrument,run_id:RUN,deadline_ts:T+5000});
-    assert.equal(calls.length,1); assert.equal(result.status,'CAPTURED_UNQUALIFIED');
+    assert.equal(calls.length,2); assert.equal(result.status,'CAPTURED_UNQUALIFIED');
     assert.equal(result.source_current_price,expected); assert.equal(result.source_current_price_qualification,qualification);
     assert.equal(result.absolute_magnitude_value,null); assert.equal(result.publishable,false);
   }
@@ -86,7 +101,7 @@ test('source price and clock stay exact or unknown without becoming publication 
   assert.equal(result.source_clock.inside_source_refresh_window,null);
 });
 
-test('HTTP/API/malformed and empty, missing or duplicate exact-symbol failures stay NOT_CHECKED without retry',async()=>{
+test('HTTP/API/malformed and empty, missing or duplicate level responses stay NOT_CHECKED without retry',async()=>{
   const cases=[
     [{code:100001,msg:'synthetic business error',data:[]},'BINGX_LEVELS_API_ERROR'],
     [{code:0,data:[]},'BINGX_LEVELS_EMPTY_RESPONSE'],
@@ -103,7 +118,7 @@ test('HTTP/API/malformed and empty, missing or duplicate exact-symbol failures s
     const {adapter,calls}=setup(fetchImpl);
     const result=await adapter.read({instrument,run_id:RUN,deadline_ts:T+5000});
     assert.equal(result.status,'NOT_CHECKED'); assert.equal(result.reason,reason);
-    assert.equal(calls.length,1); assert.equal(result.publishable,false); assert.equal(result.absolute_magnitude_value,null);
+    assert.equal(calls.length,2); assert.equal(result.publishable,false); assert.equal(result.absolute_magnitude_value,null);
     if(reason==='BINGX_LEVELS_API_ERROR')assert.equal(result.source_api_code,100001);
     assert.notEqual(result.reason,'UNSUPPORTED_CONFIRMED');
   }
@@ -112,11 +127,11 @@ test('HTTP/API/malformed and empty, missing or duplicate exact-symbol failures s
     const failed=setup(async()=>response(body,status));
     const result=await failed.adapter.read({instrument,run_id:RUN,deadline_ts:T+5000});
     assert.equal(result.status,'NOT_CHECKED'); assert.equal(result.reason,reason);
-    assert.equal(result.receipts[0].http_status,status); assert.equal(failed.calls.length,1);
+    assert.equal(result.receipts.at(-1).http_status,status); assert.equal(failed.calls.length,2);
   }
 });
 
-test('exact binding, credentials and run scope guards stop before dispatch',async()=>{
+test('exact binding, credentials and run scope guards stop before any dispatch',async()=>{
   for(const candidate of [{...instrument,asset_id:'BINGX_UNDERLYING:OTHER'},
     {...instrument,native_contract_id:'999'}, {...instrument,venue:'OTHER'}]){
     const h=setup(async()=>response(body));
