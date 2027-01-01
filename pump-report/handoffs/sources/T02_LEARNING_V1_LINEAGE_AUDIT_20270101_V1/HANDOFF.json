@@ -1,0 +1,157 @@
+{
+  "schema": "PUMP_REPORT_T02_LEARNING_V1_LINEAGE_AUDIT_V1",
+  "status": "COMPLETE_DEVELOPMENT_ONLY_NO_INDEPENDENT_LIQUIDATION_TRAINING",
+  "authority": {
+    "main_sha": "4877f6f65d73a083da996bdbcb293712faf4170d",
+    "own_branch": "leases/report2-sources-t02-learning-audit-20270101-1798766470000",
+    "own_owner": "CODEX:SOURCE_T02_LEARNING_V1_LINEAGE_AUDIT_20270101:1798766470000",
+    "own_acquired_utc": "2027-01-01T01:21:10Z",
+    "own_expires_utc": "2027-01-01T01:51:10Z",
+    "fresh_prewrite_readback_utc": "2027-01-01T01:27:16Z",
+    "all24_guards_match": true,
+    "all24_count": 24,
+    "all4_match": true,
+    "active_execution_lock": false,
+    "main_mutated": false
+  },
+  "input_package": {
+    "path": "outputs/pump-audit-20261221/learning-v1",
+    "manifest": {
+      "file": "SHA256SUMS",
+      "sha256": "f4ec33b13804d98cd52dc86e1a87fbdde125ce95b65bc869d5c35fa8a9fada8f",
+      "entries_verified": 8,
+      "all_entries_ok": true
+    },
+    "files": {
+      "spec.md": "9e7df64113ad4a1a06d92cda1d193716c0119da7ab6ebb872f474785a6b06052",
+      "TRAINING_RU.md": "78d2ca58a30623ff281eccdde1a6415404d20d4e71406e1bfa8db2fc66fd24ec",
+      "EVIDENCE_RU.md": "0cebf82324ee7bf6af241b6f8c495e54859035b594b200dc659d68975a1b57f7",
+      "WINDOW_PLAN.json": "ed3a4f8e556a337971b2838188c60df209bfd419aef925084854f80230387281",
+      "audit_windows.py": "63307d59e0002c9ee965e28f578b80b514c9f19631684579a501d4ef6d533732",
+      "WINDOW_RESULT.json": "7c21629f954800399bd8b469fd698c8d7c8a69992c894859d50b9a4943e7dea7",
+      "check_cases.py": "6c837445811bd99e728caad703987a8e246bc5e55f6f3837d213f591c1d0671b",
+      "CHECKS.json": "13b081c7c2b42deff7103f0174fb25ace2c936d10218608a5233540c5c996ee1"
+    },
+    "saved_row_level_sample_table": "ABSENT_FROM_PACKAGE_DIRECTORY"
+  },
+  "source_parent_inputs": [
+    {
+      "source": "SOURCE0.private.json",
+      "sha256": "7478ffb290858535823127f80343c8e73af46ec47891aad8ee12e00ebf17e1c8",
+      "local_path": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/report2-bingx-migration-20261024/pump-report/.private/root-universal-check-20261221-v1/SOURCE0.private.json",
+      "rows": [
+        {"parent_pointer": "/result/0/results/0/value_json", "instrument_id": "BINGX:USDT_M:101214:SKYAI-USDT", "cutoff_ms": 1797686513649, "window_examples_used": 14},
+        {"parent_pointer": "/result/0/results/1/value_json", "instrument_id": "BINGX:USDT_M:101845:MMT-USDT", "cutoff_ms": 1797685924104, "window_examples_used": 14},
+        {"parent_pointer": "/result/0/results/2/value_json", "instrument_id": "BINGX:USDT_M:101683:HANA-USDT", "cutoff_ms": 1797678115468, "window_examples_used": 15}
+      ]
+    },
+    {
+      "source": "SOURCE3.private.json",
+      "sha256": "b096724fdc579c0b5d6fe46538f971a54143d630381a632d670c306bcba06149",
+      "local_path": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/report2-bingx-migration-20261024/pump-report/.private/root-universal-check-20261221-v1/SOURCE3.private.json",
+      "rows": [
+        {"parent_pointer": "/result/0/results/0/value_json", "instrument_id": "BINGX:USDT_M:102161:CYS-USDT", "cutoff_ms": 1797750435964, "window_examples_used": 14},
+        {"parent_pointer": "/result/0/results/1/value_json", "instrument_id": "BINGX:USDT_M:101328:RESOLV-USDT", "cutoff_ms": 1797754325486, "window_examples_used": 14},
+        {"parent_pointer": "/result/0/results/2/value_json", "instrument_id": "BINGX:USDT_M:100080:EGLD-USDT", "cutoff_ms": 1797751013833, "window_examples_used": 15}
+      ]
+    },
+    {
+      "source": "SOURCE6.private.json",
+      "sha256": "0c89865eb07d79e8583243be51d76fe0fdb48a6391c83e9d69b98ff3ebf1a12b",
+      "local_path": "/Users/mac/Downloads/MY_REPORT_2_TRANSFER_20261011 3/report2-bingx-migration-20261024/pump-report/.private/root-universal-check-20261221-v1/SOURCE6.private.json",
+      "rows": [
+        {"parent_pointer": "/result/0/results/0/value_json", "instrument_id": "BINGX:USDT_M:102127:POWER-USDT", "cutoff_ms": 1797768739068, "window_examples_used": 14},
+        {"parent_pointer": "/result/0/results/1/value_json", "instrument_id": "BINGX:USDT_M:101214:SKYAI-USDT", "cutoff_ms": 1797757926051, "window_examples_used": 0, "excluded_reason": "Repeated ticker/asset from train group; distinct wave, excluded from comparison"},
+        {"parent_pointer": "/result/0/results/2/value_json", "instrument_id": "BINGX:USDT_M:101369:USELESS-USDT", "cutoff_ms": 1797772313815, "window_examples_used": 14}
+      ]
+    }
+  ],
+  "window_lineage_boundary": {
+    "auditable_at_parent_snapshot_level": true,
+    "individual_window_rows_persisted": false,
+    "reason": "The package stores aggregate WINDOW_RESULT counts and source snapshots, but no per-window sample table or exported rows. Parent source pointers and asset-level group counts are recoverable; each generated window's exact feature row and target values are not persisted for independent row-by-row replay.",
+    "window_builder": "audit_windows.py (read only, not executed)",
+    "window_builder_sha256": "63307d59e0002c9ee965e28f578b80b514c9f19631684579a501d4ef6d533732"
+  },
+  "counts": {
+    "parent_snapshots": 9,
+    "unique_exact_instruments_in_435_443": 8,
+    "train_price_windows": 43,
+    "compare_price_windows": 71,
+    "price_windows_total": 114,
+    "repeat_skyai_windows_excluded_from_compare": 14,
+    "qualified_oi_pairs": 0,
+    "first_available_proofs": 0,
+    "independent_liquidation_event_labels": 0,
+    "independent_position_size_or_concentration_labels": 0,
+    "verified_liquidation_labels_in_saved_result": 0,
+    "liquidation_map_rows": 0
+  },
+  "lineage_groups": {
+    "train_card_day_msk": {
+      "date": "2026-12-19",
+      "used": 43,
+      "per_asset": {"HANA-USDT": 15, "MMT-USDT": 14, "SKYAI-USDT": 14}
+    },
+    "compare_card_day_msk": {
+      "date": "2026-12-20",
+      "used": 71,
+      "per_asset": {"CYS-USDT": 14, "EGLD-USDT": 15, "POWER-USDT": 14, "RESOLV-USDT": 14, "USELESS-USDT": 14},
+      "excluded_repeat_asset": "SKYAI-USDT"
+    },
+    "gap_ms": 45606328,
+    "embargo_ms": 14400000,
+    "overlap_note": "The 114 15-minute target intervals do not overlap within each asset. The 75-minute feature windows overlap, so 114 is not 114 independent pump waves."
+  },
+  "data_quality": {
+    "all_nine_parent_analyses": "READY, mode=AUTO, run_purpose=PRODUCTION; facts evidence_class=OBSERVED",
+    "candles": "USABLE, complete, same exact instrument; 305 1-minute bars per parent snapshot",
+    "price_structure": "USABLE price-only series; not an independent size/liquidation label",
+    "open_interest": {"all_nine": "NOT_CHECKED", "reason": "OPTIONAL_KIND_NOT_REQUESTED", "qualified_pairs": 0, "zero_is_not_imputed": true},
+    "funding": {"all_nine": "STALE", "reason": "SOURCE_FACT_STALE", "used_as_current_input": false},
+    "liquidation": {"all_nine": "WITHOUT_MAP", "qualified_zone_count": 0, "checked_sources": [], "real_event_or_mass_label": false},
+    "first_available": "No proof that each source fact existed by the historical cut. Received later minute series cannot establish point-in-time availability at every generated window cut."
+  },
+  "time_conflicts": {
+    "CYS": {"candle_minus_price_structure_ms": 60000, "exact_common_minutes": 304, "candle_minutes": 305},
+    "POWER": {"candle_minus_price_structure_ms": 60000, "exact_common_minutes": 304, "candle_minutes": 305},
+    "join_rule": "Join on exact instrument and minute timestamp; an index/last-row join could misalign one minute. Do not combine CYS and POWER quantities as one same-time window."
+  },
+  "target_and_leakage": {
+    "features": "75 complete 1-minute bars before each generated cut",
+    "target": "price displacement over next 15 minutes vs R0",
+    "forbidden_targets": ["liquidation", "liquidation side", "liquidation mass", "open interest"],
+    "availability": "The retrospective candle snapshots were received later and already contain bars used for future price targets. Package says it infers no real-time availability before receipt; these are exploratory price-only reconstructions, not leakage-free prospective validation or liquidation labels.",
+    "result_flags": {"scope": "KNOWN_SELECTED_ARCHIVES_DEVELOPMENT_ONLY", "eligible_for_activation": false, "real_future_predictions": 0, "verified_liquidation_labels": 0}
+  },
+  "archived_idol": {
+    "status": "SEPARATE_FROM_43_AND_71",
+    "instrument_id": "BINGX:USDT_M:101334:IDOL-USDT",
+    "source_sha256": "6d8f9bc0eec16b9ca31879f042d1db9a890c694c8907a1b5309e592d593ff368",
+    "accepted_t02_handoff_path": "pump-report/handoffs/sources/T02_DIRECT_LEVELS_RECONCILIATION_20261229_V1/HANDOFF.json",
+    "accepted_t02_handoff_blob_sha": "c5f4d72ed9f6c861a28db2195d6456fc267d6f9b",
+    "accepted_t02_matrix_path_as_embedded_in_handoff": "pump-report/handoffs/sources/T02_LEARN_SOURCE_20261228_V2/MATRIX.json",
+    "accepted_t02_matrix_sha256_as_embedded_in_handoff": "ca7d1f824eb4db159ba8e9cab9188dc0ef18ea97a705b6648282e26b30c900c0",
+    "t02_direct_levels_result": "10 matrix rows including IDOL; first_available proofs 0; qualified OI pairs 0; OI not checked 10; independent size/concentration labels 0; model-level calibration NONE; IDOL has no independently proven source dispatch.",
+    "direct_matrix_path_readback_at_current_main": "404; row-level evidence cited here comes from the accepted T02 handoff payload and saved SOURCE artifacts. No claim that standalone matrix path was available in current main."
+  },
+  "rights_and_budget": {
+    "new_provider_or_market_io": 0,
+    "tests_or_scripts_executed": 0,
+    "sql_d1": 0,
+    "telegram_cloudflare_deploy": 0,
+    "native_io_in_package_plan": 0,
+    "historical_capture_rights_revalidated": false,
+    "production_or_model_activation": false,
+    "eligibility": "Development-only aggregate price windows. No evidence supports treating them as liquidation labels or current permitted production training data."
+  },
+  "checks": {
+    "SHA256SUMS": "8/8 OK",
+    "saved_package_inventory": "spec.md, TRAINING_RU.md, EVIDENCE_RU.md, SHA256SUMS, WINDOW_PLAN.json, WINDOW_RESULT.json, audit_windows.py, check_cases.py, CHECKS.json; no sample table/export",
+    "CHECKS_json_purpose": "DEV_AND_SYNTHETIC_ONLY",
+    "synthetic_reject_cases": ["price_conflict", "not_yet_available", "time_shift", "wrong_market", "source_missing"],
+    "scripts_read_not_run": ["audit_windows.py", "check_cases.py"],
+    "no_input_code_or_runtime_changes": true
+  },
+  "next_needed_input": "A new independently admitted capture with exact instrument and source identity, received/first_available clocks at the training cut, qualified OI pair if OI is used, and independent event or absolute position-size witness for liquidation labels. Price/OI prediction alone cannot substitute."
+}
