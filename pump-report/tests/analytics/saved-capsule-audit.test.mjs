@@ -114,3 +114,46 @@ test('Z08 original accepted W V T X2 manifests and analytic dependencies remain 
   for(const [path,p]of Object.entries(proof).filter(([path])=>path.startsWith('pump-report/analytics/')||path.startsWith('pump-report/handoffs/'))){const bytes=await readFile(path),actual=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');assert.equal(actual,p.sha256,path);files.push({path,sha256:actual});}
   await save('accepted-byte-integrity.json',{result:'PASS_NEW_Z_ONLY',files,old_test_batteries_imported:false,native_IO:0});
 });
+
+test('Z09 only exact analysis values get 1200000 bytes while other keys and aggregate reads keep existing caps',async()=>{
+  const jsonBytes=value=>new TextEncoder().encode(JSON.stringify(value??null)).byteLength;
+  const withExactBytes=(value,target)=>{
+    const copy={...structuredClone(value),ARTIFICIAL_ONLY_PADDING:''};
+    const paddingBytes=target-jsonBytes(copy);assert.ok(paddingBytes>=0,`fixture baseline exceeds ${target}`);
+    copy.ARTIFICIAL_ONLY_PADDING='A'.repeat(paddingBytes);assert.equal(jsonBytes(copy),target);return copy;
+  };
+  assert.equal(LIMITS.read_value_bytes,524288);
+  assert.equal(LIMITS.analysis_value_bytes,1200000);
+  assert.equal(LIMITS.read_bytes,2000000);
+  assert.equal(LIMITS.records,10);assert.equal(LIMITS.read_calls,100);
+  assert.equal(LIMITS.base_read_calls,90);assert.equal(LIMITS.additional_version_reads,10);
+  assert.equal(LIMITS.evidence_bytes,2000000);assert.equal(LIMITS.journal_analyses,64);assert.equal(LIMITS.journal_publications,64);
+
+  const f=await fixture({id:'ANALYSIS_VALUE_BOUND'});
+  const sizedRead=(owner,key,target)=>async requested=>{
+    const value=await owner.store.get(requested);return requested===key?withExactBytes(value,target):value;
+  };
+  for(const size of [524288,524289,600000,1200000]){
+    const q=await run(f,[f.first],sizedRead(f,f.analysis_key,size));
+    assert.equal(q.invalid_records,0,`analysis value bytes=${size}: ${JSON.stringify(q.invalid_record_details)}`);
+    assert.equal(q.saved_capsule_reader.required_references_resolved,true);
+    assert.ok(q.saved_capsule_reader.read_bytes<=LIMITS.read_bytes);
+  }
+  await assert.rejects(run(f,[f.first],sizedRead(f,f.analysis_key,1200001)),/SAVED_CAPSULE_READ_VALUE_BYTES_EXCEEDED/);
+
+  const cardKey='pump:card:'+f.card_id;
+  const cardAtOldBound=await run(f,[f.first],sizedRead(f,cardKey,524288));
+  assert.equal(cardAtOldBound.invalid_records,0);
+  await assert.rejects(run(f,[f.first],sizedRead(f,cardKey,524289)),/SAVED_CAPSULE_READ_VALUE_BYTES_EXCEEDED/);
+  await assert.rejects(run(f,[f.first],sizedRead(f,cardKey,1200000)),/SAVED_CAPSULE_READ_VALUE_BYTES_EXCEEDED/);
+
+  const other=await fixture({id:'AGGREGATE_ANALYSIS_BOUND'}),owners=[f,other];
+  const readBoth=async key=>{
+    for(const owner of owners){
+      const value=await owner.store.get(key);
+      if(value!==null&&value!==undefined)return owner.analysis_key===key?withExactBytes(value,1200000):value;
+    }
+    return null;
+  };
+  await assert.rejects(run(f,[f.first,other.first],readBoth),/SAVED_CAPSULE_TOTAL_READ_BYTES_EXCEEDED/);
+});

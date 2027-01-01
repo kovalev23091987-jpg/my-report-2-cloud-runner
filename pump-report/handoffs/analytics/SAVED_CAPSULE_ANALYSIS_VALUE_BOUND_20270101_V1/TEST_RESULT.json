@@ -1,0 +1,35 @@
+{
+  "schema": "ANA_SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_TEST_RESULT_V1",
+  "status": "PASS",
+  "recorded_utc": "2027-01-01T03:10:35Z",
+  "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "branch": "leases/report2-analytics-saved-audit-limit-20270101-1798772543000",
+  "command": "node --test --test-name-pattern='Z09 only exact analysis values' pump-report/tests/analytics/saved-capsule-audit.test.mjs",
+  "selected_case": "Z09 only exact analysis values get 1200000 bytes while other keys and aggregate reads keep existing caps",
+  "counts": {"selected": 1, "passed": 1, "failed": 0, "exit_code": 0},
+  "asserted_sizes_bytes": {
+    "exact_analysis_key_accepted": [524288, 524289, 600000, 1200000],
+    "exact_analysis_key_rejected": [1200001],
+    "non_analysis_card_key_accepted": [524288],
+    "non_analysis_card_key_rejected": [524289, 1200000],
+    "two_exact_analysis_values": "each at 1200000; aggregate 2000000 byte bound fails closed"
+  },
+  "unchanged_limits_asserted": {
+    "read_value_bytes": 524288,
+    "read_bytes": 2000000,
+    "records": 10,
+    "read_calls": 100,
+    "base_read_calls": 90,
+    "additional_version_reads": 10,
+    "evidence_bytes": 2000000,
+    "journal_analyses": 64,
+    "journal_publications": 64
+  },
+  "node_check": "PASS",
+  "git_diff_check": "PASS",
+  "native_store_or_D1_SQL": 0,
+  "provider_market_http_ws": 0,
+  "cloudflare": 0,
+  "telegram": 0,
+  "deployment": 0
+}

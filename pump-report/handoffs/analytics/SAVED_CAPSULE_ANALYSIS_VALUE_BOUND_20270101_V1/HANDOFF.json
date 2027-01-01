@@ -1,0 +1,61 @@
+{
+  "schema": "ANA_SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_HANDOFF_V1",
+  "status": "READY_FOR_OWN_RELEASE_FULL",
+  "owner": "CODEX:ANALYTICS_SAVED_CAPSULE_AUDIT_LIMIT_20270101:1798772543000",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "branch": "leases/report2-analytics-saved-audit-limit-20270101-1798772543000",
+  "candidate_commit": null,
+  "scope": [
+    "pump-report/analytics/saved-capsule-audit.mjs",
+    "pump-report/tests/analytics/saved-capsule-audit.test.mjs",
+    "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/**"
+  ],
+  "change_contract": {
+    "special_key": "exact pump:analysis:<64 lowercase hex>, checked by the existing keyIs(key,'pump:analysis:') digest predicate",
+    "special_bound_property": "SAVED_CAPSULE_AUDIT_BOUNDS.analysis_value_bytes",
+    "special_bound_bytes": 1200000,
+    "all_other_per_value_bound_property": "SAVED_CAPSULE_AUDIT_BOUNDS.read_value_bytes",
+    "all_other_per_value_bound_bytes": 524288,
+    "aggregate_read_bound_property": "SAVED_CAPSULE_AUDIT_BOUNDS.read_bytes",
+    "aggregate_read_bound_bytes": 2000000,
+    "other_limits_changed": false,
+    "hash_binding": "No key/hash format change; existing exact 64-hex analysis key validation and existing content checks stay in place.",
+    "overflow": "Existing fail-closed abort remains whole-call failure; no partial success, skipped records or cursor changes."
+  },
+  "runtime_consumer": {
+    "main_file": "pump-report/runtime/saved-statistics-audit.mjs",
+    "main_blob_sha1": "7b99bc20acfcc3782e17512ad427eb33ab4193f7",
+    "readAuditPoint_current_contract": "Its max_bytes guard in current main rejects values above 524288 bytes before parsing. ROOT owns the separate runtime change and must pass analysis_value_bytes only for exact analysis keys; this ANA patch does not change runtime.",
+    "integration_claim": "Not end-to-end until ROOT's separately scoped runtime reader uses the exact exported bound."
+  },
+  "test_result_path": "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/TEST_RESULT.json",
+  "readme_path": "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/README_RU.md",
+  "acquire_full_path": "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/OWN_ACQUIRE_FULL.json",
+  "focused_test": {
+    "name": "Z09 only exact analysis values get 1200000 bytes while other keys and aggregate reads keep existing caps",
+    "command": "node --test --test-name-pattern='Z09 only exact analysis values' pump-report/tests/analytics/saved-capsule-audit.test.mjs",
+    "pass": 1,
+    "fail": 0,
+    "exit_code": 0
+  },
+  "source_files_sha256": {
+    "pump-report/analytics/saved-capsule-audit.mjs": "f90c3cc2ae62fbe4dc5ae31f48043ccede3fc8996ae685bfa8f8930518bec265",
+    "pump-report/tests/analytics/saved-capsule-audit.test.mjs": "a909e6b0503e4e0e438bcdacd286aa6ca1902fbc464541bb9dd81871beef936d"
+  },
+  "local_checks": {
+    "node_check_source": "PASS",
+    "node_check_test": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "external_io": {
+    "native_storage_or_D1_SQL": 0,
+    "provider_market_http_ws": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0
+  },
+  "fixtures_are_synthetic_memory_store": true,
+  "main_mutated": false,
+  "production_changed": false
+}
