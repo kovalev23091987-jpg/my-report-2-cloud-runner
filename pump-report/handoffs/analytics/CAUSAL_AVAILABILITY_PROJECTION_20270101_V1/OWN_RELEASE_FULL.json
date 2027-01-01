@@ -1,0 +1,82 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL",
+  "owner": "CODEX:ANALYTICS_CAUSAL_AVAILABILITY_20270101:1798770073536",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-analytics-causal-availability-20270101-1798769985862",
+  "source_commit": "2b94663da21f317dbebc2e4ddb92f763e86e242c",
+  "expected_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "remote_main_at_release": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "acquired_ts": 1798770073536,
+  "released_ts": 1798772326000,
+  "expires_ts": 1798773673536,
+  "timely_release": true,
+  "FULL_before_expiry": true,
+  "acquire_full_path": "pump-report/handoffs/analytics/CAUSAL_AVAILABILITY_PROJECTION_20270101_V1/OWN_ACQUIRE_FULL.json",
+  "acquire_full_sha256": "84dc13a7706696021040627931285168aca3bd5b2c1d108a071ed8d4880b1b91",
+  "acquire_full_git_blob_sha1": "804475bfb168e55cdc02d7f2dcf006f8f949b033",
+  "own_lease_path": "pump-report/handoffs/analytics/CAUSAL_AVAILABILITY_PROJECTION_20270101_V1/OWN_LEASE.json",
+  "own_lease_sha256": "34475dbd15841da7d2987cfbf4585e6958c878fb7ac1a7b3398ecc72e558c665",
+  "own_lease_git_blob_sha1": "3f91f62113358c779fa318f59d7c323d990fb9ab",
+  "full_checks": {
+    "fresh_readback_24_named_files": "24/24 exact main blob matches",
+    "all4_sha256": "4/4 exact match",
+    "execution_fence_active": false,
+    "branch_server_readback": "source_commit 2b94663da21f317dbebc2e4ddb92f763e86e242c verified via GitHub contents API",
+    "remote_main_unchanged": true,
+    "main_changed": false
+  },
+  "allowed_scope": [
+    "pump-report/analytics/feature-capsule.mjs",
+    "pump-report/analytics/capsule-version-reader.mjs",
+    "pump-report/tests/analytics/feature-capsule.test.mjs",
+    "pump-report/tests/analytics/capsule-cohort-audit.test.mjs",
+    "pump-report/handoffs/analytics/CAUSAL_AVAILABILITY_PROJECTION_20270101_V1/**"
+  ],
+  "source_files_sha256": {
+    "pump-report/analytics/feature-capsule.mjs": "608de8f0627e4fbf451bf71e39b9ba2bfda738ce24459546f73eacf736c38910",
+    "pump-report/analytics/capsule-version-reader.mjs": "d7b66421f64ceec7656f955de4eafbf45700ba68538099f4efc372faa06a8c1b",
+    "pump-report/tests/analytics/feature-capsule.test.mjs": "9e967810f681ca9cbaf265df83db7ffcc0015c9074b1efc711d2d00dcf32631b",
+    "pump-report/tests/analytics/capsule-cohort-audit.test.mjs": "ccc452de225510596e28a0a2dac627d7ce08f4637e733d1833ed4569fd9a2606"
+  },
+  "server_byte_readback": {
+    "ref": "leases/report2-analytics-causal-availability-20270101-1798769985862",
+    "source_commit": "2b94663da21f317dbebc2e4ddb92f763e86e242c",
+    "method": "GitHub contents API fetch_file encoding=base64; returned blob SHA matched local Git object SHA for every file",
+    "paths": {
+      "pump-report/analytics/feature-capsule.mjs": "74aa69e4f5eb055d7693bb362e2ee114e31e5dd2",
+      "pump-report/analytics/capsule-version-reader.mjs": "b863d487fb3e9ae7b52f5b97268e59e0c51ab35b",
+      "pump-report/tests/analytics/feature-capsule.test.mjs": "d4929975bee3823b1ceaf7993d238ffada427559",
+      "pump-report/tests/analytics/capsule-cohort-audit.test.mjs": "9f99fb3b5001a180841b1becb7821999b2dc93c4",
+      "pump-report/handoffs/analytics/CAUSAL_AVAILABILITY_PROJECTION_20270101_V1/HANDOFF.json": "6eb714a2aefe970fb34fbe14dda7376c531dcbdf",
+      "pump-report/handoffs/analytics/CAUSAL_AVAILABILITY_PROJECTION_20270101_V1/README_RU.md": "863940ad2f3ec33cbefd04170f5b9db2400c42a7",
+      "pump-report/handoffs/analytics/CAUSAL_AVAILABILITY_PROJECTION_20270101_V1/TEST_RESULT.json": "1befdb5d01785d1f6dec4a4ef4368c3b2a424c18"
+    },
+    "exact": true
+  },
+  "focused_test": {
+    "command": "node --test --test-name-pattern='V10|W12' pump-report/tests/analytics/feature-capsule.test.mjs pump-report/tests/analytics/capsule-cohort-audit.test.mjs",
+    "named_cases": [
+      "V10 causal availability uses only bound original receipt clocks, keeps UNKNOWN distinct, and preserves capsule bounds",
+      "W12 causal availability round-trips separately and legacy v3 capsule bytes rebuild without the optional extension"
+    ],
+    "pass": 2,
+    "fail": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "node_check": "PASS",
+    "git_diff_check": "PASS",
+    "capsule_bounds_bytes": 65536,
+    "capsule_bounds_changed": false
+  },
+  "provider_calls": 0,
+  "market_calls": 0,
+  "http": 0,
+  "sql_d1": 0,
+  "cloudflare_io": 0,
+  "telegram": 0,
+  "deployment": 0,
+  "trading_io": 0,
+  "production_runtime_changed": false
+}

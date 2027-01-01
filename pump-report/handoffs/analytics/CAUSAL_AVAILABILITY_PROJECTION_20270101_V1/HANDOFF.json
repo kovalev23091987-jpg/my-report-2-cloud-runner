@@ -1,6 +1,6 @@
 {
   "schema": "ANA_CAUSAL_AVAILABILITY_PROJECTION_HANDOFF_V1",
-  "status": "READY_FOR_OWN_RELEASE_FULL",
+  "status": "RELEASED_FULL",
   "owner": "CODEX:ANALYTICS_CAUSAL_AVAILABILITY_20270101:1798770073536",
   "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
   "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
@@ -14,6 +14,9 @@
   },
   "test_result_path": "pump-report/handoffs/analytics/CAUSAL_AVAILABILITY_PROJECTION_20270101_V1/TEST_RESULT.json",
   "readme_path": "pump-report/handoffs/analytics/CAUSAL_AVAILABILITY_PROJECTION_20270101_V1/README_RU.md",
+  "release_proof_path": "pump-report/handoffs/analytics/CAUSAL_AVAILABILITY_PROJECTION_20270101_V1/OWN_RELEASE_FULL.json",
+  "source_commit": "2b94663da21f317dbebc2e4ddb92f763e86e242c",
+  "released_ts": "2027-01-01T02:58:46Z",
   "causal_contract": {
     "source_fact": "first_available_ms equals source fact received_ts only when safe integer, original receipt ID is structurally bound by the exact source fact ID/evidence_ref, source/provider/venue/cache flag are supported, and received_ts <= t0; otherwise null with UNKNOWN reason.",
     "derived_feature": "maximum first_available_ms over all exact basis source facts; any missing, ambiguous, unknown, future or absent derived value stays UNKNOWN.",
