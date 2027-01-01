@@ -30,7 +30,8 @@ export async function rebuildFeatureForAudit(saved,c){
     args={analysis:saved.analysis,input:saved.input,analysis_key:c.analysis_key,
       implementation_sha256:c.implementation_sha256,recorded_ts,evidence_class:c.origin.evidence_class};
   if(!d.revision)return legacyV2.prepareFeatureCapsule(args);
-  const projection={...args,projection_writer_implementation_sha256:c.projection_writer_implementation_sha256};
+  const projection={...args,projection_writer_implementation_sha256:c.projection_writer_implementation_sha256,
+    causal_availability_revision:c.causal_availability_revision??null};
   try{return await prepareFeatureCapsule({...projection,bingx_model_snapshot:modelRecord?.state==='CAPTURED'?modelRecord.source:null});}
   catch(error){
     if(modelRecord?.state==='CAPTURED'&&!Object.hasOwn(c,'model_level_snapshot')&&error?.message==='BINGX_MODEL_LEVEL_SNAPSHOT_QUALIFICATION_REQUIRED')

@@ -1,0 +1,32 @@
+{
+  "schema": "ANA_CAUSAL_AVAILABILITY_PROJECTION_HANDOFF_V1",
+  "status": "READY_FOR_OWN_RELEASE_FULL",
+  "owner": "CODEX:ANALYTICS_CAUSAL_AVAILABILITY_20270101:1798770073536",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "branch": "leases/report2-analytics-causal-availability-20270101-1798769985862",
+  "scope": "Analytics-only optional first-availability projection for saved source facts, derived features and BingX model snapshots; no runtime, source, card, label or publication changes.",
+  "files": {
+    "pump-report/analytics/feature-capsule.mjs": "608de8f0627e4fbf451bf71e39b9ba2bfda738ce24459546f73eacf736c38910",
+    "pump-report/analytics/capsule-version-reader.mjs": "d7b66421f64ceec7656f955de4eafbf45700ba68538099f4efc372faa06a8c1b",
+    "pump-report/tests/analytics/feature-capsule.test.mjs": "9e967810f681ca9cbaf265df83db7ffcc0015c9074b1efc711d2d00dcf32631b",
+    "pump-report/tests/analytics/capsule-cohort-audit.test.mjs": "ccc452de225510596e28a0a2dac627d7ce08f4637e733d1833ed4569fd9a2606"
+  },
+  "test_result_path": "pump-report/handoffs/analytics/CAUSAL_AVAILABILITY_PROJECTION_20270101_V1/TEST_RESULT.json",
+  "readme_path": "pump-report/handoffs/analytics/CAUSAL_AVAILABILITY_PROJECTION_20270101_V1/README_RU.md",
+  "causal_contract": {
+    "source_fact": "first_available_ms equals source fact received_ts only when safe integer, original receipt ID is structurally bound by the exact source fact ID/evidence_ref, source/provider/venue/cache flag are supported, and received_ts <= t0; otherwise null with UNKNOWN reason.",
+    "derived_feature": "maximum first_available_ms over all exact basis source facts; any missing, ambiguous, unknown, future or absent derived value stays UNKNOWN.",
+    "bingx_model_snapshot": "only candidate_receipt.received_ts; updateTime remains separate; MODEL_INPUT_ONLY, publishable=false, absolute magnitude=null.",
+    "legacy_capsules": "optional extension omitted during rebuild when old capsule has no revision field, preserving the previous v3 r1 projection bytes.",
+    "capsule_bound": "CAPSULE_BOUNDS.bytes remains 65536; no cap was raised."
+  },
+  "limitations": [
+    "Availability binding is an internal source-envelope consistency check; external provenance remains unauthenticated.",
+    "No real capture or independent liquidation event label was added; test fixtures are synthetic.",
+    "No price-response, OI, modelIntensity or price-touch value is promoted to a liquidation label."
+  ],
+  "external_io": 0,
+  "main_mutated": false,
+  "production_changed": false
+}

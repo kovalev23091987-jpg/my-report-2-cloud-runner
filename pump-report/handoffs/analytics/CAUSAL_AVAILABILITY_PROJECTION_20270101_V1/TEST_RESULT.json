@@ -1,0 +1,24 @@
+{
+  "schema": "ANA_CAUSAL_AVAILABILITY_TEST_RESULT_V1",
+  "status": "PASS",
+  "result_recorded_utc": "2027-01-01T02:45:40Z",
+  "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "branch": "leases/report2-analytics-causal-availability-20270101-1798769985862",
+  "focused_command": "node --test --test-name-pattern='V10|W12' pump-report/tests/analytics/feature-capsule.test.mjs pump-report/tests/analytics/capsule-cohort-audit.test.mjs",
+  "focused_tests": {
+    "V10 causal availability uses only bound original receipt clocks, keeps UNKNOWN distinct, and preserves capsule bounds": "PASS",
+    "W12 causal availability round-trips separately and legacy v3 capsule bytes rebuild without the optional extension": "PASS"
+  },
+  "counts": {"selected": 2, "passed": 2, "failed": 0},
+  "other_checks": {
+    "node_check_changed_code_and_tests": "PASS",
+    "git_diff_check": "PASS",
+    "capsule_bounds_bytes": 65536,
+    "capsule_bounds_changed": false,
+    "synthetic_over_cap_snapshot": "WHOLE_ROW_OMITTED; capsule remains within 65536 bytes"
+  },
+  "coverage": ["before t0", "exactly t0", "after t0", "absent receipt", "non-integer receipt clock", "cached original receipt time", "snapshot receipt vs updateTime", "legacy capsule rebuild", "separate non-label projection"],
+  "external_io": {"provider": 0, "market": 0, "http": 0, "sql_d1": 0, "cloudflare": 0, "telegram": 0, "deploy": 0},
+  "fixtures_are_synthetic": true,
+  "real_liquidation_labels_added": 0
+}

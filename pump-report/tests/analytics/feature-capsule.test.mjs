@@ -4,7 +4,7 @@ import {writeFile,readFile} from 'node:fs/promises';
 import {analyzePump} from '../../analytics/index.mjs';
 import {evaluateOutcome} from '../../analytics/outcome.mjs';
 import {FEATURE_CAPSULE_VERSION,prepareFeatureCapsule,readFeatureCapsule,prepareOutcomeCapsule,projectProtectedReferences,capsuleDigest,CAPSULE_BOUNDS} from '../../analytics/feature-capsule.mjs';
-import {TRADE_BASE_QUANTITY_UNIT,TRADE_QUOTE_NOTIONAL_UNIT} from '../../contracts/index.mjs';
+import {TRADE_BASE_QUANTITY_UNIT,TRADE_QUOTE_NOTIONAL_UNIT,createFact} from '../../contracts/index.mjs';
 import {input,fact,T,MINUTE} from './fixtures.mjs';
 
 const output=new URL('../../handoffs/analytics/package-v/',import.meta.url),implementation_sha256='a'.repeat(64);
@@ -207,4 +207,91 @@ test('V09 BingX model-level snapshot preserves exact parsed points and receipt, 
   assert.equal(featureOmission.points,null);assert.equal(featureOmission.raw_parsed_json,null);await readFeatureCapsule(featureCap.p);
   const next=await prepareModelSnapshot(bingxModelSnapshotInput());
   assert.equal(next.p.capsule.model_level_snapshot.status,'CAPTURED');
+});
+
+test('V10 causal availability uses only bound original receipt clocks, keeps UNKNOWN distinct, and preserves capsule bounds',async()=>{
+  const sourceFact=(original,kind,{event_ts=T-100,received_ts=T-50,cache_hit=false,receipt_id='ARTIFICIAL_RECEIPT_'+kind,status=original.status,value=original.value,unit=original.unit,evidence_ref=receipt_id}={})=>
+    createFact({...structuredClone(original),fact_id:`pump-report-sources-v1:${original.instrument_id}:${kind}:${receipt_id}`,instrument_id:original.instrument_id,
+      kind,value,unit,event_ts,received_ts,expires_ts:status==='ABSENT'?null:Math.max(T+90000,received_ts),source:'BINGX_OFFICIAL_PUBLIC_API',
+      primary_provider:'BINGX',venue:'BINGX',status,origin:'OBSERVED',evidence_ref,cache_hit});
+  const preparedFor=async(x)=>{
+    const analysis=analyzePump(x);assert.equal(analysis.ready,true,JSON.stringify(analysis.reasons));
+    const analysis_key='pump:analysis:'+await capsuleDigest(analysis);
+    const p=await prepareFeatureCapsule({analysis,input:x,analysis_key,implementation_sha256,recorded_ts:T+5000,evidence_class:'ARTIFICIAL'});
+    return {analysis,analysis_key,p,read:await readFeatureCapsule(p)};
+  };
+  const x=input();
+  x.facts.price=sourceFact(x.facts.price,'price',{event_ts:T-200,received_ts:T-100});
+  x.facts.candles=sourceFact(x.facts.candles,'candles',{event_ts:T-1,received_ts:T});
+  x.facts.orderbook=sourceFact(x.facts.orderbook,'orderbook',{event_ts:T-30,received_ts:T-20});
+  const current=await preparedFor(x),causal=current.p.capsule.causal_availability;
+  assert.equal(current.p.capsule.causal_availability_revision,'original-receipt-first-available-r1');
+  assert.equal(CAPSULE_BOUNDS.bytes,65536);assert.ok(Buffer.byteLength(JSON.stringify(current.p.capsule))<=CAPSULE_BOUNDS.bytes);
+  const sourceById=Object.fromEntries(causal.source_facts.map(f=>[f.fact_id,f]));
+  assert.equal(sourceById[x.facts.price.fact_id].first_available_ms,T-100);
+  assert.equal(sourceById[x.facts.price.fact_id].source_event_ts,T-200);
+  assert.equal(sourceById[x.facts.candles.fact_id].first_available_ms,T);
+  assert.equal(sourceById[x.facts.candles.fact_id].availability_status,'AVAILABLE');
+  const featureByName=Object.fromEntries(causal.features.map(f=>[f.name,f]));
+  assert.equal(featureByName.wave_state.source_event_ts,T-1);
+  assert.equal(featureByName.wave_state.original_received_ts,T);
+  assert.equal(featureByName.wave_state.first_available_ms,T);
+  assert.equal(featureByName.wave_state.availability_status,'AVAILABLE');
+  assert.equal(current.read.features.some(f=>f.name==='first_available_ms'||Object.hasOwn(f,'first_available_ms')),false);
+  assert.equal(Object.hasOwn(current.read,'first_resolved_label'),false);
+
+  const cached=input();
+  cached.facts.price=sourceFact(cached.facts.price,'price',{event_ts:T-200,received_ts:T-100,cache_hit:true});
+  cached.facts.candles=sourceFact(cached.facts.candles,'candles',{event_ts:T-40,received_ts:T-30});
+  cached.facts.orderbook=sourceFact(cached.facts.orderbook,'orderbook',{event_ts:T-30,received_ts:T-20});
+  const cachedResult=await preparedFor(cached),cachedRow=cachedResult.p.capsule.causal_availability.source_facts.find(f=>f.fact_id===cached.facts.price.fact_id);
+  assert.equal(cachedRow.cache_hit,true);assert.equal(cachedRow.first_available_ms,T-100);
+
+  const after=input();
+  after.facts.price=sourceFact(after.facts.price,'price',{event_ts:T-100,received_ts:T-90});
+  after.facts.candles=sourceFact(after.facts.candles,'candles',{event_ts:T-40,received_ts:T-30});
+  after.facts.orderbook=sourceFact(after.facts.orderbook,'orderbook',{event_ts:T-30,received_ts:T-20});
+  after.facts.open_interest=sourceFact(createFact({fact_id:'ARTIFICIAL:open_interest',instrument_id:after.instrument.instrument_id,kind:'open_interest',value:42,
+    unit:'USDT',event_ts:T-20,received_ts:T-10,expires_ts:T+90000,source:'ARTIFICIAL_FIXTURE',primary_provider:'ARTIFICIAL',venue:'BINGX',status:'USABLE',origin:'OBSERVED',evidence_ref:'ARTIFICIAL_ONLY'}),
+      'open_interest',{event_ts:T-20,received_ts:T+1});
+  const afterResult=await preparedFor(after),afterSource=afterResult.p.capsule.causal_availability.source_facts.find(f=>f.fact_id===after.facts.open_interest.fact_id);
+  const afterFeature=afterResult.p.capsule.causal_availability.features.find(f=>f.name==='open_interest');
+  assert.equal(afterSource.first_available_ms,null);assert.equal(afterSource.availability_status,'UNKNOWN');
+  assert.equal(afterSource.availability_reason,'RECEIVED_AFTER_DECISION_CUTOFF');
+  assert.equal(afterFeature.first_available_ms,null);assert.equal(afterFeature.availability_status,'UNKNOWN');
+
+  const absent=input();
+  absent.facts.price=sourceFact(absent.facts.price,'price',{event_ts:T-100,received_ts:T-90});
+  absent.facts.candles=sourceFact(absent.facts.candles,'candles',{event_ts:T-40,received_ts:T-30});
+  absent.facts.orderbook=sourceFact(absent.facts.orderbook,'orderbook',{event_ts:T-30,received_ts:T-20});
+  absent.facts.funding=sourceFact(createFact({fact_id:'ARTIFICIAL:funding',instrument_id:absent.instrument.instrument_id,kind:'funding',value:null,unit:'RATE_FRACTION',
+    event_ts:null,received_ts:T-10,expires_ts:null,source:'ARTIFICIAL_FIXTURE',primary_provider:'ARTIFICIAL',venue:'BINGX',status:'ABSENT',origin:'OBSERVED',evidence_ref:null}),
+      'funding',{event_ts:null,received_ts:T-10,status:'ABSENT',value:null,evidence_ref:null,receipt_id:'NO_RECEIPT'});
+  const absentResult=await preparedFor(absent),absentSource=absentResult.p.capsule.causal_availability.source_facts.find(f=>f.fact_id===absent.facts.funding.fact_id);
+  assert.equal(absentSource.original_received_ts,T-10);assert.equal(absentSource.first_available_ms,null);
+  assert.equal(absentSource.availability_status,'UNKNOWN');assert.equal(absentSource.availability_reason,'ORIGINAL_RECEIPT_ID_BINDING_UNPROVEN');
+
+  const fractional=input();
+  fractional.facts.price=sourceFact(fractional.facts.price,'price',{event_ts:T-100,received_ts:T-90});
+  fractional.facts.candles=sourceFact(fractional.facts.candles,'candles',{event_ts:T-40,received_ts:T-30});
+  fractional.facts.orderbook=sourceFact(fractional.facts.orderbook,'orderbook',{event_ts:T-30,received_ts:T-20});
+  fractional.facts.open_interest=sourceFact(fractional.facts.price,'open_interest',{event_ts:T-20,received_ts:T-10});
+  fractional.facts.open_interest.received_ts=T-9.5;
+  const fractionalResult=await preparedFor(fractional),fractionalSource=fractionalResult.p.capsule.causal_availability.source_facts.find(f=>f.fact_id===fractional.facts.open_interest.fact_id);
+  assert.equal(fractionalSource.first_available_ms,null);assert.equal(fractionalSource.availability_reason,'ORIGINAL_RECEIVE_CLOCK_NOT_INTEGER');
+
+  const model=bingxModelSnapshotInput();model.snapshot.candidate_receipt.cache_hit=true;
+  const modelPrepared=await prepareModelSnapshot(model),modelProjection=modelPrepared.p.capsule.model_level_snapshot;
+  assert.equal(modelProjection.first_available_ms,model.snapshot.candidate_receipt.received_ts);
+  assert.notEqual(modelProjection.first_available_ms,modelProjection.source_clock.update_time_ms);
+  assert.equal(modelProjection.first_available_basis,'ORIGINAL_RECEIPT_RECEIVED_TS');
+  assert.equal(modelProjection.receipt.cache_hit,true);assert.equal(modelProjection.semantic_class,'MODEL_INPUT_ONLY;PRICE_TOUCH_IS_NOT_LIQUIDATION_EVENT');
+  assert.equal(modelProjection.publishable,false);assert.equal(modelProjection.absolute_magnitude_value,null);assert.equal(modelProjection.absolute_magnitude_unit,null);
+  await readFeatureCapsule(modelPrepared.p);
+
+  const huge=Array.from({length:2000},(_,i)=>({price:String(i+1)+'.'+('1'.repeat(70)),currentIntensity:'2'.repeat(80),cumulativeLong:null,cumulativeShort:'4'.repeat(80)}));
+  const capped=await prepareModelSnapshot(bingxModelSnapshotInput(huge)),omitted=capped.p.capsule.model_level_snapshot;
+  assert.equal(CAPSULE_BOUNDS.bytes,65536);assert.ok(Buffer.byteLength(JSON.stringify(capped.p.capsule))<=CAPSULE_BOUNDS.bytes);
+  assert.equal(omitted.status,'CAPTURE_OMITTED_CAP');assert.equal(omitted.points,null);assert.equal(omitted.raw_parsed_json,null);
+  assert.equal(omitted.first_available_ms,omitted.receipt.received_ts);
 });

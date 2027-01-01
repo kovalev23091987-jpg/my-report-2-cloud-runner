@@ -5,6 +5,7 @@ import * as legacyV2 from './feature-capsule-v2.mjs';
 
 export const FEATURE_CAPSULE_VERSION='pump-feature-capsule-v3-seed-window-20261030';
 export const FEATURE_PROJECTION_REVISION='seed-window-r1';
+export const CAUSAL_AVAILABILITY_REVISION='original-receipt-first-available-r1';
 export const SEED_BINDING_POLICY='SUPPLIED_CLOSED_ROWS_NOT_FIRST_SOURCE_AUTHENTICATION';
 export const featureCapsuleKey=sha=>'pump:feature-capsule:v3:'+FEATURE_PROJECTION_REVISION+':'+sha;
 export const OUTCOME_CAPSULE_VERSION='pump-outcome-capsule-v3-seed-window-20261030';
@@ -35,8 +36,54 @@ function feature(name,value,unit,fs,at,reason='FEATURE_NOT_AVAILABLE'){
   const qualified=p.bound&&scalar;
   return {name,value:qualified?value:null,unit,absence_reason:qualified?null:!p.bound?'ORIGINAL_SOURCE_CLOCK_OR_EVIDENCE_UNBOUND':text(reason)?reason:'FEATURE_NOT_AVAILABLE',...p};
 }
-const factHeader=f=>({...pick(f,['fact_id','instrument_id','kind','unit','source','primary_provider','venue','origin','status','event_ts','received_ts','expires_ts','evidence_ref','reason']),
+const factHeader=(f,{includeCacheHit=false}={})=>({...pick(f,['fact_id','instrument_id','kind','unit','source','primary_provider','venue','origin','status','event_ts','received_ts','expires_ts','evidence_ref','reason']),
+  ...(includeCacheHit?{cache_hit:typeof f?.cache_hit==='boolean'?f.cache_hit:null}:{}),
   coverage:pick(f?.coverage,['scope','time_qualified','time_basis','volume_qualified','relative_volume_qualified','comparison_kind','volume_comparison_key','native_quantity_unit','base_volume_qualified','quote_volume_qualified','turnover_quote_qualified','absolute_base_amount_qualified','absolute_USD_amount_qualified','base_quantity_qualified','quote_notional_qualified','notional_quote_unit','aggressor_side_qualified']),provenance_authenticated:false});
+function sourceReceiptAvailability(header,t0){
+  const received=Number.isSafeInteger(header?.received_ts)&&header.received_ts>0?header.received_ts:null;
+  let reason=null;
+  if(received===null)reason='ORIGINAL_RECEIVE_CLOCK_NOT_INTEGER';
+  else if(!validTime(t0))reason='DECISION_CUTOFF_INVALID';
+  else if(header?.source!=='BINGX_OFFICIAL_PUBLIC_API'||header?.primary_provider!=='BINGX'||header?.venue!=='BINGX'||
+    typeof header?.cache_hit!=='boolean'||!text(header?.fact_id)||!text(header?.evidence_ref)||!text(header?.instrument_id)||
+    !header.fact_id.startsWith('pump-report-sources-v1:'+header.instrument_id+':')||!header.fact_id.endsWith(':'+header.evidence_ref))
+    reason='ORIGINAL_RECEIPT_ID_BINDING_UNPROVEN';
+  else if(received>t0)reason='RECEIVED_AFTER_DECISION_CUTOFF';
+  if(reason)return {first_available_ms:null,availability_status:'UNKNOWN',availability_reason:reason,availability_basis:null};
+  return {first_available_ms:received,availability_status:'AVAILABLE',availability_reason:null,availability_basis:'SOURCE_FACT_ORIGINAL_RECEIPT_RECEIVED_TS'};
+}
+function causalAvailabilityProjection(features,sourceFacts,t0){
+  const sourceRows=sourceFacts.map(header=>({fact_id:header?.fact_id??null,source_event_ts:header?.event_ts??null,
+    original_received_ts:header?.received_ts??null,expires_ts:header?.expires_ts??null,receipt_id:header?.evidence_ref??null,
+    cache_hit:typeof header?.cache_hit==='boolean'?header.cache_hit:null,...sourceReceiptAvailability(header,t0)}));
+  const featureRows=features.map(f=>{
+    const ids=Array.isArray(f?.source_fact_ids)?f.source_fact_ids:[],matches=ids.map(id=>({id,rows:sourceRows.filter(row=>text(id)&&row.fact_id===id)}));
+    const unresolved=ids.length===0||matches.some(x=>x.rows.length!==1);
+    const rows=unresolved?[]:matches.map(x=>x.rows[0]);
+    const eventTimes=rows.map(row=>row.source_event_ts),receivedTimes=rows.map(row=>row.original_received_ts);
+    const source_event_ts=rows.length&&eventTimes.every(validTime)?Math.max(...eventTimes):null;
+    const original_received_ts=rows.length&&receivedTimes.every(validTime)?Math.max(...receivedTimes):null;
+    let availability_status='UNKNOWN',availability_reason='SOURCE_BASIS_UNKNOWN',first_available_ms=null,availability_basis=null;
+    if(unresolved)availability_reason='SOURCE_FACT_REFERENCE_UNRESOLVED';
+    else if(rows.some(row=>row.availability_status!=='AVAILABLE'))availability_reason='SOURCE_FIRST_AVAILABILITY_UNKNOWN';
+    else if(f?.value===null||f?.value===undefined)availability_reason='DERIVED_VALUE_UNAVAILABLE';
+    else{
+      availability_status='AVAILABLE';availability_reason=null;
+      first_available_ms=Math.max(...rows.map(row=>row.first_available_ms));availability_basis='MAX_OF_SOURCE_FACT_ORIGINAL_RECEIPT_TIMES';
+    }
+    return {name:f?.name??null,source_event_ts,original_received_ts,first_available_ms,availability_status,availability_reason,availability_basis};
+  });
+  return {schema:'pump-causal-availability-projection-v1',decision_t0_ms:t0,source_facts:sourceRows,features:featureRows};
+}
+function validatedCausalAvailability(capsule){
+  const hasRevision=Object.hasOwn(capsule,'causal_availability_revision'),hasProjection=Object.hasOwn(capsule,'causal_availability');
+  if(!hasRevision&&!hasProjection)return null;
+  if(capsule.causal_availability_revision!==CAUSAL_AVAILABILITY_REVISION||!hasProjection)throw Error('CAUSAL_AVAILABILITY_REVISION_REQUIRED');
+  list(capsule.source_facts,CAPSULE_BOUNDS.facts);
+  const expected=causalAvailabilityProjection(capsule.features,capsule.source_facts,capsule.origin?.t0);
+  if(stable(expected)!==stable(capsule.causal_availability))throw Error('CAUSAL_AVAILABILITY_PROJECTION_MISMATCH');
+  return capsule.causal_availability;
+}
 function planProjection(plan){
   if(!plan)return null;
   const area=z=>({...pick(z,['lower','upper','confirmation_level','confirmation_status']),basis_fact_ids:strings(z.basis_fact_ids,16),
@@ -240,7 +287,7 @@ function validBingxModelPoint(point,currentPrice){
   return point.cumulativeLong==='0'&&point.cumulativeShort==='0';
 }
 
-async function prepareBingxModelLevelSnapshot({source,input,analysis,analysis_key,input_sha256,recorded_ts}){
+async function prepareBingxModelLevelSnapshot({source,input,analysis,analysis_key,input_sha256,recorded_ts,include_causal_availability=false}){
   if(source===null||source===undefined)return null;
   const receipt=source.candidate_receipt,clock=source.source_clock,points=source.points,instrument=input.instrument;
   const rawPayload=source.raw?.liquidation_levels;
@@ -278,6 +325,8 @@ async function prepareBingxModelLevelSnapshot({source,input,analysis,analysis_ke
     analysis_key,analysis_sha256:await capsuleDigest(analysis),input_sha256,
     instrument_id:instrument.instrument_id,asset_id:instrument.asset_id,symbol:instrument.native_symbol,
     capture_ts:receipt.received_ts,current_price:source.source_current_price,
+    ...(include_causal_availability?{first_available_ms:receipt.received_ts,first_available_status:'AVAILABLE',first_available_reason:null,
+      first_available_basis:'ORIGINAL_RECEIPT_RECEIVED_TS'}:{}),
     source_clock:clone(clock),receipt:clone(receipt),point_count:points.length,points:clone(points),
     raw_parsed_json:clone(rawRow),publishable:false,absolute_magnitude_value:null,absolute_magnitude_unit:null,raw_basis:MODEL_LEVEL_RAW_BASIS
   };
@@ -308,6 +357,11 @@ async function validateBingxModelLevelSnapshot(snapshot,capsule){
     snapshot.absolute_magnitude_value!==null||snapshot.absolute_magnitude_unit!==null||
     snapshot.raw_basis!==MODEL_LEVEL_RAW_BASIS)
     modelSnapshotError('FEATURE_MODEL_LEVEL_SNAPSHOT_BINDING_INVALID');
+  const firstAvailableFields=['first_available_ms','first_available_status','first_available_reason','first_available_basis'];
+  if(capsule.causal_availability_revision===CAUSAL_AVAILABILITY_REVISION){
+    if(snapshot.first_available_ms!==snapshot.receipt.received_ts||snapshot.first_available_status!=='AVAILABLE'||snapshot.first_available_reason!==null||
+      snapshot.first_available_basis!=='ORIGINAL_RECEIPT_RECEIVED_TS')modelSnapshotError('FEATURE_MODEL_LEVEL_FIRST_AVAILABILITY_INVALID');
+  }else if(firstAvailableFields.some(key=>Object.hasOwn(snapshot,key)))modelSnapshotError('FEATURE_MODEL_LEVEL_FIRST_AVAILABILITY_REVISION_MISMATCH');
   if(snapshot.status==='CAPTURE_OMITTED_CAP'){
     if(snapshot.points!==null||snapshot.raw_parsed_json!==null||!Number.isSafeInteger(snapshot.point_count)||snapshot.point_count<0||
       !['MODEL_SNAPSHOT_BYTE_CAP','FEATURE_CAPSULE_BYTE_CAP'].includes(snapshot.reason)||
@@ -330,8 +384,10 @@ async function validateBingxModelLevelSnapshot(snapshot,capsule){
   if(await capsuleDigest(body)!==source_snapshot_sha256)modelSnapshotError('FEATURE_MODEL_LEVEL_SOURCE_DIGEST_MISMATCH');
 }
 
-export async function prepareFeatureCapsule({analysis,input,analysis_key,implementation_sha256,projection_writer_implementation_sha256=implementation_sha256,recorded_ts,evidence_class='UNCLASSIFIED',bingx_model_snapshot=null}={}){
+export async function prepareFeatureCapsule({analysis,input,analysis_key,implementation_sha256,projection_writer_implementation_sha256=implementation_sha256,recorded_ts,evidence_class='UNCLASSIFIED',bingx_model_snapshot=null,causal_availability_revision=CAUSAL_AVAILABILITY_REVISION}={}){
   assertInput(input);
+  if(causal_availability_revision!==null&&causal_availability_revision!==CAUSAL_AVAILABILITY_REVISION)throw Error('CAUSAL_AVAILABILITY_REVISION_UNSUPPORTED');
+  const includeCausalAvailability=causal_availability_revision===CAUSAL_AVAILABILITY_REVISION;
   if(!digest(projection_writer_implementation_sha256))throw Error('PROJECTION_WRITER_PIN_REQUIRED');
   if(!analysis?.ready||!text(analysis.wave_id)||!positive(analysis.reference_price)||!validTime(analysis.analysis_ts)||!validTime(recorded_ts)||recorded_ts<analysis.analysis_ts||!digest(implementation_sha256))throw Error('CAPSULE_READY_ORIGINAL_AND_IMPLEMENTATION_REQUIRED');
   if(analysis.analysis_ts!==input.analysis_ts||analysis.run_id!==input.run_id||analysis.mode!==input.mode||stable(analysis.instrument)!==stable(input.instrument))throw Error('CAPSULE_ANALYSIS_INPUT_BINDING_MISMATCH');
@@ -342,6 +398,8 @@ export async function prepareFeatureCapsule({analysis,input,analysis_key,impleme
   const facts=Object.entries(input.facts).filter(([kind])=>['price','candles','orderbook','ticker_24h','growth_24h','trades','open_interest','funding','price_structure'].includes(kind));
   list(facts,CAPSULE_BOUNDS.facts);
   const features=initialFeatures(analysis,input,planSources);list(features,CAPSULE_BOUNDS.features);
+  const sourceFacts=facts.map(([,f])=>factHeader(f,{includeCacheHit:includeCausalAvailability}));
+  const causalAvailability=includeCausalAvailability?causalAvailabilityProjection(features,sourceFacts,analysis.analysis_ts):null;
   if(!text(analysis.rules_version)||!text(analysis.profile_version)||!analysis.plan)throw Error('CAPSULE_ORIGINAL_RULES_AND_PLAN_REQUIRED');
   const origin={instrument_id:analysis.instrument.instrument_id,asset_id:analysis.instrument.asset_id,wave_id:analysis.wave_id,signal_id:signalKey(analysis),t0:analysis.analysis_ts,
     reference_price:analysis.reference_price,rules_version:analysis.rules_version,profile_version:analysis.profile_version,mode:analysis.mode,map_mode:mapMode(analysis),evidence_class,run_purpose:input.run_purpose??analysis.run_purpose??'UNCLASSIFIED',ready:true};
@@ -350,7 +408,8 @@ export async function prepareFeatureCapsule({analysis,input,analysis_key,impleme
     recorded_ts,origin,contract_version:analysis.contract_version,analysis_schema_version:analysis.schema_version,
     instrument:pick(analysis.instrument,['instrument_id','asset_id','native_symbol','venue','market_type','base','quote','settle','classification_status','identity_evidence_ref']),
     original_plan_sha256:await capsuleDigest(analysis.plan),plan:planProjection(analysis.plan),features,
-    source_facts:facts.map(([,f])=>factHeader(f)),trade_sample:tradeProjection(analysis,input.facts.trades),
+    source_facts:sourceFacts,...(includeCausalAvailability?{causal_availability_revision:CAUSAL_AVAILABILITY_REVISION,causal_availability:causalAvailability}:{}),
+    trade_sample:tradeProjection(analysis,input.facts.trades),
     candle_comparison:pick(analysis.activity?.volume_basis,['field','unit','comparison_kind','comparison_key','interval_ms']),
     map_sources:[...(analysis.liquidations?.zones_up??[]),...(analysis.liquidations?.zones_down??[])].map(z=>({...pick(z,['zone_id','source','primary_provider','venue','basis_type','model_id','model_version','lower','upper','magnitude_value','magnitude_unit','event_ts','received_ts','expires_ts','evidence_ref']),relative_scale:pick(z.relative_scale,['scale_id','model_version'])})),
     probability:{value_pct:null,reason:analysis.probability?.reason??'NOT_CALIBRATED'},
@@ -358,7 +417,7 @@ export async function prepareFeatureCapsule({analysis,input,analysis_key,impleme
     retention:{automatic_delete:false,approved_delete_ttl_ms:null,originals_required:true,reference_closure_established:false}};
   bounded(base);
   let capsule=base;
-  const snapshot=await prepareBingxModelLevelSnapshot({source:bingx_model_snapshot,input,analysis,analysis_key,input_sha256,recorded_ts});
+  const snapshot=await prepareBingxModelLevelSnapshot({source:bingx_model_snapshot,input,analysis,analysis_key,input_sha256,recorded_ts,include_causal_availability:includeCausalAvailability});
   if(snapshot){
     const projected_bytes=jsonBytes(snapshot);
     if(projected_bytes>MODEL_LEVEL_SNAPSHOT_MAX_BYTES){
@@ -380,6 +439,7 @@ export async function readFeatureCapsule({capsule,sha256}={}){
   list(capsule.features,CAPSULE_BOUNDS.features);
   if(capsule.projection_revision!==FEATURE_PROJECTION_REVISION||capsule.seed_binding_policy!==SEED_BINDING_POLICY||!digest(capsule.projection_writer_implementation_sha256))throw Error('V3_PROJECTION_REVISION_REQUIRED');
   if(!validTime(capsule.origin?.t0)||!positive(capsule.origin.reference_price)||!text(capsule.origin.wave_id)||!digest(capsule.analysis_sha256)||!digest(capsule.input_sha256)||!digest(capsule.implementation_sha256)||capsule.analysis_key!=='pump:analysis:'+capsule.analysis_sha256)throw Error('FEATURE_CAPSULE_ORIGIN_INVALID');
+  const causalAvailability=validatedCausalAvailability(capsule);
   const names=new Set();
   for(const f of capsule.features){
     if(!featureNames.has(f.name)||names.has(f.name)||!(f.value===null&&text(f.absence_reason)||categorical.has(f.name)&&text(f.value)||!categorical.has(f.name)&&finite(f.value)))throw Error('FEATURE_CAPSULE_SCALAR_INVALID');
@@ -389,6 +449,7 @@ export async function readFeatureCapsule({capsule,sha256}={}){
   if(capsule.model_level_snapshot!==undefined)await validateBingxModelLevelSnapshot(capsule.model_level_snapshot,capsule);
   return clone({schema:capsule.schema,projection_revision:capsule.projection_revision,seed_binding_policy:capsule.seed_binding_policy,projection_writer_implementation_sha256:capsule.projection_writer_implementation_sha256,origin:capsule.origin,features:capsule.features,implementation_sha256:capsule.implementation_sha256,
     analysis_sha256:capsule.analysis_sha256,plan:capsule.plan,trade_sample:capsule.trade_sample,probability:capsule.probability,
+    ...(causalAvailability?{causal_availability_revision:capsule.causal_availability_revision,causal_availability:causalAvailability}:{}),
     ...(capsule.model_level_snapshot?{model_level_snapshot:capsule.model_level_snapshot}:{}),external_provenance_authenticated:false});
 }
 export async function prepareOutcomeCapsule({feature_capsule,feature_sha256,outcome=null,publication=null,recorded_ts,summary_record_id=null}={}){

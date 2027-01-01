@@ -189,3 +189,27 @@ test('W11 invalid optional model snapshot clock falls back to the unchanged caps
   assert.equal(result.waves[0].first_resolved_label.status,r.row.outcome.status);
   assert.equal(Object.hasOwn(result.waves[0].first_resolved_label,'model_level_snapshot'),false);
 });
+
+test('W12 causal availability round-trips separately and legacy v3 capsule bytes rebuild without the optional extension',async()=>{
+  const x=input();x.run_id='ARTIFICIAL_W_CAUSAL_AVAILABILITY';x.run_purpose='ACCEPTANCE_TEST';
+  for(const row of x.facts.candles.value.slice(-5))row.volume_base=3000;
+  const analysis=analyzePump(x);assert.equal(analysis.ready,true,JSON.stringify(analysis.reasons));
+  const analysis_key='pump:analysis:'+await capsuleDigest(analysis),implementation_sha256=await capsuleDigest({evidence:'ARTIFICIAL_W_CAUSAL_AVAILABILITY'}),saved_ts=T+5000;
+  const saved_analysis={analysis,input:x,saved_ts,implementation_sha256,evidence_class:'ARTIFICIAL'};
+  const legacy=await prepareFeatureCapsule({analysis,input:x,analysis_key,implementation_sha256,recorded_ts:saved_ts,evidence_class:'ARTIFICIAL',causal_availability_revision:null});
+  assert.equal(Object.hasOwn(legacy.capsule,'causal_availability_revision'),false);
+  assert.equal(Object.hasOwn(legacy.capsule,'causal_availability'),false);
+  const legacyRebuilt=await rebuildFeatureForAudit(saved_analysis,legacy.capsule);
+  assert.deepEqual(legacyRebuilt.capsule,legacy.capsule);assert.equal(legacyRebuilt.sha256,legacy.sha256);
+
+  const active=await prepareFeatureCapsule({analysis,input:x,analysis_key,implementation_sha256,recorded_ts:saved_ts,evidence_class:'ARTIFICIAL'});
+  assert.equal(active.capsule.causal_availability_revision,'original-receipt-first-available-r1');
+  const rebuilt=await rebuildFeatureForAudit(saved_analysis,active.capsule);
+  assert.deepEqual(rebuilt.capsule,active.capsule);assert.equal(rebuilt.sha256,active.sha256);
+  const pointer={key:projectionPointerKey(active.capsule),pointer:{schema:'pump-feature-pointer-v3-seed-window-20261030',projection_revision:active.capsule.projection_revision,
+    analysis_key,feature_key:active.key,feature_sha256:active.sha256}};
+  const view=await readFeatureForAudit(active,pointer);
+  assert.deepEqual(view.causal_availability,active.capsule.causal_availability);
+  assert.equal(view.features.some(f=>Object.hasOwn(f,'first_available_ms')),false);
+  assert.equal(active.capsule.causal_availability.features.length,active.capsule.features.length);
+});
