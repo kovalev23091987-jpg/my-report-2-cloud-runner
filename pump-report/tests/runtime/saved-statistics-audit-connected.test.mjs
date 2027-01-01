@@ -49,6 +49,10 @@ test('audit source pages are read-only bounded and reject unsaved plans, corrupt
   await store.set('pump:summary-ordered-head:v1',{version:1,count:1,pending:null,legacy_imported:true});const id='pump:summary-record:'+'a'.repeat(64);await store.set('pump:summary-ordered:v1:0000000000000001',{seq:1,id});await store.set(id,{record_id:id,origin:{altered:true},publication:null,outcome:null});
   await assert.rejects(audit({plan_id:plan.plan_id}),/SOURCE_RECORD_HASH_MISMATCH/);
   const sqlCalls=[];await assert.rejects(readAuditPoint({store:{query:async(sql,args)=>{sqlCalls.push({sql,args});return {results:[{bytes:524289,value_json:null}]};}},key:'pump:analysis:'+'b'.repeat(64),max_bytes:524288}),/POINT_BYTES_EXCEEDED/);assert.equal(sqlCalls.length,1);assert.match(sqlCalls[0].sql,/CASE WHEN length\(CAST\(value_json AS BLOB\)\)<=\?2/);assert.equal(sqlCalls[0].args[1],524288);
+  const analysisKey='pump:analysis:'+'c'.repeat(64),largeValue={payload:'x'.repeat(600000)},largeJson=JSON.stringify(largeValue),largeBytes=new TextEncoder().encode(largeJson).byteLength,largeSqlCalls=[];
+  const largeRead=await readAuditPoint({store:{query:async(sql,args)=>{largeSqlCalls.push({sql,args});return {results:[{bytes:largeBytes,value_json:largeJson}]};}},key:analysisKey,max_bytes:1200000});assert.equal(largeRead.payload.length,600000);assert.equal(largeSqlCalls[0].args[1],1200000);
+  await assert.rejects(readAuditPoint({store:{query:async()=>{throw Error('must not query');}},key:'pump:card:'+'d'.repeat(64),max_bytes:1200000}),/BOUNDED_AUDIT_POINT_REQUIRED/);
+  await assert.rejects(readAuditPoint({store:{query:async()=>({results:[{bytes:1200001,value_json:null}]})},key:analysisKey,max_bytes:1200000}),/POINT_BYTES_EXCEEDED/);
   const page=await createSummaryRecordIndex({store}).readPage({limit:1});assert.equal(page.items.length,1);assert.equal(page.total,1);
 });
 

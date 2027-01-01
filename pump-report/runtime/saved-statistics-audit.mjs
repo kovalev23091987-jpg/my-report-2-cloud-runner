@@ -5,7 +5,9 @@ import {CAPSULE_READER_SET} from '../analytics/capsule-version-reader.mjs';
 import {validTime} from '../contracts/index.mjs';
 
 const PLAN_SCHEMA='PUMP_PRECOMMITTED_COHORT_SPLIT_PLAN_V1',PLAN_PREFIX='pump:cohort-split-plan:v1:';
+const MAX_AUDIT_POINT_BYTES=524288,MAX_ANALYSIS_ORIGINAL_BYTES=1200000;
 const digest=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
+const analysisKey=key=>typeof key==='string'&&/^pump:analysis:[a-f0-9]{64}$/.test(key);
 const bytes=value=>new TextEncoder().encode(JSON.stringify(value)).byteLength;
 const fail=code=>{throw Object.assign(Error(code),{code});};
 
@@ -21,7 +23,8 @@ export async function saveProspectiveAuditPlan({store,split_ts,clock=Date.now}){
 }
 
 export async function readAuditPoint({store,key,max_bytes}){
-  if(typeof key!=='string'||key.length>512||!Number.isSafeInteger(max_bytes)||max_bytes<1||max_bytes>524288)fail('BOUNDED_AUDIT_POINT_REQUIRED');
+  const key_limit=analysisKey(key)?MAX_ANALYSIS_ORIGINAL_BYTES:MAX_AUDIT_POINT_BYTES;
+  if(typeof key!=='string'||key.length>512||!Number.isSafeInteger(max_bytes)||max_bytes<1||max_bytes>key_limit)fail('BOUNDED_AUDIT_POINT_REQUIRED');
   if(typeof store.query==='function'){
     // Limit the returned JSON in SQL, before parsing or hydrating large originals.
     const r=await store.query('SELECT length(CAST(value_json AS BLOB)) AS bytes,CASE WHEN length(CAST(value_json AS BLOB))<=?2 THEN value_json ELSE NULL END AS value_json FROM pump_report_state_v1 WHERE state_key=?1 LIMIT 1',[key,max_bytes]);
@@ -46,7 +49,7 @@ export function createSavedStatisticsAudit({store,clock=Date.now}){
       if(!row||row.record_id!==item.id||item.id!=='pump:summary-record:'+await textHash(JSON.stringify({origin:row.origin,publication:row.publication,outcome:row.outcome})))fail('SAVED_AUDIT_SOURCE_RECORD_HASH_MISMATCH');
       recordBytes+=bytes(row)+1;if(recordBytes>SAVED_CAPSULE_AUDIT_BOUNDS.records_bytes)fail('SAVED_AUDIT_SOURCE_PAGE_BYTES_EXCEEDED');records.push(row);
     }
-    const audit=await auditSavedCapsules({records,read:key=>readAuditPoint({store,key,max_bytes:SAVED_CAPSULE_AUDIT_BOUNDS.read_value_bytes}),as_of_ts,split_plan:{split_ts:plan.split_ts,declared_ts:plan.declared_ts,plan_ref:PLAN_PREFIX+plan_id}});
+    const audit=await auditSavedCapsules({records,read:key=>readAuditPoint({store,key,max_bytes:analysisKey(key)?(SAVED_CAPSULE_AUDIT_BOUNDS.analysis_value_bytes??SAVED_CAPSULE_AUDIT_BOUNDS.read_value_bytes):SAVED_CAPSULE_AUDIT_BOUNDS.read_value_bytes}),as_of_ts,split_plan:{split_ts:plan.split_ts,declared_ts:plan.declared_ts,plan_ref:PLAN_PREFIX+plan_id}});
     const boundary=await index.boundary(),cursor=page.items.at(-1)?.seq??after;
     return {status:'SAVED_PAGE_AUDITED_NOT_CALIBRATED',as_of_ts,plan_id,source_cursor:cursor,source_records_at_boundary:page.total,has_more:cursor<page.total,source_boundary_changed:boundary.count!==page.total||boundary.pending||!boundary.ready,records_audited:records.length,source_history_complete:false,whole_history_complete:false,probability_pct:null,publication_allowed:false,capsule_reader_set:CAPSULE_READER_SET,additional_version_point_reads_max:records.length,user_profit:null,realized_pnl:null,price_event_is_not_executed_profit:true,audit};
   };

@@ -1,0 +1,37 @@
+{
+  "schema": "PUMP_REPORT_ROOT_SAVED_ANALYSIS_AUDIT_BYTE_BOUND_TEST_V1",
+  "status": "PASS_ROOT_RUNTIME_BOUND_ANALYTICS_INTEGRATION_PENDING",
+  "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "branch": "leases/report2-root-analysis-read-bound-20270101-1798771911045",
+  "runtime_file": "pump-report/runtime/saved-statistics-audit.mjs",
+  "runtime_file_sha256": "dd9706e63b80622d49485e3c1823f6609dbad3bd6372950c49f24415f4ff16dc",
+  "test_file": "pump-report/tests/runtime/saved-statistics-audit-connected.test.mjs",
+  "test_file_sha256": "1effbd8a61b2b01a11d03b203a104ef2ccd68e86b3374874d46bb73c328a1862",
+  "test_command": "node --test pump-report/tests/runtime/saved-statistics-audit-connected.test.mjs",
+  "runtime": "Node v24.24.0",
+  "result": {
+    "tests": 3,
+    "passed": 3,
+    "failed": 0,
+    "git_diff_check": "PASS"
+  },
+  "covered": [
+    "Existing 524,288-byte read rejects 524,289 bytes before parsing.",
+    "An exact pump:analysis:<64 lowercase hex> key accepts a 600,000-byte JSON value when the caller uses a 1,200,000-byte bound; SQL receives that exact bound.",
+    "A non-analysis key rejects the 1,200,000-byte bound before store access.",
+    "An exact analysis key rejects 1,200,001 bytes before JSON hydration."
+  ],
+  "not_yet_proven": [
+    "Analytics must supply SAVED_CAPSULE_AUDIT_BOUNDS.analysis_value_bytes=1,200,000 and enforce it only for exact analysis keys.",
+    "The existing 2,000,000-byte total read cap remains owned by analytics; integration test is pending."
+  ],
+  "external_io": {
+    "provider_market_http_ws": 0,
+    "native_sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "production_acceptance": false
+}
