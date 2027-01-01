@@ -1,0 +1,59 @@
+{
+  "schema": "PUMP_REPORT_ROOT_RUNTIME_ACCEPTANCE_TAP_RESULT_V1",
+  "status": "BASELINE_REPRODUCED_3_PASS_8_FAIL",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-root-runtime-acceptance-tap-20270101-1798812329000",
+  "main_readback": "0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce",
+  "lease_owner": "CODEX:PUMP_ROOT_RUNTIME_ACCEPTANCE_TAP_20270101:1798812329000",
+  "scope": "One offline reproduction of current-main runtime-acceptance.test.mjs. No source edits or external IO.",
+  "command": "node --test pump-report/tests/analytics/runtime-acceptance.test.mjs",
+  "test_file": {
+    "path": "pump-report/tests/analytics/runtime-acceptance.test.mjs",
+    "git_blob_sha1": "c2bd3ea7a9808c42c3c78b74c8881167480d2210",
+    "sha256": "bfa260ec76fa3ba13515beb85dea2ac123600350cbc7e08e717a5ccd5b294ecc"
+  },
+  "counts": {
+    "passed": 3,
+    "failed": 8,
+    "total": 11
+  },
+  "passed_case_ids": [
+    "E05",
+    "E08",
+    "E11"
+  ],
+  "failed_case_ids": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E06",
+    "E07",
+    "E09",
+    "E10"
+  ],
+  "captured_failure_detail": {
+    "case_id": "E04",
+    "test": "no-map budget absence remains nonblocking through core, stored text, dispatch and receipt",
+    "assertion_line": 70,
+    "expected": 1,
+    "actual": 0,
+    "field": "summary.publication_counts.sent",
+    "preceding_assertions": "On the same run the direct assertions for ready=true, WITHOUT_MAP, card.state=SENT, stored text/hash, and receipt message_id=101 occur before line 70."
+  },
+  "static_interpretation": {
+    "e04": "The harness uses synthetic fixtures and the runner defaults to UNCLASSIFIED. Production outcome summary intentionally excludes non-PRODUCTION or non-OBSERVED rows. This explains a zero production summary count; it is not evidence that the card send failed.",
+    "other_failures": "The run preserved case IDs but not exact TAP assertion output for the other seven failures. Do not attribute them to production without a new scoped run.",
+    "production": "No production behavior is proved by the MemoryStore synthetic harness."
+  },
+  "worktree_clean": true,
+  "external_io": {
+    "github_main_ref_reads": 1,
+    "market_provider_http": 0,
+    "native_sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  }
+}
