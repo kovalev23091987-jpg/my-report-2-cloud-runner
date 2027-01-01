@@ -1,0 +1,27 @@
+{
+  "schema": "ANA_RUNTIME_ACCEPTANCE_SUMMARY_FIX_HANDOFF_V1",
+  "status": "ACQUIRED_FULL_IN_PROGRESS",
+  "owner": "CODEX:ANALYTICS_RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101:1798779854000",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-analytics-runtime-acceptance-summary-fix-20270101-1798779854000",
+  "base_main": "0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce",
+  "scope": [
+    "pump-report/tests/analytics/runtime-acceptance.test.mjs",
+    "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/**"
+  ],
+  "prior_census": {
+    "path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_FAILURE_CENSUS_20270101_V1/HANDOFF.json",
+    "status": "RELEASED_FULL",
+    "same_failed_ids": true
+  },
+  "objective": "Correct only the synthetic acceptance file expectations/fixtures: production-only summary exclusion for UNCLASSIFIED rows; E09 reads the real append-only outcome work index; E02 keeps thresholds and plan logic unchanged but uses a structurally justified synthetic candle fixture.",
+  "planned_changes": [
+    "Leave productionRecord unchanged; assert artificial unclassified rows are excluded and their delivery/original behavior still passes.",
+    "E09 read actual outcome work through exported createOutcomeWorkIndex/store index; do not use obsolete pump:outcomes-pending as the runtime output contract.",
+    "E02 replace weak-scaled input with the same artificial fixture at low reported daily growth, keeping automatic gates false and preserving the justified pullback structure."
+  ],
+  "planned_test": "node --test --test-reporter=tap pump-report/tests/analytics/runtime-acceptance.test.mjs",
+  "no_external_io": true,
+  "production_claims": false
+}
