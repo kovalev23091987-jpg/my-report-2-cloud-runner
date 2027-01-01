@@ -290,7 +290,20 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
       if(expires>clock()){
         const card=await delivery.enqueue({...analysis,source_input_key:analysis_key},{mode,expires_ts:expires,update_kind:analysis.update_kind??null});
         card_id=card.card_id;
-        delivered=await delivery.dispatch(card.card_id,{preparation_token:preparation?.preparation_token??null,native_stage:native_ticket?native_tail.requiredToken(native_ticket):null});
+        try{
+          delivered=await delivery.dispatch(card.card_id,{preparation_token:preparation?.preparation_token??null,native_stage:native_ticket?native_tail.requiredToken(native_ticket):null});
+        }catch(error){
+          const code=error?.code??'DELIVERY_DISPATCH_EXCEPTION';
+          // A native SQL/CAS error can leave the durable state or cost unknown.
+          // Preserve the original and let the existing fail-closed run path stop.
+          if(store.usage?.().unknown_ops>0||/NATIVE_|STATE_CAS|STATE_PAIR/.test(code))throw error;
+          // Keep the candidate and map row. Delivery reports whether dispatch
+          // reached its durable send marker; only later receipt evidence can
+          // confirm SENT. The map outcome is never inferred from this error.
+          const possible=error?.send_attempted!==false;
+          delivered={state:possible?'UNKNOWN':'ERROR',card_id,
+            reason:possible?'DELIVERY_DISPATCH_EXCEPTION':'DELIVERY_DISPATCH_FAILED_BEFORE_SEND',error_code:code};
+        }
       }else delivered={state:'STALE',reason:'MANDATORY_FACT_EXPIRED_BEFORE_PUBLICATION'};
     }
     } finally {
@@ -298,7 +311,13 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
       catch(error){if(!delivered)throw error;bookkeeping_error=error.code??'POST_PUBLICATION_INDEX_FAILED';}
     }
     if(card_id&&native_tail)bookkeeping_error??='NATIVE_REGISTRATION_PENDING';
-    else if(card_id&&!bookkeeping_error){try{await recordPublished(card_id,{analysis_registered:true});}catch(error){bookkeeping_error=error.code??'POST_PUBLICATION_REGISTRATION_FAILED';}}
+    else if(card_id&&!bookkeeping_error){try{
+      const registration=await recordPublished(card_id,{analysis_registered:true});
+      if(delivered?.reason?.startsWith('DELIVERY_DISPATCH_')&&registration?.terminal===true){
+        delivered={state:registration.state,card_id,...(registration.message_id?{message_id:registration.message_id}:{}),
+          ...(registration.state==='SENT'?{receipt_readback:true}:{reason:delivered.reason,error_code:delivered.error_code})};
+      }
+    }catch(error){bookkeeping_error=error.code??'POST_PUBLICATION_REGISTRATION_FAILED';}}
     const source_coverage={...(core.coverage&&typeof core.coverage==='object'?core.coverage:{status:'INCOMPLETE'}),
       // One candidate row lives inside the existing pump:run write; no extra D1 operation.
       liquidations:await liquidationMapCoverage(input,analysis,{run_id,analysis_key,model_level_snapshot_capture})};
@@ -316,7 +335,7 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
     }
   }
   async function recordPublished(card_id,{analysis_registered=false}={}){
-    const card=await store.get('pump:card:'+card_id);if(!card)return;
+    const card=await store.get('pump:card:'+card_id);if(!card)return null;
     // A prior executor may have stopped after the receipt and before indexing.
     // Recover only the journal from its original; never replace newer wave or
     // candidate state, retime facts, or send the terminal card again.
@@ -332,7 +351,9 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
       const registered=await observations.publication(card_id);
       if(registered?.status==='QUARANTINED')throw Object.assign(Error('PUBLICATION_JOURNAL_QUARANTINED'),{code:'PUBLICATION_JOURNAL_QUARANTINED'});
     }
-    if(['SENT','UNKNOWN','ERROR','STALE','SUPPRESSED'].includes(card.state))await delivery.acknowledge(card_id);
+    const terminal=['SENT','UNKNOWN','ERROR','STALE','SUPPRESSED'].includes(card.state);
+    if(terminal)await delivery.acknowledge(card_id);
+    return {card_id,state:card.state,terminal,...(card.state==='SENT'&&card.message_id?{message_id:String(card.message_id)}:{})};
   }
   async function repairNativeReference(reference,db,native_stage){
     const key=reference?.analysis_key,saved=typeof key==='string'?await db.get(key):null;
@@ -505,9 +526,20 @@ export function createPumpRunner({store,sources,analyzePump,evaluateOutcome,budg
       const deliveryIds=await delivery.pending({limit:20});for(const id of deliveryIds)await recordPublished(id);
       await assert_execution();
       result.delivery=await delivery.drain();
-      for(const item of result.delivery)await recordPublished(item.card_id);
+      for(const item of result.delivery){
+        const registration=await recordPublished(item.card_id);
+        if(registration?.terminal){
+          for(const candidate of [...result.checked,...result.manual.map(row=>row.result)]){
+            if(candidate.delivery?.card_id!==item.card_id||!candidate.delivery.reason?.startsWith('DELIVERY_DISPATCH_'))continue;
+            candidate.delivery={state:registration.state,card_id:item.card_id,...(registration.message_id?{message_id:registration.message_id}:{}),
+              ...(registration.state==='SENT'?{receipt_readback:true}:{reason:candidate.delivery.reason,error_code:candidate.delivery.error_code})};
+          }
+        }
+      }
       if(automaticWindowOpen(clock())){await observations.syncTerminal();result.outcomes=await checkOutcomes({run_id});}
       }
+      const unresolvedDispatch=[...result.checked,...result.manual.map(row=>row.result)].filter(row=>row.delivery?.reason?.startsWith('DELIVERY_DISPATCH_'));
+      if(unresolvedDispatch.length){result.status='INCOMPLETE';result.errors.push(...unresolvedDispatch.map(row=>({analysis_key:row.analysis_key,reason:'DELIVERY_DISPATCH_OUTCOME_UNRESOLVED',card_id:row.delivery.card_id??null})));}
       if(result.coverage?.status==='INCOMPLETE'||result.errors.length)result.status='INCOMPLETE';
       const ready=result.checked.filter(r=>r.analysis?.ready&&r.analysis.automatic_eligible).length;
       result.discovery_result=result.status==='INCOMPLETE'?'INCOMPLETE_COVERAGE_OR_RESOURCES':ready?'READY_IDEAS_FOUND':'NO_READY_IDEAS_IN_CHECKED_SCOPE';

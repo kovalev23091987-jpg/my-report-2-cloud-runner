@@ -68,7 +68,16 @@ export function createDelivery({store,send,recipient,clock=Date.now,revalidate,p
     await work.add(decision.card_id);
     return {...decision,text_hash:hash};
   }
-  async function dispatch(card_id,{preparation_token=null,native_stage=null}={}){
+  async function dispatch(card_id,options={}){
+    const attempt={send_started:false};
+    try{return await dispatchAttempt(card_id,options,attempt);}
+    catch(error){
+      const failure=error&&typeof error==='object'?error:Object.assign(Error('DELIVERY_DISPATCH_EXCEPTION'),{cause:error});
+      if(!Object.hasOwn(failure,'send_attempted'))try{Object.defineProperty(failure,'send_attempted',{value:attempt.send_started,enumerable:false});}catch{}
+      throw failure;
+    }
+  }
+  async function dispatchAttempt(card_id,{preparation_token=null,native_stage=null}={},attempt){
     const db=native_stage?store.withStage(native_stage):store;
     const finishRequired=(card,changes)=>finish(card,changes,native_stage);
     const prepared=preparation_token&&preparations.get(preparation_token);
@@ -96,6 +105,7 @@ export function createDelivery({store,send,recipient,clock=Date.now,revalidate,p
     if(card.expires_ts<=clock()||card.mode==='AUTO'&&!automaticWindowOpen(clock())){await finishRequired(card,{state:'STALE',reason:'PUBLICATION_WINDOW_CLOSED'});return {state:'STALE',card_id};}
     let reply;
     await db.atomic('pump:card:'+card.card_id,current=>{if(current?.state!=='SENDING'||current.owner!==card.owner)throw new BudgetRefusal('DELIVERY_CLAIM_NOT_OWNED');return {state:{...current,send_started_ts:clock()},result:true};});
+    attempt.send_started=true;
     try{reply=await send({text:card.text,recipient:card.recipient,card_id:card.card_id,text_hash:card.text_hash,native_stage});}
     catch(error){const before=error?.send_attempted===false;await finishRequired(card,{state:before?'ERROR':'UNKNOWN',reason:before?'SEND_REFUSED_BEFORE_HTTP':'TELEGRAM_ACK_UNKNOWN'});return {state:before?'ERROR':'UNKNOWN',card_id};}
     const message=reply?.body?.result,id=message?.message_id;

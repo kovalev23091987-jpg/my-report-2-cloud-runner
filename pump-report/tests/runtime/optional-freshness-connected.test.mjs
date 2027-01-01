@@ -94,8 +94,8 @@ test('publish:false leaves the candidate ready without requesting a map',async()
   assert.equal(result.source_coverage.liquidations.reason,'PUBLICATION_DISABLED');
 });
 
-async function runCoverageCandidate({run_id,mapResult}){
-  const now=()=>T,sourceInput=input(),store=new MemoryStore(),sent=[];let mapCalls=0;
+async function runCoverageCandidate({run_id,mapResult,store=new MemoryStore(),dispatchFault=null}){
+  const now=()=>T,sourceInput=input(),sent=[];let mapCalls=0;
   const sources={
     async getCatalog(){return {instruments:[instrument],coverage:{status:'USABLE'}};},
     async getOverview(){return {observations:[{instrument,facts:{price:sourceInput.facts.price}}]};},
@@ -105,12 +105,69 @@ async function runCoverageCandidate({run_id,mapResult}){
   };
   const delivery=createDelivery({store,clock:now,recipient:'ARTIFICIAL',prepare:args=>preparePumpPublication({...args,sources,clock:now}),
     revalidate:(card,context)=>revalidatePumpCard({card,store,sources,clock:now,prepared_input:context?.prepared_input??null}),
-    send:async payload=>{sent.push(payload);return {ok:true,status:200,body:{ok:true,result:{message_id:876,chat:{id:'ARTIFICIAL'}}}};}});
+    send:async payload=>{sent.push(payload);if(dispatchFault==='AFTER_POSSIBLE_SEND')throw Error('ARTIFICIAL_ACK_LOST');return {ok:true,status:200,body:{ok:true,result:{message_id:876,chat:{id:'ARTIFICIAL'}}}};}});
+  if(dispatchFault==='BEFORE_SEND'||dispatchFault==='AFTER_POSSIBLE_SEND'){
+    const actual=delivery.dispatch.bind(delivery);let thrown=false;
+    delivery.dispatch=async(...args)=>{
+      if(thrown)return actual(...args);
+      thrown=true;
+      if(dispatchFault==='BEFORE_SEND')throw Object.assign(Error('ARTIFICIAL_PRE_SEND_FAILURE'),{code:'ARTIFICIAL_PRE_SEND_FAILURE',send_attempted:false});
+      await actual(...args);
+      throw Object.assign(Error('ARTIFICIAL_POST_SEND_FAILURE'),{code:'ARTIFICIAL_POST_SEND_FAILURE',send_attempted:true});
+    };
+  }
   const budget={setMode(){},summary(){return {total:0,mode:'MANUAL',lanes:{hot:0,statistics:0},limits:{http_per_run:164,lanes:{hot:164},manual_http_run_reserve:3}};}};
   const runner=createPumpRunner({store,sources,analyzePump,evaluateOutcome,budget,delivery,clock:now});
   const result=await runner.execute({mode:'MANUAL',symbol:instrument.native_symbol,run_id,request_id:'SYNTHETIC_REQUEST_'+run_id,publish:true});
-  return {result,saved:await store.get('pump:run:'+run_id),store,mapCalls,sent};
+  return {result,saved:await store.get('pump:run:'+run_id),store,delivery,mapCalls,sent};
 }
+
+test('dispatch readback exception keeps candidate map coverage and never resends',async()=>{
+  const base=new MemoryStore();
+  const store=new Proxy(base,{get(target,key){
+    if(key==='get')return async stateKey=>{
+      const value=await target.get(stateKey);
+      if(stateKey.startsWith('pump:card:')&&value?.state==='SENT')throw Object.assign(Error('ARTIFICIAL_CARD_READBACK_UNAVAILABLE'),{code:'ARTIFICIAL_CARD_READBACK_UNAVAILABLE'});
+      return value;
+    };
+    const value=Reflect.get(target,key,target);return typeof value==='function'?value.bind(target):value;
+  }});
+  const checkedMap={status:'ABSENT',reason:'SYNTHETIC_SOURCE_NO_MAP',zones:[],checked_sources:['BINGX'],coverage:{response_checked:true,
+    evidence_ref:'SYNTHETIC_DISPATCH_EXCEPTION_MAP',source_ts:T-1000,event_ts:T-1000,received_ts:T,expires_ts:T+60000}};
+  const run=await runCoverageCandidate({run_id:'SYNTHETIC_DISPATCH_EXCEPTION_COVERAGE',mapResult:checkedMap,store});
+  const answer=run.saved.manual[0].result,row=answer.source_coverage.liquidations;
+  assert.equal(run.sent.length,1,'the only HTTP send happened before the receipt readback failed');
+  assert.equal(answer.delivery.state,'UNKNOWN');assert.equal(answer.delivery.reason,'DELIVERY_DISPATCH_EXCEPTION');
+  assert.equal(answer.bookkeeping_error,'ARTIFICIAL_CARD_READBACK_UNAVAILABLE');
+  assert.equal(row.row_state,'CHECKED');assert.equal(row.outcome,'NO_USABLE_ZONE');assert.equal(row.status,'ABSENT');
+  assert.equal(row.reason,'SYNTHETIC_SOURCE_NO_MAP');assert.equal(row.evidence_ref,'SYNTHETIC_DISPATCH_EXCEPTION_MAP');
+  assert.equal(row.analysis_key,answer.analysis_key);
+  const original=await base.get(row.analysis_key);
+  assert.equal(row.original_input_sha256,await textHash(JSON.stringify(original.input)));
+  const card=await base.get('pump:card:'+answer.delivery.card_id);assert.equal(card.state,'SENT');
+  await run.delivery.drain();
+  assert.equal(run.sent.length,1,'the terminal card is not sent again after the exception');
+});
+
+test('dispatch exceptions before and after the send marker stay distinct and preserve the map row',async()=>{
+  const mapResult={status:'ABSENT',reason:'SYNTHETIC_SOURCE_NO_MAP',zones:[],checked_sources:['BINGX'],coverage:{response_checked:true,
+    evidence_ref:'SYNTHETIC_DISPATCH_FAULT_MAP',source_ts:T-1000,event_ts:T-1000,received_ts:T,expires_ts:T+60000}};
+  const before=await runCoverageCandidate({run_id:'SYNTHETIC_DISPATCH_BEFORE_SEND',mapResult,dispatchFault:'BEFORE_SEND'});
+  const beforeAnswer=before.saved.manual[0].result;
+  assert.equal(before.sent.length,1,'drain makes one first send after the injected pre-send failure');
+  assert.equal(beforeAnswer.delivery.state,'SENT');assert.equal(beforeAnswer.delivery.receipt_readback,true);
+  assert.equal(beforeAnswer.source_coverage.liquidations.outcome,'NO_USABLE_ZONE');
+  assert.equal(before.saved.status,'COMPLETE');
+
+  const after=await runCoverageCandidate({run_id:'SYNTHETIC_DISPATCH_AFTER_SEND',mapResult,dispatchFault:'AFTER_POSSIBLE_SEND'});
+  const afterAnswer=after.saved.manual[0].result;
+  assert.equal(after.sent.length,1,'the possible send is not repeated by drain');
+  assert.equal(afterAnswer.delivery.state,'UNKNOWN');assert.equal(afterAnswer.delivery.reason,'DELIVERY_DISPATCH_EXCEPTION');
+  assert.equal(afterAnswer.source_coverage.liquidations.outcome,'NO_USABLE_ZONE');
+  assert.equal(after.saved.status,'INCOMPLETE');
+  const afterCard=await after.store.get('pump:card:'+afterAnswer.delivery.card_id);
+  assert.equal(afterCard.state,'UNKNOWN');assert.equal(afterCard.message_id,null);assert.equal(Object.hasOwn(afterCard,'receipt'),false);
+});
 
 test('final run retains exact per-candidate map row for checked empty, no-route and identity-error outcomes',async()=>{
   const checked={status:'ABSENT',reason:'SOURCE_REPORTS_NO_MAP',zones:[],checked_sources:['BINGX'],coverage:{response_checked:true,

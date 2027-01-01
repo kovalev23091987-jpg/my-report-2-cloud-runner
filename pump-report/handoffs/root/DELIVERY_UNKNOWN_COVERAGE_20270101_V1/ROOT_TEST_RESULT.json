@@ -1,0 +1,49 @@
+{
+  "schema": "PUMP_REPORT_ROOT_DELIVERY_UNKNOWN_COVERAGE_TEST_RESULT_V1",
+  "status": "FOCUSED_PASS_BASELINE_ACCEPTANCE_FAILURES_CONFIRMED",
+  "base_main": "ce3095fa080855866d8bf8ec40726dbaa52b2422",
+  "scope": "preserve existing per-candidate liquidation coverage after a delivery dispatch exception, distinguish known pre-send failure from possible-send uncertainty, never synthesize SENT, and do not resend a terminal card",
+  "checks": [
+    {
+      "command": "node --test pump-report/tests/runtime/optional-freshness-connected.test.mjs",
+      "passed": 8,
+      "failed": 0,
+      "result": "PASS",
+      "coverage": [
+        "checked map status, reason, receipt and source clocks preserved",
+        "analysis_key and original_input_sha256 still link to exact saved original",
+        "dispatch exception before send is distinguished and a later first send can complete",
+        "exception after possible send remains UNKNOWN and is not resent",
+        "persistent card readback failure keeps map row in pump:run and marks run incomplete"
+      ]
+    },
+    {
+      "command": "node --test pump-report/tests/runtime/delivery.test.mjs",
+      "passed": 12,
+      "failed": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "node --check pump-report/runtime/runner.mjs && node --check pump-report/runtime/delivery.mjs && node --check pump-report/tests/runtime/optional-freshness-connected.test.mjs && git diff --check",
+      "result": "PASS"
+    },
+    {
+      "command": "node --test pump-report/tests/analytics/runtime-acceptance.test.mjs",
+      "modified_branch": {"passed": 3, "failed": 8},
+      "clean_base_ce3095": {"passed": 3, "failed": 8},
+      "result": "EXISTING_BASELINE_FAILURES_UNCHANGED",
+      "notes": "Same eight failing cases and same three passing cases on current changes and clean base. This does not certify the full system; the failing acceptance expectations need a separate classified audit."
+    }
+  ],
+  "storage": "synthetic in-memory test doubles only",
+  "external_io": {
+    "market_provider_http": 0,
+    "native_sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "production_deployed": false,
+  "liquidation_levels_added": false
+}
