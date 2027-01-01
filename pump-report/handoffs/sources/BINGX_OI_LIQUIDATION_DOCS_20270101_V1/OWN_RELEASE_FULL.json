@@ -1,0 +1,53 @@
+{
+  "schema": "PUMP_REPORT_SOURCES_OFFLINE_OWN_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL_STATIC_REVIEW",
+  "owner": "CODEX:SOURCE_BINGX_OI_LIQUIDATION_DOCS_20270101:1798763811367",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-sources-bingx-oi-liq-docs-20270101-1798763768892",
+  "expected_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "acquired_ts": 1798763811367,
+  "expires_ts": 1798765611367,
+  "released_ts": 1798764491094,
+  "released_utc": "2027-01-01T00:48:11.094Z",
+  "scope": "Only a compact SOURCE handoff under pump-report/handoffs/sources/BINGX_OI_LIQUIDATION_DOCS_20270101_V1; reuses prior static BingX and ByK findings. No new web/provider/data/API reads, accounts, credentials, tests, production code, SQL/D1, Telegram, Cloudflare, deployment, provider-policy, budget/cap or rights changes.",
+  "head_before_release": "e21475804eede6ecada4100a686031ae53175697",
+  "acquire": {
+    "path": "pump-report/handoffs/sources/BINGX_OI_LIQUIDATION_DOCS_20270101_V1/OWN_ACQUIRE_FULL.json",
+    "blob_sha": "d64f286a5b274d18d004ac438fd5adb2362e175e"
+  },
+  "handoff_json": {
+    "path": "pump-report/handoffs/sources/BINGX_OI_LIQUIDATION_DOCS_20270101_V1/HANDOFF.json",
+    "blob_sha": "90dd8cdd99dada0f36e56280e59f9d304ef952d4",
+    "main_basis": "4877f6f65d73a083da996bdbcb293712faf4170d"
+  },
+  "handoff_ru": {
+    "path": "pump-report/handoffs/sources/BINGX_OI_LIQUIDATION_DOCS_20270101_V1/HANDOFF_RU.md",
+    "blob_sha": "f0540c01020abda0e93cb56158deb642bae3ae78",
+    "main_basis": "4877f6f65d73a083da996bdbcb293712faf4170d"
+  },
+  "authority_readback": {
+    "current_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+    "main_unchanged": true,
+    "all24": "PASS; 24 present/read at exact main",
+    "all4": "PASS; four SHA256 pins match exact main",
+    "phase_lease": "Only stale ROOT lease remains in phase file; expired at 2026-12-31T09:37:20.587Z, separate scope, not revived.",
+    "execution_fence_active": false
+  },
+  "full_readback": {
+    "acquire_record": "reread from exact branch; blob SHA matched d64f286a5b274d18d004ac438fd5adb2362e175e",
+    "handoff_json": "reread from exact branch; valid JSON; blob SHA matched 90dd8cdd99dada0f36e56280e59f9d304ef952d4",
+    "handoff_ru": "reread from exact branch; blob SHA matched f0540c01020abda0e93cb56158deb642bae3ae78",
+    "release_record": "final readback of this exact file is required after its commit; report returned blob SHA and GitHub commit created_at."
+  },
+  "branch_delta": "Only OWN_ACQUIRE_FULL.json, HANDOFF.json, HANDOFF_RU.md, OWN_RELEASE_FULL.json were created under the owned SOURCE handoff directory on this new branch from current main.",
+  "files_outside_owned_prefix_changed": false,
+  "new_external_reads": 0,
+  "market_or_provider_io": 0,
+  "tests_run": 0,
+  "production_code_changed": false,
+  "sql_d1": 0,
+  "telegram": 0,
+  "deployment": 0,
+  "conclusion": "Current OI has a later official quote-notional documentation delta over saved F550 BASE_ASSET text, but does not reveal liquidation side/price distribution. Statistics amount denomination remains UNKNOWN; forceOrders are account scoped. ByK 207-venue map excludes BingX and exact small-symbol units/crosswalk remain UNKNOWN; Free is not a proven continuous Telegram redistribution entitlement.",
+  "next_gate": "Obtain the official exact BingX V2 liquidationMap OpenAPI operation schema (symbol support, price rung, side, explicit amount unit, snapshot/update/refresh, auth and rate limit). Rights, exact selected-symbol support, credentials and provider/whole-budget admission remain separate."
+}
