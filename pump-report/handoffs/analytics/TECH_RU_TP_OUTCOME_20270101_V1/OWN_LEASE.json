@@ -1,0 +1,29 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_LEASE_V1",
+  "owner": "CODEX:OFFLINE_ANALYTICS_TECH_RU_REVIEW_20270101:1798762652756",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "acquired_ts": 1798762652756,
+  "expires_ts": 1798768052756,
+  "expected_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "branch": "leases/report2-analytics-tech-review-20270101-1798762652756",
+  "status": "ACTIVE_BOUNDED",
+  "fresh_main_readback": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "fresh_readback_24_named_files": true,
+  "all4_fresh": true,
+  "scope": "Offline analytics-only preservation of the reason and exact evidence for a reduced TP, plus causal cancellation ordering in price-scenario outcome reporting. Preserve target selection, all numeric gates, price-only semantics, and execution claims. No provider/market I/O, SQL/D1, Cloudflare, Telegram, deployment, cron, profile, contract, or runtime changes.",
+  "allowed_paths": [
+    "pump-report/analytics/movement.mjs",
+    "pump-report/analytics/outcome.mjs",
+    "pump-report/tests/analytics/movement-details.test.mjs",
+    "pump-report/tests/analytics/outcome.test.mjs",
+    "pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/**"
+  ],
+  "prohibitions": [
+    "No changes under runtime/**, sources/**, profile/**, contracts/**, or tests/runtime/**.",
+    "No provider, market, API, HTTP/WS, credentials, SQL/D1, Cloudflare, Telegram, deployment, cron, or trading IO.",
+    "No changes to target selection, thresholds, profiles, map geometry, or stored original/ACK.",
+    "Run only the two named affected analytics test files and git diff --check."
+  ],
+  "no_external_io": true,
+  "main_mutated": false
+}
