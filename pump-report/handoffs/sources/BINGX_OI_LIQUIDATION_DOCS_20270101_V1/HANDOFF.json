@@ -218,5 +218,18 @@
       "statement": "Current quote/openInterest is quote-currency notional (USDT/USDC), no extra contract multiplier."
     },
     "effect": "The newer official documentary unit statement supersedes the older F550 wording for docs. It does not create an instrument qualification, current-run capture, or source/provider/budget/rights admission. Current parser accepts USDT only when a separate qualification is supplied; runner does not request OI."
+  },
+  "next_future_map_witness": {
+    "required_primary_source": "Official current BingX V2 liquidationMap API/OpenAPI operation schema, not only the product announcement.",
+    "fields_needed": [
+      "exact symbol and supported-symbol/unsupported response semantics",
+      "price level/rung",
+      "long/short side",
+      "estimated amount field and explicit currency/unit",
+      "snapshot/update time and refresh/freshness semantics",
+      "auth and per-route request limit"
+    ],
+    "current_evidence": "Product notice says latest modeled snapshot and estimated liquidation volume with gradual mainstream-pair rollout; retained API reference/OpenAPI body does not establish exact V2 request/response contract or amount denomination.",
+    "gate": "No parser or monetary zone claim until this static schema exists; after schema, exact selected small-symbol support, rights, credentials and provider/whole-budget admission remain separate."
   }
 }
