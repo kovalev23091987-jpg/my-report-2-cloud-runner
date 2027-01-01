@@ -1,0 +1,62 @@
+{
+  "schema": "BINGX_V2_LIQMAP_SCHEMA_20270101_V1",
+  "status": "OFFICIAL_OPENAPI_SCHEMA_NOT_FOUND_IN_CHECKED_DOCUMENT; STOPPED",
+  "basis_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "static_document_read": {
+    "method": "GET",
+    "url": "https://developers.bingx.com/openapi.json",
+    "http_status": 200,
+    "content_type": "application/json",
+    "last_modified": "Thu, 31 Dec 2026 01:28:29 GMT",
+    "etag": "W/\"6b35afbd-a3a8e\"",
+    "raw_body_bytes": 670350,
+    "raw_body_sha256": "34412874cf6df4401d3d3c3da7a6ec39c3704b0ccdbb19337d0ebe0807cf5ee1",
+    "exact_raw_body_copied_to_repo": false,
+    "raw_pin": "SHA-256 and length pin the exact HTTP response body; full body not stored in handoff."
+  },
+  "openapi": {
+    "spec_version": "3.0.3",
+    "info_version": "3.0.0",
+    "title": "BingX Open API"
+  },
+  "exact_checked_section": {
+    "section": "top-level OpenAPI paths map",
+    "exact_path": "/openApi/swap/v2/quote/liquidationMap",
+    "expected_method_from_prior_announcement": "GET",
+    "exact_path_present": false,
+    "case_insensitive_liquidationmap_path_matches": [],
+    "all_liquidation_paths_present": [
+      "/openApi/swap/v1/liquidation/heatmap",
+      "/openApi/swap/v1/liquidation/levels",
+      "/openApi/swap/v1/liquidation/statistics"
+    ],
+    "operation_parameters": null,
+    "response_schema": null,
+    "unsupported_symbol_response": null,
+    "operation_security": null,
+    "operation_rate_limit": null
+  },
+  "facts_and_unknowns": {
+    "established": "This full official OpenAPI JSON body was HTTP 200 and has no path containing liquidationMap; it documents V1 heatmap, levels and statistics paths.",
+    "not_established": [
+      "Whether the announced V2 route exists operationally outside this OpenAPI body",
+      "V2 exact request parameters and response envelope/fields",
+      "price-rung semantics and long/short side fields",
+      "estimated-volume denomination or unit",
+      "snapshot/update/cache/refresh clocks",
+      "supported-symbol catalogue and unsupported-symbol/error behavior",
+      "route-specific auth and rate limit"
+    ],
+    "global_security_note": "The OpenAPI info description states authenticated requests use X-BX-APIKEY plus HMAC-SHA256 query signature; with no V2 operation in paths this does not prove route-specific auth."
+  },
+  "prior_announcement_context": {
+    "source_url": "https://bingxservice.zendesk.com/hc/en-001/articles/18417651640079-BingX-Launches-Liquidation-Map-and-Trading-Data-with-Full-Support-on-App-Web-and-API",
+    "status": "Existing prior documentary context only; not fetched again in this one-pass task. Announcement-level estimated-volume claim is not a wire schema."
+  },
+  "next_gate": "Obtain the official V2 operation schema in a future published OpenAPI/API reference. Required fields: exact symbol support/error, rung price, side, explicit amount unit, snapshot/update/refresh, route auth and limit. Stop here until those static bytes exist.",
+  "no_market_or_data_api_calls": true,
+  "no_keys_or_accounts": true,
+  "no_other_document_pages_read": true,
+  "no_code_or_tests": true,
+  "no_source_runtime_or_policy_changes": true
+}
