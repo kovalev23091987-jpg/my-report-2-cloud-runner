@@ -1,0 +1,69 @@
+{
+  "schema": "PUMP_REPORT_SOURCE_RELEASE_FULL_V1",
+  "owner": "CODEX:SOURCES:BINGX_CHART_SYMBOLS_PREFLIGHT_20270101:1798790218000",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "released_ts": 1798791529000,
+  "expected_main": "0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce",
+  "current_main_verified": "0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce",
+  "own_lease_branch": "leases/report2-sources-bingx-chart-symbols-preflight-20270101-1798789738000",
+  "own_lease_commit": "26ed8334a90a35c4ba7bdc993044140b44270c45",
+  "own_lease_file": "pump-report/handoffs/sources/BINGX_CHART_SYMBOLS_PREFLIGHT_20270101_V1/OWN_LEASE.json",
+  "own_lease_blob": "18c785ff4763d948810e8055ed5d0425a7868c9b",
+  "own_acquire_file": "pump-report/handoffs/sources/BINGX_CHART_SYMBOLS_PREFLIGHT_20270101_V1/OWN_ACQUIRE_FULL.json",
+  "own_acquire_blob": "e05e627b3df78c471d32177836f3f46d6b2791e0",
+  "handoff_file": "pump-report/handoffs/sources/BINGX_CHART_SYMBOLS_PREFLIGHT_20270101_V1/HANDOFF.json",
+  "handoff_blob": "8c6e2f5d4e4c96a00b814f9ebef8fc75917cde12",
+  "source_changes": {
+    "pump-report/sources/bingx-liquidation-levels.mjs": "685c7589e0eade06d26ed0594ae7d472bcf19b96",
+    "pump-report/sources/index.mjs": "ecd1a8119e0793fe473d86267f9dfdb13a859ec8",
+    "pump-report/tests/sources/bingx-liquidation-levels-index.test.mjs": "0c570a49e338162fd1d00c90d03a3885e15f2d3a",
+    "pump-report/tests/sources/bingx-liquidation-levels.test.mjs": "75f629dbf380a398a2cfac1eab9ddf3fa41c38a3"
+  },
+  "validation": {
+    "command": "node --check pump-report/sources/bingx-liquidation-levels.mjs && node --check pump-report/sources/index.mjs && git diff --check && node --test pump-report/tests/sources/bingx-liquidation-levels-index.test.mjs pump-report/tests/sources/bingx-liquidation-levels.test.mjs",
+    "result": "PASS: 9 tests, 0 failures; source syntax checks and git diff --check passed.",
+    "external_io_zero": true
+  },
+  "full_release_readback": {
+    "all4_git_blobs": {
+      "AGENTS.md": "a073956a9ca68b30207670583252f6842197f5a0",
+      "MY_REPORT_2_STARTUP_CONTRACT.md": "d6c2d62f3830fec1eab290fab177d7077ff7f02f",
+      "pump-report/AGENTS.md": "b40651e68f6e8e4827cf8664ed129a8222380dcc",
+      "pump-report/CONTRACT_RU.md": "ee07ed10ae10032674fd6953c2da8d3a0b554619"
+    },
+    "fresh_24_git_blobs": {
+      "AGENTS.md": "a073956a9ca68b30207670583252f6842197f5a0",
+      "MY_REPORT_2_STARTUP_CONTRACT.md": "d6c2d62f3830fec1eab290fab177d7077ff7f02f",
+      "pump-report/AGENTS.md": "b40651e68f6e8e4827cf8664ed129a8222380dcc",
+      "pump-report/CONTRACT_RU.md": "ee07ed10ae10032674fd6953c2da8d3a0b554619",
+      "checkpoints/CLOUD_PHASE_STATE_20261004.json": "76e5de9cfd23450929cb844353d33d1d41c13f9c",
+      "checkpoints/CURRENT_PROJECT_STATUS.json": "ed6cb6bb54e05113aaba812f940aa5749d222784",
+      "checkpoints/OWNER_REVIEW_RESUME_POINT_20261010.json": "360712a1bbfea9f506ca8d923c12ec64c8624928",
+      "audit-fixes/source-optimization-20260930/execution-lock.json": "b7cfec4353c9cde30c1f836a5330d433203f9421",
+      "REPORT2_CURRENT_GENERATION.json": "e935be4ed1f4caa177af3ebee0cf55e4fc71856c",
+      "checkpoints/ACTIVE_WORKING_WINDOW_20261012.json": "d01559b212f302be54206010de6476336fb7ffe3",
+      "checkpoints/pump-report-20261025/COORDINATOR_PROGRESS.json": "5a4addf47309f16fdee16be09923b0c9b5bbe57c",
+      "checkpoints/PUMP_REPORT_OWNER_RESUME_20261025.json": "5f3793840e45606e7905094dd3f33fddf311977b",
+      "checkpoints/pump-report-20261025/PUMP_REPORT_UNIFIED_WORKING_SPEC_RU.md": "c3b2e866c59f901959dd4fd57a790c3a5f001923",
+      "checkpoints/pump-report-20261025/OWNER_UNIFIED_LAUNCH_AND_SOURCES_AMENDMENTS.json": "7500f72e1610fbe5b5ecd2db764dc5b5850d95fb",
+      "checkpoints/pump-report-20261025/OWNER_NO_MARKET_COMPARISON.json": "96f5022f74e45eefc056628aaf0d95df13426894",
+      "checkpoints/pump-report-20261025/ROOT_BUSINESS_SCHEDULE_ADMISSION.json": "148165151c01ddc699789f0e9206580d1b46bdca",
+      "checkpoints/REPORT2_OWNER_PAUSED_RESUME_HANDOFF_20261024.json": "e6a167a88084b7c2f1bc1238d1f2b8d3ad1e6f91",
+      "checkpoints/pump-report-20261025/ROOT_POST_BREACH_PREAPPROVAL_CURRENT_FULL.json": "85ce077f34e39a1f9613f85d719e412e568612fb",
+      "checkpoints/pump-report-20261025/ROOT_POST_BREACH_CONNECTED_CASE_V2.json": "cbc2cf0477452134bb6da6ec20a41f0505d9222e",
+      "checkpoints/pump-report-20261025/ROOT_POST_BREACH_QUALIFIED_ARTIFACT_V1.json": "345a12bffe74f6b15895159e7e06017022b46262",
+      "checkpoints/pump-report-20261025/ROOT_SEED_WINDOW_AUTO_ON_FULL.json": "e7028b86760e1f4c37f9e3e18a920f59bad1b6b1",
+      "checkpoints/pump-report-20261025/ROOT_SEED_WINDOW_CONNECTED_CASE_V1_REPAIR.json": "9470a8575d5fd2b260c6802e1e184b8750ca3787",
+      "checkpoints/pump-report-20261025/ROOT_ONE_CURRENT_AUTO_DELIVERY_LOOKUP11_OWNER_PROPOSAL.json": "5a4e71047f6e77ffde2297d0fd4b5576786b06c5",
+      "checkpoints/FULL_OWNER_TASK_REGISTER_20261007.json": "2c262376549d031ee21d3ed4dbf44b8b50f8d629"
+    },
+    "fresh_24_match": true,
+    "fence_path": "audit-fixes/source-optimization-20260930/execution-lock.json",
+    "fence_blob": "b7cfec4353c9cde30c1f836a5330d433203f9421",
+    "fence_active": false,
+    "main_unchanged": true
+  },
+  "only_own_lease_released": true,
+  "scope": "SOURCE offline chartSymbols adapter + focused tests only. No provider/market/SQL/D1/Cloudflare/Telegram/deployment/trade IO. No Worker or provider-policy/budget/cap/credential/publication change. No modelIntensity magnitude or publishability claim.",
+  "post_commit_remote_readback_required": true
+}

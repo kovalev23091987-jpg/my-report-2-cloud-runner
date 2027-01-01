@@ -449,12 +449,7 @@ export function createPumpSources({broker, identityRegistry, clock = Date.now, p
   async function getLiquidations({instrument, reference_price, deadline_ts, run_id} = {}) {
     const entry = resolve(instrument), at = now(), deadline = Math.min(timestamp(deadline_ts) ?? at + profile.liquidation_deadline_ms, at + profile.liquidation_deadline_ms);
     const finish = result => { note(instrument, 'liquidations', {status: result.status, reason: result.reason, checked_sources: result.checked_sources,
-      usable_zone_count: Array.isArray(result.zones) ? result.zones.filter(zone => zone.usable === true).length : 0,
-      ...(result.capability ? {capability: plain(result.capability)} : {}),
-      ...(result.capability_receipt ? {capability_receipt: plain(result.capability_receipt)} : {}),
-      ...(result.candidate_receipt ? {candidate_receipt: plain(result.candidate_receipt)} : {}),
-      ...(Array.isArray(result.receipts) ? {receipts: plain(result.receipts)} : {}),
-      coverage: result.coverage}); return result; };
+      usable_zone_count: Array.isArray(result.zones) ? result.zones.filter(zone => zone.usable === true).length : 0, coverage: result.coverage}); return result; };
     if (positive(reference_price) === null) return finish(emptyMap('NOT_CHECKED', 'REFERENCE_PRICE_REQUIRED'));
     if (deadline_ts !== undefined && timestamp(deadline_ts) === null) return finish(emptyMap('NOT_CHECKED', 'INVALID_LIQUIDATION_DEADLINE'));
     if (deadline <= at) return finish(emptyMap('TIMEOUT', 'LIQUIDATION_DEADLINE_EXPIRED'));
