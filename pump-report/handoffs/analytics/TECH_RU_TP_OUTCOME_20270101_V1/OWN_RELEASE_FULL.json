@@ -1,0 +1,52 @@
+{
+  "schema": "ANA_OWN_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL",
+  "at": "2027-01-01 00:54:33 UTC",
+  "owner": "CODEX:OFFLINE_ANALYTICS_TECH_RU_REVIEW_20270101:1798762652756",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
+  "branch": "leases/report2-analytics-tech-review-20270101-1798762652756",
+  "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "candidate_commit": "b95a1407a8d47b51dad0f70d9b5dd7c21b9e31b3",
+  "release_ref_readback": {
+    "method": "GitHub REST read-only branch and contents GET",
+    "main_sha": "4877f6f65d73a083da996bdbcb293712faf4170d",
+    "candidate_branch_sha": "b95a1407a8d47b51dad0f70d9b5dd7c21b9e31b3",
+    "branch_matches_candidate": true,
+    "main_mutated": false
+  },
+  "server_byte_readback": {
+    "exact": true,
+    "package_files": "9/9 exact Git blob SHA matches at candidate_commit",
+    "lease_and_acquire_full": "2/2 exact Git blob SHA matches at candidate_commit",
+    "git_ls_remote_timeout_retried": false,
+    "files": [
+      {"path":"pump-report/analytics/movement.mjs","git_blob_sha":"04a2f7067e30decb182c3417e4832180a713fa2f","sha256":"6b429ae113d317a0c9a2216b292ac427ecde145637bfa5417fec48d671837e1d"},
+      {"path":"pump-report/analytics/outcome.mjs","git_blob_sha":"7afd5be95ee6a24b40059defbf4476b34ac9db10","sha256":"f3847f6c9b729c3879ec96d40af58dd68d665b82c786c1b972824d7db74125a5"},
+      {"path":"pump-report/tests/analytics/movement-details.test.mjs","git_blob_sha":"e973057dbcfc43d5c4d3b95e4dcda587f9f76dab","sha256":"de3dde547b66c3ac454dd5b311f7ccd1815948e0db77ef93b6f90afb29d8ee99"},
+      {"path":"pump-report/tests/analytics/outcome.test.mjs","git_blob_sha":"dd9c7126f12caa247b2d316b9566475a58fe396d","sha256":"7e0afd1239ce9a7a2b0dec5e0e04049774c7e066c910959c65c56741fdbf1b09"},
+      {"path":"pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/HANDOFF.json","git_blob_sha":"8b8f04d89d0bd7d0fd83c8ba55985f288b650199","sha256":"14c8ad907636c19a7e92491e5786322d4c30800211d5c89283c5bae634f7e11b"},
+      {"path":"pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/README_RU.md","git_blob_sha":"a8a1439277e6a6a5d73aa51d16a45678d9b80f97","sha256":"2f70ae7eb3c73b99983c68e5cfdd5287a866a50497eb6f0fe71e708ee32bd4f0"},
+      {"path":"pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/TEST_COMMAND.txt","git_blob_sha":"75d0c725bcae263afd22e6e954962962d68125e8","sha256":"13d16a8290abbc652cae58f65417296ea53b910ba17ec702b708751f1c29d4ed"},
+      {"path":"pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/TEST_RESULT.txt","git_blob_sha":"6c959ac4e39ebf8d2aee3c9c08bb003981363593","sha256":"399104b3cd6e76074e7e1bb6ef95ab597cbc27f21961aaa9a1e8681921cd4afc"},
+      {"path":"pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/new-qualification-cases.json","git_blob_sha":"d5a5e7f4522316844f6ba1199b934869e6bdedd3","sha256":"f54ad020b69678dbb5cc81528f2c4a7b77627997d2ab0936501efcb3f162e413"},
+      {"path":"pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/OWN_LEASE.json","git_blob_sha":"f1302f5d9792d6e681244ae1e68884117dda9adf","sha256":"53b38c6fbcefa15a819bb4d4e577e1686dcda55b6e36f7f23d2ca5dc1c6e78fa"},
+      {"path":"pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/OWN_ACQUIRE_FULL.json","git_blob_sha":"31057a00c3cda746d4f8e766904d637dd77a0edd","sha256":"95c8e92f141f86671db4bcf2faaf98362d89fdb4186d05a9d8b5374c5e8c32a2"}
+    ]
+  },
+  "authority": {
+    "acquire_full_path": "pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/OWN_ACQUIRE_FULL.json",
+    "all4": true,
+    "required_24_match": "24/24 exact at base_main; current main ref remains the same commit"
+  },
+  "tests": {
+    "AF09": {"passed":1,"failed":0},
+    "outcome_named_cases": {"passed":3,"failed":0},
+    "git_diff_check": "PASS",
+    "broad_suite": "NOT_RUN",
+    "source_and_test_bytes_unchanged_after_pass": true
+  },
+  "external_io": {"provider":0,"market":0,"sql_d1":0,"cloudflare":0,"telegram":0,"deployment":0,"trading":0},
+  "production_changed": false,
+  "main_changed": false
+}

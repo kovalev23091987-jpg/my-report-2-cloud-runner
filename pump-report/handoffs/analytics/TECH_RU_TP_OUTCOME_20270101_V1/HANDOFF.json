@@ -1,6 +1,6 @@
 {
   "schema": "ANA_TECH_RU_TP_OUTCOME_HANDOFF_V1",
-  "status": "READY_FOR_OWN_RELEASE_FULL",
+  "status": "RELEASED_FULL",
   "owner": "CODEX:OFFLINE_ANALYTICS_TECH_RU_REVIEW_20270101:1798762652756",
   "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
   "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
@@ -67,7 +67,7 @@
   },
   "external_io": {"provider": 0, "market": 0, "sql_d1": 0, "cloudflare": 0, "telegram": 0, "deployment": 0, "trading": 0},
   "production_changed": false,
-  "own_release_full_created": false,
+  "own_release_full_created": true,
   "release_attempt": {
     "command": "git ls-remote origin refs/heads/main refs/heads/leases/report2-analytics-tech-review-20270101-1798762652756",
     "server_bytes_received": false,
@@ -78,13 +78,18 @@
     "github_rest_read_only_ref_readback": {
       "method": "GitHub connector GET /repos/kovalev23091987-jpg/my-report-2-cloud-runner/branches/{branch}",
       "main": "4877f6f65d73a083da996bdbcb293712faf4170d",
-      "own_branch": "7ea103f90806cb2717eb81644244e51b4f3252dc",
+      "own_branch_before_push": "7ea103f90806cb2717eb81644244e51b4f3252dc",
       "lease_blob": "f1302f5d9792d6e681244ae1e68884117dda9adf",
       "acquire_full_blob": "31057a00c3cda746d4f8e766904d637dd77a0edd",
       "lease_and_acquire_full_exact_local_blob_match": true,
-      "push_attempted": false
+      "push_attempted": true,
+      "pushed_candidate_commit": "b95a1407a8d47b51dad0f70d9b5dd7c21b9e31b3",
+      "candidate_commit_branch_ref_match": true,
+      "changed_package_files_server_byte_readback": "9/9 exact Git blob SHA matches",
+      "lease_and_acquire_full_final_branch_readback": "2/2 exact Git blob SHA matches",
+      "main_ref_unchanged": "4877f6f65d73a083da996bdbcb293712faf4170d"
     },
-    "current_main_and_branch_server_readback": "VERIFIED_BEFORE_OWN_RELEASE_PUSH"
+    "current_main_and_branch_server_readback": "VERIFIED"
   },
   "release_proof_path": "pump-report/handoffs/analytics/TECH_RU_TP_OUTCOME_20270101_V1/OWN_RELEASE_FULL.json"
 }
