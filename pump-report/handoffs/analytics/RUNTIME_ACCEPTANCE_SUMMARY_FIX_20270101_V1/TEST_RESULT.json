@@ -1,0 +1,63 @@
+{
+  "schema": "ANA_RUNTIME_ACCEPTANCE_TARGETED_RESULT_V1",
+  "status": "PASS",
+  "recorded_utc": "2027-01-01T05:27:12Z",
+  "base_main": "0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce",
+  "test_file": {
+    "path": "pump-report/tests/analytics/runtime-acceptance.test.mjs",
+    "sha256": "fb9b080d3a4702b9056a25c78e87d41a039fe507a11ae9a81d236e9d352f0293",
+    "bytes": 17609,
+    "git_blob_sha1": "848d45c1c0939f22cdf86d4cd5e53cef411cb56a"
+  },
+  "execution": {
+    "command": "printf '%s' <exact patched test module; relative imports rewritten to file URLs> | node --test-reporter=tap --input-type=module -",
+    "source_mode": "The complete patched test module was supplied on stdin because local worktree writes fail with ENOSPC; only relative import specifiers were rebound to the exact-main worktree.",
+    "executed_module_sha256": "ddf1e356929dd70d5f069fa3f688b86a3870a55a1ea63de62d02526eacec3f48",
+    "executed_module_bytes": 18479,
+    "node_test_runner": "node:test TAP reporter",
+    "test_file_physical_path_written_locally": false,
+    "local_disk_blocker": "No space left on device; no existing project/user files were deleted."
+  },
+  "results": {
+    "exit_code": 0,
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 180.98425
+  },
+  "artifacts": {
+    "tap_path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/TAP.txt",
+    "tap_sha256": "437b777b93d82becccc8a1fa6a1bfdf58d93b52554b33d655ed02e30da1d47f7",
+    "tap_bytes": 2891,
+    "tap_git_blob_sha1": "5b5dd7b633a797b150b477e524d03657b0153bff",
+    "stderr_path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/STDERR.txt",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0,
+    "stderr_git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  "imported_main_blobs": {
+    "pump-report/tests/analytics/fixtures.mjs": "ea7a0aedbe6cac487850808f70834cca157ee7a5",
+    "pump-report/contracts/index.mjs": "a9d9ee4f4140fad690a29a86299f4fa2a3ef6151",
+    "pump-report/analytics/index.mjs": "6116d246b9a85ba79ddb668c75873d0ec6834b77",
+    "pump-report/runtime/runner.mjs": "731403ebc43ed666f75cbf319e4b79f1b48cc6f5",
+    "pump-report/runtime/delivery.mjs": "4a46bd196611e3aca37fea1b8127cef2d60b941a",
+    "pump-report/runtime/outcome-journal.mjs": "0906825108540bd522bb4c1b2cb8f58e717ab1c6",
+    "pump-report/runtime/worker.mjs": "07489a2316c5852a4269044923fb4bc754c49457",
+    "pump-report/runtime/store.mjs": "70eb11a33419acb0363a860ba254edaf8f9749cd",
+    "pump-report/runtime/budget.mjs": "6356b2100e751f5f4266152020489dd89265d1d0",
+    "pump-report/profile/start-v1.mjs": "e6aab4ae6fb7e6fc56224754874e07530346cf1f"
+  },
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "production_claims": false
+}

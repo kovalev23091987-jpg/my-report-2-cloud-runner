@@ -1,27 +1,64 @@
 {
   "schema": "ANA_RUNTIME_ACCEPTANCE_SUMMARY_FIX_HANDOFF_V1",
-  "status": "ACQUIRED_FULL_IN_PROGRESS",
+  "status": "READY_FOR_OWN_RELEASE_FULL",
   "owner": "CODEX:ANALYTICS_RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101:1798779854000",
   "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
-  "repository": "kovalev23091987-jpg/my-report-2-cloud-runner",
   "branch": "leases/report2-analytics-runtime-acceptance-summary-fix-20270101-1798779854000",
   "base_main": "0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce",
   "scope": [
     "pump-report/tests/analytics/runtime-acceptance.test.mjs",
     "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/**"
   ],
-  "prior_census": {
-    "path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_FAILURE_CENSUS_20270101_V1/HANDOFF.json",
-    "status": "RELEASED_FULL",
-    "same_failed_ids": true
-  },
-  "objective": "Correct only the synthetic acceptance file expectations/fixtures: production-only summary exclusion for UNCLASSIFIED rows; E09 reads the real append-only outcome work index; E02 keeps thresholds and plan logic unchanged but uses a structurally justified synthetic candle fixture.",
-  "planned_changes": [
-    "Leave productionRecord unchanged; assert artificial unclassified rows are excluded and their delivery/original behavior still passes.",
-    "E09 read actual outcome work through exported createOutcomeWorkIndex/store index; do not use obsolete pump:outcomes-pending as the runtime output contract.",
-    "E02 replace weak-scaled input with the same artificial fixture at low reported daily growth, keeping automatic gates false and preserving the justified pullback structure."
+  "changes": [
+    "E01/E02/E03/E04/E06/E07/E09/E10 summaries assert that UNCLASSIFIED synthetic rows have zero production waves, no production cohorts/publication counts, and a positive UNCLASSIFIED exclusion counter; the substantive runner/card/send/original/UNKNOWN assertions remain.",
+    "E02 replaces the scaled weak fixture with the baseline structural fixture, low reported growth, and a small artificial pre-tail baseline adjustment plus a stitched transition candle. Existing plan/threshold logic is unchanged; the test exercises threshold=false, auto=false, ready=true, SENT.",
+    "E09 uses createOutcomeWorkIndex and textHash to assert append-only head/member persistence and the DONE exclusion receipt for the unclassified synthetic signal; it no longer expects pump:outcomes-pending as the runtime output."
   ],
-  "planned_test": "node --test --test-reporter=tap pump-report/tests/analytics/runtime-acceptance.test.mjs",
-  "no_external_io": true,
-  "production_claims": false
+  "exact_work_index_namespace": "pump:work-index:v1:outcomes:*",
+  "production_filter_unchanged": true,
+  "test_result": {
+    "path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/TEST_RESULT.json",
+    "sha256": "6278bb087bc9999e03f95e9560c1f4a471b8fdfab531b26e4f5cc00f9ea2a5ab",
+    "git_blob_sha1": "3100b072778f65f60a479b658e24176e5b189d41",
+    "summary": "only runtime-acceptance.test.mjs; 11/11 pass; exit 0"
+  },
+  "test_source": {
+    "path": "pump-report/tests/analytics/runtime-acceptance.test.mjs",
+    "sha256": "fb9b080d3a4702b9056a25c78e87d41a039fe507a11ae9a81d236e9d352f0293",
+    "bytes": 17609,
+    "git_blob_sha1": "848d45c1c0939f22cdf86d4cd5e53cef411cb56a"
+  },
+  "artifacts": [
+    {
+      "path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/TAP.txt",
+      "sha256": "437b777b93d82becccc8a1fa6a1bfdf58d93b52554b33d655ed02e30da1d47f7",
+      "bytes": 2891,
+      "git_blob_sha1": "5b5dd7b633a797b150b477e524d03657b0153bff"
+    },
+    {
+      "path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/STDERR.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_SUMMARY_FIX_20270101_V1/README_RU.md",
+      "git_blob_sha1": "7ee120dd4ccb6f6d4225741af9a4c300d2b01a51"
+    }
+  ],
+  "execution_limitations": {
+    "local_disk": "filesystem returned ENOSPC for file/worktree creation; no existing files were removed.",
+    "executed_module": "patched test contents were passed through stdin; only relative import specifiers were changed to file URLs. All imported module Git blob SHA values match exact main 0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce.",
+    "production_claims": false
+  },
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "next": "Read back the candidate package blobs on this scoped branch, then record OWN_RELEASE_FULL and final branch ref readback. ROOT integration remains separate."
 }
