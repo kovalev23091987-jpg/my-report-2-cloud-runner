@@ -1,0 +1,32 @@
+{
+  "schema": "PUMP_REPORT_ROOT_BOUNDED_LEASE_V1",
+  "owner": "CODEX:PUMP_ROOT_T04_PACKAGE_PATHFIX_20270101:1798767615619",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "acquired_ts": 1798767615619,
+  "expires_ts": 1798768815619,
+  "expected_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "branch": "leases/report2-root-t04-package-pathfix-20270101-1798767615619",
+  "status": "ACTIVE_BOUNDED",
+  "fresh_readback_24_named_files": true,
+  "all4_fresh": true,
+  "scope": "Correct the T-04 test and evidence package location under pump-report/, preserving the earlier mislocated release as history. Re-run only the focused test from project root and verify exact remote paths and bytes. No runtime or production changes.",
+  "allowed_paths": [
+    "pump-report/tests/runtime/learning-evidence-lifecycle.test.mjs",
+    "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_PATH_FIX_20270101_V1/**"
+  ],
+  "prohibitions": [
+    "No runtime, source, analytics, contract, profile, budget, registry, selection, card, publication or production changes.",
+    "No provider/market/API/HTTP/WS, SQL/D1, Cloudflare, Telegram, deployment, cron, credentials or trading IO.",
+    "No modification of source/analytics handoffs or original learning-v1 inputs.",
+    "Only the same focused T-04 test group and git diff --check."
+  ],
+  "external_io_upper_bound": {
+    "provider_market_http_ws": 0,
+    "native_sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "main_mutated": false
+}
