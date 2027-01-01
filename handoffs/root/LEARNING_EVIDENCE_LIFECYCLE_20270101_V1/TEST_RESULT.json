@@ -1,0 +1,56 @@
+{
+  "schema": "PUMP_ROOT_LEARNING_EVIDENCE_LIFECYCLE_TEST_RESULT_V1",
+  "status": "PASS_LOCAL_ONLY",
+  "scope": "T-04 normalized outcome journal replay, conflict, interrupted fold recovery, and maturity",
+  "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "lease_branch": "leases/report2-root-learning-evidence-lifecycle-20270101-1798765348000",
+  "work_branch": "work/report2-root-learning-evidence-lifecycle-20270101-1798765348000",
+  "test_path": "pump-report/tests/runtime/learning-evidence-lifecycle.test.mjs",
+  "test_sha256": "d80da227edaadaeda3597070a4e09bba4d8b0a70398fab0e1080fc627957aa21",
+  "command": "node --test tests/runtime/learning-evidence-lifecycle.test.mjs",
+  "test_groups": 2,
+  "passed": 2,
+  "failed": 0,
+  "diff_check": "PASS",
+  "cases": [
+    {
+      "name": "two answer batches, exact replay, stop before atomic fold, restart, and maturity preserve one deterministic accepted wave",
+      "status": "PASS",
+      "continuous_final_projection_sha256": "9dd627bee62a01cc69efc755e9421da24ca43f2a85c2b574bd41824d58025ad4",
+      "resumed_final_projection_sha256": "9dd627bee62a01cc69efc755e9421da24ca43f2a85c2b574bd41824d58025ad4",
+      "asserted": [
+        "two append-only answer batches resolve to one wave",
+        "exact replay does not add a source-index member or a materialized record",
+        "injected stop occurs after immutable receipt creation and before atomic wave-plus-aggregate fold",
+        "fresh journal instance resumes at the same source cursor without an accepted partial wave",
+        "maturity produces one HIT and preserves deterministic aggregate and wave bytes",
+        "historical V2 projection remains unchanged"
+      ]
+    },
+    {
+      "name": "conflicting origin for an existing wave stops before changing the accepted cursor and wave",
+      "status": "PASS",
+      "asserted": [
+        "IMMUTABLE_WAVE_ORIGIN_CONFLICT is raised",
+        "accepted source cursor and wave state remain unchanged"
+      ]
+    }
+  ],
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "sql_d1": 0,
+    "telegram": 0,
+    "cloudflare": 0,
+    "deployment": 0,
+    "trading": 0
+  },
+  "runtime_files_changed": 0,
+  "learning_input_modified": false,
+  "deployment_or_publication": false,
+  "limitations": [
+    "This is an isolated MemoryStore test, not a native D1 capacity or production admission proof.",
+    "This test validates lifecycle mechanics only; it creates no independent OI, size, or liquidation labels and does not qualify learning or liquidation-map accuracy.",
+    "T-02 and T-03 evidence review and T-06 cross-package integration remain separate."
+  ]
+}

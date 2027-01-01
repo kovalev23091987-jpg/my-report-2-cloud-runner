@@ -1,0 +1,36 @@
+{
+  "schema": "PUMP_ROOT_LEARNING_EVIDENCE_LIFECYCLE_HANDOFF_V1",
+  "status": "LOCAL_TEST_COMPLETE_RELEASE_READBACK_PENDING",
+  "task": "T-04 ROOT lifecycle proof for diagnostic learning evidence",
+  "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "scope_branch": "leases/report2-root-learning-evidence-lifecycle-20270101-1798765348000",
+  "work_branch": "work/report2-root-learning-evidence-lifecycle-20270101-1798765348000",
+  "files": [
+    {
+      "path": "pump-report/tests/runtime/learning-evidence-lifecycle.test.mjs",
+      "sha256": "d80da227edaadaeda3597070a4e09bba4d8b0a70398fab0e1080fc627957aa21"
+    },
+    {
+      "path": "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_20270101_V1/TEST_RESULT.json",
+      "sha256": "ac99116803586488153c090196e18e0baedceff53881dc8165ac481bb40195af"
+    },
+    {
+      "path": "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_20270101_V1/README_RU.md",
+      "sha256": "cda70c8ac106c54e1084b9b20bf261339a27d98d8b90dd657bc3ceaa6e854f79"
+    }
+  ],
+  "test_result_path": "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_20270101_V1/TEST_RESULT.json",
+  "test_result_sha256": "ac99116803586488153c090196e18e0baedceff53881dc8165ac481bb40195af",
+  "runtime_assessment": {
+    "outcome_journal": "Existing journal appends immutable content-addressed summary records and updates production outcomes through bounded catch-up.",
+    "materialized_v3": "Existing V3 projection verifies record receipts, atomically commits wave and aggregate, blocks subsequent work behind a durable maturity queue intent, and repairs queue intent on restart.",
+    "change_made": "Added a focused test only; no runtime or contract code changed.",
+    "rollback_boundary": "The derived V3 projection is isolated and can be rebuilt from retained append-only summary records. The test asserts the retained V2 projection remains byte-equivalent to its initial sentinel; no deletion or production rollback was performed."
+  },
+  "limits": [
+    "Local MemoryStore only; not a native D1 or production readiness proof.",
+    "No external IO or deployment.",
+    "No learning accuracy, independent label, or liquidation-map result is claimed."
+  ],
+  "next": "Verify branch lease/head and publish the exact scoped files with FULL readback; then ROOT can integrate the released T-04 test with the SOURCE T-02 and ANA T-03 packages under a fresh compatible integration scope."
+}
