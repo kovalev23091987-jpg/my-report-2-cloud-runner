@@ -1,10 +1,12 @@
 {
   "schema": "PUMP_ROOT_T04_PACKAGE_PATH_FIX_HANDOFF_V1",
-  "status": "LOCAL_TEST_COMPLETE_RELEASE_READBACK_PENDING",
+  "status": "RELEASED_FULL",
   "task": "T-04: correct the ROOT evidence lifecycle test/package location after discovering the previous remote-path mismatch.",
   "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
   "scope_branch": "leases/report2-root-t04-package-pathfix-20270101-1798767615619",
   "work_branch": "work/report2-root-t04-package-pathfix-20270101-1798767615619",
+  "release_candidate_commit": "da17a0d35fe040e932bf5ecaaad1fb7c84217b2a",
+  "release_proof_path": "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_PATH_FIX_20270101_V1/OWN_RELEASE_FULL.json",
   "previous_release": {
     "branch": "leases/report2-root-learning-evidence-lifecycle-20270101-1798765348000",
     "release_commit": "245243078087b5b3628609c8f336db7ff85322a6",
@@ -40,6 +42,13 @@
     "result": "2/2 PASS; git diff --check PASS",
     "continuous_vs_resumed_final_sha256": "9dd627bee62a01cc69efc755e9421da24ca43f2a85c2b574bd41824d58025ad4",
     "runtime_changed": false
+  },
+  "remote_path_readback": {
+    "candidate_commit": "da17a0d35fe040e932bf5ecaaad1fb7c84217b2a",
+    "branch_head_at_candidate_readback": "da17a0d35fe040e932bf5ecaaad1fb7c84217b2a",
+    "main_at_candidate_readback": "4877f6f65d73a083da996bdbcb293712faf4170d",
+    "correct_project_paths": "6/6 exact Git blob matches",
+    "main_mutated": false
   },
   "learning_boundary": {
     "independent_liquidation_labels": 0,

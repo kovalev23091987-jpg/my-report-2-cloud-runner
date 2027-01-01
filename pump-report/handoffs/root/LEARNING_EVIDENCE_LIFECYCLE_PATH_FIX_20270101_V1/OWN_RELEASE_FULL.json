@@ -1,0 +1,104 @@
+{
+  "schema": "PUMP_REPORT_ROOT_BOUNDED_RELEASE_FULL_V1",
+  "status": "RELEASED_FULL",
+  "recorded_utc": "2027-01-01T01:46:05.855Z",
+  "owner": "CODEX:PUMP_ROOT_T04_PACKAGE_PATHFIX_20270101:1798767615619",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "branch": "leases/report2-root-t04-package-pathfix-20270101-1798767615619",
+  "expected_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "acquire_commit": "87948ab87913c05f4f1c4bd5e278bb102c174256",
+  "candidate_commit": "da17a0d35fe040e932bf5ecaaad1fb7c84217b2a",
+  "acquired_ts": 1798767615619,
+  "released_ts": 1798767965855,
+  "expires_ts": 1798768815619,
+  "timely_release": true,
+  "FULL_before_expiry": true,
+  "release_ref_readback": {
+    "method": "GitHub REST read-only main ref, candidate branch ref, and exact contents/blob readback",
+    "remote_main_at_candidate_readback": "4877f6f65d73a083da996bdbcb293712faf4170d",
+    "candidate_branch_readback_head": "da17a0d35fe040e932bf5ecaaad1fb7c84217b2a",
+    "branch_matches_candidate": true,
+    "main_mutated": false
+  },
+  "authority": {
+    "acquire_full_path": "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_PATH_FIX_20270101_V1/OWN_ACQUIRE_FULL.json",
+    "required_24_match": "24/24 exact at base_main",
+    "all4": "PASS",
+    "own_scope_only_released": true,
+    "stale_phase_lease": "preserved; expired; not renewed or removed"
+  },
+  "server_byte_readback": {
+    "exact": true,
+    "candidate_package_files": "6/6 exact Git blob SHA matches at candidate_commit",
+    "files": [
+      {
+        "path": "pump-report/tests/runtime/learning-evidence-lifecycle.test.mjs",
+        "git_blob_sha": "c098e98bddfb5fab3bedcada253afd5131e3f432",
+        "sha256": "d80da227edaadaeda3597070a4e09bba4d8b0a70398fab0e1080fc627957aa21"
+      },
+      {
+        "path": "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_PATH_FIX_20270101_V1/OWN_ACQUIRE_FULL.json",
+        "git_blob_sha": "59efa248d521016f93696f6394b07a1e50fe535d",
+        "sha256": "ed5a20938f7d06883382fa9aab180a18d8ebfd0249ac6450bb95ebd182c83732"
+      },
+      {
+        "path": "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_PATH_FIX_20270101_V1/OWN_LEASE.json",
+        "git_blob_sha": "b1b81d106aa16c45f61a6970648e6792a7f552d3",
+        "sha256": "ce8d51d13f2acba6f9cf7e7ebbd6a5dda7e083b2e6b4e8c53824d36d37c48018"
+      },
+      {
+        "path": "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_PATH_FIX_20270101_V1/HANDOFF.json",
+        "git_blob_sha": "f13b3aecc7d414e494b8208e9549347e2593f025",
+        "sha256": "cb678f8d604dce1d7fa077dde7fd8e882bc17a7479d61d930055fcccac3adab3"
+      },
+      {
+        "path": "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_PATH_FIX_20270101_V1/README_RU.md",
+        "git_blob_sha": "fe0183906a96340b7a737debf52d08aca53d36f7",
+        "sha256": "78b7a6871ef5992b471716fd7a17bbf19e0ace7b734cd862b37b29bf2e6cec49"
+      },
+      {
+        "path": "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_PATH_FIX_20270101_V1/TEST_RESULT.json",
+        "git_blob_sha": "c17fa58df23bdd37f46b224bdb89f2238c7af8c0",
+        "sha256": "d142e6d5189c9815668a244f5152a81656398a608b03c473df6f3a5a80a2a6c5"
+      }
+    ]
+  },
+  "release_metadata_expected": {
+    "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_PATH_FIX_20270101_V1/OWN_LEASE.json": {
+      "git_blob_sha": "055a1424443e6a8c01fbcce8e8f5e6b453495cc6",
+      "sha256": "301f52ce6ffa8019cc7767c0249eaba7acee3224c45c54eb3b7d69a631153d81"
+    },
+    "pump-report/handoffs/root/LEARNING_EVIDENCE_LIFECYCLE_PATH_FIX_20270101_V1/HANDOFF.json": {
+      "git_blob_sha": "a21422141cd869413e0ff0c95891b21e896db6aa",
+      "sha256": "27f91b9bdadcdd4657924d302800e2485236aab9c2d74235ac5f4703035f1b56"
+    }
+  },
+  "test": {
+    "command": "node --test pump-report/tests/runtime/learning-evidence-lifecycle.test.mjs",
+    "result": "2/2 PASS; git diff --check PASS",
+    "continuous_vs_resumed_final_sha256": "9dd627bee62a01cc69efc755e9421da24ca43f2a85c2b574bd41824d58025ad4",
+    "runtime_code_changed": false,
+    "broad_suite": "NOT_RUN"
+  },
+  "previous_path_mismatch": {
+    "previous_release_commit": "245243078087b5b3628609c8f336db7ff85322a6",
+    "prior_test_path_in_repository": "tests/runtime/learning-evidence-lifecycle.test.mjs",
+    "prior_required_project_path_absent": "pump-report/tests/runtime/learning-evidence-lifecycle.test.mjs",
+    "corrected_project_path": "pump-report/tests/runtime/learning-evidence-lifecycle.test.mjs",
+    "prior_release_preserved": true,
+    "prior_release_superseded_for_path": true
+  },
+  "external_io": {
+    "provider_http_or_ws": 0,
+    "market_http_or_ws": 0,
+    "sql_or_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "runtime_changed": false,
+  "production_deploy": false,
+  "live_liquidation_map_confirmed": false,
+  "final_metadata_readback_required": true
+}
