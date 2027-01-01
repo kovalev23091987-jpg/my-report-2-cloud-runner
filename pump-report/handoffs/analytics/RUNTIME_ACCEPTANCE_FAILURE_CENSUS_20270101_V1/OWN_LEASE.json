@@ -1,0 +1,15 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_LEASE_V1",
+  "status": "ACTIVE",
+  "owner": "CODEX:ANALYTICS_RUNTIME_ACCEPTANCE_BASELINE_20270101:1798778168000",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "acquired_ts": 1798778168000,
+  "expires_ts": 1798783568000,
+  "expected_main": "0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce",
+  "scope": [
+    "pump-report/tests/analytics/runtime-acceptance.test.mjs",
+    "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_FAILURE_CENSUS_20270101_V1/**"
+  ],
+  "purpose": "Run exactly one artificial MemoryStore acceptance file against current main and clean baseline ce3095, capture full TAP/stderr/exit codes, classify unchanged failures; no code/test edits or external IO.",
+  "branch": "leases/report2-analytics-runtime-acceptance-baseline-20270101-1798778168000"
+}
