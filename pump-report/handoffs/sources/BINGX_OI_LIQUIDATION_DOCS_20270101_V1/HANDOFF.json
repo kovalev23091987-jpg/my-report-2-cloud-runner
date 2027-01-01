@@ -1,0 +1,209 @@
+{
+  "schema": "BINGX_OI_LIQUIDATION_DOCS_20270101_V1",
+  "status": "DOCUMENTARY_ONLY_HOLD",
+  "provenance": {
+    "main_commit": "4877f6f65d73a083da996bdbcb293712faf4170d",
+    "inspected_utc": "2027-01-01",
+    "no_new_provider_or_document_reads": true,
+    "no_market_api_account_key_sql_telegram_or_tests": true,
+    "official_openapi_body_hash": "UNKNOWN_NOT_RETAINED",
+    "note": "Static findings below reuse the already completed documentary review. URL evidence is not a request admission or a retained byte-for-byte response."
+  },
+  "official_documents": [
+    {
+      "issuer": "BingX",
+      "url": "https://developers.bingx.com/openapi.json",
+      "scope": "Current static OpenAPI paths for OI/history/statistics/forceOrders and their listed schemas/limits; no exact response body hash retained."
+    },
+    {
+      "issuer": "BingX",
+      "url": "https://developers.bingx.com/api-docs?id=swap-v1-liquidation-levels&view=docs",
+      "scope": "Pinned API reference only for V1 liquidation levels; commit 373c1a71b7242a8df94e4e16fcdff747e14d2314; blob d229a152b2cddb603298419674784ffda42ececf."
+    },
+    {
+      "issuer": "BingX",
+      "url": "https://bingx.com/en/support/articles/360033286474",
+      "date": "2026-12-28",
+      "scope": "Customer Agreement §§6.1-6.2; applicability to this Telegram audience/use remains unresolved."
+    },
+    {
+      "issuer": "ByKaranteli",
+      "url": "https://bykaranteli.com/developers",
+      "date": "2026-12-30",
+      "scope": "Public LiqMap API and Free program terms as documented; no response body/candidate result captured."
+    },
+    {
+      "issuer": "ByKaranteli",
+      "url": "https://bykaranteli.com/terms",
+      "date": "2026-12-22",
+      "scope": "Personal/research vs continuous/redistributed use tiers; no account-specific entitlement proof."
+    },
+    {
+      "issuer": "ByKaranteli",
+      "url": "https://bykaranteli.com/changelog?category=api",
+      "scope": "Historical program authentication change referenced in accepted F589."
+    }
+  ],
+  "bingx": [
+    {
+      "id": "current_open_interest",
+      "method": "GET",
+      "path": "/openApi/swap/v2/quote/openInterest",
+      "scope": "One current aggregate OI snapshot per exact symbol.",
+      "documented_fields": [
+        "symbol",
+        "openInterest",
+        "time"
+      ],
+      "units": "2026-12-28 official changelog: openInterest is quote-currency notional (USDT/USDC); selected USDT-M tuple => USDT; no extra contract multiplier.",
+      "auth": "Public quote endpoint in the reviewed docs; no account-specific key or permission was verified.",
+      "rate_or_cost": "No retained exact per-route rate/credit figure; one HTTP per candidate snapshot.",
+      "clocks": "time is milliseconds; response is a current point, not a series.",
+      "coverage": "Per-symbol. The docs do not establish all-active or all-small-cap availability; exact instrument binding and actual support remain candidate-specific.",
+      "limitation": "Aggregate notional carries no side, entry-price, leverage, or liquidation-price distribution."
+    },
+    {
+      "id": "open_interest_history",
+      "method": "GET",
+      "path": "/openApi/swap/v1/openInterest/history",
+      "scope": "Per-symbol historical OI points.",
+      "documented_request": "symbol plus interval/time selector; static reference lists intervals through 1y.",
+      "documented_fields": [
+        "updateTime",
+        "refreshSeconds",
+        "startTime",
+        "endTime",
+        "pointInterval",
+        "points[].time",
+        "points[].openInterest",
+        "points[].price",
+        "openInterestValue"
+      ],
+      "units": "points[].openInterest is base-asset quantity; price is price; openInterestValue is quote-currency notional, documented only as the latest/current aggregate rather than a dollar amount for every point.",
+      "auth": "Signed Read-key route.",
+      "rate_or_cost": "2 requests/second per UID; one request for a symbol/range. Exact point cap, pagination, retention and completeness are not proven by retained evidence.",
+      "clocks": "Point time is millisecond series time; updateTime/refreshSeconds describe response freshness. No first-available clock is documented.",
+      "coverage": "Per-symbol; no guarantee for arbitrary small listings or full historical backfill.",
+      "limitation": "Still aggregate OI; a pair/series cannot identify sides, entry prices, leverage cohorts, or liquidation zones."
+    },
+    {
+      "id": "liquidation_statistics",
+      "method": "GET",
+      "path": "/openApi/swap/v1/liquidation/statistics",
+      "scope": "Historical time-bucket aggregates by symbol, not individual liquidation events.",
+      "documented_fields": [
+        "symbol",
+        "interval/time selector",
+        "time-bucket points",
+        "longLiquidation",
+        "shortLiquidation",
+        "total",
+        "price/time fields"
+      ],
+      "units": "UNKNOWN in reviewed official schema/text; do not convert to USD or treat as independently sized labels.",
+      "auth": "Signed Read-key route.",
+      "rate_or_cost": "2 requests/second per UID; one symbol/time-range request; no retained proof of pagination/retention.",
+      "clocks": "Bucket/time fields exist; exact event-vs-bucket availability semantics and first-available time are not established.",
+      "coverage": "Per-symbol, exact low-cap support unknown.",
+      "limitation": "Past aggregate statistic, not event-level forced-order journal and not a future map."
+    },
+    {
+      "id": "force_orders",
+      "method": "GET",
+      "path": "/openApi/swap/v2/trade/forceOrders",
+      "scope": "User's Force Orders; signed account-scoped history, not market-wide public liquidation tape.",
+      "documented_fields": [
+        "symbol",
+        "side",
+        "origQty",
+        "executedQty",
+        "price",
+        "avgPrice",
+        "cumQuote",
+        "status",
+        "time",
+        "updateTime",
+        "leverage"
+      ],
+      "units": "price/cumQuote are price/quote-value fields; exact quantity contract-scale semantics and retention are UNKNOWN in saved review.",
+      "auth": "Signed user Read permission.",
+      "rate_or_cost": "10 requests/second per UID; max 100 rows per request.",
+      "clocks": "time/updateTime in response; retention/cursor completeness not established.",
+      "coverage": "Only the authenticated account's own force orders. Not usable for all natural candidate symbols' market-wide labels.",
+      "limitation": "Cannot establish market-wide past liquidation labels or future liquidation concentrations."
+    },
+    {
+      "id": "v1_liquidation_levels",
+      "method": "GET",
+      "path": "/openApi/swap/v1/liquidation/levels",
+      "scope": "Current modeled levels, one symbol per request.",
+      "documented_fields": [
+        "currentPrice",
+        "updateTime",
+        "refreshSeconds",
+        "points[].price",
+        "points[].currentIntensity",
+        "points[].cumulativeLong",
+        "points[].cumulativeShort",
+        "intensityUnit"
+      ],
+      "units": "intensityUnit=modelIntensity; no documented USD formula or threshold.",
+      "auth": "Signed Read key.",
+      "rate_or_cost": "2 requests/second per UID; one direct levels GET per exact candidate.",
+      "coverage": "chartSymbols can report chartSupport.liquidationLevels; no all-active-small-symbol guarantee.",
+      "limitation": "Relative/model feature, not absolute zone mass or realized-event evidence."
+    },
+    {
+      "id": "v2_liquidation_map",
+      "method": "GET",
+      "path": "/openApi/swap/v2/quote/liquidationMap",
+      "scope": "Product announcement only: latest modeled snapshot, approximate minute cadence, gradual mainstream-pair coverage, estimated volume.",
+      "fields_units_auth_limits": "Exact current API schema, denomination/units, exact symbol-support method, history/as-of semantics and route limit are not documented in retained API-reference bytes.",
+      "status": "UNKNOWN_SCHEMA; do not implement from announcement."
+    }
+  ],
+  "bykaranteli": {
+    "route": "GET /api/liqmap/public?symbol=<symbol>",
+    "published_scope": "207 perpetuals across Binance, Bybit, OKX, Gate, HTX and Hyperliquid; BingX is not among the listed venues.",
+    "output": "24h model levels with real liquidation prints overlaid; 5-minute HTTP cache. Exact raw fields, amount denomination and model/source clocks are not established by retained official schema evidence.",
+    "auth_and_free": "Programmatic calls require Bearer API key from a verified account. Published Free limit: 30/min and 15000/month per key.",
+    "request_math": "One call per final candidate would be 90-300 calls in a 30-day month at 3-10 candidates/day; this is arithmetic against the published ceiling, not current account remaining or admission.",
+    "rights": "Free is evaluation/personal/research with attribution. Continuous bot use is assigned a higher plan; serving others/derived redistribution is assigned Scale. Applicability to owner-only vs subscriber Telegram must be resolved from actual audience and written terms.",
+    "coverage": "No complete exact-symbol catalog or documented BingX crosswalk in the retained witness; exact support for selected small symbols UNKNOWN.",
+    "status": "Not admitted; no key, account, usage read, or market map call."
+  },
+  "saved_project_pins": {
+    "main_commit": "4877f6f65d73a083da996bdbcb293712faf4170d",
+    "files": {
+      "pump-report/sources/bingx.mjs": "9c406a87ee75cda9c00b3f8600d95ab4246bcff8",
+      "pump-report/sources/index.mjs": "eb230304df0945de90c74dd9015e951bdcac8b44",
+      "pump-report/sources/bingx-liquidation-levels.mjs": "12c626313d3431df0b89f58ce501acb30d4c87be",
+      "pump-report/runtime/runner.mjs": "b0471fb54ee34346680b6c695a6853f2b2a6483d",
+      "pump-report/runtime/worker.mjs": "07489a2316c5852a4269044923fb4bc754c49457",
+      "pump-report/runtime/provider-policy.mjs": "7270572633e57245c4b18ece98b7750172b919e2",
+      "pump-report/runtime/production-policy.mjs": "5d3cbfb40b4519b6c73bcbabee17e2f0e04a18d9",
+      "pump-report/handoffs/sources/F589_PACKAGE_PROVIDER_LEVEL_COVERAGE_FINAL_V1.json": "69f2cb962757ad72ed8c7ae1d261205a70e6e176",
+      "pump-report/handoffs/sources/F589_DOC_GRANT_LEDGER_V1.json": "e04ea5e3bcb163aa7b2f6b1629aae197cb4251d7",
+      "pump-report/handoffs/sources/F609_CURRENT_FOUR_TOOL_METADATA_V1.json": "9109b51dbe0887b9d73e24ca3a0e87e06af5c4f1",
+      "pump-report/handoffs/sources/F562_SOURCE_SELECTION_AND_550_HANDOFF_RU.md": "03028c6054c71d3d2d3f0f9840ae842822d2bb13",
+      "pump-report/handoffs/sources/T02_DIRECT_LEVELS_RECONCILIATION_20261229_V1/HANDOFF.json": "2d346a5e235c279557e984800073d83452a58987db65cdf0a2763767b6e47ec1"
+    }
+  },
+  "old_bykaranteli_archive": {
+    "path": "reference/library_documents/LIQUIDATION_FUTURE_MAP_REPAIR_20261001.md",
+    "sha256": "ee4d5706e70ab7b0cfdba863e5f2aeda97a0d0b9fe773d12a904e2bcb3b6655e",
+    "sol_control_sha256": "e7e7f8a4deca8398029f6decad0ec2bae084b5e5d8a02dcd81ccfa9484a9ce68",
+    "supplemental_json_sha256": "8d0fe74313d81fcbf375395382319947c58d45d8855a55248697829947575293",
+    "prior_result": "Old report: SOL returned 76 zones (12 in short block); exact small BTW was unsupported. This is historical output only, not current v2 route, rights, Free entitlement, or current coverage."
+  },
+  "training_boundary": {
+    "t02_saved_result": "10 saved windows; 0 proven first-available clocks, 0 qualified OI pairs, 0 independent size/concentration labels; no model-level calibration.",
+    "conclusion": "Current OI can be a future aggregate feature after exact identity and separately admitted capture. Neither OI nor modelIntensity is a liquidation size/side label. Statistics amounts remain unit-unknown; forceOrders are user-scoped."
+  },
+  "rights_and_admission": {
+    "bingx": "Customer Agreement §§6.1-6.2 describes personal/internal license and restrictions on listed commercial data-feed use and further transmission/publication without prior written consent. It does not settle this project's storage/transformation or Telegram audience case. Written consent/use classification unresolved.",
+    "bykaranteli": "Programmatic key/account plan and remaining usage are unverified; Free tier rights do not establish continuous automated Telegram redistribution. Separate provider admission absent.",
+    "runtime": "Current runner requests trades+funding, not OI/history/statistics/forceOrders. Worker does not pass BingX level credentials; provider policy excludes the levels/history/statistics paths. No ByK LiqMap runtime route is wired. Current code pins above are source-only facts, not deployment proof."
+  },
+  "next_gate": "Before any data call: resolve written rights for the actual Telegram audience and purpose; establish an authorized credential/plan and current remaining quota; obtain exact selected-symbol support/identity; secure separate provider and whole-budget admission. For training, first prove first-available clocks and obtain independent size/side labels."
+}
