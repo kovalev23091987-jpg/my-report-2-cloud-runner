@@ -1,0 +1,28 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_LEASE_V1",
+  "owner": "CODEX:OFFLINE_ANALYTICS_LEARN_T03_T05_20270101:1798765965737",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "acquired_ts": 1798765965737,
+  "expires_ts": 1798769565737,
+  "expected_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "branch": "leases/report2-analytics-learn-t03t05-20270101-1798765965737",
+  "status": "ACTIVE_BOUNDED",
+  "fresh_main_readback": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "fresh_readback_24_named_files": true,
+  "all4_fresh": true,
+  "scope": "Offline T-03/T-05 causal learning-window replay and diagnostics only. Reproduce the preserved 43/71 price-response development measurements from the unchanged local learning-v1 package; fix only a demonstrated first-availability leakage defect in the learning-window diagnostic and its exact analytics tests; record repeats/conflicts/cost and preserve the separate frozen future T-05 split without fitting or evaluating on it. No provider/market I/O, AI calls, SQL/D1, Cloudflare, Telegram, deployment, cron, profile, contract, runtime or trading changes.",
+  "allowed_paths": [
+    "pump-report/analytics/learning-window-diagnostic.mjs",
+    "pump-report/tests/analytics/learning-window-diagnostic.test.mjs",
+    "pump-report/handoffs/analytics/LEARN_T03_T05_CAUSAL_REPLAY_20270101_V1/**"
+  ],
+  "prohibitions": [
+    "Do not edit outputs/pump-audit-20261221/learning-v1 input files or any private raw input.",
+    "Do not fit, update, promote or publish a model; do not treat price response, OI, funding, modelIntensity, estimates or synthetic examples as liquidation labels.",
+    "Do not alter T05 REGISTER, SHADOW_REGISTER, target/horizon, selection, thresholds, profile, runtime, sources, storage, delivery or production.",
+    "No external model, provider, market, HTTP/WS, credentials, SQL/D1, Cloudflare, Telegram, deployment, cron or trade I/O.",
+    "Run only named new/affected analytics tests plus the two requested saved local audit scripts; no broad suite."
+  ],
+  "no_external_io": true,
+  "main_mutated": false
+}
