@@ -1,0 +1,34 @@
+{
+  "schema": "PUMP_REPORT_SOURCE_BOUNDED_LEASE_V1",
+  "owner": "CODEX:SOURCES:BINGX_CHART_SYMBOLS_PREFLIGHT_20270101:1798790218000",
+  "thread_id": "01a1de70-6141-7663-b4df-78ec95ee5a5f",
+  "acquired_ts": 1798790218000,
+  "expires_ts": 1798793818000,
+  "internal_finish_deadline_ts": 1798793518000,
+  "expected_main": "0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce",
+  "scope": "SOURCES offline source-layer only: add one shared signed V1 chartSymbols preflight per run for exact final BingX USDT-M perpetual candidates, match exact native symbols and fail closed; issue at most one V1 liquidation/levels GET per exact positively supported candidate; successful explicit documented empty capability response may classify UNSUPPORTED_CONFIRMED, but lookup errors/malformed/duplicate/missing rows do not; synthetic offline tests only. Preserve default-off production state, modelIntensity unqualified, absolute magnitude null, publication false. No Worker wiring, provider-policy/admission, runtime/budget/caps/SQL, credentials, secrets, provider/market I/O, Telegram, deployment or trading.",
+  "branch": "leases/report2-sources-bingx-chart-symbols-preflight-20270101-1798789738000",
+  "status": "ACTIVE_BOUNDED",
+  "fresh_main_readback": "0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce",
+  "fresh_readback_24_named_files": true,
+  "all4_fresh": true,
+  "previous_root_lease": {
+    "owner": "CODEX:PUMP_ROOT_LIQUIDATION_COVERAGE_DIAGNOSTIC_20261231:1798706240587",
+    "expires_ts": 1798709840587,
+    "status": "EXPIRED_NOT_REVIVED"
+  },
+  "fence": {
+    "path": "audit-fixes/source-optimization-20260930/execution-lock.json",
+    "blob": "b7cfec4353c9cde30c1f836a5330d433203f9421",
+    "active": false
+  },
+  "external_io": {
+    "provider_http": 0,
+    "market_http": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  }
+}
