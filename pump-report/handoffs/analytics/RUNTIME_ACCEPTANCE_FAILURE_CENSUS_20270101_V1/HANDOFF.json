@@ -1,0 +1,32 @@
+{
+  "schema": "ANA_RUNTIME_ACCEPTANCE_BASELINE_HANDOFF_V1",
+  "status": "READY_FOR_OWN_RELEASE_FULL",
+  "owner": "CODEX:ANALYTICS_RUNTIME_ACCEPTANCE_BASELINE_20270101:1798778168000",
+  "branch": "leases/report2-analytics-runtime-acceptance-baseline-20270101-1798778168000",
+  "base_main": "0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce",
+  "comparison_parent": "ce3095fa080855866d8bf8ec40726dbaa52b2422",
+  "scope": [
+    "pump-report/tests/analytics/runtime-acceptance.test.mjs (read-only)",
+    "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_FAILURE_CENSUS_20270101_V1/**"
+  ],
+  "test_result_path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_FAILURE_CENSUS_20270101_V1/TEST_RESULT.json",
+  "readme_path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_FAILURE_CENSUS_20270101_V1/README_RU.md",
+  "raw_test_artifacts": {
+    "current_tap": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_FAILURE_CENSUS_20270101_V1/CURRENT_MAIN_TAP.txt",
+    "current_stderr": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_FAILURE_CENSUS_20270101_V1/CURRENT_MAIN_STDERR.txt",
+    "base_tap": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_FAILURE_CENSUS_20270101_V1/BASE_CE3095_TAP.txt",
+    "base_stderr": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_FAILURE_CENSUS_20270101_V1/BASE_CE3095_STDERR.txt"
+  },
+  "result": "3 PASS / 8 FAIL / 0 cancelled on both refs; same first failing assertion per E-ID; no new failure from the ROOT dispatch coverage change.",
+  "no_code_or_test_changes": true,
+  "external_io": {
+    "provider": 0,
+    "market": 0,
+    "sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deploy": 0,
+    "trade": 0
+  },
+  "next": "One scoped ANA test-only cleanup: align summary expectations with the production-only run-purpose guard, replace E09's legacy outcomes-pending assertion with the current append-only work-index contract, and repair only the E02 synthetic fixture so the unchanged plan rules are actually satisfied."
+}

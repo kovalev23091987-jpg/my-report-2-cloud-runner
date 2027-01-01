@@ -1,0 +1,197 @@
+TAP version 13
+# Subtest: E01 real runner checks three ready candidates without a fixed-two ceiling
+not ok 1 - E01 real runner checks three ready candidates without a fixed-two ceiling
+  ---
+  duration_ms: 53.935458
+  type: 'test'
+  location: '/private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:50:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:53:52)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+# Subtest: E02 manual below every automatic threshold uses the real core and can publish a qualified plan
+not ok 2 - E02 manual below every automatic threshold uses the real core and can publish a qualified plan
+  ---
+  duration_ms: 7.15675
+  type: 'test'
+  location: '/private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:55:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ["INDEPENDENT_PULLBACK_PLAN_NOT_JUSTIFIED"]
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:57:98)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: E03 retained wave survives a five-minute retreat below thresholds and preserves published original t0/P0
+not ok 3 - E03 retained wave survives a five-minute retreat below thresholds and preserves published original t0/P0
+  ---
+  duration_ms: 21.273125
+  type: 'test'
+  location: '/private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:60:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:65:279)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: E04 no-map budget absence remains nonblocking through core, stored text, dispatch and receipt
+not ok 4 - E04 no-map budget absence remains nonblocking through core, stored text, dispatch and receipt
+  ---
+  duration_ms: 9.537958
+  type: 'test'
+  location: '/private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:67:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:70:52)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: E05 AUTO and statistics make zero source calls outside the Moscow daytime window
+ok 5 - E05 AUTO and statistics make zero source calls outside the Moscow daytime window
+  ---
+  duration_ms: 0.862334
+  type: 'test'
+  ...
+# Subtest: E06 a manual night request may publish but cannot trigger automatic outcome collection
+not ok 6 - E06 a manual night request may publish but cannot trigger automatic outcome collection
+  ---
+  duration_ms: 12.021709
+  type: 'test'
+  location: '/private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:77:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(summary.cohorts.some(c=>c.mode==='MANUAL'&&c.publication==='SENT'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:80:52)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: E07 possible-send UNKNOWN is durable and never retried by the same or a later run
+not ok 7 - E07 possible-send UNKNOWN is durable and never retried by the same or a later run
+  ---
+  duration_ms: 9.672375
+  type: 'test'
+  location: '/private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:82:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:85:52)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: E08 stale evening card is not sent at night and morning analysis recalculates a new wave
+ok 8 - E08 stale evening card is not sent at night and morning analysis recalculates a new wave
+  ---
+  duration_ms: 24.095666
+  type: 'test'
+  ...
+# Subtest: E09 REQUIREMENT possible-send UNKNOWN must register the immutable original for separate outcome tracking
+not ok 9 - E09 REQUIREMENT possible-send UNKNOWN must register the immutable original for separate outcome tracking
+  ---
+  duration_ms: 9.176833
+  type: 'test'
+  location: '/private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:99:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'includes')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:101:278)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: E10 REQUIREMENT a terminal never-sent wave must register first READY as a separate UNSENT original
+not ok 10 - E10 REQUIREMENT a terminal never-sent wave must register first READY as a separate UNSENT original
+  ---
+  duration_ms: 18.078667
+  type: 'test'
+  location: '/private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:106:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/pump-root-delivery-baseline-20270101-1798776500000/pump-report/tests/analytics/runtime-acceptance.test.mjs:111:10)
+    async Test.run (node:internal/test_runner/test:1439:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+  ...
+# Subtest: E11 SENT manual/auto and partial-map/no-map originals retain distinct modes and map states
+ok 11 - E11 SENT manual/auto and partial-map/no-map originals retain distinct modes and map states
+  ---
+  duration_ms: 30.79975
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 3
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 256.20575

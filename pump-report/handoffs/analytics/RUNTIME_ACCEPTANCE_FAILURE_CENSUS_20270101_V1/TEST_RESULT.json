@@ -1,0 +1,129 @@
+{
+  "schema": "ANA_RUNTIME_ACCEPTANCE_BASELINE_TEST_RESULT_V1",
+  "status": "SAME_BASELINE_FAILURE_SET",
+  "recorded_utc": "2027-01-01T04:44:54Z",
+  "node_version": "v24.24.0",
+  "target": {
+    "path": "pump-report/tests/analytics/runtime-acceptance.test.mjs",
+    "sha256": "bfa260ec76fa3ba13515beb85dea2ac123600350cbc7e08e717a5ccd5b294ecc",
+    "git_blob_sha1": "c2bd3ea7a9808c42c3c78b74c8881167480d2210"
+  },
+  "command": "node --test --test-reporter=tap pump-report/tests/analytics/runtime-acceptance.test.mjs",
+  "runs": {
+    "current_main": {
+      "ref": "0d0b76d5e5e71a3513fc710f2df39cfa9b17f0ce",
+      "execution": "ROOT worktree with relevant imported code bytes matched to exact main; only runner/delivery code differ from ce3095 and both matched exact GitHub blob IDs.",
+      "runner_git_blob_sha1": "731403ebc43ed666f75cbf319e4b79f1b48cc6f5",
+      "delivery_git_blob_sha1": "4a46bd196611e3aca37fea1b8127cef2d60b941a",
+      "tap_path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_FAILURE_CENSUS_20270101_V1/CURRENT_MAIN_TAP.txt",
+      "stderr_path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_FAILURE_CENSUS_20270101_V1/CURRENT_MAIN_STDERR.txt",
+      "exit_code": 1,
+      "tests": 11,
+      "pass": 3,
+      "fail": 8,
+      "stderr": ""
+    },
+    "clean_parent": {
+      "ref": "ce3095fa080855866d8bf8ec40726dbaa52b2422",
+      "execution": "Clean detached local worktree at exact ce3095fa080855866d8bf8ec40726dbaa52b2422",
+      "runner_git_blob_sha1": "b0471fb54ee34346680b6c695a6853f2b2a6483d",
+      "delivery_git_blob_sha1": "b3cc2579d3fb395eff56a9a7cf65beb218781a78",
+      "tap_path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_FAILURE_CENSUS_20270101_V1/BASE_CE3095_TAP.txt",
+      "stderr_path": "pump-report/handoffs/analytics/RUNTIME_ACCEPTANCE_FAILURE_CENSUS_20270101_V1/BASE_CE3095_STDERR.txt",
+      "exit_code": 1,
+      "tests": 11,
+      "pass": 3,
+      "fail": 8,
+      "stderr": ""
+    }
+  },
+  "failures": [
+    {
+      "id": "E01",
+      "first_assert": "line 53:52 summary.independent_waves",
+      "expected": 3,
+      "actual": 0,
+      "class": "ARTIFICIAL_RECORD_EXCLUDED_FROM_PRODUCTION_SUMMARY",
+      "note": "Earlier assertions that three candidates were checked, ready and sent passed."
+    },
+    {
+      "id": "E02",
+      "first_assert": "line 57:98 a.ready",
+      "expected": true,
+      "actual": false,
+      "reason": "INDEPENDENT_PULLBACK_PLAN_NOT_JUSTIFIED",
+      "class": "FIXTURE_DOES_NOT_JUSTIFY_PLAN"
+    },
+    {
+      "id": "E03",
+      "first_assert": "line 65:279 summary.independent_waves",
+      "expected": 1,
+      "actual": 0,
+      "class": "ARTIFICIAL_RECORD_EXCLUDED_FROM_PRODUCTION_SUMMARY",
+      "note": "Earlier retained-wave/original/P0 and one-send assertions passed."
+    },
+    {
+      "id": "E04",
+      "first_assert": "line 70:52 summary.publication_counts.sent",
+      "expected": 1,
+      "actual": 0,
+      "class": "ARTIFICIAL_RECORD_EXCLUDED_FROM_PRODUCTION_SUMMARY",
+      "note": "Card SENT, text/hash and message_id assertions passed before the summary check."
+    },
+    {
+      "id": "E06",
+      "first_assert": "line 80:52 summary.cohorts.some(mode MANUAL, publication SENT)",
+      "expected": true,
+      "actual": false,
+      "class": "ARTIFICIAL_RECORD_EXCLUDED_FROM_PRODUCTION_SUMMARY",
+      "note": "Manual delivery SENT, one local send and zero outcome-history calls passed."
+    },
+    {
+      "id": "E07",
+      "first_assert": "line 85:52 summary.independent_waves",
+      "expected": 1,
+      "actual": 0,
+      "class": "ARTIFICIAL_RECORD_EXCLUDED_FROM_PRODUCTION_SUMMARY",
+      "note": "UNKNOWN delivery, terminal-state persistence and no-retry assertions passed."
+    },
+    {
+      "id": "E09",
+      "first_assert": "line 101:278 legacy key pump:outcomes-pending .includes(...)",
+      "expected": "legacy pending array",
+      "actual": "null",
+      "class": "STALE_LEGACY_QUEUE_EXPECTATION",
+      "note": "Original signal and t0/P0 assertions passed; current outcome work uses pump:work:outcomes and an append-only work index."
+    },
+    {
+      "id": "E10",
+      "first_assert": "line 111:10 summary.independent_waves",
+      "expected": 1,
+      "actual": 0,
+      "class": "ARTIFICIAL_RECORD_EXCLUDED_FROM_PRODUCTION_SUMMARY",
+      "note": "The FIRST_READY signal/original, P0 and no-send assertions passed before the summary check."
+    }
+  ],
+  "pass_ids": [
+    "E05",
+    "E08",
+    "E11"
+  ],
+  "comparison": {
+    "same_failed_ids": true,
+    "same_first_failure_assertions": true,
+    "runtime_dispatch_patch_caused_new_failure": false,
+    "conclusion": "All eight first failures match exactly across current and clean baseline. Six are synthetic records excluded by the current production-only summary guard. E02 fixture fails current plan justification. E09 asserts the legacy queue key rather than the current outcome work index. No new runtime failure attributable to the ROOT patch was demonstrated."
+  },
+  "isolation": {
+    "artificial_memory_store": true,
+    "provider_sources_injected_stubs": true,
+    "delivery_send_local_stub": true,
+    "network_http": 0,
+    "provider_calls": 0,
+    "sql_d1": 0,
+    "telegram": 0,
+    "cloudflare": 0,
+    "deploy": 0
+  },
+  "invocation_note": "The one targeted test file was first run with Node's default reporter, then the same file was rerun on each ref with --test-reporter=tap so the exact TAP and stderr could be saved. No other test file/suite was run."
+}
