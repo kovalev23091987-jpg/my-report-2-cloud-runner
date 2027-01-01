@@ -1,0 +1,27 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_LEASE_V1",
+  "owner": "CODEX:ANALYTICS_CAUSAL_AVAILABILITY_20270101:1798770073536",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "acquired_ts": 1798770073536,
+  "expires_ts": 1798773673536,
+  "expected_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "branch": "leases/report2-analytics-causal-availability-20270101-1798769985862",
+  "status": "ACTIVE_BOUNDED",
+  "scope": "Add causal first-availability projection to active analytics feature capsules using only authenticated saved receipt timestamps. Preserve event/receive/expiry distinctions; unknown provenance stays null with reason. For derived features use max of all verified source first-available times. BingX snapshot availability derives only from original receipt receive time, remains private MODEL_INPUT_ONLY with publishable=false and absolute magnitude=null. Preserve prior capsule revisions/readback and CAPSULE_BOUNDS. Add only focused analytics tests and own handoff.",
+  "allowed_paths": [
+    "pump-report/analytics/feature-capsule.mjs",
+    "pump-report/analytics/capsule-version-reader.mjs",
+    "pump-report/tests/analytics/feature-capsule.test.mjs",
+    "pump-report/tests/analytics/capsule-cohort-audit.test.mjs",
+    "pump-report/handoffs/analytics/CAUSAL_AVAILABILITY_PROJECTION_20270101_V1/**"
+  ],
+  "prohibitions": [
+    "No provider/market/API/HTTP/WS calls, credentials, SQL/D1, Cloudflare, Telegram, deployment, trade or data capture.",
+    "No runtime/source route/provider-order/card/policy/budget changes.",
+    "Do not infer first availability from event time, cache reuse time, an unbound timestamp, or an assumed clock.",
+    "Do not raise any capsule byte limits or turn modelIntensity/price touch into liquidation labels.",
+    "Do not alter main directly or old originals/ACKs."
+  ],
+  "no_external_io": true,
+  "main_mutated": false
+}
