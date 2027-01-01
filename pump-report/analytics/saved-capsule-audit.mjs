@@ -5,7 +5,7 @@ import {CAPSULE_READER_SET,capsuleDialect,v3SummaryLinkKey,v2SummaryLinkKey,proj
 import {selectOutcomeAnchor} from './anchors.mjs';
 
 export const SAVED_CAPSULE_AUDIT_VERSION='pump-saved-capsule-audit-v2-versioned-20261030';
-export const SAVED_CAPSULE_AUDIT_BOUNDS=Object.freeze({records:10,records_bytes:262144,read_calls:100,base_read_calls:90,additional_version_reads:10,read_value_bytes:524288,read_bytes:2000000,evidence_bytes:2000000,journal_analyses:64,journal_publications:64,key_chars:512});
+export const SAVED_CAPSULE_AUDIT_BOUNDS=Object.freeze({records:10,records_bytes:262144,read_calls:100,base_read_calls:90,additional_version_reads:10,read_value_bytes:524288,analysis_value_bytes:1200000,read_bytes:2000000,evidence_bytes:2000000,journal_analyses:64,journal_publications:64,key_chars:512});
 const text=v=>typeof v==='string'&&v.length>0&&v.length<=512&&!/[\u0000-\u001f]/u.test(v);
 const digest=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 const stable=v=>v&&typeof v==='object'?Array.isArray(v)?'['+v.map(stable).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}':JSON.stringify(v);
@@ -37,7 +37,8 @@ export async function auditSavedCapsules({records,read,as_of_ts,split_plan}={}){
     try{value=await read(key);}catch{abort('SAVED_CAPSULE_STORE_READ_FAILED');}
     let raw;try{raw=JSON.stringify(value??null);}catch{abort('SAVED_CAPSULE_NON_JSON_READBACK');}
     const bytes=new TextEncoder().encode(raw).byteLength;
-    if(bytes>limits.read_value_bytes)abort('SAVED_CAPSULE_READ_VALUE_BYTES_EXCEEDED');
+    const perValueLimit=keyIs(key,'pump:analysis:')?limits.analysis_value_bytes:limits.read_value_bytes;
+    if(bytes>perValueLimit)abort('SAVED_CAPSULE_READ_VALUE_BYTES_EXCEEDED');
     usage.read_bytes+=bytes;if(usage.read_bytes>limits.read_bytes)abort('SAVED_CAPSULE_TOTAL_READ_BYTES_EXCEEDED');
     const copy=JSON.parse(raw);cache.set(key,copy);if(!optional)need(copy!==null,'SAVED_CAPSULE_REFERENCE_MISSING');return copy;
   }

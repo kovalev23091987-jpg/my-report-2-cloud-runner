@@ -1,17 +1,20 @@
 {
   "schema": "PUMP_REPORT_ROOT_SAVED_ANALYSIS_AUDIT_BYTE_BOUND_TEST_V1",
-  "status": "PASS_ROOT_RUNTIME_BOUND_ANALYTICS_INTEGRATION_PENDING",
+  "status": "PASS_INTEGRATED_LOCAL_RELEASE_PENDING",
   "base_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
   "branch": "leases/report2-root-analysis-read-bound-20270101-1798771911045",
+  "root_runtime_source_commit": "05e2c5585ae13f75667abe59a6f3b55954434180",
+  "analytics_source_commit": "712a981c703bc417d9db91880b514b1255171064",
+  "integration_source_tree_commit": "c2ced780eb40c208adbcfbd2ca8cd959593522e5",
   "runtime_file": "pump-report/runtime/saved-statistics-audit.mjs",
   "runtime_file_sha256": "dd9706e63b80622d49485e3c1823f6609dbad3bd6372950c49f24415f4ff16dc",
   "test_file": "pump-report/tests/runtime/saved-statistics-audit-connected.test.mjs",
   "test_file_sha256": "1effbd8a61b2b01a11d03b203a104ef2ccd68e86b3374874d46bb73c328a1862",
-  "test_command": "node --test pump-report/tests/runtime/saved-statistics-audit-connected.test.mjs",
+  "test_command": "node --test --test-name-pattern='^(prospective expiry terminal|audit source pages are read-only bounded|publication arriving before first-anchor CAS|Z09 only exact analysis values)' pump-report/tests/runtime/saved-statistics-audit-connected.test.mjs pump-report/tests/analytics/saved-capsule-audit.test.mjs",
   "runtime": "Node v24.24.0",
   "result": {
-    "tests": 3,
-    "passed": 3,
+    "tests": 4,
+    "passed": 4,
     "failed": 0,
     "git_diff_check": "PASS"
   },
@@ -19,11 +22,18 @@
     "Existing 524,288-byte read rejects 524,289 bytes before parsing.",
     "An exact pump:analysis:<64 lowercase hex> key accepts a 600,000-byte JSON value when the caller uses a 1,200,000-byte bound; SQL receives that exact bound.",
     "A non-analysis key rejects the 1,200,000-byte bound before store access.",
-    "An exact analysis key rejects 1,200,001 bytes before JSON hydration."
+    "An exact analysis key rejects 1,200,001 bytes before JSON hydration.",
+    "A second 1,200,000-byte exact analysis point fails closed under the unchanged 2,000,000-byte aggregate read cap."
   ],
+  "limits": {
+    "exact_analysis_key_point_bytes": 1200000,
+    "other_point_bytes": 524288,
+    "total_read_bytes": 2000000,
+    "all_other_caps_and_read_counts_unchanged": true
+  },
   "not_yet_proven": [
-    "Analytics must supply SAVED_CAPSULE_AUDIT_BOUNDS.analysis_value_bytes=1,200,000 and enforce it only for exact analysis keys.",
-    "The existing 2,000,000-byte total read cap remains owned by analytics; integration test is pending."
+    "No real D1 storage row was read; all tests use synthetic in-memory/query mocks.",
+    "No production Worker or Telegram behavior was exercised."
   ],
   "external_io": {
     "provider_market_http_ws": 0,
@@ -31,7 +41,10 @@
     "cloudflare": 0,
     "telegram": 0,
     "deployment": 0,
-    "trade": 0
+    "trade": 0,
+    "github_own_lease_branch_write": 1,
+    "github_exact_readback": 1
   },
+  "main_mutated": false,
   "production_acceptance": false
 }
