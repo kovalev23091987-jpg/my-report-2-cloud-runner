@@ -1,0 +1,24 @@
+{
+  "schema": "PUMP_REPORT_ANALYTICS_OFFLINE_BOUNDED_LEASE_V1",
+  "owner": "CODEX:ANALYTICS_SAVED_CAPSULE_AUDIT_LIMIT_20270101:1798772543000",
+  "thread_id": "01a1de6f-2d6f-7953-af96-c0860e1d493b",
+  "acquired_ts": 1798772697000,
+  "expires_ts": 1798778097000,
+  "expected_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
+  "branch": "leases/report2-analytics-saved-audit-limit-20270101-1798772543000",
+  "status": "ACTIVE_BOUNDED",
+  "scope": "Raise the per-value limit only for exact pump:analysis:<64 lowercase hex> values to 1200000 bytes in the offline saved-capsule audit. Keep all other values at 524288 bytes, aggregate read_bytes at 2000000 bytes, and all call, record, version, evidence, and page bounds unchanged. No native/runtime edits or external IO.",
+  "allowed_paths": [
+    "pump-report/analytics/saved-capsule-audit.mjs",
+    "pump-report/tests/analytics/saved-capsule-audit.test.mjs",
+    "pump-report/handoffs/analytics/SAVED_CAPSULE_ANALYSIS_VALUE_BOUND_20270101_V1/**"
+  ],
+  "prohibitions": [
+    "No provider/market/API/HTTP/WS calls, credentials, SQL/D1, Cloudflare, Telegram, deployment, trade or native-store read.",
+    "Do not edit runtime/readAuditPoint; ROOT owns that separate active scope.",
+    "Do not increase aggregate read bytes, call count, record count, version reads, evidence bytes, journal bounds, or record-page bounds.",
+    "Only the exact analysis key namespace may use the larger per-value bound; all other keys remain at 524288 bytes."
+  ],
+  "no_external_io": true,
+  "main_mutated": false
+}
