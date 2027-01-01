@@ -7,8 +7,6 @@
   "expected_main": "4877f6f65d73a083da996bdbcb293712faf4170d",
   "acquired_ts": 1798766470000,
   "expires_ts": 1798768270000,
-  "released_ts": 1798768063000,
-  "released_utc": "2027-01-01T01:47:43Z",
   "acquire_artifact": {
     "path": "pump-report/handoffs/sources/T02_LEARNING_V1_LINEAGE_AUDIT_20270101_V1/OWN_ACQUIRE_FULL.json",
     "blob_sha": "c0db8d113f2ff3ff206be4f5007cfa3c08c03253"
@@ -50,6 +48,7 @@
     "only_own_lease_released": true,
     "branch_tip_contains_acquire_and_both_handoffs": true,
     "post_commit_readback_required": true,
-    "post_commit_readback_completed_after_commit": "Verify final branch head, all three record blobs, release blob and release commit created_at; report exact remote values."
+    "post_commit_readback_required": true,
+    "readback_scope": "Final branch head, acquisition record, both handoff files, this release record, and release commit created_at; report exact remote values after commit."
   }
 }
