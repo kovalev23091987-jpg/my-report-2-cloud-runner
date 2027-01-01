@@ -1,0 +1,59 @@
+{
+  "schema": "PUMP_REPORT_ROOT_DELIVERY_UNKNOWN_COVERAGE_HANDOFF_V1",
+  "status": "PASS_SOURCE_MAIN_RELEASED_WORKER_NOT_DEPLOYED",
+  "base_main": "ce3095fa080855866d8bf8ec40726dbaa52b2422",
+  "source_change_commit": "50ba2075e3ad85a3db5b24695834eaa8fa00f1d0",
+  "root_branch": "leases/report2-root-delivery-unknown-coverage-20270101-1798775017000",
+  "root_owner": "CODEX:PUMP_ROOT_DELIVERY_UNKNOWN_COVERAGE_20270101:1798775487000",
+  "scope": "preserve existing per-candidate liquidation coverage after a delivery dispatch exception, distinguish known pre-send failure from possible-send uncertainty, never synthesize SENT, and do not resend a terminal card",
+  "change": {
+    "runner": "catch non-native dispatch exceptions after saved original/card creation and retain the candidate row with a separate delivery status",
+    "delivery": "attach send_attempted=false or true to thrown dispatch errors using the durable send marker",
+    "readback": "reconcile a caught exception only from successful terminal card registration and receipt checks",
+    "coverage": "liquidation map status, reason, clocks, receipts, counts and original_input_sha256 remain independently derived and unchanged",
+    "native_errors": "unknown D1/CAS/native-stage failures remain fail-closed and are rethrown",
+    "retry": "terminal cards are not sent again; an unstarted READY card can only receive its first send through the existing drain"
+  },
+  "files": {
+    "pump-report/runtime/runner.mjs": {
+      "sha256": "2e5ac54df0b25728d0f0becba0998a6d86b4b88dfe097777bfde4aace90fb9e4",
+      "git_blob_sha1": "731403ebc43ed666f75cbf319e4b79f1b48cc6f5"
+    },
+    "pump-report/runtime/delivery.mjs": {
+      "sha256": "77fe45ec33b8ac6f437f85e516f48195e0c71220b288655176bbd2f4b662ae6a",
+      "git_blob_sha1": "4a46bd196611e3aca37fea1b8127cef2d60b941a"
+    },
+    "pump-report/tests/runtime/optional-freshness-connected.test.mjs": {
+      "sha256": "43ac81c266279b6d2972a4c1f55553dbeab8d6911e464efc29c448842205ba6a",
+      "git_blob_sha1": "9c377c18cf4d3c05f9557b1c4dc91bc573f13b53"
+    },
+    "pump-report/handoffs/root/DELIVERY_UNKNOWN_COVERAGE_20270101_V1/README_RU.md": {
+      "sha256": "184388261c8ac404db082feb7a66bd7e64aad68f0bb141cbd9eab71404445ed5",
+      "git_blob_sha1": "d803903d3e737f37d7e0f01cddf5b12eb45a49b8"
+    },
+    "pump-report/handoffs/root/DELIVERY_UNKNOWN_COVERAGE_20270101_V1/ROOT_TEST_RESULT.json": {
+      "sha256": "e167ff42b5c5bc798e75936e7100889742b0e06afea3b564d7256d6c22cd6c62",
+      "git_blob_sha1": "872659ea8d4e1b9b49f5137e143dbee88b17dbc0"
+    }
+  },
+  "verification": {
+    "optional_freshness_connected": {"passed": 8, "failed": 0},
+    "delivery": {"passed": 12, "failed": 0},
+    "syntax_and_diff_check": "PASS",
+    "runtime_acceptance_modified": {"passed": 3, "failed": 8},
+    "runtime_acceptance_clean_base": {"passed": 3, "failed": 8},
+    "runtime_acceptance_failure_note": "Same eight failing and three passing cases on clean base ce3095fa080855866d8bf8ec40726dbaa52b2422; not caused by this change and not fixed here.",
+    "test_storage": "synthetic in-memory fixtures"
+  },
+  "external_io": {
+    "market_provider_http": 0,
+    "native_sql_d1": 0,
+    "cloudflare": 0,
+    "telegram": 0,
+    "deployment": 0,
+    "trade": 0
+  },
+  "production_deployed": false,
+  "liquidation_levels_added": false,
+  "next": "Continue the separate dynamic-source and estimated-zone work; classify the unchanged baseline runtime acceptance failures. This package only prevents a candidate's existing map coverage from disappearing after a delivery exception."
+}
